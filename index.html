@@ -31,6 +31,7 @@
           --main: #8f4c1f; --main-line: #f0b050; }
   #mp, #place, #camp, #menu { position: fixed; inset: 0; background: rgba(5,7,10,0.78); display: flex; align-items: center; justify-content: center;
         font: 13px B612 Mono, ui-monospace, Menlo, Consolas, monospace; color: var(--text); z-index: 5; -webkit-font-smoothing: antialiased; }
+  #mp, #place, #camp, #menu, #title { box-sizing: border-box; padding-top: var(--sat, env(safe-area-inset-top, 0px)); }   /* (the status bar of a page that covers the screen: safeSides, game.js) */
   #mp[hidden], #place[hidden], #camp[hidden], #menu[hidden], #title[hidden] { display: none; }
   #mp .box, #place .box, #camp .box, #menu .box { width: min(94vw, 560px); max-height: 92vh; max-height: 92dvh; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--panel); border: 1px solid var(--line2);
         box-shadow: 0 12px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05); padding: 0 18px 16px; box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #4a5a48 transparent; }
@@ -210,7 +211,7 @@
   #camp button.buy span { display: block; color: var(--dim); font-size: 11px; margin-top: 2px; }
   #camp button.buy:disabled { opacity: 0.5; }
   #hud { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 2; }
-  #safe { position: fixed; visibility: hidden; pointer-events: none; padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
+  #safe { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
   /* keyboard hot keys: a quiet tag in the button's bottom-right corner, in a gutter of its own */
   body.keys button[data-hk] { position: relative; padding-right: 24px !important; }
   body.keys button[data-hk]::after { content: attr(data-hk); position: absolute; right: 5px; bottom: 4px; font-size: 9px; line-height: 1; letter-spacing: 0; padding: 1px 2px;
@@ -282,7 +283,7 @@ const ASSETS = {"terrain": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAA
 const HD_FILES = {"terrain": "tiles/terrain.png", "fringe_corner": "tiles/fringe_corner.png", "fringe": "tiles/fringe.png", "props_small": "props/props_small.png", "props_large": "props/props_large.png", "props_xl": "props/props_xl.png", "scout": "vehicles/scout.png", "tank_hull_f": "units/tank_hull_f.png", "tank_turret_f": "units/tank_turret_f.png", "jeep": "units/jeep.png", "soldier_f": "units/soldier_f.png", "soldier_gren": "units/soldier_gren.png", "soldier_gren_f": "units/soldier_gren_f.png", "soldier_rocket": "units/soldier_rocket.png", "soldier_rocket_f": "units/soldier_rocket_f.png", "soldier_flame": "units/soldier_flame.png", "soldier_flame_f": "units/soldier_flame_f.png", "soldier_sniper": "units/soldier_sniper.png", "soldier_sniper_f": "units/soldier_sniper_f.png", "zombie": "units/zombie.png", "zombie_runner": "units/zombie_runner.png", "zombie_brute": "units/zombie_brute.png", "zombie_spitter": "units/zombie_spitter.png", "zdie": "units/zdie.png", "zdie_runner": "units/zdie_runner.png", "zdie_spitter": "units/zdie_spitter.png", "zdie_brute": "units/zdie_brute.png", "nest": "units/nest.png", "civ0": "units/civ0.png", "ftank_turret": "units/ftank_turret.png", "ftank_turret_f": "units/ftank_turret_f.png", "rtank_turret": "units/rtank_turret.png", "rtank_turret_f": "units/rtank_turret_f.png", "arty_turret": "units/arty_turret.png", "arty_turret_f": "units/arty_turret_f.png", "bike": "units/bike.png", "bike_f": "units/bike_f.png", "bike_empty": "units/bike_empty.png", "bike_empty_f": "units/bike_empty_f.png", "buggy": "units/buggy.png", "buggy_f": "units/buggy_f.png", "civ1": "units/civ1.png", "civ2": "units/civ2.png", "nest_glow": "units/nest_glow.png", "nest_ground": "units/nest_ground.png", "heli": "vehicles/heli.png", "rotor": "vehicles/rotor.png", "chinook": "vehicles/chinook.png", "heavy": "vehicles/heavy.png", "z10": "vehicles/z10.png", "mi17": "vehicles/mi17.png", "apc": "units/apc.png", "apc_f": "units/apc_f.png", "tank_hull": "units/tank_hull.png", "tank_turret": "units/tank_turret.png", "aa": "units/aa.png", "sam": "units/sam.png", "htank_hull": "units/htank_hull.png", "htank_turret": "units/htank_turret.png", "htank_hull_f": "units/htank_hull_f.png", "htank_turret_f": "units/htank_turret_f.png", "soldier": "units/soldier.png", "die": "units/die.png", "die_f": "units/die_f.png", "die_gren": "units/die_gren.png", "die_gren_f": "units/die_gren_f.png", "die_rocket": "units/die_rocket.png", "die_rocket_f": "units/die_rocket_f.png", "die_flame": "units/die_flame.png", "die_flame_f": "units/die_flame_f.png", "die_sniper": "units/die_sniper.png", "die_sniper_f": "units/die_sniper_f.png", "drop": "units/drop.png", "pickups": "units/pickups.png", "soldier_f_run": "units/soldier_f_run.png", "soldier_f_walk": "units/soldier_f_walk.png", "soldier_gren_run": "units/soldier_gren_run.png", "soldier_gren_walk": "units/soldier_gren_walk.png", "soldier_gren_f_run": "units/soldier_gren_f_run.png", "soldier_gren_f_walk": "units/soldier_gren_f_walk.png", "soldier_rocket_run": "units/soldier_rocket_run.png", "soldier_rocket_walk": "units/soldier_rocket_walk.png", "soldier_rocket_f_run": "units/soldier_rocket_f_run.png", "soldier_rocket_f_walk": "units/soldier_rocket_f_walk.png", "soldier_flame_run": "units/soldier_flame_run.png", "soldier_flame_walk": "units/soldier_flame_walk.png", "soldier_flame_f_run": "units/soldier_flame_f_run.png", "soldier_flame_f_walk": "units/soldier_flame_f_walk.png", "soldier_sniper_run": "units/soldier_sniper_run.png", "soldier_sniper_walk": "units/soldier_sniper_walk.png", "soldier_sniper_f_run": "units/soldier_sniper_f_run.png", "soldier_sniper_f_walk": "units/soldier_sniper_f_walk.png", "soldier_run": "units/soldier_run.png", "soldier_walk": "units/soldier_walk.png", "soldier_f@d": "units/soldier_f@d.png", "soldier_f@u": "units/soldier_f@u.png", "soldier_gren@d": "units/soldier_gren@d.png", "soldier_gren@u": "units/soldier_gren@u.png", "soldier_gren_f@d": "units/soldier_gren_f@d.png", "soldier_gren_f@u": "units/soldier_gren_f@u.png", "soldier_rocket@d": "units/soldier_rocket@d.png", "soldier_rocket@u": "units/soldier_rocket@u.png", "soldier_rocket_f@d": "units/soldier_rocket_f@d.png", "soldier_rocket_f@u": "units/soldier_rocket_f@u.png", "soldier_flame@d": "units/soldier_flame@d.png", "soldier_flame@u": "units/soldier_flame@u.png", "soldier_flame_f@d": "units/soldier_flame_f@d.png", "soldier_flame_f@u": "units/soldier_flame_f@u.png", "soldier_sniper@d": "units/soldier_sniper@d.png", "soldier_sniper@u": "units/soldier_sniper@u.png", "soldier_sniper_f@d": "units/soldier_sniper_f@d.png", "soldier_sniper_f@u": "units/soldier_sniper_f@u.png", "soldier@d": "units/soldier@d.png", "soldier@u": "units/soldier@u.png", "die@d": "units/die@d.png", "die@u": "units/die@u.png", "die_f@d": "units/die_f@d.png", "die_f@u": "units/die_f@u.png", "die_gren@d": "units/die_gren@d.png", "die_gren@u": "units/die_gren@u.png", "die_gren_f@d": "units/die_gren_f@d.png", "die_gren_f@u": "units/die_gren_f@u.png", "die_rocket@d": "units/die_rocket@d.png", "die_rocket@u": "units/die_rocket@u.png", "die_rocket_f@d": "units/die_rocket_f@d.png", "die_rocket_f@u": "units/die_rocket_f@u.png", "die_flame@d": "units/die_flame@d.png", "die_flame@u": "units/die_flame@u.png", "die_flame_f@d": "units/die_flame_f@d.png", "die_flame_f@u": "units/die_flame_f@u.png", "die_sniper@d": "units/die_sniper@d.png", "die_sniper@u": "units/die_sniper@u.png", "die_sniper_f@d": "units/die_sniper_f@d.png", "die_sniper_f@u": "units/die_sniper_f@u.png", "soldier_f_run@d": "units/soldier_f_run@d.png", "soldier_f_run@u": "units/soldier_f_run@u.png", "soldier_f_walk@d": "units/soldier_f_walk@d.png", "soldier_f_walk@u": "units/soldier_f_walk@u.png", "soldier_gren_run@d": "units/soldier_gren_run@d.png", "soldier_gren_run@u": "units/soldier_gren_run@u.png", "soldier_gren_walk@d": "units/soldier_gren_walk@d.png", "soldier_gren_walk@u": "units/soldier_gren_walk@u.png", "soldier_gren_f_run@d": "units/soldier_gren_f_run@d.png", "soldier_gren_f_run@u": "units/soldier_gren_f_run@u.png", "soldier_gren_f_walk@d": "units/soldier_gren_f_walk@d.png", "soldier_gren_f_walk@u": "units/soldier_gren_f_walk@u.png", "soldier_rocket_run@d": "units/soldier_rocket_run@d.png", "soldier_rocket_run@u": "units/soldier_rocket_run@u.png", "soldier_rocket_walk@d": "units/soldier_rocket_walk@d.png", "soldier_rocket_walk@u": "units/soldier_rocket_walk@u.png", "soldier_rocket_f_run@d": "units/soldier_rocket_f_run@d.png", "soldier_rocket_f_run@u": "units/soldier_rocket_f_run@u.png", "soldier_rocket_f_walk@d": "units/soldier_rocket_f_walk@d.png", "soldier_rocket_f_walk@u": "units/soldier_rocket_f_walk@u.png", "soldier_flame_run@d": "units/soldier_flame_run@d.png", "soldier_flame_run@u": "units/soldier_flame_run@u.png", "soldier_flame_walk@d": "units/soldier_flame_walk@d.png", "soldier_flame_walk@u": "units/soldier_flame_walk@u.png", "soldier_flame_f_run@d": "units/soldier_flame_f_run@d.png", "soldier_flame_f_run@u": "units/soldier_flame_f_run@u.png", "soldier_flame_f_walk@d": "units/soldier_flame_f_walk@d.png", "soldier_flame_f_walk@u": "units/soldier_flame_f_walk@u.png", "soldier_sniper_run@d": "units/soldier_sniper_run@d.png", "soldier_sniper_run@u": "units/soldier_sniper_run@u.png", "soldier_sniper_walk@d": "units/soldier_sniper_walk@d.png", "soldier_sniper_walk@u": "units/soldier_sniper_walk@u.png", "soldier_sniper_f_run@d": "units/soldier_sniper_f_run@d.png", "soldier_sniper_f_run@u": "units/soldier_sniper_f_run@u.png", "soldier_sniper_f_walk@d": "units/soldier_sniper_f_walk@d.png", "soldier_sniper_f_walk@u": "units/soldier_sniper_f_walk@u.png", "soldier_run@d": "units/soldier_run@d.png", "soldier_run@u": "units/soldier_run@u.png", "soldier_walk@d": "units/soldier_walk@d.png", "soldier_walk@u": "units/soldier_walk@u.png", "props_in4": "props/props_in4.png", "u4_civ0": "units4/civ0.png", "u4_civ1": "units4/civ1.png", "u4_civ2": "units4/civ2.png", "u4_die": "units4/die.png", "u4_die@d": "units4/die@d.png", "u4_die@u": "units4/die@u.png", "u4_die_f": "units4/die_f.png", "u4_die_f@d": "units4/die_f@d.png", "u4_die_f@u": "units4/die_f@u.png", "u4_die_flame": "units4/die_flame.png", "u4_die_flame@d": "units4/die_flame@d.png", "u4_die_flame@u": "units4/die_flame@u.png", "u4_die_flame_f": "units4/die_flame_f.png", "u4_die_flame_f@d": "units4/die_flame_f@d.png", "u4_die_flame_f@u": "units4/die_flame_f@u.png", "u4_die_gren": "units4/die_gren.png", "u4_die_gren@d": "units4/die_gren@d.png", "u4_die_gren@u": "units4/die_gren@u.png", "u4_die_gren_f": "units4/die_gren_f.png", "u4_die_gren_f@d": "units4/die_gren_f@d.png", "u4_die_gren_f@u": "units4/die_gren_f@u.png", "u4_die_rocket": "units4/die_rocket.png", "u4_die_rocket@d": "units4/die_rocket@d.png", "u4_die_rocket@u": "units4/die_rocket@u.png", "u4_die_rocket_f": "units4/die_rocket_f.png", "u4_die_rocket_f@d": "units4/die_rocket_f@d.png", "u4_die_rocket_f@u": "units4/die_rocket_f@u.png", "u4_die_sniper": "units4/die_sniper.png", "u4_die_sniper@d": "units4/die_sniper@d.png", "u4_die_sniper@u": "units4/die_sniper@u.png", "u4_die_sniper_f": "units4/die_sniper_f.png", "u4_die_sniper_f@d": "units4/die_sniper_f@d.png", "u4_die_sniper_f@u": "units4/die_sniper_f@u.png", "u4_drop": "units4/drop.png", "u4_soldier": "units4/soldier.png", "u4_soldier@d": "units4/soldier@d.png", "u4_soldier@u": "units4/soldier@u.png", "u4_soldier_f": "units4/soldier_f.png", "u4_soldier_f@d": "units4/soldier_f@d.png", "u4_soldier_f@u": "units4/soldier_f@u.png", "u4_soldier_f_run": "units4/soldier_f_run.png", "u4_soldier_f_run@d": "units4/soldier_f_run@d.png", "u4_soldier_f_run@u": "units4/soldier_f_run@u.png", "u4_soldier_f_walk": "units4/soldier_f_walk.png", "u4_soldier_f_walk@d": "units4/soldier_f_walk@d.png", "u4_soldier_f_walk@u": "units4/soldier_f_walk@u.png", "u4_soldier_flame": "units4/soldier_flame.png", "u4_soldier_flame@d": "units4/soldier_flame@d.png", "u4_soldier_flame@u": "units4/soldier_flame@u.png", "u4_soldier_flame_f": "units4/soldier_flame_f.png", "u4_soldier_flame_f@d": "units4/soldier_flame_f@d.png", "u4_soldier_flame_f@u": "units4/soldier_flame_f@u.png", "u4_soldier_flame_f_run": "units4/soldier_flame_f_run.png", "u4_soldier_flame_f_run@d": "units4/soldier_flame_f_run@d.png", "u4_soldier_flame_f_run@u": "units4/soldier_flame_f_run@u.png", "u4_soldier_flame_f_walk": "units4/soldier_flame_f_walk.png", "u4_soldier_flame_f_walk@d": "units4/soldier_flame_f_walk@d.png", "u4_soldier_flame_f_walk@u": "units4/soldier_flame_f_walk@u.png", "u4_soldier_flame_run": "units4/soldier_flame_run.png", "u4_soldier_flame_run@d": "units4/soldier_flame_run@d.png", "u4_soldier_flame_run@u": "units4/soldier_flame_run@u.png", "u4_soldier_flame_walk": "units4/soldier_flame_walk.png", "u4_soldier_flame_walk@d": "units4/soldier_flame_walk@d.png", "u4_soldier_flame_walk@u": "units4/soldier_flame_walk@u.png", "u4_soldier_gren": "units4/soldier_gren.png", "u4_soldier_gren@d": "units4/soldier_gren@d.png", "u4_soldier_gren@u": "units4/soldier_gren@u.png", "u4_soldier_gren_f": "units4/soldier_gren_f.png", "u4_soldier_gren_f@d": "units4/soldier_gren_f@d.png", "u4_soldier_gren_f@u": "units4/soldier_gren_f@u.png", "u4_soldier_gren_f_run": "units4/soldier_gren_f_run.png", "u4_soldier_gren_f_run@d": "units4/soldier_gren_f_run@d.png", "u4_soldier_gren_f_run@u": "units4/soldier_gren_f_run@u.png", "u4_soldier_gren_f_walk": "units4/soldier_gren_f_walk.png", "u4_soldier_gren_f_walk@d": "units4/soldier_gren_f_walk@d.png", "u4_soldier_gren_f_walk@u": "units4/soldier_gren_f_walk@u.png", "u4_soldier_gren_run": "units4/soldier_gren_run.png", "u4_soldier_gren_run@d": "units4/soldier_gren_run@d.png", "u4_soldier_gren_run@u": "units4/soldier_gren_run@u.png", "u4_soldier_gren_walk": "units4/soldier_gren_walk.png", "u4_soldier_gren_walk@d": "units4/soldier_gren_walk@d.png", "u4_soldier_gren_walk@u": "units4/soldier_gren_walk@u.png", "u4_soldier_rocket": "units4/soldier_rocket.png", "u4_soldier_rocket@d": "units4/soldier_rocket@d.png", "u4_soldier_rocket@u": "units4/soldier_rocket@u.png", "u4_soldier_rocket_f": "units4/soldier_rocket_f.png", "u4_soldier_rocket_f@d": "units4/soldier_rocket_f@d.png", "u4_soldier_rocket_f@u": "units4/soldier_rocket_f@u.png", "u4_soldier_rocket_f_run": "units4/soldier_rocket_f_run.png", "u4_soldier_rocket_f_run@d": "units4/soldier_rocket_f_run@d.png", "u4_soldier_rocket_f_run@u": "units4/soldier_rocket_f_run@u.png", "u4_soldier_rocket_f_walk": "units4/soldier_rocket_f_walk.png", "u4_soldier_rocket_f_walk@d": "units4/soldier_rocket_f_walk@d.png", "u4_soldier_rocket_f_walk@u": "units4/soldier_rocket_f_walk@u.png", "u4_soldier_rocket_run": "units4/soldier_rocket_run.png", "u4_soldier_rocket_run@d": "units4/soldier_rocket_run@d.png", "u4_soldier_rocket_run@u": "units4/soldier_rocket_run@u.png", "u4_soldier_rocket_walk": "units4/soldier_rocket_walk.png", "u4_soldier_rocket_walk@d": "units4/soldier_rocket_walk@d.png", "u4_soldier_rocket_walk@u": "units4/soldier_rocket_walk@u.png", "u4_soldier_run": "units4/soldier_run.png", "u4_soldier_run@d": "units4/soldier_run@d.png", "u4_soldier_run@u": "units4/soldier_run@u.png", "u4_soldier_sniper": "units4/soldier_sniper.png", "u4_soldier_sniper@d": "units4/soldier_sniper@d.png", "u4_soldier_sniper@u": "units4/soldier_sniper@u.png", "u4_soldier_sniper_f": "units4/soldier_sniper_f.png", "u4_soldier_sniper_f@d": "units4/soldier_sniper_f@d.png", "u4_soldier_sniper_f@u": "units4/soldier_sniper_f@u.png", "u4_soldier_sniper_f_run": "units4/soldier_sniper_f_run.png", "u4_soldier_sniper_f_run@d": "units4/soldier_sniper_f_run@d.png", "u4_soldier_sniper_f_run@u": "units4/soldier_sniper_f_run@u.png", "u4_soldier_sniper_f_walk": "units4/soldier_sniper_f_walk.png", "u4_soldier_sniper_f_walk@d": "units4/soldier_sniper_f_walk@d.png", "u4_soldier_sniper_f_walk@u": "units4/soldier_sniper_f_walk@u.png", "u4_soldier_sniper_run": "units4/soldier_sniper_run.png", "u4_soldier_sniper_run@d": "units4/soldier_sniper_run@d.png", "u4_soldier_sniper_run@u": "units4/soldier_sniper_run@u.png", "u4_soldier_sniper_walk": "units4/soldier_sniper_walk.png", "u4_soldier_sniper_walk@d": "units4/soldier_sniper_walk@d.png", "u4_soldier_sniper_walk@u": "units4/soldier_sniper_walk@u.png", "u4_soldier_walk": "units4/soldier_walk.png", "u4_soldier_walk@d": "units4/soldier_walk@d.png", "u4_soldier_walk@u": "units4/soldier_walk@u.png", "u4_zdie": "units4/zdie.png", "u4_zdie_brute": "units4/zdie_brute.png", "u4_zdie_runner": "units4/zdie_runner.png", "u4_zdie_spitter": "units4/zdie_spitter.png", "u4_zombie": "units4/zombie.png", "u4_zombie_brute": "units4/zombie_brute.png", "u4_zombie_runner": "units4/zombie_runner.png", "u4_zombie_spitter": "units4/zombie_spitter.png"};
 const CAMO_DEF = {"ramp":{"w":{"friendly":[[0.0,"0c120c"],[0.2,"2a3420"],[0.36,"4a4a2c"],[0.52,"6c7446"],[0.72,"8c9462"],[1.0,"c4c8a4"]],"enemy":[[0.0,"0e100a"],[0.16,"282c1a"],[0.28,"40442a"],[0.42,"585e38"],[0.64,"787c50"],[1.0,"b4b68e"]]},"d":{"friendly":[[0.0,"16120c"],[0.2,"4e4230"],[0.36,"80704e"],[0.52,"b2a078"],[0.72,"cdbd94"],[1.0,"eee4c6"]],"enemy":[[0.0,"17110b"],[0.16,"544630"],[0.28,"7e6c50"],[0.42,"a28e6a"],[0.64,"bcaa86"],[1.0,"e0d2b0"]]},"u":{"friendly":[[0.0,"0e1012"],[0.2,"30363a"],[0.36,"50585c"],[0.52,"78828a"],[0.72,"9aa4aa"],[1.0,"d2d8dc"]],"enemy":[[0.0,"100e0e"],[0.16,"2e2c2c"],[0.28,"4a4644"],[0.42,"68625e"],[0.64,"8a847e"],[1.0,"c0bab4"]]}},"helmet":{"w":"4c2c28","d":"603c32","u":"50302e"}};
 const SND_FILES = {"ak": {"d": 0.7, "f": "ak.m4a", "lf": 0.092, "lv": 0.118}, "ak_2": {"d": 0.7, "f": "ak_2.m4a", "lf": 0.092, "lv": 0.118}, "ak_3": {"d": 0.75, "f": "ak_3.m4a", "lf": 0.09, "lv": 0.115}, "alarm": {"d": 0.7, "f": "alarm.m4a", "lf": 0.023, "lv": 0.023}, "battle": {"d": 12.3, "f": "battle.m4a", "half": 1, "loop": [0.15, 12.15], "lv": 1.59}, "bike": {"d": 3.625, "f": "bike.m4a", "loop": [0.15, 3.4748], "lv": 0.834}, "boom_far": {"d": 2.6, "f": "boom_far.m4a", "half": 1, "lf": 2.303, "lv": 2.303}, "boom_far_2": {"d": 2.6, "f": "boom_far_2.m4a", "half": 1, "lf": 1.974, "lv": 1.974}, "boom_l": {"d": 3.2, "f": "boom_l.m4a", "lf": 2.364, "lv": 2.418}, "boom_l_2": {"d": 2.199, "f": "boom_l_2.m4a", "lf": 1.592, "lv": 1.61}, "boom_m": {"d": 1.6, "f": "boom_m.m4a", "lf": 1.816, "lv": 1.847}, "boom_m_2": {"d": 1.8, "f": "boom_m_2.m4a", "lf": 1.903, "lv": 1.909}, "boom_s": {"d": 0.712, "f": "boom_s.m4a", "lf": 2.195, "lv": 2.249}, "boom_s_2": {"d": 0.603, "f": "boom_s_2.m4a", "lf": 3.304, "lv": 3.264}, "boom_xl": {"d": 4.43, "f": "boom_xl.m4a", "lf": 2.899, "lv": 2.97}, "breach": {"d": 0.95, "f": "breach.m4a", "lf": 1.052, "lv": 1.09}, "buzz": {"d": 0.16, "f": "buzz.m4a", "lf": 0.165, "lv": 0.167}, "cannon": {"d": 1.786, "f": "cannon.m4a", "lf": 0.59, "lv": 0.603}, "cannon_2": {"d": 1.8, "f": "cannon_2.m4a", "lf": 1.033, "lv": 1.075}, "cannon_3": {"d": 1.795, "f": "cannon_3.m4a", "lf": 0.957, "lv": 1.02}, "cannon_far": {"d": 1.8, "f": "cannon_far.m4a", "half": 1, "lf": 1.084, "lv": 1.084}, "capture": {"d": 3.193, "f": "capture.m4a", "lf": 0.344, "lv": 0.354}, "click": {"d": 0.117, "f": "click.m4a", "lf": 0.027, "lv": 0.028}, "collapse": {"d": 2.991, "f": "collapse.m4a", "lf": 1.202, "lv": 1.235}, "crack": {"d": 0.39, "f": "crack.m4a", "lf": 0.137, "lv": 0.123}, "diesel": {"d": 3.309, "f": "diesel.m4a", "loop": [0.15, 3.1586], "lv": 0.86}, "ding": {"d": 1.0, "f": "ding.m4a", "lf": 0.253, "lv": 0.257}, "door": {"d": 0.8, "f": "door.m4a", "lf": 0.215, "lv": 0.217}, "dooropen": {"d": 1.002, "f": "dooropen.m4a", "lf": 0.297, "lv": 0.301}, "engine": {"d": 3.499, "f": "engine.m4a", "loop": [0.15, 3.3488], "lv": 0.876}, "farburst": {"d": 1.478, "f": "farburst.m4a", "half": 1, "lf": 0.163, "lv": 0.166}, "farburst_2": {"d": 1.351, "f": "farburst_2.m4a", "half": 1, "lf": 0.18, "lv": 0.18}, "farpop": {"d": 0.95, "f": "farpop.m4a", "half": 1, "lf": 0.225, "lv": 0.237}, "farpop_2": {"d": 0.95, "f": "farpop_2.m4a", "half": 1, "lf": 0.247, "lv": 0.25}, "farpop_3": {"d": 0.95, "f": "farpop_3.m4a", "half": 1, "lf": 0.302, "lv": 0.314}, "flak": {"d": 0.591, "f": "flak.m4a", "lf": 0.227, "lv": 0.241}, "flame": {"d": 0.4, "f": "flame.m4a", "lf": 0.101, "lv": 0.101}, "glass": {"d": 0.964, "f": "glass.m4a", "lf": 0.478, "lv": 0.362}, "gun": {"d": 0.448, "f": "gun.m4a", "lf": 0.442, "lv": 0.449}, "gun_2": {"d": 0.27, "f": "gun_2.m4a", "lf": 0.446, "lv": 0.454}, "gun_3": {"d": 0.265, "f": "gun_3.m4a", "lf": 0.464, "lv": 0.473}, "hit": {"d": 0.372, "f": "hit.m4a", "lf": 0.277, "lv": 0.284}, "hmg": {"d": 0.6, "f": "hmg.m4a", "lf": 0.267, "lv": 0.275}, "hmg_2": {"d": 0.6, "f": "hmg_2.m4a", "lf": 0.223, "lv": 0.229}, "hmg_3": {"d": 0.45, "f": "hmg_3.m4a", "lf": 0.223, "lv": 0.23}, "horn": {"d": 0.548, "f": "horn.m4a", "lf": 0.067, "lv": 0.076}, "howitzer": {"d": 1.795, "f": "howitzer.m4a", "lf": 0.826, "lv": 0.846}, "howitzer_2": {"d": 1.75, "f": "howitzer_2.m4a", "lf": 0.767, "lv": 0.784}, "imp_dirt": {"d": 0.268, "f": "imp_dirt.m4a", "lf": 0.193, "lv": 0.167}, "imp_dirt_2": {"d": 0.28, "f": "imp_dirt_2.m4a", "lf": 0.096, "lv": 0.091}, "imp_metal": {"d": 0.33, "f": "imp_metal.m4a", "lf": 0.261, "lv": 0.205}, "imp_stone": {"d": 0.4, "f": "imp_stone.m4a", "lf": 0.245, "lv": 0.216}, "imp_water": {"d": 0.3, "f": "imp_water.m4a", "lf": 0.329, "lv": 0.299}, "jet": {"d": 3.8, "f": "jet.m4a", "lf": 0.331, "lv": 0.338}, "lob": {"d": 0.35, "f": "lob.m4a", "lf": 0.302, "lv": 0.308}, "lock": {"d": 0.148, "f": "lock.m4a", "lf": 0.037, "lv": 0.037}, "mg": {"d": 0.298, "f": "mg.m4a", "lf": 0.219, "lv": 0.22}, "mg_2": {"d": 0.35, "f": "mg_2.m4a", "lf": 0.244, "lv": 0.248}, "mg_3": {"d": 0.1, "f": "mg_3.m4a", "lf": 0.24, "lv": 0.242}, "mg_far": {"d": 0.5, "f": "mg_far.m4a", "half": 1, "lf": 0.554, "lv": 0.554}, "mg_far_2": {"d": 0.491, "f": "mg_far_2.m4a", "half": 1, "lf": 0.531, "lv": 0.531}, "minigun": {"d": 0.26, "f": "minigun.m4a", "lf": 0.496, "lv": 0.505}, "missile": {"d": 1.6, "f": "missile.m4a", "lf": 0.527, "lv": 0.568}, "pickup": {"d": 0.149, "f": "pickup.m4a", "lf": 0.118, "lv": 0.119}, "radio": {"d": 0.189, "f": "radio.m4a", "lf": 0.056, "lv": 0.059}, "ric": {"d": 0.42, "f": "ric.m4a", "lf": 0.329, "lv": 0.254}, "ric_2": {"d": 0.403, "f": "ric_2.m4a", "lf": 0.366, "lv": 0.303}, "ric_3": {"d": 0.497, "f": "ric_3.m4a", "lf": 0.402, "lv": 0.316}, "rifle": {"d": 0.699, "f": "rifle.m4a", "lf": 0.129, "lv": 0.171}, "rifle_2": {"d": 0.689, "f": "rifle_2.m4a", "lf": 0.152, "lv": 0.202}, "rifle_3": {"d": 0.694, "f": "rifle_3.m4a", "lf": 0.137, "lv": 0.18}, "rifle_far": {"d": 1.6, "f": "rifle_far.m4a", "half": 1, "lf": 0.125, "lv": 0.125}, "rifle_far_2": {"d": 1.594, "f": "rifle_far_2.m4a", "half": 1, "lf": 0.23, "lv": 0.23}, "rocket": {"d": 0.5, "f": "rocket.m4a", "lf": 0.354, "lv": 0.325}, "rotor": {"d": 2.411, "f": "rotor.m4a", "loop": [0.15, 2.261], "lv": 0.6}, "rotor_heavy": {"d": 2.985, "f": "rotor_heavy.m4a", "loop": [0.15, 2.8346], "lv": 0.598}, "rotor_light": {"d": 2.891, "f": "rotor_light.m4a", "loop": [0.15, 2.7407], "lv": 0.603}, "rpg": {"d": 1.6, "f": "rpg.m4a", "lf": 0.472, "lv": 0.48}, "rumble": {"d": 2.495, "f": "rumble.m4a", "lf": 0.563, "lv": 0.563}, "shotgun": {"d": 0.9, "f": "shotgun.m4a", "lf": 0.224, "lv": 0.229}, "sink": {"d": 3.163, "f": "sink.m4a", "lf": 0.923, "lv": 0.939}, "sitelost": {"d": 1.462, "f": "sitelost.m4a", "lf": 0.151, "lv": 0.15}, "sniper": {"d": 0.897, "f": "sniper.m4a", "lf": 0.481, "lv": 0.481}, "splash": {"d": 1.6, "f": "splash.m4a", "lf": 1.151, "lv": 1.131}, "tank": {"d": 4.08, "f": "tank.m4a", "loop": [0.15, 3.9305], "lv": 0.7}, "tap": {"d": 0.043, "f": "tap.m4a", "lf": 0.242, "lv": 0.23}, "thud": {"d": 0.35, "f": "thud.m4a", "lf": 0.162, "lv": 0.162}, "warn": {"d": 0.5, "f": "warn.m4a", "lf": 0.033, "lv": 0.034}, "whizz": {"d": 0.47, "f": "whizz.m4a", "lf": 0.203, "lv": 0.193}, "win": {"d": 3.0, "f": "win.m4a", "lf": 0.193, "lv": 0.199}, "wreck": {"d": 0.85, "f": "wreck.m4a", "lf": 0.984, "lv": 0.961}};
-const BUILD = 'ebc707ed2f';
+const BUILD = '7c2431e692';
 // gl2d.js: the part of the browser's 2D canvas the world drawing uses, done on WebGL and gathered into batches.
 // The world code calls ctx.drawImage / fillRect / paths / transforms exactly as before; this turns those calls into
 // triangles and sends them to the graphics chip a few hundred thousand at a time, instead of one call per sprite.
@@ -397,7 +398,13 @@ void main() { vec4 c; float i = vI; ${chain}
       gl.__timed = true;
       // and counted in bytes (pixels sent, not storage made: a texImage2D with no pixels is not counted): upB / upN this
       // frame, against the frame's upload budget (UPCAP, UPN; upRoom)
-      for (const f of ['texImage2D', 'texSubImage2D']) { const raw = gl[f]; gl[f] = function () { const t0 = performance.now(); raw.apply(this, arguments); stats.upMs += performance.now() - t0;
+      for (const f of ['texImage2D', 'texSubImage2D']) { const raw = gl[f]; gl[f] = function () { const t0 = performance.now(); raw.apply(this, arguments);
+        // (while the watch is on, see glChk: which upload was refused, if one was. Asking the context makes the chip finish
+        // the upload first, and that wait is the upload's own time: it is counted in upMs, the report's `up`. 2026-12-08,
+        // diagslow: asked after the clock was read, a 580 ms upload was put down to `other`.)
+        if (frameNo < chkUntil) glChk(f, arguments);
+        stats.upMs += performance.now() - t0;
+        if (frameNo < chkUntil) { /* asked above */ } else { const u = UPS[upsK++ % UPS.length], a = arguments, q = a[a.length - 1]; u.f = f; u.n = a.length; u.x = a[2]; u.y = a[3]; u.w = a.length >= 9 ? a[f === 'texImage2D' ? 3 : 4] : (q && (q.naturalWidth || q.width)) || 0; u.h = a.length >= 9 ? a[f === 'texImage2D' ? 4 : 5] : (q && (q.naturalHeight || q.height)) || 0; u.frame = frameNo; }      // (after that: the last uploads are remembered, for a fault found at the end of a frame)
         const src = arguments[arguments.length - 1]; if (src && typeof src === 'object') { const b = src.byteLength !== undefined ? src.byteLength : (src.width || 0) * (src.height || 0) * 4; if (b > 16) { upB += b; upN++; } } }; }
     }
     progs = []; curProg = null;
@@ -425,6 +432,26 @@ void main() { vec4 c; float i = vI; ${chain}
   function useProg(nTex) {                                    // the smallest program that fits; uLoc points at its uniforms
     const q = progs[nTex <= 1 ? 0 : nTex <= 2 ? 1 : nTex <= 4 ? 2 : 3];
     if (curProg !== q) { gl.useProgram(q.p); curProg = q; uLoc.S = q.S; uLoc.F = q.F; }
+  }
+  // (The watch costs frame time: every question waits for the chip. So it runs only until this build has drawn 600
+  // frames cleanly on this device once (game.js GLOK_KEY sets GLR.checkFrames = 0 on later loads); after that, and
+  // after the 300 frames in any case, the context is asked once a second and the last six uploads are remembered.)
+  // The call the graphics context refused (2026-12-08: an iPad's report said only "WebGL failed: GL ERROR 1281"; the
+  // watchdog asked for the error at frames 3, 40 and 240 and could not say which of the thousands of calls before it
+  // was the one). While frameNo < chkUntil (the 300 frames after a start or a restored context) the context is asked
+  // after every upload and every target made, and at the end of every frame; after that once a second. The first
+  // error found is kept as `fault`: { err, call, at: 'texSubImage2D(3553,0,0,64,6408,5121,canvas 1024x64)', frame }.
+  // GLR.fault hands it to the watchdog (game.js glWatch), which puts it in the report's EVENTS and with the device's mark.
+  let fault = null, chkUntil = 300, upsK = 0;
+  const UPS = []; for (let k = 0; k < 6; k++) UPS.push({ f: '', n: 0, x: 0, y: 0, w: 0, h: 0, frame: -1 });      // (the last six uploads: kept as numbers, no text made until one is needed)
+  const upsSay = () => { const L = []; for (let k = 0; k < UPS.length; k++) { const u = UPS[(upsK + UPS.length - 1 - k) % UPS.length]; if (u.frame >= 0 && frameNo - u.frame <= 120) L.push(u.f + '(' + u.w + 'x' + u.h + (u.f === 'texSubImage2D' ? ' at ' + u.x + ',' + u.y : '') + ' f' + u.frame + ')'); } return L.length ? ', the last uploads: ' + L.join(' ') : ''; };
+  const glWhat = (a) => (typeof a === 'number' ? String(Math.round(a * 100) / 100) : a === null || a === undefined ? String(a) : a instanceof HTMLCanvasElement ? 'canvas ' + a.width + 'x' + a.height : typeof ImageBitmap !== 'undefined' && a instanceof ImageBitmap ? 'bitmap ' + a.width + 'x' + a.height : typeof HTMLImageElement !== 'undefined' && a instanceof HTMLImageElement ? 'img ' + a.naturalWidth + 'x' + a.naturalHeight : ArrayBuffer.isView(a) ? 'bytes ' + a.length : typeof a);
+  function glChk(call, args) {
+    if (fault || !gl || lost) return 0;
+    const e = gl.getError(); if (!e || e === gl.CONTEXT_LOST_WEBGL) return 0;
+    let at = call; if (args) { const L = []; for (let k = 0; k < args.length; k++) L.push(glWhat(args[k])); at += '(' + L.join(',') + ')'; } else at += upsSay();
+    fault = { err: e, call, at: at.slice(0, 150), frame: frameNo }; stats.fault = fault.at;
+    return e;
   }
   let mkMs = 0;                                                // (time making texture objects, uploads apart: pump's 'tex')
   function mkTex(w, h, pixels) {
@@ -871,6 +898,16 @@ void main() { vec4 c; float i = vI; ${chain}
   // The next strips of a piece p into its texture, while this frame has room (one STRIP a frame); true once every row
   // is in. p.kind 'raw': plain premultiplied pixels (the worker's pieces), sent as they are; else cut out of p.src (a
   // sheet, a decoded sheet, a cut piece) at p.sx, p.sy through the cutting canvas.
+  // Is what a piece is being cut from still there? A worker's pixels go back to the worker when its piece is closed
+  // (the buffer is then of no length), a decoded sheet or a cut piece is closed (then of no size). 2026-12-08: a piece
+  // begun in strips kept its source across frames; zooming out closed every source (hdOff, dropStream) and zooming
+  // back in within 90 frames carried the old piece on from a source that was gone: an error in the middle of the frame
+  // ("detached ArrayBuffer" here, a refused upload elsewhere), and the watchdog took WebGL away (glinit.js).
+  const srcGone = (p) => (p.kind === 'raw' ? !p.src.buffer.byteLength : !(p.src.naturalWidth || p.src.width));
+  function partDrop(p) {                                       // (its texture is in no batch: nothing draws a piece before it is whole)
+    if (p.gen === GEN && live.has(p.tex)) { gl.deleteTexture(p.tex); live.delete(p.tex); sparseBytes -= p.w * p.h * 4; }
+    if (p.e.part && p.e.part.get(p.key) === p) p.e.part.delete(p.key); parts.delete(p);
+  }
   function partFill(p) {
     const rows = Math.max(32, Math.floor(STRIP / (p.w * 4)));
     while (p.rows < p.h) {
@@ -898,7 +935,7 @@ void main() { vec4 c; float i = vI; ${chain}
     const P = e.part || (e.part = new Map());
     let p = P.get(key);
     if (frameNo < stripFrom) return null;                                        // (out of a building: the first frame that draws the world again has enough to make)
-    if (p && p.gen !== GEN) { P.delete(key); parts.delete(p); p = null; }
+    if (p && (p.gen !== GEN || srcGone(p))) { if (p.gen === GEN) stats.partRedo = (stats.partRedo || 0) + 1; partDrop(p); p = null; }      // (made before the context was lost, or its source has been closed: begun again from the one given now)
     if (!p) {
       if (stripB > 0 && stripB + Math.min(h, Math.max(32, Math.floor(STRIP / (w * 4)))) * w * 4 > STRIP) return null;   // (no room this frame for even its first strip)
       tileRoom(w, h, img);
@@ -1018,6 +1055,7 @@ void main() { vec4 c; float i = vI; ${chain}
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
       gl.clearColor(0, 0, 0, 0); gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); bTarget = undefined;
+      if (frameNo < chkUntil) glChk('target ' + this._w + 'x' + this._h, null);
       this.ent = { w: this._w, h: this._h, tiles: [{ tex, x: 0, y: 0, w: this._w, h: this._h }], ver: 0, rt: true };
     }
     getContext() { return this.ctx || (this.ctx = new Ctx(this)); }
@@ -1518,7 +1556,7 @@ void main() { vec4 c; float i = vI; ${chain}
       canvasEl.addEventListener('webglcontextlost', (e) => { e.preventDefault(); ok = false; lost = true; }, false);
       canvasEl.addEventListener('webglcontextrestored', () => {
         try {
-          live.clear(); CAN.clear(); sparseTiles.clear(); parts.clear(); sparseBytes = 0; trimIt = null; for (const q of pages) q.dead = true; pages = []; GEN++; scratch = null; setup(); ok = true; lost = false;
+          live.clear(); CAN.clear(); sparseTiles.clear(); parts.clear(); sparseBytes = 0; trimIt = null; for (const q of pages) q.dead = true; pages = []; GEN++; scratch = null; setup(); ok = true; lost = false; chkUntil = frameNo + 300;
           for (const r of RTS) { r.fb = null; r.back = null; r.ent.tiles = []; r.alloc(); }
           GLR.onRestore && GLR.onRestore();
         } catch (err) { /* stays off; the page can be reloaded */ }
@@ -1566,10 +1604,8 @@ void main() { vec4 c; float i = vI; ${chain}
       else if (frameNo - t.last > 30) { stands.delete(t); dropTile(t); stats.trimmed = (stats.trimmed || 0) + 1; }
     }
     upB = 0; upN = 0; stripB = 0;
-    if (parts.size) for (const p of parts) if (p.gen !== GEN || frameNo - p.last > 90) {       // a piece begun in strips and no longer asked for
-      if (p.gen === GEN && live.has(p.tex)) { gl.deleteTexture(p.tex); live.delete(p.tex); sparseBytes -= p.w * p.h * 4; }
-      if (p.e.part) p.e.part.delete(p.key); parts.delete(p);
-    }
+    if (parts.size) for (const p of parts) if (p.gen !== GEN || frameNo - p.last > 90 || srcGone(p)) partDrop(p);       // a piece begun in strips and no longer asked for, or with nothing left to cut it from
+    if (frameNo < chkUntil || frameNo % 60 === 0) glChk('a draw call of frame ' + frameNo, null);
     const b = stats.frameBatches; stats.frameBatches = 0; return b;
   }
   return {
@@ -1619,7 +1655,8 @@ void main() { vec4 c; float i = vI; ${chain}
     // for the watchdog in game.js: the pending GL error (0 = none; a lost context doesn't count), and how many different
     // colours a 5 x 5 grid of points on the screen shows (1 = one flat colour: nothing is being drawn), read straight
     // after a frame
-    error() { if (!ok) return 0; const e = gl.getError(); return e === gl.CONTEXT_LOST_WEBGL ? 0 : e; },
+    error() { if (!ok) return 0; if (fault) return fault.err; return glChk('a call before frame ' + frameNo, null); },
+    get fault() { return fault; }, set checkFrames(v) { chkUntil = frameNo + Math.max(0, v | 0); }, get checkFrames() { return Math.max(0, chkUntil - frameNo); },
     sample() {
       if (!ok) return -1;
       try {
@@ -10243,7 +10280,7 @@ const authority = () => role !== 'guest';    // the host (or a solo game) decide
 let enemies = [], shots = [], parts = [], emitters = [], pickups = [], cars = [], pending = [], vehicles = [];
 let shake = 0, targetsLeft = 0;
 let propHp = null, targetAt = null;         // per-cell damage taken so far; enemy-base targets by cell
-const message = { text: '', until: 0 };
+const message = { text: '', until: 0, call: false, one: false };
 
 // (by the square root: Math.hypot makes a small array inside the browser at every call, and this is asked tens of
 // thousands of times a frame: 4.5% of all the garbage indoors, 2026-12-07)
@@ -10257,8 +10294,28 @@ const aimAng = (ax, ay, bx, by) => Math.atan2(((by - liftAt(bx, by)) - (ay - lif
 const angDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
 const rand = (a, b) => a + Math.random() * (b - a);
 let shopAt = -1;                 // when a button on the BASE screen was last pressed: its answer shows at the top
-function sayLocal(text, secs) { message.text = text; message.until = time + (secs || 3); message.at = time; if (typeof soundSay === 'function') soundSay(text); if (typeof hintHeard === 'function') hintHeard(text); }
-function say(text, secs) { sayLocal(text, secs); if (role === 'host') netSend({ t: 'say', text, secs }); }       // everyone
+// Radio calls (OPTIONS, RADIO CALLS; 2026-12-08, Jake's iPhone: "radio calls clutter the phone screen too much"): on by
+// default on tablets and computers, off on phones (PHONE); what the player picks is kept on the device (CALLS_KEY).
+// A radio call is news of the battle: every line said with `say` (to everyone) and the war's own radio (war.js
+// drawWarRadio). An answer to what you did yourself (sayLocal, sayTo: ZOOM, TARGET, a shop's answer, a tip) is not one
+// and shows either way.
+//   off: a call is not put on the screen, but for the few that matter (your base attacked, a new objective, the map
+//        won or lost: the ones said with a `key`, and the war radio's RADIO_KEY). Those show as one line, never
+//        broken in two (cut to the screen if it must be), for CALLS.secs s at most, the last CALLS.fade s fading (of a
+//        shorter line its last 0.4).
+//        One slot, so never two. The sound a call makes is as it was.
+//   on:  as before; on a phone the war radio's line waits while the message line is up (one call at a time).
+// `key`: true = the call's own words, or a shorter line to show for it.
+const CALLS = { on: null, secs: 4, fade: 0.8 }, CALLS_KEY = 'strike.v1.radio';
+const callsOn = () => { if (CALLS.on === null) { const v = lsGet(CALLS_KEY); CALLS.on = v === 1 ? true : v === 0 ? false : !PHONE; } return CALLS.on; };
+function callsSet(on) { CALLS.on = !!on; lsSet(CALLS_KEY, on ? 1 : 0); if (message.call) message.until = 0; }
+function sayLocal(text, secs, call, key) {
+  if (typeof soundSay === 'function') soundSay(text); if (typeof hintHeard === 'function') hintHeard(text);
+  let one = false;
+  if (call && text && !callsOn()) { if (!key) return; if (key !== true) text = key; one = true; secs = Math.min(secs || 3, CALLS.secs); }
+  message.text = text; message.until = time + (secs || 3); message.at = time; message.call = !!call; message.one = one;
+}
+function say(text, secs, key) { sayLocal(text, secs, true, key); if (role === 'host') netSend({ t: 'say', text, secs, c: 1, key }); }       // everyone: a radio call
 function sayTo(pi, text, secs) { if (pi === me) sayLocal(text, secs); else if (role === 'host') netSend({ t: 'say', text, secs }); }   // one player
 
 let corpses = [];                // fallen soldiers of your side: { x, y, h, t }
@@ -10942,7 +10999,7 @@ function damageAt(x, y, blast, dmg, pi, byEnemy, src, see) {
   if (typeof damagePrisoners === 'function') damagePrisoners(x, y, blast, dmg, seen);       // surrendered guards: any weapon, blasts too
   if (!byEnemy && typeof warBlast === 'function') warBlast(x, y, blast, dmg, pi >= 0 && !allyFire);   // (your own: the front closes on a base you attack, war.js warAtkHit)
   if (!byEnemy) for (const e of enemies) if (e.alive && !(e.side >= 0) && gdist(x, y, e.x, e.y) < blast + ENEMY[e.type].radius && seen(e)) { e.lh = { x: pi >= 0 && helis[pi] ? helis[pi].x : x, y: pi >= 0 && helis[pi] ? helis[pi].y : y, t: time, pi }; const hp0 = e.hp; e.hp -= heavyTake(e, dmg, src, pi) * garMult(e) * (typeof shieldMult === 'function' ? shieldMult(e, see || (pi >= 0 && helis[pi]), blast) : 1);
-    if (dmg >= 100 && dmg < 300 && !ENEMY[e.type].heavy && (isGroundVeh(e.type) || ENEMY[e.type].air) && hp0 > ENEMY[e.type].hp * 0.5) e.hp = Math.min(e.hp, ENEMY[e.type].hp * 0.42); /* a Hellfire or a shell: the first one cripples, the second kills */ if (e.hp <= 0) { hitBy(e, x, y, dmg, blast); killEnemy(e, pi); } }
+    if (dmg >= 100 && dmg < 300 && !ENEMY[e.type].heavy && (isGroundVeh(e.type) || ENEMY[e.type].air) && hp0 > ENEMY[e.type].hp * 0.5) e.hp = Math.min(e.hp, ENEMY[e.type].hp * 0.42); /* a Hellfire or a shell: the first one cripples, the second kills */ pThreatHit(pi, e, hp0 - Math.max(0, e.hp), e.hp <= 0); if (e.hp <= 0) { hitBy(e, x, y, dmg, blast); killEnemy(e, pi); } }
   if (!byEnemy && typeof nests !== 'undefined') for (const n of nests) if (n.alive && gdist(x, y, n.x, n.y) < blast + 40) nestHurt(n, dmg, typeof allyFire !== 'undefined' && allyFire ? 'units' : pi >= 0 ? 'you' : 'other', pi);
   damagePosts(x, y, blast, dmg, pi, byEnemy);
   if (!byEnemy) for (const t of world.targets) {
@@ -11706,6 +11763,7 @@ function meleeStrike(pi, e) {
   } else if (MELEE.tough[e.type]) {                          // a riot shield, a commander: a third off, staggered a second
     e.hp -= def.hp / 3 + 0.01; e.stun = time + 1; e.cool = Math.max(e.cool || 0, 1); e.moving = false;
   } else e.hp = 0;
+  pThreatHit(pi, e, 0, e.hp <= 0);
   if (e.hp <= 0) { hitBy(e, h.x, h.y, 40, 0); killEnemy(e, pi); }
 }
 // B shows a blade on this device: the host's own choice; the guest works out his own (the same rule, his own copy).
@@ -11936,6 +11994,28 @@ function drawShots(ox, oy) {
 // (Its answer is the one pair NEARP, written over at each call: every caller takes the two out at once. A new pair a
 // call was a pair for every enemy every frame, 2026-12-07: the garbage behind the collector's pauses indoors.)
 const NEARP = [-1, 1e9];
+// Your threat to the enemy (PTHREAT; not an area's threat level, threatUp below and base.js threatOf). 2026-12-08, iPad playtest on ebc707ed2f: "when Michael reaches the front, enemies switch to him at once. Make
+// it threat-based: his threat score rises with the damage and kills he deals and decays over time; enemies weigh it
+// against nearer targets, so they turn on him more and more as he blows them up").
+// Until now an enemy fired at you whenever you were in its range, whatever else stood nearer (your units and the
+// zombies were what it shot "when none of you is in range"). Now, with you in range and another foe in range too, it
+// takes the other one when that one is nearer than your distance divided by a weight: `calm` with no threat (under 1:
+// you must be clearly the nearer to be picked), up to `hot` at full threat (you are picked from three times as far).
+// With nobody else in range it fires at you as before. AA guns, SAMs and aircraft are not changed.
+// The score, one for each of you (PTHREAT.v, 0 to `full` and a little over): `hit` points for every point of damage your
+// own fire does to an army unit (`hitCap` at most a hit), `killFoot` / `killVeh` for a kill; it falls by itself with
+// the time constant `tau` and `drain` points a second on top, so a full score is gone in about half a minute of not
+// firing. Your units' fire and zombies killed do not count. A new map starts at none (campaign.js startMap).
+const PTHREAT = { v: [0, 0], full: 100, hit: 0.3, hitCap: 30, killFoot: 14, killVeh: 28, tau: 14, drain: 1.2, calm: 0.75, hot: 3.2 };
+function pThreatAdd(pi, pts) { if (pi >= 0 && pi < 2 && pts > 0) PTHREAT.v[pi] = Math.min(PTHREAT.full * 1.3, PTHREAT.v[pi] + pts); }
+function pThreatTick(dt) { for (let pi = 0; pi < 2; pi++) if (PTHREAT.v[pi] > 0) PTHREAT.v[pi] = Math.max(0, PTHREAT.v[pi] * Math.exp(-dt / PTHREAT.tau) - PTHREAT.drain * dt); }
+const pThreatOf = (pi) => (pi >= 0 && pi < 2 ? Math.min(1, PTHREAT.v[pi] / PTHREAT.full) : 0);
+// you (pi) at d, another foe at dz, both in range: does the enemy take the other one?
+function pThreatOther(pi, d, dz) { return dz < d / (PTHREAT.calm + (PTHREAT.hot - PTHREAT.calm) * pThreatOf(pi)); }
+function pThreatHit(pi, e, lost, killed) {                   // your fire on an army unit: its hit points lost, and whether it fell
+  if (!(pi >= 0) || isZed(e.type) || e.side >= 0) return;
+  pThreatAdd(pi, Math.min(PTHREAT.hitCap, Math.max(0, lost) * PTHREAT.hit) + (killed ? (isFoot(e.type) ? PTHREAT.killFoot : PTHREAT.killVeh) : 0));
+}
 function nearestPlayer(x, y, airOnly, groundOnly) {
   let best = -1, bd = 1e9;
   for (let pi = 0; pi < 2; pi++) {
@@ -11951,7 +12031,10 @@ function nearestPlayer(x, y, airOnly, groundOnly) {
 // nest, a parked vehicle or a building of ours.
 function windowTarget(e, def, zOn) {
   const [pi, d] = nearestPlayer(e.x, e.y, false, def.groundOnly);
-  if (pi >= 0 && d < def.range * 1.2) { const h = helis[pi]; return { x: h.x, y: h.y, fire: () => enemyFire(e, pi) }; }
+  if (pi >= 0 && d < def.range * 1.2) {
+    if (zOn) { const z = nearestArmyFoe(e.x, e.y, Math.min(def.range * 1.2, 500)); if (z && pThreatOther(pi, d, gdist(e.x, e.y, z.x, z.y))) return { x: z.x, y: z.y, fire: () => armyFireAtZombie(e, z) }; }      // (someone nearer than you count for: PTHREAT)
+    const h = helis[pi]; return { x: h.x, y: h.y, fire: () => enemyFire(e, pi) };
+  }
   if (zOn) { const z = nearestArmyFoe(e.x, e.y, Math.min(def.range * 1.2, 500)); if (z) return { x: z.x, y: z.y, fire: () => armyFireAtZombie(e, z) }; }
   { const t = armyThingAt(e.x, e.y, Math.min(def.range * 1.2, 500)); if (t) return { x: t.x, y: t.y, fire: () => armyFireAtZombie(e, t) }; }      // (else a thing of ours: base.js armyThingAt; he is in a building, so nothing to stop)
   return null;
@@ -11971,6 +12054,7 @@ function enemyLodDt(e, dt) {
 }
 const ENEMY_LOD = { skipped: 0, thought: 0 };
 function updateEnemies(dt0) {
+  pThreatTick(dt0);
   if (typeof lzTick === 'function') lzTick();                              // helicopters waiting for their landing zone (base.js)
   const zOn = (typeof zombiesOn === 'function' && zombiesOn()) || enemies.some((o) => o.alive && o.side >= 0);
   enemyLodN++;
@@ -11991,11 +12075,11 @@ function updateEnemies(dt0) {
       if (armyTactics(e, def, dt)) continue;          // cover, medics, engineers, towers, digging in
     }
     const np = nearestPlayer(e.x, e.y, e.type === 'aa' || def.airOnly, def.groundOnly), pi = np[0], d = np[1];          // AA guns and SAMs cannot depress onto ground targets
-    if (zOn && e.type !== 'aa' && !def.airOnly && !def.air && !(pi >= 0 && d < def.range)) {       // nobody of yours in range: shoot the zombies
+    if (zOn && e.type !== 'aa' && !def.airOnly && !def.air) {       // a zombie or a unit of yours in range: it, when none of you is in range, or when it is the one to take (PTHREAT)
       e.zclock = (e.zclock || 0) - dt;
       if (e.zclock <= 0) { e.zclock = rand(0.3, 0.6); e.zfoe = nearestArmyFoe(e.x, e.y, Math.min(def.range, 460)); }
       const z = e.zfoe;
-      if (z && z.alive) {
+      if (z && z.alive && (!(pi >= 0 && d < def.range) || pThreatOther(pi, d, gdist(e.x, e.y, z.x, z.y)))) {
         e.cool -= dt;
         const to = gangle(e.x, e.y, z.x, z.y);
         if (!markCloseIn(e, dt, to)) { if (isTank(e.type)) e.th = rotateToward(e.th, to, 2.0 * dt); else e.h = rotateToward(e.h, to, 6 * dt); }
@@ -12172,7 +12256,8 @@ function carPos(c) {                                 // map position, nudged int
 }
 function carLane(c, dt) {
   const dx = c.nx - c.cx, dy = c.ny - c.cy, sw = c.panic > time ? Math.sin(time * 6 + c.id * 1.7) * 0.12 : 0;      // panicking: swerving about
-  const tx = -dy * (0.22 + sw), ty = dx * (0.22 + sw), k = Math.min(1, dt * 5);
+  const lane = c.yield > time && !(c.panic > time) ? VEH_PUSH.kerb : 0.22;                                           // (pulled over for a military vehicle: at the kerb)
+  const tx = -dy * (lane + sw), ty = dx * (lane + sw), k = Math.min(1, dt * 5);
   c.ox = (c.ox === undefined ? tx : c.ox + (tx - c.ox) * k); c.oy = (c.oy === undefined ? ty : c.oy + (ty - c.oy) * k);
 }
 // A ruin (2x2, anchored at a) knocked flat: rubble on its four cells. Tanks driving over it, and explosives (scars.js).
@@ -12185,6 +12270,56 @@ const carCell = (c) => Math.round(c.cy + (c.ny - c.cy) * c.prog) * SIZE + Math.r
 // A road cell traffic can't use: anything standing on it (a wreck, a crater, an abandoned car, rubble).
 const carBlocked = (x, y) => x < 0 || y < 0 || x >= SIZE || y >= SIZE || world.small[y * SIZE + x] >= 0 || (craters.size > 0 && roadCrater(y * SIZE + x));   // (a big crater in the road too: fx.js)
 function carFree(c) { if (c.key !== undefined) { (c.key < 0 ? carJunctions : carLanes).delete(c.key); c.key = undefined; } }
+// Military vehicles and civilian cars (2026-12-08, iPad playtest on ebc707ed2f: "driving a jeep is hard. He got stuck on
+// a civilian car on the road. Vehicles should slide along obstacles instead of stopping dead, push small civilian cars
+// aside, and steer smoothly at road edges. Civilian traffic should pull over for military vehicles.")
+//  - slip:  driven head-on at something that stops it (the slide along its face comes to nothing), a ground vehicle of
+//           yours goes along the face at `slip` of its pace, the way the stick leans (game.js, the blocked step);
+//  - steer: while it slides with the stick held, its nose comes round to the way it is sliding (`steer` x its turn
+//           rate) and it keeps `along` of its pace however far the stick leans into the thing (a wheeled vehicle
+//           only drives the way it points, at the share of its pace the stick agrees with), so a jeep along a kerb
+//           or a wall runs along it and does not grind into it;
+//  - shove: a parked or abandoned civilian car (isCarProp) in its way is pushed into the cell beside it, or ahead when
+//           both sides are shut (carShove); the vehicle keeps `keep` of its speed. Tanks crush a car as before;
+//  - kerb:  traffic within `yieldR` px of a military ground vehicle on the move (yours at over `minV` px/s, the army's
+//           and your units' while they move) pulls over to `kerb` of a cell from the road's middle and waits `yieldT` s
+//           past the last one (carYield, updateCars). A panicking driver does not.
+const VEH_PUSH = { slip: 0.5, steer: 1.6, along: 0.8, keep: 0.6, yieldR: 130, yieldT: 1.6, kerb: 0.42, minV: 18, shoved: 0, yields: 0 };
+const isCarProp = (sp) => sp >= P.CAR_X && sp <= P.CAR_Y + 3;
+// (x, y): the point a vehicle was stopped at; (sx, sy): its step on the screen that was refused. True if a car was moved.
+function carShove(x, y, sx, sy) {
+  if (!authority()) return false;
+  const cx = Math.round(mapX(x, y)), cy = Math.round(mapY(x, y)), i = cy * SIZE + cx, sp = world.small[i];
+  if (!(sp >= 0) || !isCarProp(sp)) return false;
+  const ux = mapX(sx, sy), uy = mapY(sx, sy);                // the step in cells (the grid is turned 45 degrees to the screen)
+  const main = Math.abs(ux) >= Math.abs(uy) ? [Math.sign(ux) || 1, 0] : [0, Math.sign(uy) || 1], side = main[0] ? [0, Math.sign(uy) || 1] : [Math.sign(ux) || 1, 0];
+  const open = (a, b) => { const tx = cx + a, ty = cy + b, t = ty * SIZE + tx; return tx > 1 && ty > 1 && tx < SIZE - 2 && ty < SIZE - 2 && world.small[t] < 0 && !cellBlocks('jeep', tx, ty, null) && !(world.inside && world.inside[t]); };
+  const ways = [side, [-side[0], -side[1]], main];             // (aside first, to the side the push leans; ahead only when both sides are shut: it would be in the way again)
+  for (let k = 0; k < 3; k++) {
+    const a = ways[k][0], b = ways[k][1]; if (!open(a, b)) continue;
+    const t = (cy + b) * SIZE + cx + a;
+    world.small[t] = sp; propHp[t] = propHp[i] || 0; world.small[i] = -1; propHp[i] = 0; cellChanged(i); cellChanged(t);
+    const px = cellX(cx, cy), py = cellY(cx, cy);
+    for (let q = 0; q < 4; q++) puff('dust', px + rand(-8, 8), py + rand(-4, 4), 3, { vz: rand(6, 14), r: rand(3, 5), life: rand(0.5, 0.9), c: '#b0aa9c', a: 0.35 });
+    VEH_PUSH.shoved++;
+    return true;
+  }
+  return false;
+}
+// Is a military ground vehicle on the move near this car? (asked four times a second a car)
+function carYield(c) {
+  const p = carPos(c), x = cellX(p.mx, p.my), y = cellY(p.mx, p.my), R = VEH_PUSH.yieldR;
+  for (let pi = 0; pi < 2; pi++) {
+    const pl = players[pi], h = helis[pi];
+    if (!pl.active || pl.dead || !isGroundVeh(pl.kind) || Math.abs(h.x - x) > R || Math.abs(h.y - y) > R) continue;
+    if (Math.hypot(h.vx, h.vy) > VEH_PUSH.minV && gdist(x, y, h.x, h.y) < R) return true;
+  }
+  for (const e of enemies) {
+    if (!e.alive || !e.moving || Math.abs(e.x - x) > R || Math.abs(e.y - y) > R || !isGroundVeh(e.type)) continue;
+    if (gdist(x, y, e.x, e.y) < R) return true;
+  }
+  return false;
+}
 // The driver gets out and runs: the car stays where it is as a parked car (it blocks the road like a wreck), or the
 // whole car goes if there is already something in that cell. crash: it hit something first (a bang and some smoke).
 function carAbandon(k, crash) {
@@ -12209,13 +12344,15 @@ function updateCars(dt) {
   const L = typeof LIFE !== 'undefined' ? LIFE : null;
   for (let k = cars.length - 1; k >= 0; k--) {
     const c = cars[k];
-    carLane(c, dt);
     const panic = c.panic > time;
+    if ((c.yChk = (c.yChk || 0) - dt) <= 0) { c.yChk = 0.25; if (!panic && carYield(c)) { if (!(c.yield > time)) VEH_PUSH.yields++; c.yield = time + VEH_PUSH.yieldT; } }      // a military vehicle coming: over to the kerb
+    carLane(c, dt);
     if ((c.chk = (c.chk || 0) - dt) <= 0) {                // once a second: is it time to get out and run?
       c.chk = rand(0.8, 1.2);
       const p = carPos(c), calm = L ? lifeCalm(Math.round(p.mx), Math.round(p.my)) : 1;
       if (L && L.abandoned < LIFE_CAP.abandoned && ((calm < 0.3 && Math.random() < 0.08) || (panic && c.jam > 3 && Math.random() < 0.3)) && carAbandon(k, false)) continue;
     }
+    if (c.yield > time && !panic) { c.wait = 0; c.jam = 0; c.stall = 0; continue; }      // (at the kerb, waiting for it to pass: not a jam)
     if (c.prog < 1) {
       c.stall = 0;
       // a cell ahead blocked after we set off for it: back out the way we came
@@ -12577,7 +12714,7 @@ function drawDynamicShadows(sg, rows, ox, oy0) {
     } else if (it.k === 'nest') {
       sg.drawImage(IMG.nest_shadow, it.n.alive ? 0 : 224, 0, 224, 104, Math.round(it.n.x - ox) - 70, Math.round(it.n.y - oy) - 50, 224, 104);
     } else if (it.k === 'foot') {
-      if (msh) man(Math.round(helis[it.pi].x - ox), Math.round(helis[it.pi].y - oy), soldierFace(helis[it.pi], helis[it.pi].heading, 0.03));
+      if (msh) man(Math.round(helis[it.pi].x - ox), Math.round(helis[it.pi].y - oy), helis[it.pi].heading);      // (you: the stick's facing, at once)
       else R.push(Math.round(helis[it.pi].x - ox) - 2, Math.round(helis[it.pi].y - oy) - 1, 9, 3);
     } else if (it.k === 'pickup') {
       const i = { fuel: 0, ammo: 1, armor: 2 }[it.p.type];
@@ -13070,13 +13207,15 @@ function soldierGait(o, x, y, runOn, runOff) {
 // on that line flipped the picture every frame), and it goes round 45 degrees every FACE.notch s (an about-face
 // was one frame). A man not drawn for FACE.gone s, or new, takes his heading at once. Asked twice in a frame (his
 // outline, a hit's blink) it answers the same.
+// Not for you on foot (2026-12-08, Michael: "no turn lag. He faces the stick direction instantly"): the player's own
+// soldier and his shadow are drawn with his heading as it is; this is for every other soldier.
 const FACE = { slack: 0.13, notch: 0.045, gone: 0.3 };
-function soldierFace(o, h, notch) {
+function soldierFace(o, h) {
   if (o.sfT === time && o.sfD !== undefined) return o.sfD * Math.PI / 4;
   if (o.sfD === undefined || time < o.sfT || time - o.sfT > FACE.gone) { o.sfD = frame8(h); o.sfN = time; }
   else {
     let da = h - o.sfD * Math.PI / 4; da = Math.atan2(Math.sin(da), Math.cos(da));
-    if (Math.abs(da) > Math.PI / 8 + FACE.slack && (time - o.sfN >= (notch || FACE.notch) - 1e-6 || time < o.sfN)) { o.sfD = (o.sfD + (da > 0 ? 1 : 7)) % 8; o.sfN = time; }
+    if (Math.abs(da) > Math.PI / 8 + FACE.slack && (time - o.sfN >= FACE.notch - 1e-6 || time < o.sfN)) { o.sfD = (o.sfD + (da > 0 ? 1 : 7)) % 8; o.sfN = time; }
   }
   o.sfT = time; return o.sfD * Math.PI / 4;
 }
@@ -13239,7 +13378,7 @@ function drawDynamicRow(list, ox, oy0) {
       // Legs keep pace with the ground: the step cycle advances with distance covered (a step every ~11 px walking), so
       // nothing skates; running, the stride lengthens, the legs spend most of the cycle at full reach, the body bobs and
       // a little dust kicks up from each footfall.
-      const h = helis[it.pi], pl = players[it.pi], g = soldierGait(h, h.x, h.y, 92, 80), hf = soldierFace(h, h.heading, 0.03), firing = pl.weapons.some(Boolean) || (it.pi === me && weaponDown.some(Boolean));
+      const h = helis[it.pi], pl = players[it.pi], g = soldierGait(h, h.x, h.y, 92, 80), hf = h.heading, firing = pl.weapons.some(Boolean) || (it.pi === me && weaponDown.some(Boolean));
       const pName = 'soldier' + (pl.inf && pl.inf !== 'rifle' ? '_' + pl.inf : '') + '_f';
       if (g.run && g.step !== h.lastStep) { h.lastStep = g.step; puff('dust', h.x - Math.cos(h.heading) * 4, h.y - Math.sin(h.heading) * 2, 1, { r: 2, life: 0.35, c: '#b8a888', a: 0.5 }); }
       const crouch = !g.moving && (coverAt(h.x, h.y) < 1 || (typeof playerCover === 'function' && !!playerCover(it.pi)));
@@ -13423,8 +13562,8 @@ function drawCombatHud() {
   if (player.dead > 0) {                                     // YOU DIED: the screen goes red, big letters across it
     const k = Math.min(1, (3.2 - player.dead) / 0.5);
     ctx.fillStyle = 'rgba(140,0,0,' + (0.42 * k).toFixed(2) + ')'; ctx.fillRect(0, 0, UW, UH);
-    const sc = Math.max(2, Math.floor(UW / 150)), msg = 'YOU DIED', w = msg.length * FONT_W * sc;
-    HUDR.on = false; ctx.save(); ctx.globalAlpha = k; ctx.translate(Math.round((UW - w) / 2), Math.round(UH * 0.38)); ctx.scale(sc, sc); text(msg, 0, 0, 'red'); ctx.restore(); HUDR.on = true; HUDR.r.push([Math.round((UW - w) / 2), Math.round(UH * 0.38), w, FONT_H * sc]);
+    const sc = BIG.kk, msg = 'YOU DIED';
+    ctx.globalAlpha = k; textMid(msg, Math.round(UH * 0.38), 'red', sc); ctx.globalAlpha = 1;
     const sub = 'BACK AT BASE ON FOOT IN ' + Math.max(1, Math.ceil(player.dead));
     text(sub, Math.round((UW - sub.length * FONT_W) / 2), Math.round(UH * 0.38) + FONT_H * sc + 8, 'white');
   }
@@ -13435,18 +13574,24 @@ function drawCombatHud() {
   // a fuel drum) and 3 s after. The panel is one row without it; ARMOR never moves. Nothing that burns fuel: no row.)
   const fuelOn = hasFuel && hudFuelOn(ff);
   HUDNOW.fuel = fuelOn;
-  panel([3, 3, 100, fuelOn ? 25 : 14]);
-  text(player.kind === 'foot' ? 'HEALTH' : 'ARMOR', 7, 4, af < 0.25 && blink ? 'yellow' : 'white'); bar(46, 7, 53, af, af < 0.25 ? '#d04838' : '#78a850');
-  if (fuelOn) { text('FUEL', 7, 15, ff < 0.2 && blink ? 'yellow' : 'white'); bar(46, 18, 53, ff, ff < 0.2 ? '#d04838' : '#d8a040'); }
-  HUDNOW.kind = hudFresh('kind', kind.name, 5) && !inB;       // what you are in: said when it changes
-  if (HUDNOW.kind) text(kind.name, 108, 4, 'cyan');
+  // (2026-12-08, HUD cut 2: the bar alone, no box and no word: green is what you can take. Its word comes while it is
+  // low, blinking. The fuel's row, which comes and goes, keeps its word.)
+  const lowA = af < 0.25;
+  bar(4, 5, 72, af, lowA ? '#d04838' : '#78a850');
+  if (lowA) text(player.kind === 'foot' ? 'HEALTH' : 'ARMOR', 80, 2, blink ? 'yellow' : 'white');
+  if (fuelOn) { bar(4, 16, 72, ff, ff < 0.2 ? '#d04838' : '#d8a040'); text('FUEL', 80, 13, ff < 0.2 && blink ? 'yellow' : 'white'); }
+  HUDNOW.bars = { armor: [4, 5, 72, 5], low: lowA, fuel: fuelOn ? [4, 16, 72, 5] : null };
+  HUDR.r.push([4, 5, 72, 5]); if (fuelOn) HUDR.r.push([4, 16, 72, 5]);
+  hudFresh('kind', kind.name, 5); HUDNOW.kind = false;        // (HUD cut 3: what you are in is no longer said when it changes: you chose it)
   if (typeof careerHud === 'function') careerHud();         // your rank, and the promotion card
   const hint = interactHint(me);                          // the one action button
   if (hint) {
     const r = interactRect(), go = !(hint.startsWith('SLOW') || hint.startsWith('CANNOT') || hint.startsWith('LANDING'));
-    panel(r);
+    // (2026-12-08, HUD cut 5: the plate is as wide as its words, on the right of its row; the whole row still takes the tap)
+    const label = (MOBILE ? '' : 'E  ') + hint, cw = label.length * FONT_W + 14;
+    if (MOBILE) { r[0] = r[0] + r[2] - cw; r[2] = cw; }
+    panel(r); HUDNOW.hintAt = r;
     if (go) { ctx.fillStyle = 'rgba(240,176,80,0.22)'; ctx.fillRect(r[0] + 1, r[1] + 1, r[2] - 2, r[3] - 2); }
-    const label = (MOBILE ? '' : 'E  ') + hint;
     text(label, Math.round(r[0] + (r[2] - label.length * FONT_W) / 2), r[1] + 5, go ? 'yellow' : 'white');
   }
   if (typeof hintTick === 'function') hintTick();         // a first-time tip, once the radio is quiet (faq.js)
@@ -13459,7 +13604,8 @@ function drawCombatHud() {
   let hy = 30;
   const line = (t, col) => { text(t, UW - 4 - t.length * FONT_W, hy, col); hy += 11; };
   HUDNOW.quest = OBJ.quest ? OBJ.quest.text : ''; HUDNOW.shown = [];
-  const areaOn = hudFresh('area', OBJ.area), questOn = !!OBJ.quest && hudQuestOn(OBJ.quest);
+  hudFresh('area', OBJ.area);
+  const areaOn = false, questOn = !!OBJ.quest && hudQuestOn(OBJ.quest);
   if (!OBJ.quest) hudFresh('quest', '');
   // (overnight 3: mid-fight the objective's line is off, unless it has just changed: a base fell. The pointer stays.)
   HUDNOW.fight = hudFight();
@@ -13487,7 +13633,10 @@ function drawCombatHud() {
     if (!w) continue;
     const [bx, by] = buttonCentre(s), n = String(Math.floor(player.ammo[s]));
     if (s === 1 && meleeHud()) { text('STRIKE', Math.round(bx - 3 * FONT_W), by - 44, 'yellow'); continue; }     // (melee: B strikes him)
-    text(n, Math.round(bx - n.length * FONT_W / 2), by - 33, player.ammo[s] < 1 ? 'yellow' : 'white');
+    // (2026-12-08, HUD cut 7: a gun's rounds, hundreds of them, are counted only once half are gone; rockets and missiles always)
+    const full = fullAmmo(player.kind, me)[s] || 0, plenty = s === 0 && full >= 100 && player.ammo[s] > full / 2;
+    if (!plenty) text(n, Math.round(bx - n.length * FONT_W / 2), by - 33, player.ammo[s] < 1 ? 'yellow' : 'white');
+    (HUDNOW.counts || (HUDNOW.counts = [0, 0, 0]))[s] = plenty ? 0 : 1;
     // (the weapon's name: for a few seconds when the slot gets another weapon (a new vehicle, a new kit, a new map),
     // not all the time, 2026-12-07; the count under it stays)
     if (hudFresh('wpn' + s, w.name)) { text(w.name, Math.round(bx - w.name.length * FONT_W / 2), by - 44, 'cyan'); HUDNOW.wnames = (HUDNOW.wnames | 0) + 1; }
@@ -13567,7 +13716,7 @@ function drawCombatHud() {
       if (Math.abs(dx) > W * 0.42 || Math.abs(dy) > H * 0.40) { edgeArrow(P.x, P.y, P.col, P.label + ' ' + Math.round(Math.hypot(P.x - hmx, P.y - hmy))); HUDNOW.arrows++; }
       else {
         // (HUD units from world px: the inverse of tapWorld)
-        const lift = world && world.vh ? liftAt(wx, wy) : 0, mx2 = Math.round((wx - (cam.x - W / 2)) * HUD.fw / W - HUD.ox), my2 = Math.round((wy - lift - (cam.y - H / 2)) * UH / H) - 22 - (Math.floor(time * 3) % 2);
+        const lift = world && world.vh ? liftAt(wx, wy) : 0, mx2 = Math.round((wx - (cam.x - W / 2)) * HUD.fw / W - HUD.ox), my2 = Math.round((wy - lift - (cam.y - H / 2)) * HUD.fh / H - HUD.oy) - 22 - (Math.floor(time * 3) % 2);
         HUDR.mark = { x: mx2, y: my2, col: P.col, label: P.label };                  // (drawn last: hudArrowDraw)
         HUDNOW.marker = true;
       }
@@ -13578,7 +13727,7 @@ function drawCombatHud() {
       const wx = cellX(OBJ.quest.pt.x, OBJ.quest.pt.y), wy = cellY(OBJ.quest.pt.x, OBJ.quest.pt.y);
       if (Math.abs(wx - heli.x) <= W * 0.42 && Math.abs(wy - heli.y) <= H * 0.40) {
         const lift = world && world.vh ? liftAt(wx, wy) : 0;
-        HUDR.mark2 = { x: Math.round((wx - (cam.x - W / 2)) * HUD.fw / W - HUD.ox), y: Math.round((wy - lift - (cam.y - H / 2)) * UH / H) - 20, col: '#58c8ff', label: 'QUEST' };
+        HUDR.mark2 = { x: Math.round((wx - (cam.x - W / 2)) * HUD.fw / W - HUD.ox), y: Math.round((wy - lift - (cam.y - H / 2)) * HUD.fh / H - HUD.oy) - 20, col: '#58c8ff', label: 'QUEST' };
         HUDNOW.quest2 = true;
       }
     }
@@ -13601,18 +13750,29 @@ function drawCombatHud() {
   }
 
   let msg = time < message.until ? message.text : '';
+  const one = !!msg && !!message.one, isCall = !!msg && !!message.call;      // (one: radio calls off, a call that matters: one line that fades)
+  HUDNOW.msg = null; HUDNOW.msgUp = false;
   if (!msg && !player.dead) msg = ff < 0.2 ? 'LOW FUEL' : af < 0.25 ? (player.kind === 'foot' ? 'BADLY HURT' : 'ARMOR CRITICAL') : '';
   if (msg && (time < message.until || blink)) {
     // in a free stretch of its rows (not over the lines top right, the radar or a card): broken into 2 or 3 lines when
     // it is too wide for the gap, or lower down
     let L = [msg], p = null;
+    if (one) {                                           // never broken in two: where it fits, or cut to the widest free stretch
+      p = hudPlace(msg.length * FONT_W + 10, 1, 47, 47 + 28);
+      if (!p) { const s = hudSpan(46, 13), room = Math.max(12, Math.floor(((s ? s[1] - s[0] : UW - 8) - 10) / FONT_W)); if (msg.length > room) msg = msg.slice(0, room - 3).trim() + '...'; L = [msg]; p = hudPlace(msg.length * FONT_W + 10, 1, 47, 47 + 28) || [Math.round((UW - msg.length * FONT_W) / 2) - 5, 47]; }
+    }
     for (let n = 1; n <= 3 && !p; n++) { L = n === 1 ? [msg] : hudWrap(msg, Math.ceil(msg.length / n) + 3); p = hudPlace(Math.max(...L.map((l) => l.length)) * FONT_W + 10, L.length, 47, 47 + 28); }
     // (nowhere free: still never wider than the screen, 2026-12-07: a long tip ran off both edges indoors)
     if (!p) { L = hudWrap(msg, Math.max(12, Math.floor((UW - 18) / FONT_W))); p = [Math.round((UW - Math.max(...L.map((l) => l.length)) * FONT_W) / 2) - 5, 47]; }
     const w = Math.max(...L.map((l) => l.length)) * FONT_W + 10;
+    const fade = one ? Math.max(0, Math.min(1, (message.until - time) / Math.min(CALLS.fade, 0.4 * (message.until - (message.at || 0))))) : 1;      // (a one-second line, the charge's count, fades over its last 0.4)
+    if (fade < 1) ctx.globalAlpha = fade;
     panel([p[0], p[1] - 1, w, L.length * 11 + 2]); L.forEach((l, k) => text(l, p[0] + 5 + Math.round((w - 10 - l.length * FONT_W) / 2), p[1] + k * 11, 'yellow'));
+    if (fade < 1) ctx.globalAlpha = 1;
     HUDR.msgBottom = p[1] + L.length * 11 + 2;
+    HUDNOW.msg = { rect: [p[0], p[1] - 1, w, L.length * 11 + 2], lines: L.length, text: L.join(' '), call: isCall, one, a: +fade.toFixed(2) };
   } else HUDR.msgBottom = 0;
+  HUDNOW.msgUp = !!msg;                                    // (the message line is taken, a blink's dark half too: a phone's war radio waits for it)
   if (typeof drawWarRadio === 'function') drawWarRadio();
 }
 
@@ -14976,7 +15136,7 @@ function netMessage(m) {
         if (ve.by < 0) { ve.x = m.v[i + 1]; ve.y = m.v[i + 2]; ve.h = m.v[i + 3]; ve.vx = ve.vy = 0; }
       }
       targetsLeft = m.tl;
-      if (m.wp && typeof warPoolLoad === 'function') warPoolLoad({ p: m.wp });     // (the reserves: the host's numbers)
+      if (m.wp && typeof warPoolLoad === 'function') warPoolLoad({ p: m.wp, u: 1 });     // (the reserves: the host's numbers)
       if (m.am !== undefined && typeof atkSync === 'function' && performance.now() - ATK_MARK.own > 1500) atkSync(m.am || null);   // (the ATTACK HERE marker: the host's, once our own has had time to get there)
       break;
     }
@@ -15026,7 +15186,7 @@ function netMessage(m) {
     case 'pick': if (pickups[m.k]) pickups[m.k].taken = true; break;
     case 'hook': if (pickups[m.k]) pickups[m.k].hooked = m.pi; break;
     case 'car': cars = cars.filter((c) => c.id !== m.id); break;
-    case 'say': sayLocal(m.text, m.secs); break;
+    case 'say': sayLocal(m.text, m.secs, !!m.c, m.key); break;
     case 'sar': if (typeof sarNet === 'function') sarNet(m); break;
     case 'hold': setHold(m.on, false, m.by); break;
     case 'prog': lsSet(progKey(), mergeProgress(loadProgress(), m.p)); progCache = null; break;
@@ -15831,6 +15991,7 @@ function startMap(id, opts) {
   const spec = th ? th.spec : MAPS[id - 1];
   if (!spec) return;
   if (typeof easeStop === 'function') easeStop();                 // (game.js: no easing of the last view carries into a new map)
+  if (typeof PTHREAT !== 'undefined') { PTHREAT.v[0] = 0; PTHREAT.v[1] = 0; }      // (combat.js: nobody is a threat yet)
   const pref = th ? 'army' : modePref();                          // (world regions are army battles)
   // Which kind of battle: a restart in a new mode, the mode of the battle already under way, or the mode picked
   // on the title / MAPS screen for a fresh one.
@@ -15967,7 +16128,7 @@ function updateZones() {
     campaign.won = true;
     for (const pl of players) if (pl.active) pl.score += 10000;
     surrender();
-    say(campaign.theatre ? 'REGION TAKEN: ' + campaign.spec.name : campaign.mode === 'zombies' ? 'MAP CLEARED. EVERY ZOMBIE NEST IS GONE' : campaign.mode === 'mixed' ? 'MAP CLEARED. EVERY ENEMY BASE AND ZOMBIE NEST IS GONE' : 'MAP CLEARED. EVERY ENEMY BASE IS DOWN AND THE REST HAVE SURRENDERED', 8);
+    say(campaign.theatre ? 'REGION TAKEN: ' + campaign.spec.name : campaign.mode === 'zombies' ? 'MAP CLEARED. EVERY ZOMBIE NEST IS GONE' : campaign.mode === 'mixed' ? 'MAP CLEARED. EVERY ENEMY BASE AND ZOMBIE NEST IS GONE' : 'MAP CLEARED. EVERY ENEMY BASE IS DOWN AND THE REST HAVE SURRENDERED', 8, campaign.theatre ? true : 'MAP CLEARED');
     careerOnWin();                                 // before marking it won: a first clear pays full merit
     if (campaign.theatre) theatreWon(campaign.id);
     else {
@@ -16311,7 +16472,7 @@ function launchWave(opt) {
   if (!sent) return;
   campaign.waves++;
   recountTargets();
-  say(goal.zone >= 0 ? 'COUNTER-ATTACK INBOUND ON A FORWARD BASE' : goal.zone === -3 ? 'COUNTER-ATTACK INBOUND ON PLAYER 2 HOME' : 'COUNTER-ATTACK INBOUND ON HOME BASE', 5);
+  say(goal.zone >= 0 ? 'COUNTER-ATTACK INBOUND ON A FORWARD BASE' : goal.zone === -3 ? 'COUNTER-ATTACK INBOUND ON PLAYER 2 HOME' : 'COUNTER-ATTACK INBOUND ON HOME BASE', 5, true);
 }
 // Called from updateEnemies for a unit that is marching somewhere.
 function moveWave(e, dt) {
@@ -16379,7 +16540,7 @@ function siegeHome(e, dt) {
   const hb = e.siegeZone >= 0 ? world.bases[e.siegeZone] : e.siegeZone === -3 && world.homeBase2 ? world.homeBase2 : world.homeBase, x = hb.x + rand(1, 11), y = hb.y + rand(1, 11);
   const px = cellX(x, y), py = cellY(x, y);
   addShot({ enemy: true, kind: e.type, pi: -1, x0: e.x, y0: e.y, z0: ENEMY[e.type].z, x1: px, y1: py, z1: 4, t: 0, T: Math.max(0.1, gdist(e.x, e.y, px, py) / ENEMY[e.type].shot), dmg: 0, hit: 0, x: e.x, y: e.y, z: ENEMY[e.type].z, siege: { blast: 30, dmg: ENEMY[e.type].dmg * 2 } });
-  if (!campaign.siegeSaid || time > campaign.siegeSaid) { campaign.siegeSaid = time + 30; say(e.siegeZone >= 0 ? 'A FORWARD BASE IS UNDER ATTACK' : e.siegeZone === -3 ? 'PLAYER 2 HOME BASE UNDER ATTACK' : 'HOME BASE UNDER ATTACK', 4);
+  if (!campaign.siegeSaid || time > campaign.siegeSaid) { campaign.siegeSaid = time + 30; say(e.siegeZone >= 0 ? 'A FORWARD BASE IS UNDER ATTACK' : e.siegeZone === -3 ? 'PLAYER 2 HOME BASE UNDER ATTACK' : 'HOME BASE UNDER ATTACK', 4, true);
     if (typeof warHeard === 'function') warHeard('base', 1, x, y, { k: e.siegeZone >= 0 ? 'FORWARD BASE' : e.siegeZone === -3 ? 'P2 HOME BASE' : 'HOME BASE' }); }      // (on the war's radio too, where it was hit)
 }
 const padUnderAttack = (p) => campaign && enemies.some((e) => e.alive && e.base === -2 && Math.hypot(mapX(e.x, e.y) - p.cx, mapY(e.x, e.y) - p.cy) < 14);
@@ -17142,7 +17303,7 @@ function theatreWon(id) {
   if (cut.length) setTimeout(() => say('SUPPLY CUT: ' + cut.map((c) => MAPS[c - 1].name).slice(0, 2).join(', ') + ' WEAKER NOW', 6), 9000);
   const left = plan.regions.length - Object.keys(ws.owner).length;
   setTimeout(() => {
-    if (ws.won) say('THE CAPITAL HAS FALLEN. YOU HAVE WON THE WAR', 8);
+    if (ws.won) say('THE CAPITAL HAS FALLEN. YOU HAVE WON THE WAR', 8, 'YOU HAVE WON THE WAR');
     else { const opened = linksOf(plan, id).filter((l) => !ws.owner[l.to]).map((l) => MAPS[l.to - 1].name); say(MAPS[id - 1].name + ' IS OURS. ' + left + ' REGIONS LEFT' + (opened.length ? '. THE FRONT MOVES ON: ' + opened.slice(0, 2).join(', ') : ''), 7); }
   }, 2500);
 }
@@ -19034,12 +19195,16 @@ function zombieThink(e, dt) {
   }
   if (foe) {
     const o = foe.e || foe.c || foe.w, fx = o ? o.x : helis[foe.pi].x, fy = o ? o.y : helis[foe.pi].y, d = gdist(e.x, e.y, fx, fy);
-    if (def.spit && d < def.range) {                     // spitters stand off and lob acid
+    // (inside a building a spitter needs a clear line to spit: a partition, a shut door or a whole pane between you and
+    // it, and it comes round on foot instead, as the others do, and does not bite through the wall either. 2026-12-08:
+    // it heard you through the walls, as every zombie inside does (zSame), and lobbed acid over them: spitwall.js)
+    const blind = !!def.spit && indoor && !lobClear(e.x, e.y, fx, fy);
+    if (def.spit && d < def.range && !blind) {           // spitters stand off and lob acid
       e.engaged = true; e.h = gangle(e.x, e.y, fx, fy);
       if (e.cool <= 0) { e.cool = def.rate * rand(0.8, 1.2); spit(e, fx, fy, foe); if (foe.w) warBite(foe.w, e.x, e.y); }
       return;
     }
-    e.engaged = d < def.reach + 6;
+    e.engaged = !blind && d < def.reach + 6;
     if (e.engaged) {
       e.h = gangle(e.x, e.y, fx, fy);
       if (e.cool <= 0) {
@@ -19197,7 +19362,7 @@ function zombieSiege(e, dt) {
     const b = g.kind === 'home' ? world.homeBase : g.kind === 'home2' ? world.homeBase2 : world.bases[g.zone];
     const x = b.x + rand(1, 11), y = b.y + rand(1, 11);
     damageAt(cellX(x, y), cellY(x, y), 26, 6 * hit, 0, true);
-    if (!zc().zSaid || time > zc().zSaid) { zc().zSaid = time + 30; say(g.kind === 'home' ? 'ZOMBIES AT HOME BASE' : g.kind === 'home2' ? 'ZOMBIES AT PLAYER 2 HOME' : 'ZOMBIES AT A FORWARD BASE', 4); }
+    if (!zc().zSaid || time > zc().zSaid) { zc().zSaid = time + 30; say(g.kind === 'home' ? 'ZOMBIES AT HOME BASE' : g.kind === 'home2' ? 'ZOMBIES AT PLAYER 2 HOME' : 'ZOMBIES AT A FORWARD BASE', 4, true); }
   }
 }
 // Army units turn their guns on zombies when no player is in range.
@@ -19232,8 +19397,8 @@ function checkInfection() {
     const standing = friendlyUp(world, b);
     if (standing) continue;
     zc().built.splice(zc().built.indexOf(bi), 1);
-    if (zombiesAt(bi) >= 3) { addNest(baseMid(b).x, baseMid(b).y, bi); say('ZOMBIES OVERRAN YOUR FORWARD BASE. IT IS A NEST NOW', 6); }
-    else say('YOUR FORWARD BASE WAS DESTROYED', 5);
+    if (zombiesAt(bi) >= 3) { addNest(baseMid(b).x, baseMid(b).y, bi); say('ZOMBIES OVERRAN YOUR FORWARD BASE. IT IS A NEST NOW', 6, 'ZOMBIES OVERRAN YOUR FORWARD BASE'); }
+    else say('YOUR FORWARD BASE WAS DESTROYED', 5, true);
     if (role === 'host') netSend({ t: 'lost', bi });
     autosave(true);
   }
@@ -20543,7 +20708,7 @@ function setAtkMark(m, pi, why) {
   if (!atkSync(m)) return;
   if (!authority()) { ATK_MARK.own = performance.now(); netSend({ t: 'atkm', m: m ? [atkM.cx, atkM.cy] : 0 }); return; }
   if (atkM) atkM.had = atkNear(atkM.cx, atkM.cy) > 0;
-  say(atkM ? 'ATTACK HERE: THE ARMY MAKES FOR ' + atkName(atkM) : why === 'clear' ? 'ATTACK HERE: AREA CLEAR. THE ARMY PICKS ITS NEXT OBJECTIVE' : 'ATTACK MARKER CLEARED. THE ARMY PICKS ITS OWN OBJECTIVE', 4);
+  say(atkM ? 'ATTACK HERE: THE ARMY MAKES FOR ' + atkName(atkM) : why === 'clear' ? 'ATTACK HERE: AREA CLEAR. THE ARMY PICKS ITS NEXT OBJECTIVE' : 'ATTACK MARKER CLEARED. THE ARMY PICKS ITS OWN OBJECTIVE', 4, atkM ? 'ATTACK HERE: ' + atkName(atkM) : why === 'clear' ? 'ATTACK HERE: AREA CLEAR' : 'ATTACK MARKER CLEARED');
 }
 function atkTick(dt) {
   const m = atkMark(); if (!m || !authority()) return;
@@ -21066,6 +21231,7 @@ function updateFriends(dt) {
   for (const e of enemies) {
     if (!e.alive || !(e.side >= 0)) continue;
     if (e.em && comeOutStep(e, dt)) continue;                               // coming out of its building
+    if (e.fin && followInStep(e, dt)) continue;                             // coming into a building after you, through the door (interiors.js)
     const def = ENEMY[e.type], opi = playerAt(e.side), owner = opi >= 0 ? players[opi] : null, oh = opi >= 0 ? helis[opi] : null;
     if (e.wing) { wingThink(e, def, dt); continue; }                       // AIR CAVALRY's wingman (career.js)
     let order = e.order || 'FOLLOW';
@@ -21772,8 +21938,9 @@ function updatePosts(dt) {
       p.tg = null;
       if (p.side === 'army') {
         const [pi, d] = nearestPlayer(p.x, p.y, false, def.groundOnly);
-        if (pi >= 0 && d < range) p.tg = { pi, x: helis[pi].x, y: helis[pi].y };
-        else { const f = nearestArmyFoe(p.x, p.y, Math.min(range, 520)); if (f) p.tg = { ref: f, x: f.x, y: f.y }; }
+        const f = nearestArmyFoe(p.x, p.y, Math.min(range, 520)), you = pi >= 0 && d < range;
+        if (you && !(f && typeof pThreatOther === 'function' && pThreatOther(pi, d, gdist(p.x, p.y, f.x, f.y)))) p.tg = { pi, x: helis[pi].x, y: helis[pi].y };      // (you, unless someone nearer counts for more: combat.js PTHREAT)
+        else if (f) p.tg = { ref: f, x: f.x, y: f.y };
       } else {
         const t = hostileNear(p, def, range);
         if (t) p.tg = t;
@@ -23141,7 +23308,7 @@ function sarEnd() {
   if (!ok && !c.why) c.why = 'LOST WITH THEIR RIDE';
   if (ok && c.by >= 0) meritAdd(c.by, 0, 'sar');
   r.done = true; sar.last = { ok, delivered: c.delivered, quick: !!c.quick, why: c.why || '' };
-  say(ok ? 'SEARCH AND RESCUE COMPLETE: ' + c.delivered + ' HOME' + (c.quick ? '. QUICK WORK +' + SAR.quickPay : '') : 'SEARCH AND RESCUE FAILED' + (c.why ? ': ' + c.why : ''), 4);
+  say(ok ? 'SEARCH AND RESCUE COMPLETE: ' + c.delivered + ' HOME' + (c.quick ? '. QUICK WORK +' + SAR.quickPay : '') : 'SEARCH AND RESCUE FAILED' + (c.why ? ': ' + c.why : ''), 4, ok ? 'SEARCH AND RESCUE COMPLETE' : 'SEARCH AND RESCUE FAILED');
   for (const e of c.units) if (e.alive) { e.sar = 0; e.hunter = false; e.arrived = false; if (e.base === -1 || e.base === -2) { e.base = -1; setGoal(e, -1); } }   // what's left of them heads for your home base
   if (role === 'host') netSend({ t: 'sar', op: 'end', ri: c.ri });
   sar.cur = null; sar.next = sar.t + SAR.gap;
@@ -23367,7 +23534,7 @@ function survivalTick() {                               // once a second (host /
   const w = campaign.survWave || 0, prev = (progNow().surv || {})[campaign.id] || 0;
   meritAll(w * MERIT.wave, 'waves', w);
   if (w > prev) editProgress((p) => { p.surv = p.surv || {}; p.surv[campaign.id] = Math.max(p.surv[campaign.id] || 0, w); });
-  say('OVERRUN. YOU HELD OUT FOR ' + w + ' WAVE' + (w === 1 ? '' : 'S') + (w > prev ? '. NEW BEST' : ''), 8);
+  say('OVERRUN. YOU HELD OUT FOR ' + w + ' WAVE' + (w === 1 ? '' : 'S') + (w > prev ? '. NEW BEST' : ''), 8, 'OVERRUN AFTER ' + w + ' WAVE' + (w === 1 ? '' : 'S'));
   if (role === 'host') netSend({ t: 'sover', w });
   setTimeout(() => { if (campaign && campaign.over) survivalScreen(); }, 5000);
 }
@@ -23434,7 +23601,7 @@ function questWake(quiet) {                            // host / solo
   if (!questOpen() || mis.awake) return;
   mis.awake = true;
   if (r.woke) r.woke(mis);
-  if (!quiet) say('SIDE QUEST: ' + (r.call ? r.call(mis) : MISSION_NAMES[mis.type]) + ' · +' + (mis.type === 'op' ? questPay() / 2 : questPay()) + ' CR', 7);
+  if (!quiet) say('SIDE QUEST: ' + (r.call ? r.call(mis) : MISSION_NAMES[mis.type]) + ' · +' + (mis.type === 'op' ? questPay() / 2 : questPay()) + ' CR', 7, 'SIDE QUEST: ' + (r.call ? r.call(mis) : MISSION_NAMES[mis.type]));
   if (role === 'host') netSend({ t: 'mis', m: mis });
 }
 // Picked on the MAP (battlemap.js): the same as coming near. The guest asks the host.
@@ -23445,7 +23612,7 @@ function questDone(part) {                              // host / solo (part: on
   campaign.credits = (campaign.credits || [START_CREDITS, START_CREDITS]).map((c) => c + pay);
   meritAll(part ? QUEST.merit / 2 : QUEST.merit, 'quests');
   const name = MISSION_NAMES[part || mis.type], eff = MISSION_RULES[part || mis.type].effect;
-  say('SIDE QUEST DONE: ' + name + ' · +' + pay + ' CREDITS' + (eff ? ' · ' + eff : ''), 8); sfx('ding');
+  say('SIDE QUEST DONE: ' + name + ' · +' + pay + ' CREDITS' + (eff ? ' · ' + eff : ''), 8, 'SIDE QUEST DONE: ' + name); sfx('ding');
   if (!part) { mis.paid = true; campaign.misDone = true; }
   autosave(true);
   if (role === 'host') netSend({ t: 'mis', m: mis });
@@ -23463,7 +23630,7 @@ function missionFresh() {
   campaign.mis = ok ? { type: m.type } : { type: 'conquest' };
   if (!ok && m && armyOn() && campaign.mode !== 'survival' && MISSION_RULES[m.type]) {      // never quietly: say so (11-26)
     console.error('missionFresh: ' + campaign.spec.name + ' has no ' + m.type + ' landmark (bv ' + (world.bv | 0) + ', rl ' + (world.rl | 0) + ')');
-    if (role !== 'guest') setTimeout(() => say('THE OBJECTIVE COULD NOT BE LAID ON THIS MAP. DESTROY EVERY BASE INSTEAD', 8), 1500);
+    if (role !== 'guest') setTimeout(() => say('THE OBJECTIVE COULD NOT BE LAID ON THIS MAP. DESTROY EVERY BASE INSTEAD', 8, 'NEW OBJECTIVE: DESTROY EVERY BASE'), 1500);
   }
   const r = MISSION_RULES[campaign.mis.type];
   if (r && r.setup) r.setup(campaign.mis, m || {});
@@ -23494,7 +23661,7 @@ function missionFail(why) {                             // host / solo
   if (!mis || !questOpen()) return;
   if (mis.type === 'op' && !mis.subLost) { mis.subLost = why; return; }     // (one step of an OPERATION: op.tick moves on)
   mis.failed = true;
-  say(why + '. SIDE QUEST LOST', 7);
+  say(why + '. SIDE QUEST LOST', 7, 'SIDE QUEST LOST');
   autosave(true);
   if (role === 'host') netSend({ t: 'mis', m: mis });
 }
@@ -23544,7 +23711,7 @@ const MISSION_RULES = {
       for (const e of enemies.slice(n0)) e.mw = n;
       for (const e of waiting) e.mw = n;
       mis.wave = n; mis.next = HOLD.maxWait;
-      say('WAVE ' + n + ' OF ' + mis.waves + (holdWave(n).heavy ? ': HEAVY TANKS' : holdWave(n).arty ? ': ARTILLERY' : '') + ' INBOUND ON THE FORWARD BASE', 5);
+      say('WAVE ' + n + ' OF ' + mis.waves + (holdWave(n).heavy ? ': HEAVY TANKS' : holdWave(n).arty ? ': ARTILLERY' : '') + ' INBOUND ON THE FORWARD BASE', 5, 'WAVE ' + n + ' OF ' + mis.waves + ' INBOUND');
       if (role === 'host') netSend({ t: 'mis', m: mis });
     },
     won(mis) { return mis.beaten >= mis.waves; },
@@ -24684,9 +24851,9 @@ function drawSiteFlag(it, x, y) {
 function drawSiteNote() {
   const n = siteNote; if (!n) return;
   const dt = time - n.t; if (dt < 0 || dt > SITE_FX.NOTE) { siteNote = null; return; }
-  const sc = n.msg.length * FONT_W * 3 <= UW - 12 ? 3 : 2, s2 = n.sub.length * FONT_W * (sc - 1) <= UW - 12 ? sc - 1 : 1, on = Math.floor(time * 3) % 2, y = Math.round(UH * 0.25);
-  ctx.save(); ctx.scale(sc, sc); text(n.msg, Math.round((UW / sc - n.msg.length * FONT_W) / 2), Math.round(y / sc), n.o === 'p' ? (on ? 'yellow' : 'cyan') : (on ? 'red' : 'yellow')); ctx.restore();
-  ctx.save(); ctx.scale(s2, s2); text(n.sub, Math.round((UW / s2 - n.sub.length * FONT_W) / 2), Math.round((y + FONT_H * sc + 4) / s2), n.o === 'p' ? 'green' : 'white'); ctx.restore();
+  const sc = n.msg.length * FONT_W * BIG.k <= UW - 12 ? BIG.k : 1, on = Math.floor(time * 3) % 2, y = Math.round(UH * 0.25);     // (2026-12-08: textBig, the letters made at that size; the second line the normal size)
+  textMid(n.msg, y, n.o === 'p' ? (on ? 'yellow' : 'cyan') : (on ? 'red' : 'yellow'), sc);
+  text(n.sub, Math.round((UW - n.sub.length * FONT_W) / 2), y + Math.ceil(FONT_H * sc) + 4, n.o === 'p' ? 'green' : 'white');
 }
 function unpackSites(str) { if (!world.sites) return; initSites(); if (str) [...str].forEach((o, k) => { if (k < siteOwn.length) siteOwn[k] = o; }); world.sites.forEach((_, k) => siteWallsMark(k)); }
 // Price after the harbour discount.
@@ -24978,6 +25145,18 @@ function sightClear(x0, y0, x1, y1) {
   }
   return true;
 }
+// Can something thrown or spat get from one point to the other inside a building? As sightClear (partitions, shut
+// door leaves, tall furniture), and glass that is still whole stops it too: you see through a pane, acid does not pass
+// it (2026-12-08, iPad playtest on ebc707ed2f: "Spitters spit over walls indoors ... walls and closed doors block it").
+function lobClear(x0, y0, x1, y1) {
+  if (!sightClear(x0, y0, x1, y1)) return false;
+  const d = gdist(x0, y0, x1, y1), n = Math.ceil(d / 5);
+  for (let k = 1; k < n; k++) {
+    const t = k / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+    if (iwHit(x, y, 0) && glassOf(Math.round(mapY(x, y)) * SIZE + Math.round(mapX(x, y))) >= 0) return false;
+  }
+  return true;
+}
 // Same place (both outside, or on the same floor in sight of each other)?
 function canSee(x0, y0, x1, y1) {
   const a = spotAt(x0, y0), b = spotAt(x1, y1);
@@ -25098,7 +25277,7 @@ function interiorAct(pi, hint) {
   if (typeof doorAct === 'function' && doorAct(pi, hint)) return true;
   if (hint === 'PLANT CHARGE') {
     const st = intState[k]; st.charge = CHARGE_TIME; st.by = pi;
-    say('CHARGE SET: ' + CHARGE_TIME + ' SECONDS. GET OUT!', 4);
+    say('CHARGE SET: ' + CHARGE_TIME + ' SECONDS. GET OUT!', 4, true);
     if (role === 'host') netSend({ t: 'ichg', k, c: st.charge });
     return true;
   }
@@ -25188,6 +25367,29 @@ function nearCells(cx, cy, n) {
   out.sort((a, b) => a[0] - b[0]);
   return out.slice(0, n).map(([, x, y]) => [x, y]);
 }
+// Your soldiers come into a building after you, through the door (moveParty sets e.fin on each). wait: before the
+// first is at the door inside; gap: between one and the next; pace: px a second allowed for the run to the door;
+// max: after this long he is put inside whatever stood in his way (nobody is left outside for good). Called from
+// updateFriends for a soldier with e.fin: true while he is on his way (nothing else moves or fires him those seconds).
+const FOLLOW_IN = { wait: 0.5, gap: 0.35, pace: 60, max: 6, near: 20, room: 14, last: [-99, -99] };
+function followInStep(e, dt) {
+  const m = e.fin, pl = players[m.pi];
+  // you came out again, went on to another building, or gave another order: he stays out, yours as before
+  if (!pl || !pl.active || pl.dead || pIns(m.pi) !== m.ins || (e.order || 'FOLLOW') !== 'FOLLOW' || e.gar >= 0 || insideAt(e.x, e.y) >= 0) { e.fin = null; return false; }
+  const d = gdist(e.x, e.y, m.x, m.y), def = ENEMY[e.type];
+  if ((d < FOLLOW_IN.near || time >= m.due) && time >= m.t0 + FOLLOW_IN.wait && time >= FOLLOW_IN.last[m.pi] + FOLLOW_IN.gap) {
+    // through the door: he stands in the doorway inside, and follows you from there
+    // (the doorway itself, or the nearest open cell to it that nobody of yours stands in: you may still be in the doorway)
+    let x = cellX(m.cx, m.cy), y = cellY(m.cx, m.cy);
+    const taken = (px, py) => posBlocks('foot', px, py, 'p') || gdist(px, py, helis[m.pi].x, helis[m.pi].y) < FOLLOW_IN.room || enemies.some((o) => o !== e && o.alive && o.side >= 0 && gdist(px, py, o.x, o.y) < FOLLOW_IN.room);
+    if (taken(x, y)) { for (const c of nearCells(m.cx, m.cy, 8)) { const px = cellX(c[0], c[1]), py = cellY(c[0], c[1]); if (!taken(px, py)) { x = px; y = py; break; } } }
+    e.x = x; e.y = y; e.h = Math.PI / 4; e.fin = null; e.finAt = time; FOLLOW_IN.last[m.pi] = time;
+    return false;
+  }
+  e.engaged = false;
+  if (d >= FOLLOW_IN.near) unitMove(e, def, m.x, m.y, dt, true); else { e.moving = false; e.h = rotateToward(e.h, gangle(e.x, e.y, m.x, m.y), 6 * dt); }      // (at the door, waiting his turn)
+  return true;
+}
 // Move a player and whoever is with them (soldiers on FOLLOW, freed hostages) to a cell. Returns the hostages that came.
 function moveParty(pi, cx, cy, heading) {
   const h = helis[pi], x0 = h.x, y0 = h.y, from = pIns(pi), x = cellX(cx, cy), y = cellY(cx, cy);
@@ -25195,7 +25397,16 @@ function moveParty(pi, cx, cy, heading) {
   for (const e of enemies) if (e.alive && e.side === seatOf(pi) && (e.order || 'FOLLOW') === 'FOLLOW' && isFoot(e.type) && !(e.gar >= 0) && insideAt(e.x, e.y) === from && gdist(e.x, e.y, x0, y0) < 340) party.push(e);
   const hs = hostages.filter((q) => q.alive && q.st === 0 && q.by === pi && insideAt(q.x, q.y) === from && gdist(q.x, q.y, x0, y0) < 340);
   setPlayerKind(pi, 'foot', -1, x, y, heading);
-  const list = [...party, ...hs], inside = world.inside[cy * SIZE + cx];
+  // In from outside (2026-12-08, iPad playtest on ebc707ed2f: "our troops just appear inside with you. Make them enter
+  // through the door after you"): your soldiers are not put beside you. Each runs to the door you went in by and comes
+  // in there, one after another (followInStep). Stairs, tunnels and the way out move them as before; hostages too.
+  const goIn = from < 0 && !!world.inside[cy * SIZE + cx] && party.length > 0;
+  if (goIn) {
+    const ins = pIns(pi);
+    party.forEach((e, n) => { const d = gdist(e.x, e.y, x0, y0); e.fin = { pi, ins, cx, cy, x: x0, y: y0, n, t0: time, due: time + Math.min(FOLLOW_IN.max, FOLLOW_IN.wait + n * FOLLOW_IN.gap + d / FOLLOW_IN.pace) }; });
+    FOLLOW_IN.last[pi] = time + FOLLOW_IN.wait - FOLLOW_IN.gap;
+  }
+  const list = goIn ? [...hs] : [...party, ...hs], inside = world.inside[cy * SIZE + cx];
   const spots = inside ? nearCells(cx, cy, list.length + 2) : [];
   list.forEach((o, n) => {
     if (spots[n]) { o.x = cellX(spots[n][0], spots[n][1]); o.y = cellY(spots[n][0], spots[n][1]); return; }      // a cell you can walk to, beside you
@@ -25223,7 +25434,7 @@ function updateInteriors(dt) {
     if (st.charge < 0 || st.done) return;
     const before = Math.ceil(st.charge);
     st.charge -= dt;
-    if (Math.ceil(st.charge) !== before) { if (before <= 10) say('CHARGE: ' + Math.max(0, Math.ceil(st.charge)), 1.1); if (role === 'host') netSend({ t: 'ichg', k, c: st.charge }); }
+    if (Math.ceil(st.charge) !== before) { if (before <= 10) say('CHARGE: ' + Math.max(0, Math.ceil(st.charge)), 1.1, true); if (role === 'host') netSend({ t: 'ichg', k, c: st.charge }); }
     if (st.charge <= 0) blowInterior(k);
   });
   for (const q of hostages) {
@@ -25274,7 +25485,7 @@ function hqWon(k, why) {
   // (the side quest was to take this commander alive and he has just been killed: the quest's own radio line says so,
   // and that he was needed alive; this one would cover it)
   const q = campaign && campaign.mis, qs = q && (q.type === 'op' ? q.sub : q), quiet = !!qs && qs.type === 'capture' && qs.hq === k && why === 'COMMANDER KILLED';
-  if (!quiet) { sfx('ding'); say(why + '! NOW GET OUT' + (world.interiors[k].kind === 'hq' ? ' OF THE HQ' : ''), 6); }
+  if (!quiet) { sfx('ding'); say(why + '! NOW GET OUT' + (world.interiors[k].kind === 'hq' ? ' OF THE HQ' : ''), 6, 'NOW GET OUT' + (world.interiors[k].kind === 'hq' ? ' OF THE HQ' : '')); }
   if (role === 'host') netSend({ t: 'iwon', k, why });
 }
 function hqFalls(k, why) {
@@ -25285,7 +25496,7 @@ function hqFalls(k, why) {
   const t = world.targets.find((o) => o.i === d.bld && o.alive);
   if (t) destroyTarget(t, st.by >= 0 ? st.by : 0);
   for (let n = 0; n < 6; n++) pending.push({ at: time + 0.3 + n * 0.25, x: cellX(d.door[0], d.door[1]) + rand(-40, 40), y: cellY(d.door[0], d.door[1]) + rand(-30, 10), z: rand(10, 50), size: rand(24, 40) });   // it goes up behind you
-  say(why + ': THE ENEMY HQ HAS FALLEN', 6);
+  say(why + ': THE ENEMY HQ HAS FALLEN', 6, 'THE ENEMY HQ HAS FALLEN');
   if (role === 'host') netSend({ t: 'idone', k });
   if (campaign) autosave(true);
 }
@@ -25305,7 +25516,7 @@ function blowInterior(k) {
   for (let n = 0; n < 6; n++) pending.push({ at: time + n * 0.2, x: cellX(d.door[0], d.door[1]) + rand(-40, 40), y: cellY(d.door[0], d.door[1]) + rand(-20, 20), z: rand(4, 40), size: rand(24, 40) });
   if (d.tgt && d.tgt !== 'radar') secondaries(d, pay);
   if (d.mission === 'radar' && typeof radarBlown === 'function') radarBlown(d);
-  say(d.name + ' DESTROYED FROM THE INSIDE', 5);
+  say(d.name + ' DESTROYED FROM THE INSIDE', 5, true);
   shake = Math.max(shake, 6);
   if (role === 'host') netSend({ t: 'idone', k });
   if (campaign) autosave(true);
@@ -25425,17 +25636,19 @@ function drawChargeHud() {
   const k = viewIns();
   const w = k >= 0 && intState[k] && intState[k].won && !intState[k].done ? intState[k] : null;
   if (w) {                                            // mission done inside: big for 5 s, then a reminder till you're out
-    const big = time - (w.wonT || 0) < 5, msg = big ? w.won : w.won + ' · GET OUT';
-    ctx.save(); if (big) ctx.scale(3, 3); else ctx.scale(2, 2);
-    const sc = big ? 3 : 2; text(msg, Math.round((UW / sc - msg.length * FONT_W) / 2), big ? 40 : 34, Math.floor(time * 3) % 2 ? 'yellow' : 'cyan');
-    if (big) { const go = world.interiors[k].kind === 'hq' ? 'GET OUT OF THE HQ' : 'GET OUT'; text(go, Math.round((UW / 3 - go.length * FONT_W) / 2), 52, 'yellow'); }
-    ctx.restore(); return;
+    // (2026-12-08: one size, the letters made at it (textBig); for the first 5 s what was done, then the way out alone)
+    const big = time - (w.wonT || 0) < 5, go = world.interiors[k].kind === 'hq' ? 'GET OUT OF THE HQ' : 'GET OUT';
+    if (big) { textMid(fitBig(w.won), 68, Math.floor(time * 3) % 2 ? 'yellow' : 'cyan'); textMid(go, 68 + Math.ceil(FONT_H * BIG.k) + 2, 'yellow'); }
+    else textMid(go, 68, 'yellow');
+    return;
   }
   const st = k >= 0 ? intState[k] : intState.find((s) => s.charge >= 0);
   if (!st || st.charge < 0) return;
-  const t = Math.max(0, Math.ceil(st.charge)), msg = 'CHARGE ' + t + (k >= 0 ? ' · GET OUT' : '');
-  ctx.save(); ctx.scale(2, 2); text(msg, Math.round((UW / 2 - msg.length * FONT_W) / 2), 34, t <= 5 && Math.floor(time * 4) % 2 ? 'red' : 'yellow'); ctx.restore();
+  const t = Math.max(0, Math.ceil(st.charge)), msg = 'CHARGE ' + t + (k >= 0 ? '  GET OUT' : '');
+  textMid(msg, 68, t <= 5 && Math.floor(time * 4) % 2 ? 'red' : 'yellow');
 }
+// A big line cut to the screen's width.
+function fitBig(t, k) { const n = Math.floor((UW - 8) / (FONT_W * (k || BIG.k))); return t.length > n ? t.slice(0, Math.max(1, n - 3)) + '...' : t; }
 // Outside: a small marker at every door you can still go in by (a doorway with a yellow arrow bobbing over it).
 function drawDoors(ox, oy) {
   if (viewIns() >= 0 || !world.interiors) return;
@@ -27042,7 +27255,7 @@ function missionDone(k) {
 // Lost (the hostages are dead): an HQ can still be blown up from that room; a tower is just lost.
 function missionFailed(d, why) {
   const st = intState[d.id]; st.failed = why;
-  say(why + (d.kind === 'hq' ? ': PLANT A CHARGE IN THE HQ INSTEAD' : ''), 5);
+  say(why + (d.kind === 'hq' ? ': PLANT A CHARGE IN THE HQ INSTEAD' : ''), 5, d.kind === 'hq' ? 'NOW PLANT A CHARGE IN THE HQ' : true);
   if (d.kind === 'hq') failToCharge(d);
   else missionDone(d.id);
   if (role === 'host') netSend({ t: 'imis', k: d.id, m: st.m, f: why });
@@ -27055,9 +27268,9 @@ function failToCharge(d) {
 function rescueUpdate(d, st, dt) {
   const m = mState(d.id);
   const ex = enemies.find((e) => e.exec && e.alive && insideAt(e.x, e.y) === d.id);
-  if (m.rt === undefined && st.alarm) { m.rt = Math.max(RESCUE.MIN, RESCUE.T - 10 * (Math.max(2, (world.level || 2)) - 2)); say('ALARM! THEY WILL SHOOT THE HOSTAGES IN ' + Math.round(m.rt) + ' SECONDS', 4); m.sync = 0; }
+  if (m.rt === undefined && st.alarm) { m.rt = Math.max(RESCUE.MIN, RESCUE.T - 10 * (Math.max(2, (world.level || 2)) - 2)); say('ALARM! THEY WILL SHOOT THE HOSTAGES IN ' + Math.round(m.rt) + ' SECONDS', 4, true); m.sync = 0; }
   if (m.rt === undefined || m.rt < 0) return;
-  if (!ex) { m.rt = -1; say('THE EXECUTIONER IS DOWN: THE HOSTAGES ARE SAFE', 4); if (role === 'host') netSend({ t: 'imis', k: d.id, m }); return; }
+  if (!ex) { m.rt = -1; say('THE EXECUTIONER IS DOWN: THE HOSTAGES ARE SAFE', 4, 'THE HOSTAGES ARE SAFE'); if (role === 'host') netSend({ t: 'imis', k: d.id, m }); return; }
   if (m.rt > 0) { m.rt = Math.max(0, m.rt - dt); m.sync = (m.sync || 0) - dt; if (m.sync <= 0 && role === 'host') { m.sync = 1; netSend({ t: 'imis', k: d.id, m }); } return; }
   if ((ex.stun || 0) > time) return;
   m.shotT = (m.shotT || 0) - dt;
@@ -27069,7 +27282,7 @@ function rescueUpdate(d, st, dt) {
   q.alive = false; q.st = 3; q.fallT = time;
   if (typeof sfx === 'function') sfx('rifle', ex.x, ex.y);
   puff('flash', ex.x + Math.cos(ex.h) * 8, ex.y + Math.sin(ex.h) * 4, 10, { r: 5, life: 0.06 });
-  say('THEY ARE SHOOTING THE HOSTAGES!', 2.5);
+  say('THEY ARE SHOOTING THE HOSTAGES!', 2.5, true);
   if (role === 'host') netSend({ t: 'hst', a: packHostages() });
 }
 // --- the radar station ---------------------------------------------------------------------------------------------------
@@ -27122,7 +27335,7 @@ function demoUpdate(d, st, dt) {
       const pi = m.planting.pi; m.pl[m.planting.j] = 1; m.planting = null;
       if (!m.caved) demoCave(d, p.f);
       const n = m.pl.filter(Boolean).length;
-      if (n === m.pl.length) { st.charge = DEMO.T; st.by = pi; say('ALL CHARGES SET: ' + DEMO.T + ' SECONDS. GET OUT!', 4); if (role === 'host') netSend({ t: 'ichg', k: d.id, c: st.charge }); }
+      if (n === m.pl.length) { st.charge = DEMO.T; st.by = pi; say('ALL CHARGES SET: ' + DEMO.T + ' SECONDS. GET OUT!', 4, true); if (role === 'host') netSend({ t: 'ichg', k: d.id, c: st.charge }); }
       else sayTo(pi, 'CHARGE ' + n + ' OF ' + m.pl.length + ' SET', 2.5);
       if (role === 'host') netSend({ t: 'imis', k: d.id, m });
     }
@@ -27148,7 +27361,7 @@ function defuseAt(e, d, dt) {
   if (e.ia.dfT < DEMO.DEFUSE || !m.pl || !m.pl[e.ia.dj]) return;
   m.pl[e.ia.dj] = 0; e.ia.role = 'hold';
   if (st.charge >= 0) { st.charge = -1; if (role === 'host') netSend({ t: 'ichg', k: d.id, c: -1 }); }
-  say('A CHARGE HAS BEEN PULLED OFF: SET IT AGAIN', 3.5);
+  say('A CHARGE HAS BEEN PULLED OFF: SET IT AGAIN', 3.5, true);
   if (role === 'host') netSend({ t: 'imis', k: d.id, m });
 }
 // The first charge shakes a doorway down on that floor: the one nearest the way in that still leaves every room
@@ -27199,7 +27412,7 @@ function holdoutUpdate(d, st, dt) {
   const mine = enemies.filter((e) => e.alive && e.hw && insideAt(e.x, e.y) === d.id);
   if (time >= m.next && m.wave <= HOUT.WAVES && (m.sent || 0) < m.wave) { holdoutWave(d, m.wave); return; }      // (counted from the next frame: they're in now)
   if ((m.sent || 0) === m.wave && !mine.length) {
-    if (m.wave >= HOUT.WAVES) { m.held = true; for (let pi = 0; pi < 2; pi++) if (players[pi].active && pIns(pi) === d.id) { addCredits(pi, HOUT.PAY); meritAdd(pi, 30, 'held', 1); } say('ALL ' + HOUT.WAVES + ' WAVES BEATEN: +' + HOUT.PAY + ' CREDITS', 4); }
+    if (m.wave >= HOUT.WAVES) { m.held = true; for (let pi = 0; pi < 2; pi++) if (players[pi].active && pIns(pi) === d.id) { addCredits(pi, HOUT.PAY); meritAdd(pi, 30, 'held', 1); } say('ALL ' + HOUT.WAVES + ' WAVES BEATEN: +' + HOUT.PAY + ' CREDITS', 4, true); }
     else { m.wave++; m.next = time + HOUT.GAP; holdoutCrates(d); say('WAVE ' + (m.wave - 1) + ' BEATEN. NEXT IN ' + HOUT.GAP + ' SECONDS: RESUPPLY', 3.5); }
     if (role === 'host') netSend({ t: 'imis', k: d.id, m });
   }
@@ -27219,7 +27432,7 @@ function holdoutWave(d, n) {
     m.back = true; const wx = cellX(d.back.wx, d.back.wy), wy = cellY(d.back.wx, d.back.wy);
     explosion(wx, wy, 10, 20, true); shake = Math.max(shake, 4);
   }
-  say('WAVE ' + n + ' OF ' + HOUT.WAVES + (d.back ? ': AT THE FRONT DOOR AND THE BACK DOOR' : ': AT THE FRONT DOOR AND THE FAR SIDE'), 3);
+  say('WAVE ' + n + ' OF ' + HOUT.WAVES + (d.back ? ': AT THE FRONT DOOR AND THE BACK DOOR' : ': AT THE FRONT DOOR AND THE FAR SIDE'), 3, 'WAVE ' + n + ' OF ' + HOUT.WAVES);
 }
 function holdoutCrates(d) {
   const fl = d.floors[0], rm = fl.rooms[d.comms]; if (!rm) return;
@@ -27444,7 +27657,7 @@ function intAct(pi, hint) {
   if (hint === 'PICK UP INTEL') { players[pi].intel = k; m.drop = null; sayTo(pi, 'YOU HAVE THE INTEL: GET IT OUT', 3); if (role === 'host') netSend({ t: 'imis', k, m, c: pi }); return true; }
   if (hint === 'SIGNAL FOR PICKUP') { const now = partnerOver(d, pi); m.pk = time + (now ? 0.5 : INTEL.PICKUP); sayTo(pi, now ? 'YOUR PARTNER IS OVERHEAD: COMING DOWN' : 'PICKUP ON ITS WAY: ' + INTEL.PICKUP + ' SECONDS', 3); if (role === 'host') netSend({ t: 'imis', k, m }); return true; }
   if (hint === 'BOARD THE HELICOPTER') { roofLift(d, pi); return true; }
-  if (hint === 'HOLD THE COMMS ROOM') { m.wave = 1; m.next = time + 5; m.sent = 0; say('HOLD THE ROOM: THE FIRST WAVE IS 5 SECONDS OUT', 3); if (role === 'host') netSend({ t: 'imis', k, m }); return true; }
+  if (hint === 'HOLD THE COMMS ROOM') { m.wave = 1; m.next = time + 5; m.sent = 0; say('HOLD THE ROOM: THE FIRST WAVE IS 5 SECONDS OUT', 3, 'HOLD THE ROOM'); if (role === 'host') netSend({ t: 'imis', k, m }); return true; }
   if (hint === 'BREACH THE BACK DOOR') { backDoorCharge(pi, k, false); return true; }
   if (hint === 'OUT BY THE BACK DOOR') { if (typeof intelOut === 'function') intelOut(pi, k); const out = moveParty(pi, d.backOut[0], d.backOut[1], Math.PI / 4).filter((q) => q.st !== undefined); if (out.length) { for (const q of out) { q.out = true; q.st = 0; } sayTo(pi, out.length + ' HOSTAGE' + (out.length > 1 ? 'S' : '') + ' OUT: GET THEM INTO A VEHICLE AND LAND ON YOUR PAD', 4); if (role === 'host') netSend({ t: 'hst', a: packHostages() }); } return true; }
   if (hint === 'TUNNEL EXIT') { const to = world.interiors[d.tunnel.to]; moveParty(pi, to.door[0], to.door[1], Math.PI / 4); sayTo(pi, 'OUT BY THE TUNNEL: AT THE OTHER BUNKER', 3); return true; }
@@ -27585,7 +27798,7 @@ function drawIntMissionHud() {
   else if (m.pk && !m.pkHere) msg = 'PICKUP IN ' + Math.max(0, Math.ceil(m.pk - time));
   else if (carrier(k) === me) msg = 'YOU HAVE THE INTEL';
   if (!msg) return;
-  ctx.save(); ctx.scale(2, 2); text(msg, Math.round((UW / 2 - msg.length * FONT_W) / 2), 44, col); ctx.restore();
+  textMid(msg, 88, col);
 }
 // --- the objective, said plainly (2026-12-06, playtest: "Inside a building the objective is unclear. On entry show one
 // plain line saying what to do (e.g. PLANT 4 CHARGES, FREE 7 HOSTAGES), keep a counter on the HUD, and mark the targets") --
@@ -27682,15 +27895,10 @@ function drawObjective() {
   // (not while the big line says the very same words: one objective with nothing to count)
   if (big && cnt === P.map((p) => p.say).join(', THEN ')) { IOBJ.cnt = cnt; IOBJ.cntAt = null; } else { const w = cnt.length * FONT_W, p = (typeof hudPlace === 'function' && HUDR.on && hudPlace(w + 4, 1, 8, 58)) || [Math.round((UW - w) / 2) - 2, 34]; text(cnt, p[0] + 2, p[1], 'yellow'); IOBJ.cnt = cnt; IOBJ.cntAt = [p[0] + 2, p[1]]; }   // (top of the screen, in the middle: the first free row from the buttons' down; 2026-12-07: it began under the alarm line and landed wherever the lines left a gap)
   if (big) {
-    const line = P.map((p) => p.say).join(', THEN '), fits = (t) => t.length * FONT_W * 2 <= UW - 8;
+    const line = P.map((p) => p.say).join(', THEN '), fits = (t) => t.length * FONT_W * BIG.k <= UW - 8;
     const L = fits(line) ? [line] : P.map((p, j) => (j ? 'THEN ' : '') + p.say);
-    ctx.save();
-    if (L.every(fits)) {
-      const on = HUDR.on; HUDR.on = false; ctx.scale(2, 2);        // (twice the size: its place is noted below at its real size)
-      L.forEach((t, j) => text(t, Math.round((UW / 2 - t.length * FONT_W) / 2), 30 + j * 12, Math.floor((time - IOBJ.t) * 3) % 2 || time - IOBJ.t > 1.5 ? 'yellow' : 'white'));
-      HUDR.on = on; if (on) L.forEach((t, j) => HUDR.r.push([Math.round((UW / 2 - t.length * FONT_W) / 2) * 2, 60 + j * 24, t.length * FONT_W * 2 + 2, FONT_H * 2 + 2]));
-    } else text(line, Math.round((UW - line.length * FONT_W) / 2), 62, 'yellow');
-    ctx.restore();
+    if (L.every(fits)) L.forEach((t, j) => textMid(t, 60 + j * (Math.ceil(FONT_H * BIG.k) + 2), Math.floor((time - IOBJ.t) * 3) % 2 || time - IOBJ.t > 1.5 ? 'yellow' : 'white'));   // (bigger: the letters made at that size, textBig)
+    else text(line, Math.round((UW - line.length * FONT_W) / 2), 62, 'yellow');
     IOBJ.line = line;
   } else IOBJ.line = '';
   // the nearest mark, off the screen: the HUD's pointer at the screen's edge toward it (game.js hudArrowDraw puts it
@@ -28179,7 +28387,7 @@ function markWaves(mis, dt, spec) {
   const at = spec.at || M, n = mis.wave + 1, got = markSend(at.cx, at.cy, spec.w(n), 'w' + n);
   if (!got) { if (!markCanSend()) { mis.wave = n; mis.beaten = n; mis.next = spec.gap; say('WAVE ' + n + ' NEVER CAME: THEY HAVE NOTHING LEFT TO SEND', 4); return; } mis.next = 10; return; }   // (bases all down: the mission must still be winnable)
   mis.wave = n; mis.next = spec.maxWait || 150;
-  say((mis.waves ? 'WAVE ' + n + ' OF ' + mis.waves : 'COUNTER-ATTACK') + ' INBOUND ON ' + M.name, 5);
+  say((mis.waves ? 'WAVE ' + n + ' OF ' + mis.waves : 'COUNTER-ATTACK') + ' INBOUND ON ' + M.name, 5, true);
   if (role === 'host') netSend({ t: 'mis', m: mis });
 }
 // Taking a place: `step` s at a time; `need` s (5) with yours on it and none of theirs.
@@ -28238,7 +28446,7 @@ Object.assign(MISSION_RULES, {
       markArrive();
       if (mis.fuse >= 0 && !mis.safe) {
         if (sap && sap.alive) { mis.fuse -= dt; if (mis.fuse <= 0) { for (let k = 0; k < 6; k++) pending.push({ at: time + k * 0.2, x: cellX(M.cx, M.cy) + rand(-60, 60), y: cellY(M.cx, M.cy) + rand(-30, 30), z: 6, size: 40 }); mis.blown = true; markCut(); missionFail('THEY BLEW THE BRIDGE: WHEELS CANNOT CROSS IT NOW'); return; } }
-        else { mis.safe = true; say('ENGINEER DOWN: THE CHARGES ARE SAFE. NOW TAKE THE BRIDGE', 5); }
+        else { mis.safe = true; say('ENGINEER DOWN: THE CHARGES ARE SAFE. NOW TAKE THE BRIDGE', 5, 'NOW TAKE THE BRIDGE'); }
       }
       // (what is taken: the bridge house's lot, by the sites' rule: 3 s with none of theirs on it, a hover counts, lost
       // after 8 s of theirs alone on it; a bridge with no lot: its deck, 5 s on the ground, lost after 15 s)
@@ -28246,13 +28454,13 @@ Object.assign(MISSION_RULES, {
       markStep(mis, dt, (s) => {
         const z = lot ? markOnLot(lot) : markGround(M.cx, M.cy, M.rad);
         if (mis.fuse < 0 && !mis.safe && sap && sap.alive && ([0, 1].some((pi) => players[pi].active && !players[pi].dead && mapDist(helis[pi], M.cx, M.cy) < 22) || markGuards().some((e) => e.alive && e.engaged))) {
-          mis.fuse = mis.fuseT; say('THEY ARE WIRING THE BRIDGE: KILL THE ENGINEER OR TAKE ' + (lot ? 'THE BRIDGE HOUSE' : 'IT') + ' IN ' + mis.fuseT + ' S', 6);
+          mis.fuse = mis.fuseT; say('THEY ARE WIRING THE BRIDGE: KILL THE ENGINEER OR TAKE ' + (lot ? 'THE BRIDGE HOUSE' : 'IT') + ' IN ' + mis.fuseT + ' S', 6, 'THEY ARE WIRING THE BRIDGE: ' + mis.fuseT + ' S');
         }
         if (mis.phase === 'take') {
-          if (markTake(mis, z, s, need)) { mis.phase = 'hold'; mis.safe = true; mis.lost = 0; if (!mis.taken) { mis.taken = true; mis.next = 20; } say(NAME.slice(4) + ' TAKEN. HOLD IT' + (mis.waves > mis.beaten ? ': ' + (mis.waves - mis.beaten) + ' WAVES COMING' : ''), 6); autosave(true); }
+          if (markTake(mis, z, s, need)) { mis.phase = 'hold'; mis.safe = true; mis.lost = 0; if (!mis.taken) { mis.taken = true; mis.next = 20; } say(NAME.slice(4) + ' TAKEN. HOLD IT' + (mis.waves > mis.beaten ? ': ' + (mis.waves - mis.beaten) + ' WAVES COMING' : ''), 6, NAME.slice(4) + ' TAKEN. HOLD IT'); autosave(true); }
         } else {
           mis.lost = z.foes && !z.mine ? mis.lost + s : 0;
-          if (mis.lost >= lose) { mis.phase = 'take'; mis.cap = 0; say(NAME + ' IS LOST: TAKE IT BACK', 5); }
+          if (mis.lost >= lose) { mis.phase = 'take'; mis.cap = 0; say(NAME + ' IS LOST: TAKE IT BACK', 5, true); }
         }
       });
       if (mis.taken) markWaves(mis, dt, { at: lot, gap: MARK_WAVE.gap, maxWait: MARK_WAVE.maxWait, w: (n) => ({ size: 4 + n * 2, tanks: 0.4, heavy: n >= 2 ? mis.heavy : 0 }) });
@@ -28282,9 +28490,9 @@ Object.assign(MISSION_RULES, {
       markArrive();
       markStep(mis, dt, (s) => {
         const z = markGround(M.cx, M.cy, M.rad);
-        if (!mis.own) { if (markTake(mis, z, s)) { mis.own = true; mis.lost = 0; say(M.name + ' TAKEN. HOLD IT FOR ' + mmss(mis.need - mis.held), 6); autosave(true); } return; }
+        if (!mis.own) { if (markTake(mis, z, s)) { mis.own = true; mis.lost = 0; say(M.name + ' TAKEN. HOLD IT FOR ' + mmss(mis.need - mis.held), 6, true); autosave(true); } return; }
         mis.lost = z.foes && !z.mine ? mis.lost + s : 0;
-        if (mis.lost >= 10) { mis.own = false; mis.cap = 0; say(M.name + ' IS LOST: TAKE IT BACK', 5); return; }
+        if (mis.lost >= 10) { mis.own = false; mis.cap = 0; say(M.name + ' IS LOST: TAKE IT BACK', 5, true); return; }
         if (!z.foes) mis.held += s;
       });
       if (mis.own) markWaves(mis, dt, { gap: mis.every, maxWait: mis.every * 1.5, w: (n) => ({ size: 3 + n * 2, tanks: 0.35, heavy: n >= 3 && campaign.spec.garrison >= 3 ? 1 : 0 }) });
@@ -28304,7 +28512,7 @@ Object.assign(MISSION_RULES, {
     tick(mis, dt) {
       mis.t += dt;
       if (MISSION_RULES.strike.won(mis)) return;
-      if (mis.limit - mis.t < 120 && !mis.warned) { mis.warned = true; say('TWO MINUTES LEFT TO HIT ' + world.landmark.name, 5); }
+      if (mis.limit - mis.t < 120 && !mis.warned) { mis.warned = true; say('TWO MINUTES LEFT TO HIT ' + world.landmark.name, 5, true); }
       if (mis.t >= mis.limit) missionFail(mis.why);
     },
     won() { return markLeft() === 0; },
@@ -28326,7 +28534,7 @@ Object.assign(MISSION_RULES, {
       if (!mine.length) return;                         // (nothing of yours standing to shell)
       const b = mine.sort((p, q) => Math.hypot(baseMid(p).x - M.cx, baseMid(p).y - M.cy) - Math.hypot(baseMid(q).x - M.cx, baseMid(q).y - M.cy))[0];
       for (const e of guns) for (let k = 0; k < 2; k++) markShell(e, b);
-      say('INCOMING: ' + M.name + ' IS SHELLING ' + (b === world.homeBase ? 'YOUR HOME BASE' : 'A FORWARD BASE'), 4);
+      say('INCOMING: ' + M.name + ' IS SHELLING ' + (b === world.homeBase ? 'YOUR HOME BASE' : 'A FORWARD BASE'), 4, (b === world.homeBase ? 'HOME BASE' : 'A FORWARD BASE') + ' IS BEING SHELLED');
     },
     won() { return markGunsUp().length === 0; },
     hud(mis) { const n = markGunsUp().length; return n ? 'GUNS · ' + n + ' LEFT · SALVO IN ' + mmss(mis.next) : 'GUNS SILENCED'; },
@@ -28379,7 +28587,7 @@ Object.assign(MISSION_RULES, {
       const M = world.landmark;
       markArrive();
       if (markBunkersUp()) return;
-      if (!mis.open) { mis.open = true; say('THE BUNKERS ARE DOWN. HOLD THE GAP WITH GROUND UNITS FOR ' + mis.need + ' S', 6); autosave(true); }
+      if (!mis.open) { mis.open = true; say('THE BUNKERS ARE DOWN. HOLD THE GAP WITH GROUND UNITS FOR ' + mis.need + ' S', 6, 'NOW HOLD THE GAP FOR ' + mis.need + ' S'); autosave(true); }
       markStep(mis, dt, (s) => { const z = markGround(M.cx, M.cy, M.rad); mis.held = z.mine && !z.foes ? mis.held + s : Math.max(0, mis.held - s / 2); });
       markWaves(mis, dt, { gap: 50, maxWait: 90, w: (n) => ({ size: 4 + n, tanks: 0.5, heavy: 1 }) });
     },
@@ -28474,10 +28682,10 @@ Object.assign(MISSION_RULES, {
     tick(mis, dt) {
       const M = world.landmark;
       if (M.ri === undefined || mis.home >= mis.need) return;
-      if (mis.alarm > 0) { mis.alarm -= dt; if (mis.alarm <= 0) { mis.moved = true; for (const id of rescues[M.ri].ids) { const c = civs[id]; if (c && c.alive && !c.gone) { c.alive = false; c.gone = true; c.st = 5; } } say('THE PRISONERS LEFT IN THE CAMP HAVE BEEN MOVED', 5); } }
+      if (mis.alarm > 0) { mis.alarm -= dt; if (mis.alarm <= 0) { mis.moved = true; for (const id of rescues[M.ri].ids) { const c = civs[id]; if (c && c.alive && !c.gone) { c.alive = false; c.gone = true; c.st = 5; } } say('THE PRISONERS LEFT IN THE CAMP HAVE BEEN MOVED', 5, true); } }
       markStep(mis, dt, () => {
         if (mis.alarm < 0 && !mis.moved && ([0, 1].some((pi) => players[pi].active && !players[pi].dead && mapDist(helis[pi], M.cx, M.cy) < 14) || markGuards().some((e) => !e.alive))) {
-          mis.alarm = mis.limit; say('ALARM AT ' + M.name + ': THEY WILL MOVE THE PRISONERS IN ' + mmss(mis.limit), 6);
+          mis.alarm = mis.limit; say('ALARM AT ' + M.name + ': THEY WILL MOVE THE PRISONERS IN ' + mmss(mis.limit), 6, 'ALARM: THE PRISONERS GO IN ' + mmss(mis.limit));
           if (role === 'host') netSend({ t: 'mis', m: mis });
         }
         if (markWaiting(M.ri) + markCarried(M.ri) + mis.home < mis.need) missionFail('TOO FEW PRISONERS GOT OUT');
@@ -28505,7 +28713,7 @@ Object.assign(MISSION_RULES, {
       if (m.escaped) missionFail('THE COMMANDER ESCAPED');
       else if (res === 'COMMANDER KILLED') missionFail('THE COMMANDER IS DEAD: WE NEEDED HIM ALIVE');
       else if (res !== 'COMMANDER CAPTURED' && !m.captured && (intState[d.id].done || !bldStanding(d))) missionFail('THEIR HQ CAME DOWN ON THE COMMANDER');
-      else if (!mis.warned && !m.captured && mis.hp0) { const t = world.targets.find((o) => o.i === d.bld && o.alive); if (t && t.hp < mis.hp0 / 2) { mis.warned = true; say('THEIR HQ IS HALF DOWN AND THE COMMANDER IS STILL INSIDE: GO IN AND TAKE HIM', 6); } }
+      else if (!mis.warned && !m.captured && mis.hp0) { const t = world.targets.find((o) => o.i === d.bld && o.alive); if (t && t.hp < mis.hp0 / 2) { mis.warned = true; say('THEIR HQ IS HALF DOWN AND THE COMMANDER IS STILL INSIDE: GO IN AND TAKE HIM', 6, 'THE COMMANDER IS INSIDE: GO IN AND TAKE HIM'); } }
     },
     won(mis) { const d = world.interiors[mis.hq]; return !!d && !!intState[d.id] && INT_MISSIONS.commander.won(d, intState[d.id]) === 'COMMANDER CAPTURED'; },
     hud(mis) { const d = world.interiors[mis.hq], m = d && intState[d.id] ? mState(d.id) : {}; return m.captured ? 'COMMANDER TAKEN · GET HIM OUT' : 'TAKE THE COMMANDER ALIVE'; },
@@ -28528,7 +28736,7 @@ Object.assign(MISSION_RULES, {
       if (mis.dead) return;
       const car = enemies.find((e) => e.mu === 'g'), crew = enemies.filter((e) => e.mu === 'ge' && e.alive);
       if (!car) { markHvt(mis); return; }
-      if (!car.alive) { mis.dead = true; say('THE GENERAL IS DEAD', 6); if (role === 'host') netSend({ t: 'mis', m: mis }); return; }
+      if (!car.alive) { mis.dead = true; say('THE GENERAL IS DEAD', 6, true); if (role === 'host') netSend({ t: 'mis', m: mis }); return; }
       mis.hp = Math.round(car.hp);
       const up = (bi) => bi >= 0 && !!world.bases[bi] && baseAlive(bi) && !campaign.built.includes(bi);
       if (mis.moving) {
@@ -28570,7 +28778,7 @@ Object.assign(MISSION_RULES, {
       if (!lost && !won) return;
       mis.subLost = null;
       if (won) { mis.got++; if (r.fx) mis.fx.push(r.fx); questDone(mis.sub.type); }
-      else say(lost + '. THAT PART OF THE OPERATION IS LOST', 6);
+      else say(lost + '. THAT PART OF THE OPERATION IS LOST', 6, 'THAT PART OF THE OPERATION IS LOST');
       if (mis.k + 1 >= mis.parts.length) {                // the last part: the quest closes (paid part by part)
         if (mis.got) { mis.paid = true; campaign.misDone = true; } else mis.failed = true;
         autosave(true); if (role === 'host') netSend({ t: 'mis', m: mis });
@@ -28578,7 +28786,7 @@ Object.assign(MISSION_RULES, {
       }
       mis.k++; const spec = campaign.spec.mission.parts[mis.k];
       mis.sub = { type: spec.type }; MISSION_RULES[spec.type].setup(mis.sub, spec);
-      say('NOW: ' + MISSION_NAMES[spec.type] + ' · +' + questPay() / 2 + ' CR', 6); autosave(true);
+      say('NOW: ' + MISSION_NAMES[spec.type] + ' · +' + questPay() / 2 + ' CR', 6, 'NOW: ' + MISSION_NAMES[spec.type]); autosave(true);
       if (role === 'host') netSend({ t: 'mis', m: mis });
     },
     won() { return false; },                             // (paid part by part in tick)
@@ -28926,7 +29134,7 @@ const EVENT_RULES = {
       if (n) return true;
       const sc = evMean(sent);
       Object.assign(c, { src, n: k, killed: 0, up: k });
-      say('AIR RAID WARNING: ' + k + ' GUNSHIPS INBOUND ON HOME BASE FROM THE ' + evDir(hm.x, hm.y, sc.cx, sc.cy) + '. SHOOT THEM DOWN', 7);
+      say('AIR RAID WARNING: ' + k + ' GUNSHIPS INBOUND ON HOME BASE FROM THE ' + evDir(hm.x, hm.y, sc.cx, sc.cy) + '. SHOOT THEM DOWN', 7, 'AIR RAID ON HOME BASE');
       return true;
     },
     tick(c) {
@@ -28995,7 +29203,7 @@ const EVENT_RULES = {
         e.evShell = (e.evShell || 0) - s;
         if (e.evShell > 0) continue;
         e.evShell = EVENTS.shellEvery; markShell(e, world.homeBase); c.salvos++;
-        if (c.salvos === 1) say('INCOMING: ARTILLERY ON HOME BASE FROM THE ' + evDir(world.home.x, world.home.y, c.at[0], c.at[1]), 4);
+        if (c.salvos === 1) say('INCOMING: ARTILLERY ON HOME BASE FROM THE ' + evDir(world.home.x, world.home.y, c.at[0], c.at[1]), 4, 'ARTILLERY ON HOME BASE');
       }
     },
     hud(c) { return 'BARRAGE · ' + c.up + ' GUNS · ' + mmss(EVENTS.barT - c.t); },
@@ -30516,13 +30724,21 @@ function initWar() { WAR = null; }
 // the battle (campaign.js captureState `wb`; the newer save's whole, mergeStates). Free play keeps it for the battle.
 // The HUD: two short bars with numbers under the radar (a phone: at the top of the screen), yours green and theirs red; a bar flashes when a base falls and
 // its feed is cut (warPoolHud); the MAP's line starts with the two numbers (combat.js hudRest).
-const WAR_POOL = { k: 1.6, ks: 2.8, lead: 8, start: 140, perBase: 5, main: 3, fwd: 1.5, home: 4, built: 2, flash: 2.5, hud: 36 };
+// 2026-12-08 (iPad playtest on ebc707ed2f: "Army counter: start each side with 1,000 troops in reserve (today about
+// 526). Keep the field caps and the war's balance"): the counter is in its own units now. Each side's pool starts at
+// `show` (1,000) and is full there; a man costs that side `unit` of them (1,000 / the men it starts with as tuned
+// above: `men`), and its feed is counted the same way. So every spend, feed and refusal happens at the same moment of
+// the battle as before (the clock and the balance are the tuned ones, the field caps untouched); only the numbers
+// read 1,000 / 1,000 at the start instead of about 610 / 530. A save from before carries men (no `u`): warPoolLoad
+// turns them into units.
+const WAR_POOL = { k: 1.6, ks: 2.8, lead: 8, start: 140, perBase: 5, main: 3, fwd: 1.5, home: 4, built: 2, flash: 2.5, hud: 36, show: 1000 };
 let WARB = null;
 function warPoolNew() {
   // theirs: ks x (start + perBase a base); ours the same plus `lead` minutes of the feed they have over us at the start
   // (their bases outnumber ours: without it ours ran out first on the big maps while you took a base every 3 minutes)
   const s = Math.round(WAR_POOL.ks * (WAR_POOL.start + WAR_POOL.perBase * (world && world.bases ? world.bases.length : 0))), f = warPoolFeed(), s0 = s + Math.round(WAR_POOL.lead * Math.max(0, f[1] - f[0]));
-  return { world, p: [s0, s], max: [s0, s], feed: null, fT: -1, flash: [-99, -99] };
+  const N = WAR_POOL.show;
+  return { world, p: [N, N], max: [N, N], men: [s0, s], unit: [N / Math.max(1, s0), N / Math.max(1, s)], feed: null, fT: -1, flash: [-99, -99] };
 }
 function warPool() { if (!WARB || WARB.world !== world) WARB = warPoolNew(); return WARB; }
 // men a minute into each pool, from the bases standing now
@@ -30534,12 +30750,12 @@ function warPoolFeed() {
 }
 const warPoolAuth = () => typeof role === 'undefined' || role !== 'guest';
 // can this side send one more? (the guest asks the host's numbers)
-function warPoolHas(side, n) { return warPool().p[side] >= (n || 1e-9) - 1e-9; }        // (n: what one more costs: a whole man)
+function warPoolHas(side, n) { const B = warPool(); return B.p[side] >= (n || 1e-9) * B.unit[side] - 1e-9; }        // (n: what one more costs: a whole man)
 // spend `men` from the pool (solo, host); `raw`: not divided by the war's size (real units, the same on every device)
 function warPoolSpend(side, men, raw) {
   if (!warPoolAuth()) return;
   const B = warPool(), k = raw || !WAR || !WAR.size ? 1 : WAR.size.k;
-  B.p[side] = Math.max(0, B.p[side] - men / k);
+  B.p[side] = Math.max(0, B.p[side] - men / k * B.unit[side]);
 }
 // the feed, every frame the war is on (a base's feed changes the second it falls or is built: the bar it hurts flashes)
 function warPoolTick(dt) {
@@ -30551,12 +30767,12 @@ function warPoolTick(dt) {
   }
   if (!warPoolAuth()) return;
   const hunt = typeof WAR !== 'undefined' && WAR && WAR.world === world && WAR.hunt >= 0 ? WAR_NEST.feed : 1;       // (the hunt for the nests: nobody else left to fight, WAR_NEST)
-  for (let s = 0; s < 2; s++) B.p[s] = Math.min(B.max[s], B.p[s] + B.feed[s] * (s === 0 ? hunt : 1) * dt / 60);
+  for (let s = 0; s < 2; s++) B.p[s] = Math.min(B.max[s], B.p[s] + B.feed[s] * B.unit[s] * (s === 0 ? hunt : 1) * dt / 60);
 }
 // the battle's war block, saved (captureState) and read back (applyState)
 function warPoolPack() {
   if (!WARB || WARB.world !== world) return null;
-  const o = { p: WARB.p.map((v) => Math.round(v * 10) / 10) };
+  const o = { p: WARB.p.map((v) => Math.round(v * 10) / 10), u: 1 };      // (u: in the counter's units, not men)
   if (WAR && WAR.key && WAR.world === world && WAR.hunt < 0) { o.f = Math.round(WAR.f * 1000) / 1000; o.k = WAR.key; }     // (the front: a reload mans the lines there, startWar)
   if (WARB.al > 0) o.al = WARB.al;                                        // (elite flights owed: AIRLIFT)
   const mk = typeof atkMark === 'function' ? atkMark() : null; if (mk) o.m = [mk.cx, mk.cy];      // (the ATTACK HERE marker, base.js)
@@ -30564,7 +30780,7 @@ function warPoolPack() {
 }
 function warPoolLoad(wb) {
   if (!wb || !Array.isArray(wb.p)) return; const B = warPool();
-  for (let s = 0; s < 2; s++) if (typeof wb.p[s] === 'number') B.p[s] = Math.max(0, Math.min(B.max[s], wb.p[s]));
+  for (let s = 0; s < 2; s++) if (typeof wb.p[s] === 'number') B.p[s] = Math.max(0, Math.min(B.max[s], wb.p[s] * (wb.u ? 1 : B.unit[s])));      // (a save from before 2026-12-08 holds men)
   if (typeof wb.f === 'number' && typeof wb.k === 'string') B.front = { f: wb.f, k: wb.k };
   if (Array.isArray(wb.m) && wb.m.length === 2 && typeof atkSync === 'function') atkSync(wb.m);
   if (wb.al > 0) { B.al = Math.min(AIRLIFT.owed, Math.floor(wb.al)); B.alT = time + AIRLIFT.delay; }
@@ -31457,7 +31673,9 @@ function startWar() {
 // urgent one RADIO.urgent s, else it waits its turn up to RADIO.wait s; a routine one is dropped), the same news from
 // the same side and place merged for RADIO.merge s (a base taken and the front moving on are one piece of news).
 // 2026-11-25: was every war event read out with a grid square, wherever it was.
-const RADIO = { near: 24, ours: 14, place: 12, unit: 7, close: 7, gap: 6, urgent: 3, wait: 2.5, waitS: 30, merge: 50, mergeCells: 20, show: 6, perMin: 5, perMinU: 7, awayGap: 30 };
+const RADIO = { near: 24, ours: 14, place: 12, unit: 7, close: 7, gap: 6, urgent: 3, wait: 2.5, waitS: 30, merge: 50, mergeCells: 20, show: 6, perMin: 5, perMinU: 7, awayGap: 30, hold: 8 };
+// (2026-12-08, RADIO CALLS off, combat.js CALLS: of the war's calls only these still show, as the one fading line: your base attacked, a base lost)
+const RADIO_KEY = { base: 1, lost: 1 };
 // (awayGap, 2026-11-29: news heard only because it is at one of your places while you are far from it, not about your
 // units and not a base's or a SAM's: one such call in awayGap s. Away from the fighting the radio goes quiet; the
 // faster tanks' armour fight at the objective made it relay every kill and move while you were 45 cells off. radiorules)
@@ -31601,7 +31819,8 @@ function warRadio(e, queued) {
     else if (queued && strat) { if (!r.q) r.q = []; r.q.unshift(e); }      // (still busy: it keeps its place)
     return false;
   }
-  r.text = text; r.until = time + RADIO.show; r.at = time; r.id = e.id; r.pri = m.pri; if (away) r.awayT = time;
+  r.text = text; r.until = time + RADIO.show; r.at = time; r.id = e.id; r.pri = m.pri; r.left = undefined; if (away) r.awayT = time;
+  if (typeof callsOn === 'function' && !callsOn() && RADIO_KEY[e.ev]) sayLocal(text, RADIO.show, true, true);      // (calls off: the line itself is not drawn, drawWarRadio)
   r.hist.push({ text, id: e.id, t: +time.toFixed(2), key: radioKey(e), mx: e.mx, my: e.my, why: m.why }); if (r.hist.length > WAR_CAP.hist) r.hist.shift();
   if (typeof radioBlip === 'function') radioBlip();
   return true;
@@ -32807,8 +33026,21 @@ function drawWarFx(ox, oy) {
   ctx.globalAlpha = 1;
 }
 // The last radio call, small, under the message line.
+// With RADIO CALLS off (combat.js CALLS) it is not drawn. On a phone it waits while the message line is up, so there is
+// one call on the screen at a time: what was left of its RADIO.show s runs on once the line is free (given up after
+// RADIO.hold s of waiting: it is old news by then).
 function drawWarRadio() {
-  if (CONFIG.war === false || !WAR || !WAR.radio.text || time > WAR.radio.until || titleOpen) return;
+  if (typeof HUDNOW !== 'undefined') HUDNOW.radio = null;
+  if (CONFIG.war === false || !WAR || !WAR.radio.text || titleOpen) return;
+  if (typeof callsOn === 'function' && !callsOn()) return;
+  const r = WAR.radio;
+  if (PHONE && typeof HUDNOW !== 'undefined' && HUDNOW.msgUp) {
+    if (r.left === undefined && time <= r.until) { r.left = r.until - time; r.heldAt = time; }
+    if (r.left !== undefined && (time - r.heldAt > RADIO.hold || time < r.heldAt)) { r.left = undefined; r.until = -1; }
+    return;
+  }
+  if (r.left !== undefined) { r.until = time + r.left; r.left = undefined; }
+  if (time > r.until) return;
   // too wide for the screen (a narrow phone): two lines, broken after the comma or full stop nearest the middle
   // (clear of the radar: the strip starts to its right while it is beside it, 2026-11-28: it ran across the radar's face)
   // (2026-11-28: and clear of every other line of text: the lines top right, the message line, a card; game.js hudPlace)
@@ -32822,6 +33054,7 @@ function drawWarRadio() {
       const n = Math.max(...L.map((l) => l.length)), x = p[0] + 4;
       ctx.fillStyle = 'rgba(13,15,23,0.55)'; ctx.fillRect(x - 4, p[1] - 1, (n + 6) * FONT_W + 8, 11 * L.length);
       text('RADIO', x, p[1], 'grey'); L.forEach((l, k) => text(l, x + 6 * FONT_W, p[1] + 11 * k, 'green'));
+      HUDNOW.radio = { rect: [x - 4, p[1] - 1, (n + 6) * FONT_W + 8, 11 * L.length], lines: L.length };
       return;
     }
     L = [t];
@@ -32831,6 +33064,7 @@ function drawWarRadio() {
   const n = Math.max(...L.map((l) => l.length)), x = Math.max(RR, Math.round((UW - (n + 6) * FONT_W) / 2));
   ctx.fillStyle = 'rgba(13,15,23,0.55)'; ctx.fillRect(x - 4, y - 1, (n + 6) * FONT_W + 8, 11 * L.length);
   text('RADIO', x, y, 'grey'); L.forEach((l, k) => text(l, x + 6 * FONT_W, y + 11 * k, 'green'));
+  if (typeof HUDNOW !== 'undefined') HUDNOW.radio = { rect: [x - 4, y - 1, (n + 6) * FONT_W + 8, 11 * L.length], lines: L.length };
 }
 // For the tests and the diagnostics: where the front is and what's been going on.
 // For the diagnostics report: the battle's size class and caps, the most in view and how they were drawn, and every
@@ -33083,7 +33317,7 @@ window.addEventListener('pageshow', () => { if (SND.ctx && SND.ctx.state !== 'ru
 function applyVolumes() {
   if (!SND.ctx) return;
   SND.sfx.gain.setTargetAtTime(fxGain(), SND.ctx.currentTime, 0.05);
-  SND.music.gain.setTargetAtTime(musGain(), SND.ctx.currentTime, 0.1);
+  SND.music.gain.setTargetAtTime(musGain() * (typeof MUS !== 'undefined' && MUS.lift || 1), SND.ctx.currentTime, 0.1);
 }
 function setSound(on) { SND.on = on; lsSet('strike.v1.sound', on); applyVolumes(); }
 function setMusic(on) { SND.musicOn = on; lsSet('strike.v1.music', on); applyVolumes(); }
@@ -33759,6 +33993,7 @@ function musicSchedule() {
   const c = SND.ctx, sets = musicSets(), want = musicHeat();
   if (MUS.next < c.currentTime - 0.3) MUS.next = c.currentTime + 0.05;     // after a pause: pick up from now, don't play everything missed
   MUS.heat += (want - MUS.heat) * (sets ? (want > MUS.heat ? MUSX.RISE : MUSX.FALL) : 0.02);
+  { const l = musicLift(); if (Math.abs(l - (MUS.lift || 1)) > 0.004) { MUS.lift = l; if (SND.music) SND.music.gain.setTargetAtTime(musGain() * l, c.currentTime, 0.3); } }
   while (MUS.next < c.currentTime + 0.4) {                      // scheduled well ahead, so a slow frame never leaves a gap
     const tk = sets && !titleOpen ? musicTrack() : null, spb = 60 / (tk ? tk.bpm : BPM) / 4;
     if (tk) { trackStep(tk, MUS.tstep, MUS.next, spb, MUS.heat); if (++MUS.tstep >= 64 * tk.song.length) musicNext(); }
@@ -33898,7 +34133,13 @@ function playStep(step, t, spb) {
 //    fight builds and the quiet comes back slowly.
 //  - Phones keep the one song above with its own heat (musicSets() false): no change there until the iPhone crash P1
 //    is closed. ?mus=0 / ?mus=1 picks either on any device (tests).
-const MUSX = { CALM: 0.2, FULL: 0.5, HEAT0: 0.25, HEAT1: 0.15, RISE: 0.025, FALL: 0.006 };
+const MUSX = { CALM: 0.2, FULL: 0.5, HEAT0: 0.25, HEAT1: 0.15, RISE: 0.025, FALL: 0.006, LIFT: 1.35, LIFT0: 0.25 };
+// The music's own level follows the fight too (2026-12-08, Michael's iPad: he "didn't notice" the music, only the
+// background sound: "Raise the music a little in combat so it's felt, without drowning out the effects"). With nobody
+// fighting near you it is as loud as it was; from heat LIFT0 it rises to LIFT times that (+2.6 dB) at FULL, and comes
+// back down with the heat. The music bus's gain only (musicSchedule, applyVolumes): no new node, phones too. At the
+// sliders' first setting its loudest peak is then 0.61 against a gun burst's 0.79 (sfxmix), so the effects stay on top.
+const musicLift = () => 1 + (MUSX.LIFT - 1) * Math.max(0, Math.min(1, ((MUS.heat || 0) - MUSX.LIFT0) / (MUSX.FULL - MUSX.LIFT0)));
 const musicSets = () => { if (MUS.sets === undefined) { const q = /[?&]mus=([01])/.exec(location.search); MUS.sets = q ? q[1] === '1' : !(typeof PHONE !== 'undefined' && PHONE); } return MUS.sets; };
 const SCALES = { pent: [0, 3, 5, 7, 10], phry: [0, 1, 4, 5, 7, 8, 10], dor: [0, 2, 3, 5, 7, 9, 10], harm: [0, 2, 3, 5, 7, 8, 11], aeol: [0, 2, 3, 5, 7, 8, 10], mixo: [0, 2, 4, 5, 7, 9, 10] };
 // Guitar riffs, 16 steps: semitones over the bar's root (-1: rest; x.5: an open, ringing chord at x).
@@ -35009,7 +35250,7 @@ const WET_ROW = 10, WET_CORNER_ROW = 7;                 // fringe row / fringe_c
 const canvas = document.getElementById('game');
 // The world is drawn with WebGL (gl2d.js: the same drawing calls, batched on the graphics chip) unless it's not
 // there, or MENU > RENDERER says 2D, or ?gl=0. Automated tests use the 2D canvas unless they ask for ?gl=1.
-const GL_KEY = 'strike.v1.gl', GLBAD_KEY = 'strike.v1.glbad';
+const GL_KEY = 'strike.v1.gl', GLBAD_KEY = 'strike.v1.glbad', GLOK_KEY = 'strike.v1.glok';      // (GLOK: the build that last drew 600 frames cleanly with WebGL on this device)
 // ?gl=0 / ?gl=1 force 2D / WebGL (tests); ?gl=2 is "as a player gets it" even in an automated browser. AUTO means WebGL
 // unless it has failed on this device with this build (GLBAD_KEY, set by the watchdog below; a new build tries again).
 function glForced() { const q = /[?&]gl=([012])/.exec(location.search); return q ? q[1] : ''; }
@@ -35021,29 +35262,36 @@ function glWanted() {
   const bad = lsGet(GLBAD_KEY); return !(bad && bad.b === BUILD);
 }
 let ctx = (glWanted() && GLR.init(canvas)) || canvas.getContext('2d', { alpha: false });   // switched to the HUD canvas while the HUD is drawn
+if (GLR.on && lsGet(GLOK_KEY) === BUILD) GLR.checkFrames = 0;      // (this build has run clean here before: no call-by-call watch at the start, gl2d.js glChk)
 // WebGL watchdog. If WebGL was the automatic choice and it goes wrong (an error while drawing in the first seconds, a GL
 // error, a picture that is one flat colour, a lost context that doesn't come back), the device is marked 2D for this
 // build and the page reloads (saved first): the player gets the 2D game instead of a blank or frozen screen.
 const GLW = { n: 0, lostN: 0, done: false, blank: false, view: '', calm: 0, first: 0, checked: false, reads: 0 }, GLW_AFTER = 300;
-function glFail(why) {
+function glFail(why, at) {
   if (GLW.done) return true;
+  if (typeof diagNote === 'function') { diagNote('gl', 'WebGL failed: ' + why + (at ? ' at ' + at : '')); if (typeof diagSave === 'function' && DIAG.on) diagSave(); }      // (in EVENTS, kept across the reload; and said again on every later page, from the device's mark: glBadNote)
   if (glForced() === '1' || glForced() === '0' || lsGet(GL_KEY) === 'gl') return false;     // asked for by name: stays as it is
   GLW.done = true;
   let again = false;
   if (why === 'context lost') {                           // once: just start again (iOS takes contexts back under memory pressure)
     try { const t = +sessionStorage.getItem('strike.gllost') || 0; again = Date.now() - t > 180000; sessionStorage.setItem('strike.gllost', String(Date.now())); } catch (e) { /* no session storage */ }
   }
-  if (!again) lsSet(GLBAD_KEY, { b: BUILD, why: String(why).slice(0, 80) });
+  if (!again) lsSet(GLBAD_KEY, { b: BUILD, why: String(why).slice(0, 80), at: String(at || '').slice(0, 160) });
   try { if (typeof campaign !== 'undefined' && campaign && typeof autosave === 'function') autosave(true); } catch (e) { /* carry on */ }
   setTimeout(() => location.reload(), 0);
   return true;
 }
-const glBadWhy = () => { const b = lsGet(GLBAD_KEY); return (lsGet(GL_KEY) || 'auto') === 'auto' && b && b.b === BUILD ? String(b.why).toUpperCase() : ''; };
+const glBadWhy = () => { const b = lsGet(GLBAD_KEY); return (lsGet(GL_KEY) || 'auto') === 'auto' && b && b.b === BUILD ? String(b.why).toUpperCase() + (b.at ? ' at ' + b.at : '') : ''; };
+// The failure that put this device on the 2D canvas, said once in the report's EVENTS of every page after it (the page
+// that failed reloaded at once, and its own note went with it unless a recording was running).
+function glBadNote() { if (glBadNote.done || typeof diagNote !== 'function' || typeof DIAG === 'undefined' || !DIAG.on) return; glBadNote.done = true; const w = glBadWhy(); if (w && !GLR.on) diagNote('gl', '2D canvas because WebGL failed on this build: ' + w); }
 function glWatch() {
   if (GLW.done) return;
   if (GLR.lost) { GLW.n = 0; if (++GLW.lostN > 300) glFail('context lost'); return; }     // (frames only run while the page is showing: ~5 s)
   GLW.lostN = 0; GLW.n++;
-  if (GLW.n === 3 || GLW.n === 40 || GLW.n === 240) { const e = GLR.error(); if (e) { glFail('gl error ' + e); return; } }
+  if (GLW.n === 600 && !GLR.fault && lsGet(GLOK_KEY) !== BUILD) lsSet(GLOK_KEY, BUILD);      // (clean so far: the next load of this build skips the call-by-call watch)
+  if (GLR.fault) { glFail('gl error ' + GLR.fault.err, GLR.fault.at + ', frame ' + GLR.fault.frame); return; }      // (the call that was refused: gl2d.js glChk)
+  if (GLW.n === 3 || GLW.n === 40 || GLW.n === 240) { const e = GLR.error(); if (e) { glFail('gl error ' + e, GLR.fault ? GLR.fault.at : ''); return; } }
   // one flat colour, twice half a second apart: nothing is being drawn. Reading the screen back waits for the graphics
   // chip to finish (iPad: a long frame), so it's done once, ~5 s in (and again after a context comes back), and only
   // when the view has been calm for 1.5 s: never on a zoom or detail change, a new map or while pieces are streaming.
@@ -35719,6 +35967,28 @@ function textVector(str, x, y, col) {
   c.__f = TEXTF.f;
   ctx.drawImage(c, 0, 0, c.width, c.height, x - 1, y - 1, c.width / sc, c.height / sc);
 }
+// A bigger line (a countdown, a building won, YOU DIED): the letters themselves are made k times the size and drawn at
+// the device's own pixels, with the same thin dark edge as every other line. Nothing is drawn small and stretched
+// (2026-12-08, Michael's iPad: "the big centre messages are still chunky ... Draw text at device pixels, not scaled
+// up": they were the normal line through a context scaled 2 or 3 times, its edge made 2 or 3 times as thick with it).
+// x, y: its top left in HUD units; a letter is FONT_W * k wide. `textMid` centres it. HUDF.big counts them (tests).
+const BIG = { k: 1.5, kk: 2, n: 0 };
+function textBig(str, x, y, col, k) {
+  str = String(str); if (!str.length) return;
+  k = k || BIG.k;
+  if (HUDR.on) HUDR.r.push([x, y, Math.ceil(str.length * FONT_W * k) + 1, Math.ceil(FONT_H * k) + 1]);
+  BIG.n++;
+  if (!(VF.ready && ctx === hudCtx)) {                    // (the pixel font, while the real one is not there: whole steps only)
+    const on = HUDR.on; HUDR.on = false; ctx.save(); ctx.translate(x, y); ctx.scale(Math.round(k), Math.round(k)); text(str, 0, 0, col); ctx.restore(); HUDR.on = on; return;
+  }
+  if (/[^ -~]/.test(str)) str = str.replace(/[^ -~]/g, ' ');
+  const lw = ctx.lineWidth, lj = ctx.lineJoin, ss = ctx.strokeStyle, fs = ctx.fillStyle;
+  ctx.font = '700 ' + (FONT_W * k / 0.65).toFixed(4) + 'px "B612 Mono"'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.lineJoin = 'round'; ctx.lineWidth = VF.line * 1.2; ctx.strokeStyle = VF.edge; ctx.strokeText(str, x, y + VF.base * k);
+  ctx.fillStyle = VF.cols[col || 'white'] || col; ctx.fillText(str, x, y + VF.base * k); VF.direct++;
+  ctx.lineWidth = lw; ctx.lineJoin = lj; ctx.strokeStyle = ss; ctx.fillStyle = fs;
+}
+function textMid(str, y, col, k) { str = String(str); k = k || BIG.k; textBig(str, Math.round((UW - str.length * FONT_W * k) / 2), y, col, k); }
 // Every line of HUD text drawn this frame, as boxes in HUD units (drawHud: HUDR.on), so what is placed late keeps off
 // what is there already: the message line and the radio call take a free stretch of their rows (`hudPlace`), the
 // objective's arrow and its label a free spot by the edge (`hudArrowDraw`). 2026-11-28, iPhone: the arrow's "NEST 7" was
@@ -35831,6 +36101,7 @@ function requestNewWorld() {
 // All pointer and HUD coordinates are in HUD units (UW x UH).
 const keys = new Set();
 const stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 };
+const VEH_AXES = [[0.7071, 0.7071], [-0.7071, 0.7071], [1, 0], [0, 1]];      // (the ways a blocked step can slide: the two grid directions, then the screen's)
 const weaponDown = [false, false, false];
 const buttonTouch = [-1, -1, -1];
 const STICK_RADIUS = 30, BUTTON_HIT = 23;
@@ -35857,7 +36128,7 @@ const targetRect = () => { const w = targetLabel().length * FONT_W + 10; return 
 // (world px) under a HUD point, as `mouseWorld`.
 const TAPS = new Map(), TAP_MS = 300, TAP_SLOP = 8;
 function tapWorld(x, y) {
-  const wx = cam.x - W / 2 + (x + HUD.ox) * W / HUD.fw, wy = cam.y - H / 2 + y * H / UH;
+  const wx = cam.x - W / 2 + (x + HUD.ox) * W / HUD.fw, wy = cam.y - H / 2 + (y + HUD.oy) * H / HUD.fh;
   if (!(world && world.vh)) return [wx, wy];
   // the ground point drawn there: y + its hill's height, which depends on y (a few steps settle it on a slope; 2026-11-28:
   // one step, from the flat point's height, was off on a steep one)
@@ -36234,7 +36505,8 @@ function step(dt) {
       const want = aimNudge(me, Math.atan2(gy, gx)), speed = top * Math.min(mag, 1);     // (aim help: facing pulled toward a target)
       if (!mTurn) heli.heading = rotateToward(heli.heading, want, kind.turn * dt);
       if (wheeled) {                                   // tanks and jeeps only go the way they are pointing
-        const lined = Math.max(0, Math.cos(angDiff(heli.heading, want)));
+        let lined = Math.max(0, Math.cos(angDiff(heli.heading, want)));
+        if (player.vsl && time - player.vsl < 0.2 && time >= player.vsl && typeof VEH_PUSH !== 'undefined') lined = Math.max(lined, VEH_PUSH.along);      // (sliding along something: its pace kept, combat.js VEH_PUSH)
         tx = Math.cos(heli.heading) * speed * lined; ty = Math.sin(heli.heading) * speed * lined;
       } else { tx = gx / gl * speed; ty = gy / gl * speed; }
       chase = kind.accel;
@@ -36307,8 +36579,36 @@ function step(dt) {
       } else list.push(g[0], g[1]);
       opts = list.concat(sc);
     } else opts.sort((p, q) => q[4] - p[4]);
-    const ok = opts.find((o) => o[4] > 0.01 && !posBlocks(moveKind(player.kind), o[0], o[1], 'p'));
-    if (ok && ok[4] === 1e6) { wx = ok[0]; wy = ok[1]; }
+    let ok = opts.find((o) => o[4] > 0.01 && !posBlocks(moveKind(player.kind), o[0], o[1], 'p'));
+    // A ground vehicle outside (2026-12-08, combat.js VEH_PUSH): a parked civilian car in its way is shoved aside and it
+    // drives on; driven head-on at anything else (the slide comes to nothing) it goes along the thing's face at a share
+    // of its pace, the way the stick leans; and while it slides its nose comes round to the way it is going.
+    const vehOut = wheeled && typeof VEH_PUSH !== 'undefined' && !(world.inside && insideAt(oldX, oldY) >= 0), mk = moveKind(player.kind);
+    let shoved = false;
+    if (vehOut && carShove(wx, wy, wx - oldX, wy - oldY) && !posBlocks(mk, wx, wy, 'p')) { shoved = true; heli.vx *= VEH_PUSH.keep; heli.vy *= VEH_PUSH.keep; }
+    else if (vehOut && mag > CONFIG.deadZone) {
+      const pace = top * Math.min(mag, 1) * VEH_PUSH.slip, st = pace * dt;
+      if (!ok || ok[4] < st * 0.6) {
+        const hx = Math.cos(heli.heading), hy = Math.sin(heli.heading), mem = player.vslip && time - player.vslip.t < 0.8 ? player.vslip : null;
+        let best = null;
+        for (const [ax, ay] of VEH_AXES) for (let sg = 1; sg >= -1; sg -= 2) {
+          const w = (hx * ax + hy * ay) * sg;                    // how far this way agrees with where it points
+          if (w < -0.35) continue;                                // (never back the way it came)
+          const px = oldX + ax * sg * st, py = oldY + ay * sg * st * 0.5;
+          if (posBlocks(mk, px, py, 'p')) continue;
+          const sc = w + (mem && mem.ax === ax && mem.ay === ay && mem.sg === sg ? 0.6 : 0);      // (the way it was already slipping, kept: no to and fro at a flat face)
+          if (!best || sc > best[7]) best = [px, py, ax, ay, st, sg * pace, false, sc, sg];
+        }
+        if (best) { ok = best; player.vslip = { ax: best[2], ay: best[3], sg: best[8], t: time }; }
+      }
+      if (ok && ok[4] !== 1e6) {                                 // the nose round to the way it slides
+        player.vsl = time;
+        const al = ok[5] !== undefined ? ok[5] : heli.vx * ok[2] + heli.vy * ok[3], sg = al >= 0 ? 1 : -1;
+        heli.heading = rotateToward(heli.heading, Math.atan2(ok[3] * sg, ok[2] * sg), kind.turn * VEH_PUSH.steer * dt);
+      }
+    }
+    if (shoved) { /* the car is out of the way: the step stands */ }
+    else if (ok && ok[4] === 1e6) { wx = ok[0]; wy = ok[1]; }
     else if (ok) {
       wx = ok[0]; wy = ok[1];
       const along = ok[5] !== undefined ? ok[5] : heli.vx * ok[2] + heli.vy * ok[3];
@@ -37221,11 +37521,9 @@ function drawWinch(v, pl, hx, hy, ox, oy) {
     ctx.fillStyle = '#b08a50'; for (let y = top + 4; y < end; y += 4) ctx.fillRect(hx - 4, y, 9, 1);           // rungs
   }
 }
+// (2026-12-08, HUD cut 6: a plate with no frame: the light line round every box is gone, the plate itself a little clearer)
 function panel(r) {
-  ctx.fillStyle = 'rgba(13,15,23,0.72)'; ctx.fillRect(r[0], r[1], r[2], r[3]);
-  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath();          // the four edges in one fill
-  ctx.rect(r[0], r[1], r[2], 1); ctx.rect(r[0], r[1] + r[3] - 1, r[2], 1);
-  ctx.rect(r[0], r[1] + 1, 1, r[3] - 2); ctx.rect(r[0] + r[2] - 1, r[1] + 1, 1, r[3] - 2); ctx.fill();
+  ctx.fillStyle = 'rgba(10,12,18,0.58)'; ctx.fillRect(r[0], r[1], r[2], r[3]);
 }
 const pad = (n, w) => String(n).padStart(w, '0');
 function iconButton(r, icon) {
@@ -37323,7 +37621,7 @@ function hudArrowDraw() {
 function hitDirDraw() {
   const L = HITDIR.list; for (let k = L.length - 1; k >= 0; k--) if (time - L[k].t > HITDIR.LIFE || time < L[k].t) L.splice(k, 1);
   if (!L.length || !player || player.dead || !hitDirOn()) return;         // (switched off in OPTIONS: nothing drawn)
-  const h = helis[me], sx = HUD.fw / W, sy = UH / H, px = (h.x - (cam.x - W / 2)) * sx - HUD.ox, py = (h.y - (cam.y - H / 2)) * sy;
+  const h = helis[me], sx = HUD.fw / W, sy = HUD.fh / H, px = (h.x - (cam.x - W / 2)) * sx - HUD.ox, py = (h.y - (cam.y - H / 2)) * sy - HUD.oy;
   const busy = HUDR.r.concat(hudFixed());
   for (const e of L) {
     const age = time - e.t, al = age < HITDIR.LIFE - HITDIR.FADE ? 1 : Math.max(0, (HITDIR.LIFE - age) / HITDIR.FADE);
@@ -37374,7 +37672,7 @@ function drawHud() {
   if (mouseAim() && player.dead <= 0) drawCrosshair(Math.round(MOUSE.x), Math.round(MOUSE.y));
   if (hold) {                                           // the pause screen
     ctx.fillStyle = 'rgba(8,10,8,0.55)'; ctx.fillRect(0, 0, UW, UH);
-    HUDR.on = false; ctx.save(); ctx.scale(3, 3); text('PAUSED', Math.round((UW / 3 - 6 * FONT_W) / 2), Math.round(UH / 6 - 14), 'yellow'); ctx.restore(); HUDR.on = true;
+    HUDR.on = false; textMid('PAUSED', Math.round(UH / 2 - 28), 'yellow', BIG.kk); HUDR.on = true;
     const l2 = (hold.by ? hold.by + ' PAUSED THE GAME' : '') , l3 = (MOBILE ? 'TAP' : 'PRESS ANY KEY OR CLICK') + ' TO CARRY ON';
     if (l2) text(l2, Math.round((UW - l2.length * FONT_W) / 2), Math.round(UH / 2 + 8));
     text(l3, Math.round((UW - l3.length * FONT_W) / 2), Math.round(UH / 2 + 22));
@@ -37604,16 +37902,29 @@ function stepZoom(dir) {
   const L = [360, 540, 810], V = CONFIG.viewHeight, i = L.indexOf(V) >= 0 ? L.indexOf(V) : V < 540 ? 0 : 2, j = Math.max(0, Math.min(2, i + dir));
   if (L[j] !== V) { CONFIG.viewHeight = L[j]; resize(); snapCamera(); }
   sayLocal(CONFIG.viewHeight === 360 ? 'ZOOM: CLOSE' : CONFIG.viewHeight === 540 ? 'ZOOM: FAR' : 'ZOOM: FARTHEST', 2); }
-// The side safe-area insets (CSS px) from env(safe-area-inset-left / right), read off a hidden probe (#safe).
-const HUD = { ox: 0, fw: 480 };
+// The safe-area insets (CSS px): left, right, top, bottom, from env(safe-area-inset-*), read off a hidden probe (#safe).
+// The top one is the status bar (2026-12-08, Michael's iPad: "HEALTH and ARMOR sit under the clock"): a page that covers
+// the whole screen (a home-screen app, or the browser's full screen) lies under the clock and the battery. Where an iPad's
+// page covers the screen and the browser names no top inset, STATUS_BAR px are kept clear all the same (`statusBar`).
+// ?sat=<px> sets the top inset (tests).
+const HUD = { ox: 0, oy: 0, fw: 480, fh: 270 };
+const STATUS_BAR = 24;
+function statusBar() {
+  const q = /[?&]sat=(\d+)/.exec(location.search); if (q) return +q[1];
+  if (!MOBILE || PHONE || !/iPad|Macintosh/.test(navigator.userAgent) || !(navigator.maxTouchPoints > 0)) return 0;
+  const sw = screen.width, sh = screen.height, land = innerWidth > innerHeight;
+  return innerHeight >= (land ? Math.min(sw, sh) : Math.max(sw, sh)) - 1 ? STATUS_BAR : 0;
+}
 function safeSides() {
-  const p = document.getElementById('safe'); if (!p) return [0, 0];
-  const c = getComputedStyle(p); return [parseFloat(c.paddingLeft) || 0, parseFloat(c.paddingRight) || 0];
+  const p = document.getElementById('safe'); if (!p) return [0, 0, 0, 0];
+  const c = getComputedStyle(p), t = Math.max(parseFloat(c.paddingTop) || 0, statusBar());
+  if (safeSides.t !== t) { safeSides.t = t; document.documentElement.style.setProperty('--sat', t + 'px'); }      // (the menus and the title keep off it too: template.html)
+  return [parseFloat(c.paddingLeft) || 0, parseFloat(c.paddingRight) || 0, t, parseFloat(c.paddingBottom) || 0];
 }
 function placeHud() {
   const R = canvas.getBoundingClientRect(), s = PZ.s || 1, w = R.width / s, r = { left: R.left + (R.width - w) / 2, top: R.top + (R.height - R.height / s) / 2, width: w };   // (a pinch's CSS scale left out: the HUD stays put)
   const k = r.width / Math.max(1, HUD.fw);
-  hudCanvas.style.left = (r.left + HUD.ox * k) + 'px'; hudCanvas.style.top = r.top + 'px';
+  hudCanvas.style.left = (r.left + HUD.ox * k) + 'px'; hudCanvas.style.top = (r.top + HUD.oy * k) + 'px';
 }
 // The whole-number scale (screen px per game px) of zoom level V on a dw x dh screen: resize(), and the pinch (pzStart).
 // FARTHEST (810) is the far view one whole-number step further out (twice as far on most screens: every game pixel one
@@ -37639,7 +37950,7 @@ function resize() {
   const r0 = performance.now(), w0 = W, h0 = H, r1 = RES, gl = typeof GLR !== 'undefined' && GLR.active && typeof world !== 'undefined' && !!world && !titleOpen && !window.__NOEASE;
   if (gl) zoomSnap();
   resizeNow(); resize.w = window.innerWidth; resize.h = window.innerHeight;      // (the window's size this layout is for: resizeSoon)
-  { const sd = safeSides(); resize.sl = sd[0]; resize.sr = sd[1]; }              // (and the notch's side: a phone turned to its other side has the same size)
+  { const sd = safeSides(); resize.sl = sd[0]; resize.sr = sd[1]; resize.st = sd[2]; }              // (and the notch's side: a phone turned to its other side has the same size)
   if (gl && (W !== w0 || H !== h0 || RES !== r1)) zoomEase(); else ZE.ready = false;
   resize.ms = performance.now() - r0; resize.fresh = true;
 }
@@ -37713,13 +38024,19 @@ function resizeNow() {
   canvas.width = W * RES; canvas.height = H * RES;
   canvas.style.width = (W * scale / dpr) + 'px'; canvas.style.height = (H * scale / dpr) + 'px';
   // the HUD has its own canvas and its own whole-number scale, so it stays the same size at either zoom
-  const hudPx = Math.max(1, Math.floor(Math.min(dh / (MOBILE ? 230 : 280), dw / (MOBILE ? 470 : 560))));
+  // (2026-12-08, HUD cut 1, Michael's iPad: "smaller and cleaner": a tablet's HUD is laid out 510 units wide or more, a
+  // phone's 470: an 11-inch iPad's HUD unit is 4 device pixels, was 5, so every line, button and bar is a fifth smaller.)
+  const tablet = MOBILE && !PHONE;
+  const hudPx = Math.max(1, Math.floor(Math.min(dh / (tablet ? 270 : MOBILE ? 230 : 280), dw / (tablet ? 510 : MOBILE ? 470 : 560))));
   // iPhone in landscape: the notch / Dynamic Island (safe-area insets, left or right) covers the screen edge. The HUD
   // canvas shrinks to the safe part of the game canvas (HUD.ox HUD units in from its left), so everything drawn on it
   // and every tap on it (pointerPos) moves in together. iPad and desktop: no side insets, the HUD covers the game as before.
-  const fullUW = Math.floor(W * scale / hudPx), cssL = (innerWidth - W * scale / dpr) / 2, [sL, sR] = safeSides();
+  // The top the same way (HUD.oy): the status bar of a page that covers the whole screen (safeSides). The bottom inset is
+  // the home bar's, in the middle of the bottom edge, where the HUD draws nothing: not taken off.
+  const fullUW = Math.floor(W * scale / hudPx), fullUH = Math.floor(H * scale / hudPx), cssL = (innerWidth - W * scale / dpr) / 2, cssT = (innerHeight - H * scale / dpr) / 2, [sL, sR, sT] = safeSides();
   HUD.ox = Math.max(0, Math.ceil((sL - cssL) * dpr / hudPx)); HUD.fw = fullUW;
-  UW = fullUW - HUD.ox - Math.max(0, Math.ceil((sR - cssL) * dpr / hudPx)); UH = Math.floor(H * scale / hudPx);
+  HUD.oy = Math.max(0, Math.ceil((sT - cssT) * dpr / hudPx)); HUD.fh = fullUH;
+  UW = fullUW - HUD.ox - Math.max(0, Math.ceil((sR - cssL) * dpr / hudPx)); UH = fullUH - HUD.oy;
   // (2026-12-07: one canvas pixel for every device pixel, drawn through a scale of hudPx, so the vector font is sharp
   // at every DPR; before, the canvas was UW x UH and the browser stretched it. Everything still draws in HUD units.)
   if (HUD.px !== hudPx) { HUD.px = hudPx; TEXTC.clear(); }                // (kept lines of text are made at this size)
@@ -37759,7 +38076,7 @@ function resizeSoon() {
     const w = window.innerWidth, h = window.innerHeight;
     if (w === lw && h === lh) n++; else { lw = w; lh = h; n = 1; RSZ.seen.push(w + 'x' + h); if (RSZ.seen.length > 12) RSZ.seen.shift(); }
     const sd = safeSides();                             // (the notch's side too, 2026-12-07: turned from one side to the other the window ends at the size already laid out for, and the HUD stayed under the notch: safearea `back`)
-    if (n >= RSZ.same && (w !== resize.w || h !== resize.h || sd[0] !== resize.sl || sd[1] !== resize.sr)) { resize(); RSZ.used.push(w + 'x' + h); if (RSZ.used.length > 12) RSZ.used.shift(); if (typeof diagNote === 'function') diagNote('size', 'laid out for ' + w + 'x' + h + ' once it stood still'); }
+    if (n >= RSZ.same && (w !== resize.w || h !== resize.h || sd[0] !== resize.sl || sd[1] !== resize.sr || sd[2] !== resize.st)) { resize(); RSZ.used.push(w + 'x' + h); if (RSZ.used.length > 12) RSZ.used.shift(); if (typeof diagNote === 'function') diagNote('size', 'laid out for ' + w + 'x' + h + ' once it stood still'); }
     if (n >= RSZ.same && performance.now() > RSZ.until) { clearInterval(RSZ.timer); RSZ.timer = 0; }
   }, RSZ.every);
 }
@@ -37875,8 +38192,8 @@ function frame(now) {
     try {
       draw(dt); if (dOn) { dT = diagPh('drawT', dT); DIAG.ph.upD = GLR.stats.upMs; }
       if (GLR.on) { slopeSend(); FPS.batches = GLR.endFrame(); } if (dOn) diagPh('glT', dT); glWatch();
-    } catch (err) { if (!(GLW.n < 600 && glFail('error ' + (err && err.message)))) throw err; }
-  } else { draw(dt); if (dOn) diagPh('drawT', dT); }
+    } catch (err) { if (!(GLW.n < 600 && glFail('error ' + (err && err.message), String((err && err.stack) || '').split('\n').slice(1, 4).map((l) => l.trim().replace(/^at /, '').replace(/\(?[a-z]+:\/\/\S*?:(\d+):\d+\)?/, ':$1').replace(/@\S*?:(\d+):\d+$/, ':$1')).join(' < ')))) throw err; }
+  } else { draw(dt); if (dOn) diagPh('drawT', dT); glBadNote(); }
   try { soundTick(dt); } catch (err) { /* sound must never stop the game */ }
   if (FPS.on) fpsTick(gap, performance.now() - w0);
   if (DIAG.on) diagFrame(gap, performance.now() - w0);   // (diag.js: off unless turned on in OPTIONS)
@@ -38001,7 +38318,7 @@ function setTouchIcon() {
     im.src = ASSETS.logo;
   }
 }
-// OPTIONS (from the title screen and the pause menu): controls, hit markers, sound, full screen, detail, graphics, speed counter,
+// OPTIONS (from the title screen and the pause menu): controls, hit markers, radio calls, sound, full screen, detail, graphics, speed counter,
 // cloud save. `back` is where BACK goes (the pause menu, or nothing: the title screen is still underneath).
 function openOptions(back) {
   keys.clear(); weaponDown.fill(false);
@@ -38013,6 +38330,7 @@ function openOptions(back) {
     '<button id="o-mouse">MOUSE AIM: ' + (mouseOn() ? 'ON' : 'OFF') + '</button>' +
     '<button id="o-radar">RADAR: ' + (radarOn() ? 'ON' : 'OFF') + '</button>' +
     '<button id="o-hit">HIT MARKERS: ' + (hitDirOn() ? 'ON' : 'OFF') + '</button>' +
+    '<button id="o-calls">RADIO CALLS: ' + (callsOn() ? 'ON' : 'OFF') + '</button>' +
     '<button id="o-snd">SOUND</button>' +
     '<button id="o-full">' + (fullscreenOn() ? 'EXIT FULL SCREEN' : 'FULL SCREEN') + '</button>' +
     '<button id="o-detail">DETAIL: ' + (detailAuto() ? 'AUTO' + (QUAL ? ' (LEVEL ' + QUAL + ')' : '') : '') + (detailAuto() ? '' : !detailHD() ? 'NORMAL' : hdState === 'loading' ? 'HD (LOADING)' : RES > 1 ? 'HD' : hdState === 'ready' ? 'HD (SCREEN TOO SMALL)' : 'HD (NOT AVAILABLE HERE)') + '</button>' +
@@ -38029,6 +38347,7 @@ function openOptions(back) {
   $('o-mouse').onclick = () => { mouseSet(!mouseOn()); $('o-mouse').textContent = 'MOUSE AIM: ' + (mouseOn() ? 'ON' : 'OFF'); };
   $('o-radar').onclick = () => { radarSet(!radarOn()); $('o-radar').textContent = 'RADAR: ' + (radarOn() ? 'ON' : 'OFF'); };
   $('o-hit').onclick = () => { hitDirSet(!hitDirOn()); $('o-hit').textContent = 'HIT MARKERS: ' + (hitDirOn() ? 'ON' : 'OFF'); };
+  $('o-calls').onclick = () => { callsSet(!callsOn()); $('o-calls').textContent = 'RADIO CALLS: ' + (callsOn() ? 'ON' : 'OFF'); };
   $('o-snd').onclick = () => soundScreen(again);
   $('o-full').onclick = () => toggleFullscreen(again);
   $('o-cap').onclick = () => { CAP60.on = !CAP60.on; CAP60.next = 0; lsSet('strike.v1.cap60', CAP60.on ? '1' : '0'); again(); };
