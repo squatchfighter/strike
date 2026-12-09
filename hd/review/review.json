@@ -1,0 +1,455 @@
+{
+ "old": "e4a54fa",
+ "new": "244f5c0",
+ "made": "2026-12-09",
+ "items": [
+  {
+   "id": "m_title",
+   "g": "music",
+   "name": "TITLE",
+   "what": "MAMMOTH by congusbongus",
+   "old": "m_title_old.m4a",
+   "new": "m_title_new.m4a"
+  },
+  {
+   "id": "m_desert_calm",
+   "g": "music",
+   "name": "DESERT CALM",
+   "what": "IRON WASTELAND by Alexandr Zhelanov",
+   "old": "m_desert_calm_old.m4a",
+   "new": "m_desert_calm_new.m4a"
+  },
+  {
+   "id": "m_desert_fight",
+   "g": "music",
+   "name": "DESERT FIGHT",
+   "what": "CURSE OF THE MOON by vitalezzz",
+   "old": "m_desert_fight_old.m4a",
+   "new": "m_desert_fight_new.m4a"
+  },
+  {
+   "id": "m_snow_calm",
+   "g": "music",
+   "name": "SNOW CALM",
+   "what": "DIGITAL EVENING by bluszcz",
+   "old": "m_snow_calm_old.m4a",
+   "new": "m_snow_calm_new.m4a"
+  },
+  {
+   "id": "m_snow_fight",
+   "g": "music",
+   "name": "SNOW FIGHT",
+   "what": "AI FIGHT by tricksntraps",
+   "old": "m_snow_fight_old.m4a",
+   "new": "m_snow_fight_new.m4a"
+  },
+  {
+   "id": "m_city_calm",
+   "g": "music",
+   "name": "CITY CALM",
+   "what": "ELECTRIC CITY I by Tsorthan Grove",
+   "old": "m_city_calm_old.m4a",
+   "new": "m_city_calm_new.m4a"
+  },
+  {
+   "id": "m_city_fight",
+   "g": "music",
+   "name": "CITY FIGHT",
+   "what": "ELECTRIC CITY II by Tsorthan Grove",
+   "old": "m_city_fight_old.m4a",
+   "new": "m_city_fight_new.m4a"
+  },
+  {
+   "id": "m_jungle_calm",
+   "g": "music",
+   "name": "JUNGLE CALM",
+   "what": "INVADERLOOP by symphony",
+   "old": "m_jungle_calm_old.m4a",
+   "new": "m_jungle_calm_new.m4a"
+  },
+  {
+   "id": "m_jungle_fight",
+   "g": "music",
+   "name": "JUNGLE FIGHT",
+   "what": "BLACK ROCK by marcelofg55",
+   "old": "m_jungle_fight_old.m4a",
+   "new": "m_jungle_fight_new.m4a"
+  },
+  {
+   "id": "m_island_calm",
+   "g": "music",
+   "name": "ISLAND CALM",
+   "what": "GRAVITY TURN (CALM) by vitalezzz",
+   "old": "m_island_calm_old.m4a",
+   "new": "m_island_calm_new.m4a"
+  },
+  {
+   "id": "m_island_fight",
+   "g": "music",
+   "name": "ISLAND FIGHT",
+   "what": "GRAVITY TURN (ACTION) by vitalezzz",
+   "old": "m_island_fight_old.m4a",
+   "new": "m_island_fight_new.m4a"
+  },
+  {
+   "id": "m_rock_calm",
+   "g": "music",
+   "name": "ROCK CALM",
+   "what": "MENACING OTHERWORLD by Ruskerdax",
+   "old": "m_rock_calm_old.m4a",
+   "new": "m_rock_calm_new.m4a"
+  },
+  {
+   "id": "m_rock_fight",
+   "g": "music",
+   "name": "ROCK FIGHT",
+   "what": "METAL AGES by marcelofg55",
+   "old": "m_rock_fight_old.m4a",
+   "new": "m_rock_fight_new.m4a"
+  },
+  {
+   "id": "m_farm_calm",
+   "g": "music",
+   "name": "FARM CALM",
+   "what": "FACTORY by yd",
+   "old": "m_farm_calm_old.m4a",
+   "new": "m_farm_calm_new.m4a"
+  },
+  {
+   "id": "m_farm_fight",
+   "g": "music",
+   "name": "FARM FIGHT",
+   "what": "NEW FACTORY by tricksntraps",
+   "old": "m_farm_fight_old.m4a",
+   "new": "m_farm_fight_new.m4a"
+  },
+  {
+   "id": "w_gun",
+   "g": "weapons",
+   "name": "30 MM CHAIN GUN",
+   "what": "Apache gun: near, then far off",
+   "old": "w_gun_old.m4a",
+   "new": "w_gun_new.m4a"
+  },
+  {
+   "id": "w_minigun",
+   "g": "weapons",
+   "name": "M134 MINIGUN",
+   "what": "Gunship minigun: near, then far off",
+   "old": "w_minigun_old.m4a",
+   "new": "w_minigun_new.m4a"
+  },
+  {
+   "id": "w_hydra",
+   "g": "weapons",
+   "name": "HYDRA ROCKETS",
+   "what": "Rocket pods: near, then far off",
+   "old": "w_hydra_old.m4a",
+   "new": "w_hydra_new.m4a"
+  },
+  {
+   "id": "w_hellfire",
+   "g": "weapons",
+   "name": "HELLFIRE",
+   "what": "Missile launch: near, then far off",
+   "old": "w_hellfire_old.m4a",
+   "new": "w_hellfire_new.m4a"
+  },
+  {
+   "id": "w_maverick",
+   "g": "weapons",
+   "name": "MAVERICK",
+   "what": "Gunship missile: near, then far off",
+   "old": "w_maverick_old.m4a",
+   "new": "w_maverick_new.m4a"
+  },
+  {
+   "id": "w_rifle",
+   "g": "weapons",
+   "name": "RIFLE",
+   "what": "Your rifle: near, then far off",
+   "old": "w_rifle_old.m4a",
+   "new": "w_rifle_new.m4a"
+  },
+  {
+   "id": "w_ak",
+   "g": "weapons",
+   "name": "ENEMY RIFLE",
+   "what": "Enemy infantry: near, then far off",
+   "old": "w_ak_old.m4a",
+   "new": "w_ak_new.m4a"
+  },
+  {
+   "id": "w_mg",
+   "g": "weapons",
+   "name": "MACHINE GUN",
+   "what": "Vehicle machine gun: near, then far off",
+   "old": "w_mg_old.m4a",
+   "new": "w_mg_new.m4a"
+  },
+  {
+   "id": "w_hmg",
+   "g": "weapons",
+   "name": ".50 CAL",
+   "what": "Jeep heavy gun: near, then far off",
+   "old": "w_hmg_old.m4a",
+   "new": "w_hmg_new.m4a"
+  },
+  {
+   "id": "w_cannon",
+   "g": "weapons",
+   "name": "TANK GUN",
+   "what": "Tank cannon: near, then far off",
+   "old": "w_cannon_old.m4a",
+   "new": "w_cannon_new.m4a"
+  },
+  {
+   "id": "w_howitzer",
+   "g": "weapons",
+   "name": "ARTILLERY",
+   "what": "Howitzer: near, then far off",
+   "old": "w_howitzer_old.m4a",
+   "new": "w_howitzer_new.m4a"
+  },
+  {
+   "id": "w_salvo",
+   "g": "weapons",
+   "name": "ROCKET SALVO",
+   "what": "Rocket tank: near, then far off",
+   "old": "w_salvo_old.m4a",
+   "new": "w_salvo_new.m4a"
+  },
+  {
+   "id": "w_sniper",
+   "g": "weapons",
+   "name": "SNIPER",
+   "what": "Enemy sniper: near, then far off",
+   "old": "w_sniper_old.m4a",
+   "new": "w_sniper_new.m4a"
+  },
+  {
+   "id": "w_rpg",
+   "g": "weapons",
+   "name": "RPG",
+   "what": "Enemy rocket soldier: near, then far off",
+   "old": "w_rpg_old.m4a",
+   "new": "w_rpg_new.m4a"
+  },
+  {
+   "id": "v_rotor",
+   "g": "vehicles",
+   "name": "APACHE ROTOR",
+   "what": "Hover, full speed, then hover again",
+   "old": "v_rotor_old.m4a",
+   "new": "v_rotor_new.m4a"
+  },
+  {
+   "id": "v_owntank",
+   "g": "vehicles",
+   "name": "YOUR TANK",
+   "what": "Standing, full speed, then stopping",
+   "old": "v_owntank_old.m4a",
+   "new": "v_owntank_new.m4a"
+  },
+  {
+   "id": "v_jeep",
+   "g": "vehicles",
+   "name": "JEEP PASSING",
+   "what": "An enemy jeep drives past you",
+   "old": "v_jeep_old.m4a",
+   "new": "v_jeep_new.m4a"
+  },
+  {
+   "id": "v_apc",
+   "g": "vehicles",
+   "name": "APC PASSING",
+   "what": "An enemy APC drives past you",
+   "old": "v_apc_old.m4a",
+   "new": "v_apc_new.m4a"
+  },
+  {
+   "id": "v_tank",
+   "g": "vehicles",
+   "name": "TANK PASSING",
+   "what": "An enemy tank drives past you",
+   "old": "v_tank_old.m4a",
+   "new": "v_tank_new.m4a"
+  },
+  {
+   "id": "v_heli",
+   "g": "vehicles",
+   "name": "HELICOPTER FLYBY",
+   "what": "An enemy gunship flies past you",
+   "old": "v_heli_old.m4a",
+   "new": "v_heli_new.m4a"
+  },
+  {
+   "id": "v_jet",
+   "g": "vehicles",
+   "name": "JET FLYBY",
+   "what": "A jet of the front passes over",
+   "old": "v_jet_old.m4a",
+   "new": "v_jet_new.m4a"
+  },
+  {
+   "id": "a_quiet",
+   "g": "ambience",
+   "name": "QUIET OUTDOORS",
+   "what": "Nobody fighting near you",
+   "old": null,
+   "new": "a_quiet_new.m4a"
+  },
+  {
+   "id": "a_front",
+   "g": "ambience",
+   "name": "THE FRONT",
+   "what": "The war fighting far off",
+   "old": "a_front_old.m4a",
+   "new": "a_front_new.m4a"
+  },
+  {
+   "id": "r_base",
+   "g": "radio",
+   "name": "BASE ATTACKED",
+   "what": "\"HOME BASE UNDER ATTACK\"",
+   "old": "r_base_old.m4a",
+   "new": "r_base_new.m4a"
+  },
+  {
+   "id": "r_counter",
+   "g": "radio",
+   "name": "COUNTER-ATTACK",
+   "what": "\"COUNTER-ATTACK INBOUND ON HOME BASE\"",
+   "old": "r_counter_old.m4a",
+   "new": "r_counter_new.m4a"
+  },
+  {
+   "id": "r_airraid",
+   "g": "radio",
+   "name": "AIR RAID",
+   "what": "\"AIR RAID WARNING: 3 GUNSHIPS INBOUND...\"",
+   "old": "r_airraid_old.m4a",
+   "new": "r_airraid_new.m4a"
+  },
+  {
+   "id": "r_arty",
+   "g": "radio",
+   "name": "ARTILLERY WARNING",
+   "what": "\"INCOMING: ARTILLERY ON HOME BASE FROM...\"",
+   "old": null,
+   "new": "r_arty_new.m4a"
+  },
+  {
+   "id": "r_taken",
+   "g": "radio",
+   "name": "RIDGE TAKEN",
+   "what": "\"RIDGE TAKEN. HOLD IT FOR 2:00\"",
+   "old": null,
+   "new": "r_taken_new.m4a"
+  },
+  {
+   "id": "r_retake",
+   "g": "radio",
+   "name": "RIDGE LOST",
+   "what": "\"RIDGE IS LOST: TAKE IT BACK\"",
+   "old": null,
+   "new": "r_retake_new.m4a"
+  },
+  {
+   "id": "r_baselost",
+   "g": "radio",
+   "name": "FORWARD BASE LOST",
+   "what": "\"YOUR FORWARD BASE WAS DESTROYED\"",
+   "old": null,
+   "new": "r_baselost_new.m4a"
+  },
+  {
+   "id": "r_basedown",
+   "g": "radio",
+   "name": "ENEMY BASE DOWN",
+   "what": "\"ENEMY BASE DESTROYED. 2 LEFT. LAND...\"",
+   "old": null,
+   "new": "r_basedown_new.m4a"
+  },
+  {
+   "id": "r_cleared",
+   "g": "radio",
+   "name": "MAP CLEARED",
+   "what": "\"MAP CLEARED. EVERY ZOMBIE NEST IS...\"",
+   "old": "r_cleared_old.m4a",
+   "new": "r_cleared_new.m4a"
+  },
+  {
+   "id": "r_hq",
+   "g": "radio",
+   "name": "HQ FALLEN",
+   "what": "\"RAID: THE ENEMY HQ HAS FALLEN\"",
+   "old": null,
+   "new": "r_hq_new.m4a"
+  },
+  {
+   "id": "r_general",
+   "g": "radio",
+   "name": "GENERAL DEAD",
+   "what": "\"THE GENERAL IS DEAD\"",
+   "old": null,
+   "new": "r_general_new.m4a"
+  },
+  {
+   "id": "r_charges",
+   "g": "radio",
+   "name": "CHARGE SET",
+   "what": "\"CHARGE SET: 30 SECONDS. GET OUT!\"",
+   "old": null,
+   "new": "r_charges_new.m4a"
+  },
+  {
+   "id": "r_hostages",
+   "g": "radio",
+   "name": "HOSTAGES SAFE",
+   "what": "\"THE EXECUTIONER IS DOWN: THE HOSTAGES...\"",
+   "old": null,
+   "new": "r_hostages_new.m4a"
+  },
+  {
+   "id": "r_zombies",
+   "g": "radio",
+   "name": "ZOMBIES AT BASE",
+   "what": "\"ZOMBIES AT HOME BASE\"",
+   "old": "r_zombies_old.m4a",
+   "new": "r_zombies_new.m4a"
+  },
+  {
+   "id": "r_won",
+   "g": "radio",
+   "name": "WAR WON",
+   "what": "\"THE CAPITAL HAS FALLEN. YOU HAVE...\"",
+   "old": null,
+   "new": "r_won_new.m4a"
+  },
+  {
+   "id": "r_captured",
+   "g": "radio",
+   "name": "RADAR CAPTURED",
+   "what": "\"RADAR CAPTURED: RADAR SWEEP\"",
+   "old": null,
+   "new": "r_captured_new.m4a"
+  },
+  {
+   "id": "r_sitelost",
+   "g": "radio",
+   "name": "RADAR LOST",
+   "what": "\"RADAR LOST TO THE ENEMY\"",
+   "old": null,
+   "new": "r_sitelost_new.m4a"
+  },
+  {
+   "id": "r_twomin",
+   "g": "radio",
+   "name": "TWO MINUTES",
+   "what": "\"TWO MINUTES LEFT TO HIT THE...\"",
+   "old": null,
+   "new": "r_twomin_new.m4a"
+  }
+ ]
+}
