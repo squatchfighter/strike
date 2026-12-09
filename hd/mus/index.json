@@ -1,212 +1,302 @@
 {
  "city_calm": {
-  "d": 76.3,
+  "by": "Tsorthan Grove",
+  "d": 77.07,
+  "dpeak": 0.433,
   "f": "city_calm.m4a",
   "fam": "city",
   "layer": "calm",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "loop": [
    0.15,
-   76.15
+   76.9195
   ],
-  "lufs": -20.9,
-  "lv": 2.206,
-  "name": "COVERT OPERATIONS",
-  "peak": 0.89
+  "lufs": -23.3,
+  "lv": 2.917,
+  "name": "ELECTRIC CITY I",
+  "peak": 0.423,
+  "src": "https://opengameart.org/content/electric-city",
+  "title": "Electric City"
  },
  "city_fight": {
-  "d": 84.3,
+  "by": "Tsorthan Grove",
+  "d": 76.1,
+  "dpeak": 0.925,
   "f": "city_fight.m4a",
   "fam": "city",
   "layer": "fight",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "loop": [
    0.15,
-   84.15
+   75.95
   ],
-  "lufs": -15.4,
-  "lv": 1.175,
-  "name": "FINAL HOUR",
-  "peak": 0.822
+  "lufs": -11.8,
+  "lv": 0.777,
+  "name": "ELECTRIC CITY II",
+  "peak": 0.89,
+  "src": "https://opengameart.org/content/electric-city",
+  "title": "Electric City"
  },
  "desert_calm": {
-  "d": 63.497,
+  "by": "Alexandr Zhelanov",
+  "d": 72.27,
+  "dpeak": 0.784,
   "f": "desert_calm.m4a",
   "fam": "desert",
   "layer": "calm",
+  "lic": "CC BY 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by/4.0/",
   "loop": [
    0.15,
-   63.3473
+   72.1197
   ],
-  "lufs": -18.6,
-  "lv": 1.69,
-  "name": "FISH",
-  "peak": 0.89
+  "lufs": -17.3,
+  "lv": 1.462,
+  "name": "IRON WASTELAND",
+  "peak": 0.78,
+  "src": "https://opengameart.org/content/iron-wasteland",
+  "title": "Iron wasteland"
  },
  "desert_fight": {
-  "d": 63.496,
+  "by": "vitalezzz",
+  "d": 93.3,
+  "dpeak": 0.934,
   "f": "desert_fight.m4a",
   "fam": "desert",
   "layer": "fight",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "loop": [
    0.15,
-   63.3459
+   93.15
   ],
-  "lufs": -15.7,
-  "lv": 1.22,
-  "name": "EGYPT ACTION",
-  "peak": 0.89
+  "lufs": -11.3,
+  "lv": 0.729,
+  "name": "CURSE OF THE MOON",
+  "peak": 0.866,
+  "src": "https://opengameart.org/content/curse-of-the-moon",
+  "title": "Curse of the Moon"
  },
  "farm_calm": {
-  "d": 43.146,
+  "by": "yd",
+  "d": 68.3,
+  "dpeak": 0.362,
   "f": "farm_calm.m4a",
   "fam": "farm",
   "layer": "calm",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "loop": [
    0.15,
-   42.996
+   68.15
   ],
-  "lufs": -18.1,
-  "lv": 1.603,
-  "name": "WHERE IS THE ENEMY",
-  "peak": 0.798
+  "lufs": -23.6,
+  "lv": 3.02,
+  "name": "FACTORY",
+  "peak": 0.365,
+  "src": "https://opengameart.org/content/factory-ambiance",
+  "title": "Factory ambiance"
  },
  "farm_fight": {
-  "d": 68.597,
+  "by": "tricksntraps",
+  "d": 87.6,
+  "dpeak": 0.567,
   "f": "farm_fight.m4a",
   "fam": "farm",
   "layer": "fight",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "loop": [
    0.15,
-   68.4473
-  ],
-  "lufs": -13.3,
-  "lv": 0.926,
-  "name": "BATTLE TACTICS",
-  "peak": 0.89
- },
- "island_calm": {
-  "d": 67.123,
-  "f": "island_calm.m4a",
-  "fam": "island",
-  "layer": "calm",
-  "loop": [
-   0.15,
-   66.9726
-  ],
-  "lufs": -16.3,
-  "lv": 1.306,
-  "name": "THE FRIGID SEAS",
-  "peak": 0.89
- },
- "island_fight": {
-  "d": 108.269,
-  "f": "island_fight.m4a",
-  "fam": "island",
-  "layer": "fight",
-  "loop": [
-   0.15,
-   108.119
-  ],
-  "lufs": -12.8,
-  "lv": 0.871,
-  "name": "DETERMINED PURSUIT",
-  "peak": 0.716
- },
- "jungle_calm": {
-  "d": 87.3,
-  "f": "jungle_calm.m4a",
-  "fam": "jungle",
-  "layer": "calm",
-  "loop": [
-   0.15,
-   87.15
-  ],
-  "lufs": -16.5,
-  "lv": 1.341,
-  "name": "EPIC AT THE JUNGLE",
-  "peak": 0.89
- },
- "jungle_fight": {
-  "d": 37.528,
-  "f": "jungle_fight.m4a",
-  "fam": "jungle",
-  "layer": "fight",
-  "loop": [
-   0.15,
-   37.3783
+   87.45
   ],
   "lufs": -16.3,
   "lv": 1.298,
-  "name": "JUNGLE BATTLE LOOP",
-  "peak": 0.89
+  "name": "NEW FACTORY",
+  "peak": 0.411,
+  "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2",
+  "title": "T & T Free Cyberpunk Pack 2"
+ },
+ "island_calm": {
+  "by": "vitalezzz",
+  "d": 72.72,
+  "dpeak": 0.515,
+  "f": "island_calm.m4a",
+  "fam": "island",
+  "layer": "calm",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "loop": [
+   0.15,
+   72.57
+  ],
+  "lufs": -17.3,
+  "lv": 1.462,
+  "name": "GRAVITY TURN (CALM)",
+  "peak": 0.519,
+  "src": "https://opengameart.org/content/gravity-turn",
+  "title": "Gravity Turn"
+ },
+ "island_fight": {
+  "by": "vitalezzz",
+  "d": 87.6,
+  "dpeak": 0.899,
+  "f": "island_fight.m4a",
+  "fam": "island",
+  "layer": "fight",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "loop": [
+   0.15,
+   87.45
+  ],
+  "lufs": -13.5,
+  "lv": 0.946,
+  "name": "GRAVITY TURN (ACTION)",
+  "peak": 0.819,
+  "src": "https://opengameart.org/content/gravity-turn",
+  "title": "Gravity Turn"
+ },
+ "jungle_calm": {
+  "by": "symphony",
+  "d": 68.3,
+  "dpeak": 0.878,
+  "f": "jungle_calm.m4a",
+  "fam": "jungle",
+  "layer": "calm",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "loop": [
+   0.15,
+   68.15
+  ],
+  "lufs": -15.2,
+  "lv": 1.145,
+  "name": "INVADERLOOP",
+  "peak": 0.89,
+  "src": "https://opengameart.org/content/invaderloop",
+  "title": "Invaderloop"
+ },
+ "jungle_fight": {
+  "by": "marcelofg55",
+  "d": 93.3,
+  "dpeak": 0.791,
+  "f": "jungle_fight.m4a",
+  "fam": "jungle",
+  "layer": "fight",
+  "lic": "CC BY 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by/4.0/",
+  "loop": [
+   0.15,
+   93.15
+  ],
+  "lufs": -12.7,
+  "lv": 0.862,
+  "name": "BLACK ROCK",
+  "peak": 0.747,
+  "src": "https://opengameart.org/content/black-rock",
+  "title": "Black Rock"
  },
  "rock_calm": {
-  "d": 74.3,
+  "by": "Ruskerdax",
+  "d": 68.3,
+  "dpeak": 0.889,
   "f": "rock_calm.m4a",
   "fam": "rock",
   "layer": "calm",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "loop": [
    0.15,
-   74.15
+   68.15
   ],
-  "lufs": -18.0,
-  "lv": 1.577,
-  "name": "ORCHESTRAL SUSPENSE",
-  "peak": 0.89
+  "lufs": -13.8,
+  "lv": 0.818,
+  "name": "MENACING OTHERWORLD",
+  "peak": 0.89,
+  "src": "https://opengameart.org/content/menacing-otherworld",
+  "title": "Menacing Otherworld"
  },
  "rock_fight": {
-  "d": 92.3,
+  "by": "marcelofg55",
+  "d": 93.3,
+  "dpeak": 0.911,
   "f": "rock_fight.m4a",
   "fam": "rock",
   "layer": "fight",
+  "lic": "CC BY 3.0",
+  "lic_url": "https://creativecommons.org/licenses/by/3.0/",
+  "loop": [
+   0.15,
+   93.15
+  ],
+  "lufs": -10.9,
+  "lv": 0.701,
+  "name": "METAL AGES",
+  "peak": 0.82,
+  "src": "https://opengameart.org/content/metal-ages",
+  "title": "Metal Ages"
+ },
+ "snow_calm": {
+  "by": "bluszcz",
+  "d": 68.3,
+  "dpeak": 0.367,
+  "f": "snow_calm.m4a",
+  "fam": "snow",
+  "layer": "calm",
+  "lic": "CC BY 3.0",
+  "lic_url": "https://creativecommons.org/licenses/by/3.0/",
+  "loop": [
+   0.15,
+   68.15
+  ],
+  "lufs": -21.3,
+  "lv": 2.317,
+  "name": "DIGITAL EVENING",
+  "peak": 0.371,
+  "src": "https://opengameart.org/content/digital-evening",
+  "title": "digital evening"
+ },
+ "snow_fight": {
+  "by": "tricksntraps",
+  "d": 94.3,
+  "dpeak": 0.767,
+  "f": "snow_fight.m4a",
+  "fam": "snow",
+  "layer": "fight",
+  "lic": "CC0",
+  "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "loop": [
+   0.15,
+   94.15
+  ],
+  "lufs": -12.6,
+  "lv": 0.849,
+  "name": "AI FIGHT",
+  "peak": 0.681,
+  "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2",
+  "title": "T & T Free Cyberpunk Pack 2"
+ },
+ "title": {
+  "by": "congusbongus",
+  "d": 92.3,
+  "dpeak": 0.873,
+  "f": "title.m4a",
+  "fam": "title",
+  "layer": "calm",
+  "lic": "CC BY 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by/4.0/",
   "loop": [
    0.15,
    92.15
   ],
-  "lufs": -11.5,
-  "lv": 0.751,
-  "name": "WAR THEME",
-  "peak": 0.89
- },
- "snow_calm": {
-  "d": 49.77,
-  "f": "snow_calm.m4a",
-  "fam": "snow",
-  "layer": "calm",
-  "loop": [
-   0.15,
-   49.62
-  ],
-  "lufs": -20.2,
-  "lv": 2.042,
-  "name": "SNOWFALL",
-  "peak": 0.455
- },
- "snow_fight": {
-  "d": 92.35,
-  "f": "snow_fight.m4a",
-  "fam": "snow",
-  "layer": "fight",
-  "loop": [
-   0.15,
-   92.1998
-  ],
-  "lufs": -11.9,
-  "lv": 0.781,
-  "name": "BATTLE THEME A",
-  "peak": 0.89
- },
- "title": {
-  "d": 35.179,
-  "f": "title.m4a",
-  "fam": "title",
-  "layer": "calm",
-  "loop": [
-   0.15,
-   35.0291
-  ],
-  "lufs": -12.4,
-  "lv": 0.827,
-  "name": "UBERMENSCH",
-  "peak": 0.89
+  "lufs": -12.7,
+  "lv": 0.859,
+  "name": "MAMMOTH",
+  "peak": 0.89,
+  "src": "https://opengameart.org/content/mammoth",
+  "title": "Mammoth"
  }
 }
