@@ -42,6 +42,16 @@
   ],
   "lv": 0.834
  },
+ "birds": {
+  "d": 10.24,
+  "f": "birds.m4a",
+  "half": 1,
+  "loop": [
+   0.15,
+   10.0898
+  ],
+  "lv": 1
+ },
  "boom_far": {
   "d": 2.6,
   "f": "boom_far.m4a",
@@ -113,20 +123,20 @@
  "cannon": {
   "d": 1.786,
   "f": "cannon.m4a",
-  "lf": 0.59,
-  "lv": 0.603
+  "lf": 0.642,
+  "lv": 0.656
  },
  "cannon_2": {
   "d": 1.8,
   "f": "cannon_2.m4a",
-  "lf": 1.033,
-  "lv": 1.075
+  "lf": 1.186,
+  "lv": 1.225
  },
  "cannon_3": {
   "d": 1.795,
   "f": "cannon_3.m4a",
-  "lf": 0.957,
-  "lv": 1.02
+  "lf": 1.036,
+  "lv": 1.101
  },
  "cannon_far": {
   "d": 1.8,
@@ -305,8 +315,8 @@
  "howitzer_2": {
   "d": 1.75,
   "f": "howitzer_2.m4a",
-  "lf": 0.767,
-  "lv": 0.784
+  "lf": 0.755,
+  "lv": 0.77
  },
  "imp_dirt": {
   "d": 0.268,
@@ -356,6 +366,12 @@
   "lf": 0.037,
   "lv": 0.037
  },
+ "maverick": {
+  "d": 2.392,
+  "f": "maverick.m4a",
+  "lf": 0.666,
+  "lv": 0.691
+ },
  "mg": {
   "d": 0.298,
   "f": "mg.m4a",
@@ -394,11 +410,23 @@
   "lf": 0.496,
   "lv": 0.505
  },
+ "minigun_2": {
+  "d": 0.26,
+  "f": "minigun_2.m4a",
+  "lf": 0.519,
+  "lv": 0.529
+ },
  "missile": {
   "d": 1.6,
   "f": "missile.m4a",
   "lf": 0.527,
   "lv": 0.568
+ },
+ "missile_2": {
+  "d": 1.6,
+  "f": "missile_2.m4a",
+  "lf": 0.682,
+  "lv": 0.676
  },
  "pickup": {
   "d": 0.149,
@@ -468,6 +496,12 @@
   "lf": 0.354,
   "lv": 0.325
  },
+ "rocket_2": {
+  "d": 0.55,
+  "f": "rocket_2.m4a",
+  "lf": 0.322,
+  "lv": 0.318
+ },
  "rotor": {
   "d": 2.411,
   "f": "rotor.m4a",
@@ -506,6 +540,12 @@
   "f": "rumble.m4a",
   "lf": 0.563,
   "lv": 0.563
+ },
+ "salvo": {
+  "d": 1.599,
+  "f": "salvo.m4a",
+  "lf": 0.419,
+  "lv": 0.429
  },
  "shotgun": {
   "d": 0.9,
@@ -558,6 +598,132 @@
   "lf": 0.162,
   "lv": 0.162
  },
+ "vo_airraid": {
+  "d": 1.18,
+  "f": "vo_airraid.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_arty": {
+  "d": 1.256,
+  "f": "vo_arty.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_base": {
+  "d": 1.191,
+  "f": "vo_base.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_basedown": {
+  "d": 1.392,
+  "f": "vo_basedown.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_baselost": {
+  "d": 1.372,
+  "f": "vo_baselost.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_captured": {
+  "d": 1.16,
+  "f": "vo_captured.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_charges": {
+  "d": 1.899,
+  "f": "vo_charges.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_cleared": {
+  "d": 2.103,
+  "f": "vo_cleared.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_counter": {
+  "d": 1.479,
+  "f": "vo_counter.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_general": {
+  "d": 1.253,
+  "f": "vo_general.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_hostages": {
+  "d": 1.372,
+  "f": "vo_hostages.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_hq": {
+  "d": 1.741,
+  "f": "vo_hq.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_retake": {
+  "d": 2.161,
+  "f": "vo_retake.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_sitelost": {
+  "d": 0.924,
+  "f": "vo_sitelost.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_taken": {
+  "d": 2.319,
+  "f": "vo_taken.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_twomin": {
+  "d": 1.246,
+  "f": "vo_twomin.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_won": {
+  "d": 1.179,
+  "f": "vo_won.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_zombies": {
+  "d": 1.397,
+  "f": "vo_zombies.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
  "warn": {
   "d": 0.5,
   "f": "warn.m4a",
@@ -575,6 +741,16 @@
   "f": "win.m4a",
   "lf": 0.193,
   "lv": 0.199
+ },
+ "wind": {
+  "d": 10.406,
+  "f": "wind.m4a",
+  "half": 1,
+  "loop": [
+   0.15,
+   10.2565
+  ],
+  "lv": 1
  },
  "wreck": {
   "d": 0.85,

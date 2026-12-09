@@ -1,0 +1,212 @@
+{
+ "city_calm": {
+  "d": 76.3,
+  "f": "city_calm.m4a",
+  "fam": "city",
+  "layer": "calm",
+  "loop": [
+   0.15,
+   76.15
+  ],
+  "lufs": -20.9,
+  "lv": 2.206,
+  "name": "COVERT OPERATIONS",
+  "peak": 0.89
+ },
+ "city_fight": {
+  "d": 84.3,
+  "f": "city_fight.m4a",
+  "fam": "city",
+  "layer": "fight",
+  "loop": [
+   0.15,
+   84.15
+  ],
+  "lufs": -15.4,
+  "lv": 1.175,
+  "name": "FINAL HOUR",
+  "peak": 0.822
+ },
+ "desert_calm": {
+  "d": 63.497,
+  "f": "desert_calm.m4a",
+  "fam": "desert",
+  "layer": "calm",
+  "loop": [
+   0.15,
+   63.3473
+  ],
+  "lufs": -18.6,
+  "lv": 1.69,
+  "name": "FISH",
+  "peak": 0.89
+ },
+ "desert_fight": {
+  "d": 63.496,
+  "f": "desert_fight.m4a",
+  "fam": "desert",
+  "layer": "fight",
+  "loop": [
+   0.15,
+   63.3459
+  ],
+  "lufs": -15.7,
+  "lv": 1.22,
+  "name": "EGYPT ACTION",
+  "peak": 0.89
+ },
+ "farm_calm": {
+  "d": 43.146,
+  "f": "farm_calm.m4a",
+  "fam": "farm",
+  "layer": "calm",
+  "loop": [
+   0.15,
+   42.996
+  ],
+  "lufs": -18.1,
+  "lv": 1.603,
+  "name": "WHERE IS THE ENEMY",
+  "peak": 0.798
+ },
+ "farm_fight": {
+  "d": 68.597,
+  "f": "farm_fight.m4a",
+  "fam": "farm",
+  "layer": "fight",
+  "loop": [
+   0.15,
+   68.4473
+  ],
+  "lufs": -13.3,
+  "lv": 0.926,
+  "name": "BATTLE TACTICS",
+  "peak": 0.89
+ },
+ "island_calm": {
+  "d": 67.123,
+  "f": "island_calm.m4a",
+  "fam": "island",
+  "layer": "calm",
+  "loop": [
+   0.15,
+   66.9726
+  ],
+  "lufs": -16.3,
+  "lv": 1.306,
+  "name": "THE FRIGID SEAS",
+  "peak": 0.89
+ },
+ "island_fight": {
+  "d": 108.269,
+  "f": "island_fight.m4a",
+  "fam": "island",
+  "layer": "fight",
+  "loop": [
+   0.15,
+   108.119
+  ],
+  "lufs": -12.8,
+  "lv": 0.871,
+  "name": "DETERMINED PURSUIT",
+  "peak": 0.716
+ },
+ "jungle_calm": {
+  "d": 87.3,
+  "f": "jungle_calm.m4a",
+  "fam": "jungle",
+  "layer": "calm",
+  "loop": [
+   0.15,
+   87.15
+  ],
+  "lufs": -16.5,
+  "lv": 1.341,
+  "name": "EPIC AT THE JUNGLE",
+  "peak": 0.89
+ },
+ "jungle_fight": {
+  "d": 37.528,
+  "f": "jungle_fight.m4a",
+  "fam": "jungle",
+  "layer": "fight",
+  "loop": [
+   0.15,
+   37.3783
+  ],
+  "lufs": -16.3,
+  "lv": 1.298,
+  "name": "JUNGLE BATTLE LOOP",
+  "peak": 0.89
+ },
+ "rock_calm": {
+  "d": 74.3,
+  "f": "rock_calm.m4a",
+  "fam": "rock",
+  "layer": "calm",
+  "loop": [
+   0.15,
+   74.15
+  ],
+  "lufs": -18.0,
+  "lv": 1.577,
+  "name": "ORCHESTRAL SUSPENSE",
+  "peak": 0.89
+ },
+ "rock_fight": {
+  "d": 92.3,
+  "f": "rock_fight.m4a",
+  "fam": "rock",
+  "layer": "fight",
+  "loop": [
+   0.15,
+   92.15
+  ],
+  "lufs": -11.5,
+  "lv": 0.751,
+  "name": "WAR THEME",
+  "peak": 0.89
+ },
+ "snow_calm": {
+  "d": 49.77,
+  "f": "snow_calm.m4a",
+  "fam": "snow",
+  "layer": "calm",
+  "loop": [
+   0.15,
+   49.62
+  ],
+  "lufs": -20.2,
+  "lv": 2.042,
+  "name": "SNOWFALL",
+  "peak": 0.455
+ },
+ "snow_fight": {
+  "d": 92.35,
+  "f": "snow_fight.m4a",
+  "fam": "snow",
+  "layer": "fight",
+  "loop": [
+   0.15,
+   92.1998
+  ],
+  "lufs": -11.9,
+  "lv": 0.781,
+  "name": "BATTLE THEME A",
+  "peak": 0.89
+ },
+ "title": {
+  "d": 35.179,
+  "f": "title.m4a",
+  "fam": "title",
+  "layer": "calm",
+  "loop": [
+   0.15,
+   35.0291
+  ],
+  "lufs": -12.4,
+  "lv": 0.827,
+  "name": "UBERMENSCH",
+  "peak": 0.89
+ }
+}
