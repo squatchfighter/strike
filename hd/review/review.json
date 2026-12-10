@@ -308,6 +308,54 @@
    "new": "a_front_new.m4a"
   },
   {
+   "id": "x_blast",
+   "g": "more",
+   "name": "BLAST AND DEBRIS",
+   "what": "A blast near you, then one far off",
+   "old": "x_blast_old.m4a",
+   "new": "x_blast_new.m4a"
+  },
+  {
+   "id": "x_collapse",
+   "g": "more",
+   "name": "BUILDING COLLAPSE",
+   "what": "A building comes down near you",
+   "old": "x_collapse_old.m4a",
+   "new": "x_collapse_new.m4a"
+  },
+  {
+   "id": "x_hits",
+   "g": "more",
+   "name": "HITS AND FALLS",
+   "what": "Two soldiers shot near you, falling",
+   "old": null,
+   "new": "x_hits_new.m4a"
+  },
+  {
+   "id": "x_rain",
+   "g": "more",
+   "name": "RAIN",
+   "what": "Rain out of doors, when weather comes",
+   "old": null,
+   "new": "x_rain_new.m4a"
+  },
+  {
+   "id": "x_menus",
+   "g": "more",
+   "name": "MENU SOUNDS",
+   "what": "Open, switch, buy, refused, close",
+   "old": "x_menus_old.m4a",
+   "new": "x_menus_new.m4a"
+  },
+  {
+   "id": "x_feedback",
+   "g": "more",
+   "name": "GAME EVENTS",
+   "what": "Objective done, credits, unit ready, captured",
+   "old": "x_feedback_old.m4a",
+   "new": "x_feedback_new.m4a"
+  },
+  {
    "id": "r_base",
    "g": "radio",
    "name": "BASE ATTACKED",
@@ -451,5 +499,9 @@
    "old": null,
    "new": "r_twomin_new.m4a"
   }
- ]
+ ],
+ "more": {
+  "new": "12c0664",
+  "made": "2026-12-09"
+ }
 }
