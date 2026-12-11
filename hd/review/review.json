@@ -356,6 +356,46 @@
    "new": "x_feedback_new.m4a"
   },
   {
+   "id": "x_dust",
+   "g": "more",
+   "name": "DUST STORM",
+   "what": "The wind in a dust storm",
+   "old": null,
+   "new": "x_dust_new.m4a"
+  },
+  {
+   "id": "x_fire",
+   "g": "more",
+   "name": "BURNING WRECK",
+   "what": "A wreck burning beside you, cooking off",
+   "old": null,
+   "new": "x_fire_new.m4a"
+  },
+  {
+   "id": "x_steps",
+   "g": "more",
+   "name": "FOOTSTEPS",
+   "what": "You walking, a soldier walking by",
+   "old": null,
+   "new": "x_steps_new.m4a"
+  },
+  {
+   "id": "x_town",
+   "g": "more",
+   "name": "TOWN LIFE",
+   "what": "A car passes, then people flee",
+   "old": null,
+   "new": "x_town_new.m4a"
+  },
+  {
+   "id": "x_inside",
+   "g": "more",
+   "name": "INDOORS",
+   "what": "Walking indoors, then where a fight was",
+   "old": null,
+   "new": "x_inside_new.m4a"
+  },
+  {
    "id": "r_base",
    "g": "radio",
    "name": "BASE ATTACKED",
