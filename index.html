@@ -134,11 +134,6 @@
     #menu-body:has(> #m-resume) { grid-template-columns: repeat(3, 1fr); } #menu-body:has(> #m-resume) > #m-title { grid-column: auto; } #menu-body:has(> #m-resume) > button { padding: 7px 4px; font-size: 11px; }
   }
   #menu div.faq b { color: var(--yellow); font-weight: normal; letter-spacing: 1px; }
-  #menu .row.rv { flex-wrap: nowrap; margin: 6px 0; } #menu .row.rv button { flex: 1 1 0; min-width: 0; padding: 8px 6px; }      /* (the listening page, review.js) */
-  #menu .row.rvg { flex-wrap: wrap; gap: 4px; } #menu .row.rvg button { flex: 1 0 auto; padding: 6px 4px; font-size: 11px; letter-spacing: 0; } #menu .row.rv button span { color: var(--dim); }
-  #menu .row.rv button.on { border-color: var(--yellow); color: var(--yellow); }
-  #menu p.rvn { margin: 10px 0 2px; font-size: 14px; letter-spacing: 1px; } #menu p.rvn b { color: var(--yellow); font-weight: normal; } #menu p.rvn span { color: var(--dim); font-size: 11px; margin-left: 6px; }
-  #menu p.rvw { margin: 0 0 6px; color: var(--cyan); font-size: 12px; } #menu p.rvs { margin: 2px 0; color: var(--dim); font-size: 11px; letter-spacing: 1px; }
   #menu div.faq a { color: var(--cyan); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }      /* (the music credits: each title and licence a link, 2026-12-09) */
   #menu ul.obj { margin: 4px 0 8px; padding: 10px 12px 10px 28px; text-align: left; font-size: 12px; line-height: 1.5; background: var(--panel2); border: 1px solid var(--line); }
   #menu ul.obj li { margin: 3px 0; }
@@ -313,10 +308,9 @@ const ASSETS = {"terrain": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAA
 const HD_FILES = {"terrain": "tiles/terrain.png", "fringe_corner": "tiles/fringe_corner.png", "fringe": "tiles/fringe.png", "props_small": "props/props_small.png", "props_large": "props/props_large.png", "props_xl": "props/props_xl.png", "scout": "vehicles/scout.png", "tank_hull_f": "units/tank_hull_f.png", "tank_turret_f": "units/tank_turret_f.png", "jeep": "units/jeep.png", "soldier_f": "units/soldier_f.png", "soldier_gren": "units/soldier_gren.png", "soldier_gren_f": "units/soldier_gren_f.png", "soldier_rocket": "units/soldier_rocket.png", "soldier_rocket_f": "units/soldier_rocket_f.png", "soldier_flame": "units/soldier_flame.png", "soldier_flame_f": "units/soldier_flame_f.png", "soldier_sniper": "units/soldier_sniper.png", "soldier_sniper_f": "units/soldier_sniper_f.png", "zombie": "units/zombie.png", "zombie_runner": "units/zombie_runner.png", "zombie_brute": "units/zombie_brute.png", "zombie_spitter": "units/zombie_spitter.png", "zdie": "units/zdie.png", "zdie_runner": "units/zdie_runner.png", "zdie_spitter": "units/zdie_spitter.png", "zdie_brute": "units/zdie_brute.png", "nest": "units/nest.png", "civ0": "units/civ0.png", "ftank_turret": "units/ftank_turret.png", "ftank_turret_f": "units/ftank_turret_f.png", "rtank_turret": "units/rtank_turret.png", "rtank_turret_f": "units/rtank_turret_f.png", "arty_turret": "units/arty_turret.png", "arty_turret_f": "units/arty_turret_f.png", "bike": "units/bike.png", "bike_f": "units/bike_f.png", "bike_empty": "units/bike_empty.png", "bike_empty_f": "units/bike_empty_f.png", "buggy": "units/buggy.png", "buggy_f": "units/buggy_f.png", "civ1": "units/civ1.png", "civ2": "units/civ2.png", "nest_glow": "units/nest_glow.png", "nest_ground": "units/nest_ground.png", "heli": "vehicles/heli.png", "rotor": "vehicles/rotor.png", "chinook": "vehicles/chinook.png", "heavy": "vehicles/heavy.png", "z10": "vehicles/z10.png", "mi17": "vehicles/mi17.png", "apc": "units/apc.png", "apc_f": "units/apc_f.png", "tank_hull": "units/tank_hull.png", "tank_turret": "units/tank_turret.png", "aa": "units/aa.png", "sam": "units/sam.png", "htank_hull": "units/htank_hull.png", "htank_turret": "units/htank_turret.png", "htank_hull_f": "units/htank_hull_f.png", "htank_turret_f": "units/htank_turret_f.png", "soldier": "units/soldier.png", "die": "units/die.png", "die_f": "units/die_f.png", "die_gren": "units/die_gren.png", "die_gren_f": "units/die_gren_f.png", "die_rocket": "units/die_rocket.png", "die_rocket_f": "units/die_rocket_f.png", "die_flame": "units/die_flame.png", "die_flame_f": "units/die_flame_f.png", "die_sniper": "units/die_sniper.png", "die_sniper_f": "units/die_sniper_f.png", "drop": "units/drop.png", "pickups": "units/pickups.png", "soldier_f_run": "units/soldier_f_run.png", "soldier_f_walk": "units/soldier_f_walk.png", "soldier_gren_run": "units/soldier_gren_run.png", "soldier_gren_walk": "units/soldier_gren_walk.png", "soldier_gren_f_run": "units/soldier_gren_f_run.png", "soldier_gren_f_walk": "units/soldier_gren_f_walk.png", "soldier_rocket_run": "units/soldier_rocket_run.png", "soldier_rocket_walk": "units/soldier_rocket_walk.png", "soldier_rocket_f_run": "units/soldier_rocket_f_run.png", "soldier_rocket_f_walk": "units/soldier_rocket_f_walk.png", "soldier_flame_run": "units/soldier_flame_run.png", "soldier_flame_walk": "units/soldier_flame_walk.png", "soldier_flame_f_run": "units/soldier_flame_f_run.png", "soldier_flame_f_walk": "units/soldier_flame_f_walk.png", "soldier_sniper_run": "units/soldier_sniper_run.png", "soldier_sniper_walk": "units/soldier_sniper_walk.png", "soldier_sniper_f_run": "units/soldier_sniper_f_run.png", "soldier_sniper_f_walk": "units/soldier_sniper_f_walk.png", "soldier_run": "units/soldier_run.png", "soldier_walk": "units/soldier_walk.png", "soldier_f@d": "units/soldier_f@d.png", "soldier_f@u": "units/soldier_f@u.png", "soldier_gren@d": "units/soldier_gren@d.png", "soldier_gren@u": "units/soldier_gren@u.png", "soldier_gren_f@d": "units/soldier_gren_f@d.png", "soldier_gren_f@u": "units/soldier_gren_f@u.png", "soldier_rocket@d": "units/soldier_rocket@d.png", "soldier_rocket@u": "units/soldier_rocket@u.png", "soldier_rocket_f@d": "units/soldier_rocket_f@d.png", "soldier_rocket_f@u": "units/soldier_rocket_f@u.png", "soldier_flame@d": "units/soldier_flame@d.png", "soldier_flame@u": "units/soldier_flame@u.png", "soldier_flame_f@d": "units/soldier_flame_f@d.png", "soldier_flame_f@u": "units/soldier_flame_f@u.png", "soldier_sniper@d": "units/soldier_sniper@d.png", "soldier_sniper@u": "units/soldier_sniper@u.png", "soldier_sniper_f@d": "units/soldier_sniper_f@d.png", "soldier_sniper_f@u": "units/soldier_sniper_f@u.png", "soldier@d": "units/soldier@d.png", "soldier@u": "units/soldier@u.png", "die@d": "units/die@d.png", "die@u": "units/die@u.png", "die_f@d": "units/die_f@d.png", "die_f@u": "units/die_f@u.png", "die_gren@d": "units/die_gren@d.png", "die_gren@u": "units/die_gren@u.png", "die_gren_f@d": "units/die_gren_f@d.png", "die_gren_f@u": "units/die_gren_f@u.png", "die_rocket@d": "units/die_rocket@d.png", "die_rocket@u": "units/die_rocket@u.png", "die_rocket_f@d": "units/die_rocket_f@d.png", "die_rocket_f@u": "units/die_rocket_f@u.png", "die_flame@d": "units/die_flame@d.png", "die_flame@u": "units/die_flame@u.png", "die_flame_f@d": "units/die_flame_f@d.png", "die_flame_f@u": "units/die_flame_f@u.png", "die_sniper@d": "units/die_sniper@d.png", "die_sniper@u": "units/die_sniper@u.png", "die_sniper_f@d": "units/die_sniper_f@d.png", "die_sniper_f@u": "units/die_sniper_f@u.png", "soldier_f_run@d": "units/soldier_f_run@d.png", "soldier_f_run@u": "units/soldier_f_run@u.png", "soldier_f_walk@d": "units/soldier_f_walk@d.png", "soldier_f_walk@u": "units/soldier_f_walk@u.png", "soldier_gren_run@d": "units/soldier_gren_run@d.png", "soldier_gren_run@u": "units/soldier_gren_run@u.png", "soldier_gren_walk@d": "units/soldier_gren_walk@d.png", "soldier_gren_walk@u": "units/soldier_gren_walk@u.png", "soldier_gren_f_run@d": "units/soldier_gren_f_run@d.png", "soldier_gren_f_run@u": "units/soldier_gren_f_run@u.png", "soldier_gren_f_walk@d": "units/soldier_gren_f_walk@d.png", "soldier_gren_f_walk@u": "units/soldier_gren_f_walk@u.png", "soldier_rocket_run@d": "units/soldier_rocket_run@d.png", "soldier_rocket_run@u": "units/soldier_rocket_run@u.png", "soldier_rocket_walk@d": "units/soldier_rocket_walk@d.png", "soldier_rocket_walk@u": "units/soldier_rocket_walk@u.png", "soldier_rocket_f_run@d": "units/soldier_rocket_f_run@d.png", "soldier_rocket_f_run@u": "units/soldier_rocket_f_run@u.png", "soldier_rocket_f_walk@d": "units/soldier_rocket_f_walk@d.png", "soldier_rocket_f_walk@u": "units/soldier_rocket_f_walk@u.png", "soldier_flame_run@d": "units/soldier_flame_run@d.png", "soldier_flame_run@u": "units/soldier_flame_run@u.png", "soldier_flame_walk@d": "units/soldier_flame_walk@d.png", "soldier_flame_walk@u": "units/soldier_flame_walk@u.png", "soldier_flame_f_run@d": "units/soldier_flame_f_run@d.png", "soldier_flame_f_run@u": "units/soldier_flame_f_run@u.png", "soldier_flame_f_walk@d": "units/soldier_flame_f_walk@d.png", "soldier_flame_f_walk@u": "units/soldier_flame_f_walk@u.png", "soldier_sniper_run@d": "units/soldier_sniper_run@d.png", "soldier_sniper_run@u": "units/soldier_sniper_run@u.png", "soldier_sniper_walk@d": "units/soldier_sniper_walk@d.png", "soldier_sniper_walk@u": "units/soldier_sniper_walk@u.png", "soldier_sniper_f_run@d": "units/soldier_sniper_f_run@d.png", "soldier_sniper_f_run@u": "units/soldier_sniper_f_run@u.png", "soldier_sniper_f_walk@d": "units/soldier_sniper_f_walk@d.png", "soldier_sniper_f_walk@u": "units/soldier_sniper_f_walk@u.png", "soldier_run@d": "units/soldier_run@d.png", "soldier_run@u": "units/soldier_run@u.png", "soldier_walk@d": "units/soldier_walk@d.png", "soldier_walk@u": "units/soldier_walk@u.png", "civ0_run": "units/civ0_run.png", "civ0_walk": "units/civ0_walk.png", "civ1_run": "units/civ1_run.png", "civ1_walk": "units/civ1_walk.png", "civ2_run": "units/civ2_run.png", "civ2_walk": "units/civ2_walk.png", "props_in4": "props/props_in4.png", "c4_aa": "cells4/aa.bin", "c4_apc": "cells4/apc.bin", "c4_apc_f": "cells4/apc_f.bin", "c4_arty_turret": "cells4/arty_turret.bin", "c4_arty_turret_f": "cells4/arty_turret_f.bin", "c4_bike": "cells4/bike.bin", "c4_bike_empty": "cells4/bike_empty.bin", "c4_bike_empty_f": "cells4/bike_empty_f.bin", "c4_bike_f": "cells4/bike_f.bin", "c4_buggy": "cells4/buggy.bin", "c4_buggy_f": "cells4/buggy_f.bin", "c4_chinook": "cells4/chinook.bin", "c4_civ0": "cells4/civ0.bin", "c4_civ0_run": "cells4/civ0_run.bin", "c4_civ0_walk": "cells4/civ0_walk.bin", "c4_civ1": "cells4/civ1.bin", "c4_civ1_run": "cells4/civ1_run.bin", "c4_civ1_walk": "cells4/civ1_walk.bin", "c4_civ2": "cells4/civ2.bin", "c4_civ2_run": "cells4/civ2_run.bin", "c4_civ2_walk": "cells4/civ2_walk.bin", "c4_die": "cells4/die.bin", "c4_die@d": "cells4/die@d.bin", "c4_die@u": "cells4/die@u.bin", "c4_die_f": "cells4/die_f.bin", "c4_die_f@d": "cells4/die_f@d.bin", "c4_die_f@u": "cells4/die_f@u.bin", "c4_die_flame": "cells4/die_flame.bin", "c4_die_flame@d": "cells4/die_flame@d.bin", "c4_die_flame@u": "cells4/die_flame@u.bin", "c4_die_flame_f": "cells4/die_flame_f.bin", "c4_die_flame_f@d": "cells4/die_flame_f@d.bin", "c4_die_flame_f@u": "cells4/die_flame_f@u.bin", "c4_die_gren": "cells4/die_gren.bin", "c4_die_gren@d": "cells4/die_gren@d.bin", "c4_die_gren@u": "cells4/die_gren@u.bin", "c4_die_gren_f": "cells4/die_gren_f.bin", "c4_die_gren_f@d": "cells4/die_gren_f@d.bin", "c4_die_gren_f@u": "cells4/die_gren_f@u.bin", "c4_die_rocket": "cells4/die_rocket.bin", "c4_die_rocket@d": "cells4/die_rocket@d.bin", "c4_die_rocket@u": "cells4/die_rocket@u.bin", "c4_die_rocket_f": "cells4/die_rocket_f.bin", "c4_die_rocket_f@d": "cells4/die_rocket_f@d.bin", "c4_die_rocket_f@u": "cells4/die_rocket_f@u.bin", "c4_die_sniper": "cells4/die_sniper.bin", "c4_die_sniper@d": "cells4/die_sniper@d.bin", "c4_die_sniper@u": "cells4/die_sniper@u.bin", "c4_die_sniper_f": "cells4/die_sniper_f.bin", "c4_die_sniper_f@d": "cells4/die_sniper_f@d.bin", "c4_die_sniper_f@u": "cells4/die_sniper_f@u.bin", "c4_drop": "cells4/drop.bin", "c4_ftank_turret": "cells4/ftank_turret.bin", "c4_ftank_turret_f": "cells4/ftank_turret_f.bin", "c4_heavy": "cells4/heavy.bin", "c4_heli": "cells4/heli.bin", "c4_htank_hull": "cells4/htank_hull.bin", "c4_htank_hull_f": "cells4/htank_hull_f.bin", "c4_htank_turret": "cells4/htank_turret.bin", "c4_htank_turret_f": "cells4/htank_turret_f.bin", "c4_jeep": "cells4/jeep.bin", "c4_mi17": "cells4/mi17.bin", "c4_rtank_turret": "cells4/rtank_turret.bin", "c4_rtank_turret_f": "cells4/rtank_turret_f.bin", "c4_sam": "cells4/sam.bin", "c4_scout": "cells4/scout.bin", "c4_soldier": "cells4/soldier.bin", "c4_soldier@d": "cells4/soldier@d.bin", "c4_soldier@u": "cells4/soldier@u.bin", "c4_soldier_f": "cells4/soldier_f.bin", "c4_soldier_f@d": "cells4/soldier_f@d.bin", "c4_soldier_f@u": "cells4/soldier_f@u.bin", "c4_soldier_f_run": "cells4/soldier_f_run.bin", "c4_soldier_f_run@d": "cells4/soldier_f_run@d.bin", "c4_soldier_f_run@u": "cells4/soldier_f_run@u.bin", "c4_soldier_f_walk": "cells4/soldier_f_walk.bin", "c4_soldier_f_walk@d": "cells4/soldier_f_walk@d.bin", "c4_soldier_f_walk@u": "cells4/soldier_f_walk@u.bin", "c4_soldier_flame": "cells4/soldier_flame.bin", "c4_soldier_flame@d": "cells4/soldier_flame@d.bin", "c4_soldier_flame@u": "cells4/soldier_flame@u.bin", "c4_soldier_flame_f": "cells4/soldier_flame_f.bin", "c4_soldier_flame_f@d": "cells4/soldier_flame_f@d.bin", "c4_soldier_flame_f@u": "cells4/soldier_flame_f@u.bin", "c4_soldier_flame_f_run": "cells4/soldier_flame_f_run.bin", "c4_soldier_flame_f_run@d": "cells4/soldier_flame_f_run@d.bin", "c4_soldier_flame_f_run@u": "cells4/soldier_flame_f_run@u.bin", "c4_soldier_flame_f_walk": "cells4/soldier_flame_f_walk.bin", "c4_soldier_flame_f_walk@d": "cells4/soldier_flame_f_walk@d.bin", "c4_soldier_flame_f_walk@u": "cells4/soldier_flame_f_walk@u.bin", "c4_soldier_flame_run": "cells4/soldier_flame_run.bin", "c4_soldier_flame_run@d": "cells4/soldier_flame_run@d.bin", "c4_soldier_flame_run@u": "cells4/soldier_flame_run@u.bin", "c4_soldier_flame_walk": "cells4/soldier_flame_walk.bin", "c4_soldier_flame_walk@d": "cells4/soldier_flame_walk@d.bin", "c4_soldier_flame_walk@u": "cells4/soldier_flame_walk@u.bin", "c4_soldier_gren": "cells4/soldier_gren.bin", "c4_soldier_gren@d": "cells4/soldier_gren@d.bin", "c4_soldier_gren@u": "cells4/soldier_gren@u.bin", "c4_soldier_gren_f": "cells4/soldier_gren_f.bin", "c4_soldier_gren_f@d": "cells4/soldier_gren_f@d.bin", "c4_soldier_gren_f@u": "cells4/soldier_gren_f@u.bin", "c4_soldier_gren_f_run": "cells4/soldier_gren_f_run.bin", "c4_soldier_gren_f_run@d": "cells4/soldier_gren_f_run@d.bin", "c4_soldier_gren_f_run@u": "cells4/soldier_gren_f_run@u.bin", "c4_soldier_gren_f_walk": "cells4/soldier_gren_f_walk.bin", "c4_soldier_gren_f_walk@d": "cells4/soldier_gren_f_walk@d.bin", "c4_soldier_gren_f_walk@u": "cells4/soldier_gren_f_walk@u.bin", "c4_soldier_gren_run": "cells4/soldier_gren_run.bin", "c4_soldier_gren_run@d": "cells4/soldier_gren_run@d.bin", "c4_soldier_gren_run@u": "cells4/soldier_gren_run@u.bin", "c4_soldier_gren_walk": "cells4/soldier_gren_walk.bin", "c4_soldier_gren_walk@d": "cells4/soldier_gren_walk@d.bin", "c4_soldier_gren_walk@u": "cells4/soldier_gren_walk@u.bin", "c4_soldier_rocket": "cells4/soldier_rocket.bin", "c4_soldier_rocket@d": "cells4/soldier_rocket@d.bin", "c4_soldier_rocket@u": "cells4/soldier_rocket@u.bin", "c4_soldier_rocket_f": "cells4/soldier_rocket_f.bin", "c4_soldier_rocket_f@d": "cells4/soldier_rocket_f@d.bin", "c4_soldier_rocket_f@u": "cells4/soldier_rocket_f@u.bin", "c4_soldier_rocket_f_run": "cells4/soldier_rocket_f_run.bin", "c4_soldier_rocket_f_run@d": "cells4/soldier_rocket_f_run@d.bin", "c4_soldier_rocket_f_run@u": "cells4/soldier_rocket_f_run@u.bin", "c4_soldier_rocket_f_walk": "cells4/soldier_rocket_f_walk.bin", "c4_soldier_rocket_f_walk@d": "cells4/soldier_rocket_f_walk@d.bin", "c4_soldier_rocket_f_walk@u": "cells4/soldier_rocket_f_walk@u.bin", "c4_soldier_rocket_run": "cells4/soldier_rocket_run.bin", "c4_soldier_rocket_run@d": "cells4/soldier_rocket_run@d.bin", "c4_soldier_rocket_run@u": "cells4/soldier_rocket_run@u.bin", "c4_soldier_rocket_walk": "cells4/soldier_rocket_walk.bin", "c4_soldier_rocket_walk@d": "cells4/soldier_rocket_walk@d.bin", "c4_soldier_rocket_walk@u": "cells4/soldier_rocket_walk@u.bin", "c4_soldier_run": "cells4/soldier_run.bin", "c4_soldier_run@d": "cells4/soldier_run@d.bin", "c4_soldier_run@u": "cells4/soldier_run@u.bin", "c4_soldier_sniper": "cells4/soldier_sniper.bin", "c4_soldier_sniper@d": "cells4/soldier_sniper@d.bin", "c4_soldier_sniper@u": "cells4/soldier_sniper@u.bin", "c4_soldier_sniper_f": "cells4/soldier_sniper_f.bin", "c4_soldier_sniper_f@d": "cells4/soldier_sniper_f@d.bin", "c4_soldier_sniper_f@u": "cells4/soldier_sniper_f@u.bin", "c4_soldier_sniper_f_run": "cells4/soldier_sniper_f_run.bin", "c4_soldier_sniper_f_run@d": "cells4/soldier_sniper_f_run@d.bin", "c4_soldier_sniper_f_run@u": "cells4/soldier_sniper_f_run@u.bin", "c4_soldier_sniper_f_walk": "cells4/soldier_sniper_f_walk.bin", "c4_soldier_sniper_f_walk@d": "cells4/soldier_sniper_f_walk@d.bin", "c4_soldier_sniper_f_walk@u": "cells4/soldier_sniper_f_walk@u.bin", "c4_soldier_sniper_run": "cells4/soldier_sniper_run.bin", "c4_soldier_sniper_run@d": "cells4/soldier_sniper_run@d.bin", "c4_soldier_sniper_run@u": "cells4/soldier_sniper_run@u.bin", "c4_soldier_sniper_walk": "cells4/soldier_sniper_walk.bin", "c4_soldier_sniper_walk@d": "cells4/soldier_sniper_walk@d.bin", "c4_soldier_sniper_walk@u": "cells4/soldier_sniper_walk@u.bin", "c4_soldier_walk": "cells4/soldier_walk.bin", "c4_soldier_walk@d": "cells4/soldier_walk@d.bin", "c4_soldier_walk@u": "cells4/soldier_walk@u.bin", "c4_tank_hull": "cells4/tank_hull.bin", "c4_tank_hull_f": "cells4/tank_hull_f.bin", "c4_tank_turret": "cells4/tank_turret.bin", "c4_tank_turret_f": "cells4/tank_turret_f.bin", "c4_z10": "cells4/z10.bin", "c4_zdie": "cells4/zdie.bin", "c4_zdie_brute": "cells4/zdie_brute.bin", "c4_zdie_runner": "cells4/zdie_runner.bin", "c4_zdie_spitter": "cells4/zdie_spitter.bin", "c4_zombie": "cells4/zombie.bin", "c4_zombie_brute": "cells4/zombie_brute.bin", "c4_zombie_runner": "cells4/zombie_runner.bin", "c4_zombie_spitter": "cells4/zombie_spitter.bin"};
 const ICON_FILES = ["apache", "apc", "arty", "bike", "buggy", "chinook", "ftank", "heavy", "jeep", "rtank", "scout", "soldier_f", "soldier_f@d", "soldier_f@u", "soldier_flame_f", "soldier_flame_f@d", "soldier_flame_f@u", "soldier_gren_f", "soldier_gren_f@d", "soldier_gren_f@u", "soldier_rocket_f", "soldier_rocket_f@d", "soldier_rocket_f@u", "soldier_sniper_f", "soldier_sniper_f@d", "soldier_sniper_f@u", "tank"];
 const CAMO_DEF = {"ramp":{"w":{"friendly":[[0.0,"0c120c"],[0.2,"2a3420"],[0.36,"4a4a2c"],[0.52,"6c7446"],[0.72,"8c9462"],[1.0,"c4c8a4"]],"enemy":[[0.0,"0e100a"],[0.16,"282c1a"],[0.28,"40442a"],[0.42,"585e38"],[0.64,"787c50"],[1.0,"b4b68e"]]},"d":{"friendly":[[0.0,"16120c"],[0.2,"4e4230"],[0.36,"80704e"],[0.52,"b2a078"],[0.72,"cdbd94"],[1.0,"eee4c6"]],"enemy":[[0.0,"17110b"],[0.16,"544630"],[0.28,"7e6c50"],[0.42,"a28e6a"],[0.64,"bcaa86"],[1.0,"e0d2b0"]]},"u":{"friendly":[[0.0,"0e1012"],[0.2,"30363a"],[0.36,"50585c"],[0.52,"78828a"],[0.72,"9aa4aa"],[1.0,"d2d8dc"]],"enemy":[[0.0,"100e0e"],[0.16,"2e2c2c"],[0.28,"4a4644"],[0.42,"68625e"],[0.64,"8a847e"],[1.0,"c0bab4"]]}},"helmet":{"w":"4c2c28","d":"603c32","u":"50302e"}};
-const SND_FILES = {"ak": {"d": 0.7, "f": "ak.m4a", "lf": 0.092, "lv": 0.118}, "ak_2": {"d": 0.7, "f": "ak_2.m4a", "lf": 0.092, "lv": 0.118}, "ak_3": {"d": 0.75, "f": "ak_3.m4a", "lf": 0.09, "lv": 0.115}, "alarm": {"d": 0.7, "f": "alarm.m4a", "lf": 0.023, "lv": 0.023}, "arrive": {"d": 0.68, "f": "arrive.m4a", "half": 1, "lf": 0.096, "lv": 0.097}, "battle": {"d": 12.3, "f": "battle.m4a", "half": 1, "loop": [0.15, 12.15], "lv": 1.59}, "bike": {"d": 3.625, "f": "bike.m4a", "loop": [0.15, 3.4748], "lv": 0.834}, "birds": {"d": 10.24, "f": "birds.m4a", "half": 1, "loop": [0.15, 10.0898], "lv": 1}, "bodyfall": {"d": 0.512, "f": "bodyfall.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_2": {"d": 0.5, "f": "bodyfall_2.m4a", "lf": 0.11, "lv": 0.096}, "bodyfall_3": {"d": 0.35, "f": "bodyfall_3.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_in": {"d": 0.565, "f": "bodyfall_in.m4a", "lf": 0.097, "lv": 0.084}, "boom_far": {"d": 2.6, "f": "boom_far.m4a", "half": 1, "lf": 2.303, "lv": 2.303}, "boom_far_2": {"d": 2.6, "f": "boom_far_2.m4a", "half": 1, "lf": 1.974, "lv": 1.974}, "boom_l": {"d": 3.2, "f": "boom_l.m4a", "lf": 2.364, "lv": 2.418}, "boom_l_2": {"d": 2.199, "f": "boom_l_2.m4a", "lf": 1.592, "lv": 1.61}, "boom_m": {"d": 1.6, "f": "boom_m.m4a", "lf": 1.816, "lv": 1.847}, "boom_m_2": {"d": 1.8, "f": "boom_m_2.m4a", "lf": 1.903, "lv": 1.909}, "boom_s": {"d": 0.712, "f": "boom_s.m4a", "lf": 2.195, "lv": 2.249}, "boom_s_2": {"d": 0.603, "f": "boom_s_2.m4a", "lf": 3.304, "lv": 3.264}, "boom_xl": {"d": 4.43, "f": "boom_xl.m4a", "lf": 2.899, "lv": 2.97}, "breach": {"d": 0.95, "f": "breach.m4a", "lf": 1.052, "lv": 1.09}, "buy": {"d": 0.8, "f": "buy.m4a", "lf": 0.083, "lv": 0.084}, "buzz": {"d": 0.16, "f": "buzz.m4a", "lf": 0.165, "lv": 0.167}, "cannon": {"d": 1.786, "f": "cannon.m4a", "lf": 0.642, "lv": 0.656}, "cannon_2": {"d": 1.8, "f": "cannon_2.m4a", "lf": 1.186, "lv": 1.225}, "cannon_3": {"d": 1.795, "f": "cannon_3.m4a", "lf": 1.036, "lv": 1.101}, "cannon_far": {"d": 1.8, "f": "cannon_far.m4a", "half": 1, "lf": 1.084, "lv": 1.084}, "capture": {"d": 3.193, "f": "capture.m4a", "half": 1, "lf": 0.344, "lv": 0.354}, "carpass": {"d": 4.0, "f": "carpass.m4a", "half": 1, "lf": 0.097, "lv": 0.085}, "carpass_2": {"d": 4.0, "f": "carpass_2.m4a", "half": 1, "lf": 0.052, "lv": 0.046}, "cash": {"d": 0.7, "f": "cash.m4a", "lf": 0.166, "lv": 0.175}, "city": {"d": 10.312, "f": "city.m4a", "half": 1, "loop": [0.15, 10.1619], "lv": 1.314}, "click": {"d": 0.117, "f": "click.m4a", "lf": 0.027, "lv": 0.028}, "collapse": {"d": 2.991, "f": "collapse.m4a", "half": 1, "lf": 1.202, "lv": 1.235}, "collapse_2": {"d": 2.976, "f": "collapse_2.m4a", "half": 1, "lf": 0.821, "lv": 0.827}, "cookoff": {"d": 1.447, "f": "cookoff.m4a", "half": 1, "lf": 0.333, "lv": 0.294}, "cookoff_2": {"d": 1.532, "f": "cookoff_2.m4a", "half": 1, "lf": 0.312, "lv": 0.276}, "crack": {"d": 0.39, "f": "crack.m4a", "lf": 0.137, "lv": 0.123}, "creak": {"d": 0.929, "f": "creak.m4a", "half": 1, "lf": 0.182, "lv": 0.163}, "creak_2": {"d": 1.032, "f": "creak_2.m4a", "half": 1, "lf": 0.129, "lv": 0.115}, "debris_dirt": {"d": 2.49, "f": "debris_dirt.m4a", "half": 1, "lf": 3.555, "lv": 3.384}, "debris_dirt_2": {"d": 2.0, "f": "debris_dirt_2.m4a", "half": 1, "lf": 4.369, "lv": 2.112}, "debris_stone": {"d": 2.191, "f": "debris_stone.m4a", "half": 1, "lf": 0.905, "lv": 0.918}, "debris_stone_2": {"d": 2.0, "f": "debris_stone_2.m4a", "half": 1, "lf": 0.732, "lv": 0.742}, "diesel": {"d": 3.309, "f": "diesel.m4a", "loop": [0.15, 3.1586], "lv": 0.86}, "ding": {"d": 1.0, "f": "ding.m4a", "lf": 0.253, "lv": 0.257}, "door": {"d": 0.8, "f": "door.m4a", "lf": 0.215, "lv": 0.217}, "dooropen": {"d": 1.002, "f": "dooropen.m4a", "lf": 0.297, "lv": 0.301}, "engine": {"d": 3.499, "f": "engine.m4a", "loop": [0.15, 3.3488], "lv": 0.876}, "farburst": {"d": 1.478, "f": "farburst.m4a", "half": 1, "lf": 0.163, "lv": 0.166}, "farburst_2": {"d": 1.351, "f": "farburst_2.m4a", "half": 1, "lf": 0.18, "lv": 0.18}, "farpop": {"d": 0.95, "f": "farpop.m4a", "half": 1, "lf": 0.225, "lv": 0.237}, "farpop_2": {"d": 0.95, "f": "farpop_2.m4a", "half": 1, "lf": 0.247, "lv": 0.25}, "farpop_3": {"d": 0.95, "f": "farpop_3.m4a", "half": 1, "lf": 0.302, "lv": 0.314}, "fire": {"d": 6.152, "f": "fire.m4a", "half": 1, "loop": [0.15, 6.0019], "lv": 1}, "flak": {"d": 0.591, "f": "flak.m4a", "lf": 0.227, "lv": 0.241}, "flame": {"d": 0.4, "f": "flame.m4a", "lf": 0.101, "lv": 0.101}, "flesh": {"d": 0.152, "f": "flesh.m4a", "lf": 0.261, "lv": 0.235}, "flesh_2": {"d": 0.16, "f": "flesh_2.m4a", "lf": 0.121, "lv": 0.102}, "flesh_3": {"d": 0.16, "f": "flesh_3.m4a", "lf": 0.141, "lv": 0.118}, "flesh_4": {"d": 0.17, "f": "flesh_4.m4a", "lf": 0.141, "lv": 0.111}, "glass": {"d": 0.964, "f": "glass.m4a", "lf": 0.478, "lv": 0.362}, "gun": {"d": 0.448, "f": "gun.m4a", "lf": 0.442, "lv": 0.449}, "gun_2": {"d": 0.27, "f": "gun_2.m4a", "lf": 0.446, "lv": 0.454}, "gun_3": {"d": 0.265, "f": "gun_3.m4a", "lf": 0.464, "lv": 0.473}, "gundrop": {"d": 0.484, "f": "gundrop.m4a", "lf": 0.34, "lv": 0.215}, "gundrop_2": {"d": 0.368, "f": "gundrop_2.m4a", "lf": 0.022, "lv": 0.019}, "hit": {"d": 0.372, "f": "hit.m4a", "lf": 0.277, "lv": 0.284}, "hmg": {"d": 0.6, "f": "hmg.m4a", "lf": 0.267, "lv": 0.275}, "hmg_2": {"d": 0.6, "f": "hmg_2.m4a", "lf": 0.223, "lv": 0.229}, "hmg_3": {"d": 0.45, "f": "hmg_3.m4a", "lf": 0.223, "lv": 0.23}, "horn": {"d": 0.548, "f": "horn.m4a", "lf": 0.067, "lv": 0.076}, "howitzer": {"d": 1.795, "f": "howitzer.m4a", "lf": 0.826, "lv": 0.846}, "howitzer_2": {"d": 1.75, "f": "howitzer_2.m4a", "lf": 0.755, "lv": 0.77}, "imp_dirt": {"d": 0.268, "f": "imp_dirt.m4a", "lf": 0.193, "lv": 0.167}, "imp_dirt_2": {"d": 0.28, "f": "imp_dirt_2.m4a", "lf": 0.096, "lv": 0.091}, "imp_metal": {"d": 0.33, "f": "imp_metal.m4a", "lf": 0.261, "lv": 0.205}, "imp_stone": {"d": 0.4, "f": "imp_stone.m4a", "lf": 0.245, "lv": 0.216}, "imp_water": {"d": 0.3, "f": "imp_water.m4a", "lf": 0.329, "lv": 0.299}, "insects": {"d": 8.228, "f": "insects.m4a", "half": 1, "loop": [0.15, 8.0779], "lv": 1}, "jet": {"d": 3.8, "f": "jet.m4a", "lf": 0.331, "lv": 0.338}, "lob": {"d": 0.35, "f": "lob.m4a", "lf": 0.302, "lv": 0.308}, "lock": {"d": 0.148, "f": "lock.m4a", "lf": 0.037, "lv": 0.037}, "maverick": {"d": 2.392, "f": "maverick.m4a", "lf": 0.666, "lv": 0.691}, "mg": {"d": 0.298, "f": "mg.m4a", "lf": 0.219, "lv": 0.22}, "mg_2": {"d": 0.35, "f": "mg_2.m4a", "lf": 0.244, "lv": 0.248}, "mg_3": {"d": 0.1, "f": "mg_3.m4a", "lf": 0.24, "lv": 0.242}, "mg_far": {"d": 0.5, "f": "mg_far.m4a", "half": 1, "lf": 0.554, "lv": 0.554}, "mg_far_2": {"d": 0.491, "f": "mg_far_2.m4a", "half": 1, "lf": 0.531, "lv": 0.531}, "minigun": {"d": 0.26, "f": "minigun.m4a", "lf": 0.496, "lv": 0.505}, "minigun_2": {"d": 0.26, "f": "minigun_2.m4a", "lf": 0.519, "lv": 0.529}, "missile": {"d": 1.6, "f": "missile.m4a", "lf": 0.527, "lv": 0.568}, "missile_2": {"d": 1.6, "f": "missile_2.m4a", "lf": 0.682, "lv": 0.676}, "objective": {"d": 1.1, "f": "objective.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "pickup": {"d": 0.149, "f": "pickup.m4a", "lf": 0.118, "lv": 0.119}, "radio": {"d": 0.189, "f": "radio.m4a", "lf": 0.056, "lv": 0.059}, "rain": {"d": 8.241, "f": "rain.m4a", "half": 1, "loop": [0.15, 8.0911], "lv": 1}, "ric": {"d": 0.42, "f": "ric.m4a", "lf": 0.329, "lv": 0.254}, "ric_2": {"d": 0.403, "f": "ric_2.m4a", "lf": 0.366, "lv": 0.303}, "ric_3": {"d": 0.497, "f": "ric_3.m4a", "lf": 0.402, "lv": 0.316}, "rifle": {"d": 0.699, "f": "rifle.m4a", "lf": 0.129, "lv": 0.171}, "rifle_2": {"d": 0.689, "f": "rifle_2.m4a", "lf": 0.152, "lv": 0.202}, "rifle_3": {"d": 0.694, "f": "rifle_3.m4a", "lf": 0.137, "lv": 0.18}, "rifle_far": {"d": 1.6, "f": "rifle_far.m4a", "half": 1, "lf": 0.125, "lv": 0.125}, "rifle_far_2": {"d": 1.594, "f": "rifle_far_2.m4a", "half": 1, "lf": 0.23, "lv": 0.23}, "rocket": {"d": 0.5, "f": "rocket.m4a", "lf": 0.354, "lv": 0.325}, "rocket_2": {"d": 0.55, "f": "rocket_2.m4a", "lf": 0.322, "lv": 0.318}, "rotor": {"d": 2.411, "f": "rotor.m4a", "loop": [0.15, 2.261], "lv": 0.6}, "rotor_heavy": {"d": 2.985, "f": "rotor_heavy.m4a", "loop": [0.15, 2.8346], "lv": 0.598}, "rotor_light": {"d": 2.891, "f": "rotor_light.m4a", "loop": [0.15, 2.7407], "lv": 0.603}, "rpg": {"d": 1.6, "f": "rpg.m4a", "lf": 0.472, "lv": 0.48}, "rumble": {"d": 2.495, "f": "rumble.m4a", "half": 1, "lf": 0.563, "lv": 0.563}, "salvo": {"d": 1.599, "f": "salvo.m4a", "lf": 0.419, "lv": 0.429}, "scream": {"d": 1.8, "f": "scream.m4a", "half": 1, "lf": 0.076, "lv": 0.071}, "scream_2": {"d": 1.8, "f": "scream_2.m4a", "half": 1, "lf": 0.084, "lv": 0.077}, "shotgun": {"d": 0.9, "f": "shotgun.m4a", "lf": 0.224, "lv": 0.229}, "sink": {"d": 3.163, "f": "sink.m4a", "half": 1, "lf": 0.923, "lv": 0.939}, "sitelost": {"d": 1.462, "f": "sitelost.m4a", "lf": 0.151, "lv": 0.15}, "sniper": {"d": 0.897, "f": "sniper.m4a", "lf": 0.481, "lv": 0.481}, "splash": {"d": 1.6, "f": "splash.m4a", "lf": 1.151, "lv": 1.131}, "step_dirt": {"d": 0.285, "f": "step_dirt.m4a", "half": 1, "lf": 0.135, "lv": 0.126}, "step_dirt_2": {"d": 0.293, "f": "step_dirt_2.m4a", "half": 1, "lf": 0.139, "lv": 0.127}, "step_floor": {"d": 0.338, "f": "step_floor.m4a", "half": 1, "lf": 0.229, "lv": 0.211}, "step_floor_2": {"d": 0.34, "f": "step_floor_2.m4a", "half": 1, "lf": 0.061, "lv": 0.053}, "step_glass": {"d": 0.378, "f": "step_glass.m4a", "half": 1, "lf": 0.198, "lv": 0.177}, "step_glass_2": {"d": 0.374, "f": "step_glass_2.m4a", "half": 1, "lf": 0.287, "lv": 0.206}, "step_snow": {"d": 0.34, "f": "step_snow.m4a", "half": 1, "lf": 0.103, "lv": 0.09}, "step_snow_2": {"d": 0.291, "f": "step_snow_2.m4a", "half": 1, "lf": 0.065, "lv": 0.058}, "step_stone": {"d": 0.202, "f": "step_stone.m4a", "half": 1, "lf": 0.087, "lv": 0.076}, "step_stone_2": {"d": 0.294, "f": "step_stone_2.m4a", "half": 1, "lf": 0.095, "lv": 0.083}, "step_water": {"d": 0.419, "f": "step_water.m4a", "half": 1, "lf": 0.154, "lv": 0.141}, "step_water_2": {"d": 0.399, "f": "step_water_2.m4a", "half": 1, "lf": 0.221, "lv": 0.19}, "surf": {"d": 10.153, "f": "surf.m4a", "half": 1, "loop": [0.15, 10.0025], "lv": 1}, "tank": {"d": 4.08, "f": "tank.m4a", "loop": [0.15, 3.9305], "lv": 0.807}, "tap": {"d": 0.043, "f": "tap.m4a", "lf": 0.242, "lv": 0.23}, "thud": {"d": 0.35, "f": "thud.m4a", "lf": 0.162, "lv": 0.162}, "toggle": {"d": 0.067, "f": "toggle.m4a", "lf": 0.278, "lv": 0.208}, "toggle_2": {"d": 0.101, "f": "toggle_2.m4a", "lf": 0.231, "lv": 0.204}, "ui_close": {"d": 0.317, "f": "ui_close.m4a", "lf": 0.033, "lv": 0.033}, "ui_open": {"d": 0.328, "f": "ui_open.m4a", "lf": 0.248, "lv": 0.248}, "vo_airraid": {"d": 1.18, "f": "vo_airraid.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_arty": {"d": 1.256, "f": "vo_arty.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_base": {"d": 1.191, "f": "vo_base.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_basedown": {"d": 1.392, "f": "vo_basedown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_baselost": {"d": 1.372, "f": "vo_baselost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_captured": {"d": 1.16, "f": "vo_captured.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_charges": {"d": 1.899, "f": "vo_charges.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_cleared": {"d": 2.103, "f": "vo_cleared.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_counter": {"d": 1.479, "f": "vo_counter.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_general": {"d": 1.253, "f": "vo_general.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hostages": {"d": 1.372, "f": "vo_hostages.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hq": {"d": 1.741, "f": "vo_hq.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_retake": {"d": 2.161, "f": "vo_retake.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sitelost": {"d": 0.924, "f": "vo_sitelost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_taken": {"d": 2.319, "f": "vo_taken.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_twomin": {"d": 1.246, "f": "vo_twomin.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_won": {"d": 1.179, "f": "vo_won.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_zombies": {"d": 1.397, "f": "vo_zombies.m4a", "half": 1, "lv": 1, "voice": 1}, "warn": {"d": 0.5, "f": "warn.m4a", "lf": 0.033, "lv": 0.034}, "whizz": {"d": 0.47, "f": "whizz.m4a", "lf": 0.203, "lv": 0.193}, "win": {"d": 3.0, "f": "win.m4a", "half": 1, "lf": 0.193, "lv": 0.199}, "wind": {"d": 10.406, "f": "wind.m4a", "half": 1, "loop": [0.15, 10.2565], "lv": 1}, "wreck": {"d": 0.85, "f": "wreck.m4a", "lf": 0.984, "lv": 0.961}};
+const SND_FILES = {"ak": {"d": 0.7, "f": "ak.m4a", "lf": 0.092, "lv": 0.118}, "ak_2": {"d": 0.7, "f": "ak_2.m4a", "lf": 0.092, "lv": 0.118}, "ak_3": {"d": 0.75, "f": "ak_3.m4a", "lf": 0.09, "lv": 0.115}, "alarm": {"d": 0.7, "f": "alarm.m4a", "lf": 0.023, "lv": 0.023}, "arrive": {"d": 0.68, "f": "arrive.m4a", "half": 1, "lf": 0.096, "lv": 0.097}, "battle": {"d": 12.3, "f": "battle.m4a", "half": 1, "loop": [0.15, 12.15], "lv": 1.59}, "bike": {"d": 3.625, "f": "bike.m4a", "loop": [0.15, 3.4748], "lv": 0.834}, "birds": {"d": 10.24, "f": "birds.m4a", "half": 1, "loop": [0.15, 10.0898], "lv": 1}, "bodyfall": {"d": 0.512, "f": "bodyfall.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_2": {"d": 0.5, "f": "bodyfall_2.m4a", "lf": 0.11, "lv": 0.096}, "bodyfall_3": {"d": 0.35, "f": "bodyfall_3.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_in": {"d": 0.565, "f": "bodyfall_in.m4a", "lf": 0.097, "lv": 0.084}, "boom_far": {"d": 2.6, "f": "boom_far.m4a", "half": 1, "lf": 2.303, "lv": 2.303}, "boom_far_2": {"d": 2.6, "f": "boom_far_2.m4a", "half": 1, "lf": 1.974, "lv": 1.974}, "boom_l": {"d": 3.2, "f": "boom_l.m4a", "lf": 2.364, "lv": 2.418}, "boom_l_2": {"d": 2.199, "f": "boom_l_2.m4a", "lf": 1.592, "lv": 1.61}, "boom_m": {"d": 1.6, "f": "boom_m.m4a", "lf": 1.816, "lv": 1.847}, "boom_m_2": {"d": 1.8, "f": "boom_m_2.m4a", "lf": 1.903, "lv": 1.909}, "boom_s": {"d": 0.712, "f": "boom_s.m4a", "lf": 2.195, "lv": 2.249}, "boom_s_2": {"d": 0.603, "f": "boom_s_2.m4a", "lf": 3.304, "lv": 3.264}, "boom_xl": {"d": 4.43, "f": "boom_xl.m4a", "lf": 2.899, "lv": 2.97}, "breach": {"d": 0.95, "f": "breach.m4a", "lf": 1.052, "lv": 1.09}, "buy": {"d": 0.8, "f": "buy.m4a", "lf": 0.083, "lv": 0.084}, "buzz": {"d": 0.16, "f": "buzz.m4a", "lf": 0.165, "lv": 0.167}, "cannon": {"d": 1.786, "f": "cannon.m4a", "lf": 0.642, "lv": 0.656}, "cannon_2": {"d": 1.8, "f": "cannon_2.m4a", "lf": 1.186, "lv": 1.225}, "cannon_3": {"d": 1.795, "f": "cannon_3.m4a", "lf": 1.036, "lv": 1.101}, "cannon_far": {"d": 1.8, "f": "cannon_far.m4a", "half": 1, "lf": 1.084, "lv": 1.084}, "capture": {"d": 3.193, "f": "capture.m4a", "half": 1, "lf": 0.344, "lv": 0.354}, "carpass": {"d": 4.0, "f": "carpass.m4a", "half": 1, "lf": 0.097, "lv": 0.085}, "carpass_2": {"d": 4.0, "f": "carpass_2.m4a", "half": 1, "lf": 0.052, "lv": 0.046}, "cash": {"d": 0.7, "f": "cash.m4a", "lf": 0.166, "lv": 0.175}, "city": {"d": 10.312, "f": "city.m4a", "half": 1, "loop": [0.15, 10.1619], "lv": 1.314}, "click": {"d": 0.117, "f": "click.m4a", "lf": 0.027, "lv": 0.028}, "collapse": {"d": 2.991, "f": "collapse.m4a", "half": 1, "lf": 1.202, "lv": 1.235}, "collapse_2": {"d": 2.976, "f": "collapse_2.m4a", "half": 1, "lf": 0.821, "lv": 0.827}, "cookoff": {"d": 1.447, "f": "cookoff.m4a", "half": 1, "lf": 0.333, "lv": 0.294}, "cookoff_2": {"d": 1.532, "f": "cookoff_2.m4a", "half": 1, "lf": 0.312, "lv": 0.276}, "crack": {"d": 0.39, "f": "crack.m4a", "lf": 0.137, "lv": 0.123}, "creak": {"d": 0.929, "f": "creak.m4a", "half": 1, "lf": 0.182, "lv": 0.163}, "creak_2": {"d": 1.032, "f": "creak_2.m4a", "half": 1, "lf": 0.129, "lv": 0.115}, "debris_dirt": {"d": 2.49, "f": "debris_dirt.m4a", "half": 1, "lf": 3.555, "lv": 3.384}, "debris_dirt_2": {"d": 2.0, "f": "debris_dirt_2.m4a", "half": 1, "lf": 4.369, "lv": 2.112}, "debris_stone": {"d": 2.191, "f": "debris_stone.m4a", "half": 1, "lf": 0.905, "lv": 0.918}, "debris_stone_2": {"d": 2.0, "f": "debris_stone_2.m4a", "half": 1, "lf": 0.732, "lv": 0.742}, "diesel": {"d": 3.309, "f": "diesel.m4a", "loop": [0.15, 3.1586], "lv": 0.86}, "ding": {"d": 1.0, "f": "ding.m4a", "lf": 0.253, "lv": 0.257}, "door": {"d": 0.8, "f": "door.m4a", "lf": 0.215, "lv": 0.217}, "dooropen": {"d": 1.002, "f": "dooropen.m4a", "lf": 0.297, "lv": 0.301}, "engine": {"d": 3.499, "f": "engine.m4a", "loop": [0.15, 3.3488], "lv": 0.876}, "farburst": {"d": 1.478, "f": "farburst.m4a", "half": 1, "lf": 0.163, "lv": 0.166}, "farburst_2": {"d": 1.351, "f": "farburst_2.m4a", "half": 1, "lf": 0.18, "lv": 0.18}, "farpop": {"d": 0.95, "f": "farpop.m4a", "half": 1, "lf": 0.225, "lv": 0.237}, "farpop_2": {"d": 0.95, "f": "farpop_2.m4a", "half": 1, "lf": 0.247, "lv": 0.25}, "farpop_3": {"d": 0.95, "f": "farpop_3.m4a", "half": 1, "lf": 0.302, "lv": 0.314}, "fire": {"d": 6.152, "f": "fire.m4a", "half": 1, "loop": [0.15, 6.0019], "lv": 1}, "flak": {"d": 0.591, "f": "flak.m4a", "lf": 0.227, "lv": 0.241}, "flame": {"d": 0.4, "f": "flame.m4a", "lf": 0.101, "lv": 0.101}, "flesh": {"d": 0.152, "f": "flesh.m4a", "lf": 0.261, "lv": 0.235}, "flesh_2": {"d": 0.16, "f": "flesh_2.m4a", "lf": 0.121, "lv": 0.102}, "flesh_3": {"d": 0.16, "f": "flesh_3.m4a", "lf": 0.141, "lv": 0.118}, "flesh_4": {"d": 0.17, "f": "flesh_4.m4a", "lf": 0.141, "lv": 0.111}, "glass": {"d": 0.964, "f": "glass.m4a", "lf": 0.478, "lv": 0.362}, "gun": {"d": 0.448, "f": "gun.m4a", "lf": 0.442, "lv": 0.449}, "gun_2": {"d": 0.27, "f": "gun_2.m4a", "lf": 0.446, "lv": 0.454}, "gun_3": {"d": 0.265, "f": "gun_3.m4a", "lf": 0.464, "lv": 0.473}, "gundrop": {"d": 0.484, "f": "gundrop.m4a", "lf": 0.34, "lv": 0.215}, "gundrop_2": {"d": 0.368, "f": "gundrop_2.m4a", "lf": 0.022, "lv": 0.019}, "hit": {"d": 0.372, "f": "hit.m4a", "lf": 0.277, "lv": 0.284}, "hmg": {"d": 0.6, "f": "hmg.m4a", "lf": 0.267, "lv": 0.275}, "hmg_2": {"d": 0.6, "f": "hmg_2.m4a", "lf": 0.223, "lv": 0.229}, "hmg_3": {"d": 0.45, "f": "hmg_3.m4a", "lf": 0.223, "lv": 0.23}, "horn": {"d": 0.548, "f": "horn.m4a", "lf": 0.067, "lv": 0.076}, "howitzer": {"d": 1.795, "f": "howitzer.m4a", "lf": 0.826, "lv": 0.846}, "howitzer_2": {"d": 1.75, "f": "howitzer_2.m4a", "lf": 0.755, "lv": 0.77}, "imp_dirt": {"d": 0.268, "f": "imp_dirt.m4a", "lf": 0.193, "lv": 0.167}, "imp_dirt_2": {"d": 0.28, "f": "imp_dirt_2.m4a", "lf": 0.096, "lv": 0.091}, "imp_metal": {"d": 0.33, "f": "imp_metal.m4a", "lf": 0.261, "lv": 0.205}, "imp_stone": {"d": 0.4, "f": "imp_stone.m4a", "lf": 0.245, "lv": 0.216}, "imp_water": {"d": 0.3, "f": "imp_water.m4a", "lf": 0.329, "lv": 0.299}, "insects": {"d": 8.228, "f": "insects.m4a", "half": 1, "loop": [0.15, 8.0779], "lv": 1}, "jet": {"d": 3.8, "f": "jet.m4a", "lf": 0.331, "lv": 0.338}, "lob": {"d": 0.35, "f": "lob.m4a", "lf": 0.302, "lv": 0.308}, "lock": {"d": 0.148, "f": "lock.m4a", "lf": 0.037, "lv": 0.037}, "maverick": {"d": 2.392, "f": "maverick.m4a", "lf": 0.666, "lv": 0.691}, "mg": {"d": 0.298, "f": "mg.m4a", "lf": 0.219, "lv": 0.22}, "mg_2": {"d": 0.35, "f": "mg_2.m4a", "lf": 0.244, "lv": 0.248}, "mg_3": {"d": 0.1, "f": "mg_3.m4a", "lf": 0.24, "lv": 0.242}, "mg_far": {"d": 0.5, "f": "mg_far.m4a", "half": 1, "lf": 0.554, "lv": 0.554}, "mg_far_2": {"d": 0.491, "f": "mg_far_2.m4a", "half": 1, "lf": 0.531, "lv": 0.531}, "minigun": {"d": 0.26, "f": "minigun.m4a", "lf": 0.496, "lv": 0.505}, "minigun_2": {"d": 0.26, "f": "minigun_2.m4a", "lf": 0.519, "lv": 0.529}, "missile": {"d": 1.6, "f": "missile.m4a", "lf": 0.527, "lv": 0.568}, "missile_2": {"d": 1.6, "f": "missile_2.m4a", "lf": 0.682, "lv": 0.676}, "objective": {"d": 1.1, "f": "objective.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "pickup": {"d": 0.149, "f": "pickup.m4a", "lf": 0.118, "lv": 0.119}, "radio": {"d": 0.189, "f": "radio.m4a", "lf": 0.056, "lv": 0.059}, "rain": {"d": 8.241, "f": "rain.m4a", "half": 1, "loop": [0.15, 8.0911], "lv": 1}, "ric": {"d": 0.42, "f": "ric.m4a", "lf": 0.329, "lv": 0.254}, "ric_2": {"d": 0.403, "f": "ric_2.m4a", "lf": 0.366, "lv": 0.303}, "ric_3": {"d": 0.497, "f": "ric_3.m4a", "lf": 0.402, "lv": 0.316}, "rifle": {"d": 0.699, "f": "rifle.m4a", "lf": 0.129, "lv": 0.171}, "rifle_2": {"d": 0.689, "f": "rifle_2.m4a", "lf": 0.152, "lv": 0.202}, "rifle_3": {"d": 0.694, "f": "rifle_3.m4a", "lf": 0.137, "lv": 0.18}, "rifle_far": {"d": 1.6, "f": "rifle_far.m4a", "half": 1, "lf": 0.125, "lv": 0.125}, "rifle_far_2": {"d": 1.594, "f": "rifle_far_2.m4a", "half": 1, "lf": 0.23, "lv": 0.23}, "rocket": {"d": 0.5, "f": "rocket.m4a", "lf": 0.354, "lv": 0.325}, "rocket_2": {"d": 0.55, "f": "rocket_2.m4a", "lf": 0.322, "lv": 0.318}, "rotor": {"d": 2.411, "f": "rotor.m4a", "loop": [0.15, 2.261], "lv": 0.6}, "rotor_heavy": {"d": 2.985, "f": "rotor_heavy.m4a", "loop": [0.15, 2.8346], "lv": 0.598}, "rotor_light": {"d": 2.891, "f": "rotor_light.m4a", "loop": [0.15, 2.7407], "lv": 0.603}, "rpg": {"d": 1.6, "f": "rpg.m4a", "lf": 0.472, "lv": 0.48}, "rumble": {"d": 2.495, "f": "rumble.m4a", "half": 1, "lf": 0.563, "lv": 0.563}, "salvo": {"d": 1.599, "f": "salvo.m4a", "lf": 0.419, "lv": 0.429}, "scream": {"d": 1.8, "f": "scream.m4a", "half": 1, "lf": 0.076, "lv": 0.071}, "scream_2": {"d": 1.8, "f": "scream_2.m4a", "half": 1, "lf": 0.084, "lv": 0.077}, "shotgun": {"d": 0.9, "f": "shotgun.m4a", "lf": 0.224, "lv": 0.229}, "sink": {"d": 3.163, "f": "sink.m4a", "half": 1, "lf": 0.923, "lv": 0.939}, "sitelost": {"d": 1.462, "f": "sitelost.m4a", "lf": 0.151, "lv": 0.15}, "sniper": {"d": 0.897, "f": "sniper.m4a", "lf": 0.481, "lv": 0.481}, "splash": {"d": 1.6, "f": "splash.m4a", "lf": 1.151, "lv": 1.131}, "step_dirt": {"d": 0.285, "f": "step_dirt.m4a", "half": 1, "lf": 0.135, "lv": 0.126}, "step_dirt_2": {"d": 0.293, "f": "step_dirt_2.m4a", "half": 1, "lf": 0.139, "lv": 0.127}, "step_floor": {"d": 0.338, "f": "step_floor.m4a", "half": 1, "lf": 0.229, "lv": 0.211}, "step_floor_2": {"d": 0.34, "f": "step_floor_2.m4a", "half": 1, "lf": 0.061, "lv": 0.053}, "step_glass": {"d": 0.378, "f": "step_glass.m4a", "half": 1, "lf": 0.198, "lv": 0.177}, "step_glass_2": {"d": 0.374, "f": "step_glass_2.m4a", "half": 1, "lf": 0.287, "lv": 0.206}, "step_snow": {"d": 0.34, "f": "step_snow.m4a", "half": 1, "lf": 0.103, "lv": 0.09}, "step_snow_2": {"d": 0.291, "f": "step_snow_2.m4a", "half": 1, "lf": 0.065, "lv": 0.058}, "step_stone": {"d": 0.202, "f": "step_stone.m4a", "half": 1, "lf": 0.087, "lv": 0.076}, "step_stone_2": {"d": 0.294, "f": "step_stone_2.m4a", "half": 1, "lf": 0.095, "lv": 0.083}, "step_water": {"d": 0.419, "f": "step_water.m4a", "half": 1, "lf": 0.154, "lv": 0.141}, "step_water_2": {"d": 0.399, "f": "step_water_2.m4a", "half": 1, "lf": 0.221, "lv": 0.19}, "surf": {"d": 10.153, "f": "surf.m4a", "half": 1, "loop": [0.15, 10.0025], "lv": 1}, "tank": {"d": 4.08, "f": "tank.m4a", "loop": [0.15, 3.9305], "lv": 0.807}, "tap": {"d": 0.043, "f": "tap.m4a", "lf": 0.242, "lv": 0.23}, "thud": {"d": 0.35, "f": "thud.m4a", "lf": 0.162, "lv": 0.162}, "toggle": {"d": 0.067, "f": "toggle.m4a", "lf": 0.278, "lv": 0.208}, "toggle_2": {"d": 0.101, "f": "toggle_2.m4a", "lf": 0.231, "lv": 0.204}, "ui_close": {"d": 0.317, "f": "ui_close.m4a", "lf": 0.033, "lv": 0.033}, "ui_open": {"d": 0.328, "f": "ui_open.m4a", "lf": 0.248, "lv": 0.248}, "vo_ack_attack": {"d": 1.665, "f": "vo_ack_attack.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_follow": {"d": 1.956, "f": "vo_ack_follow.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_hold": {"d": 2.015, "f": "vo_ack_hold.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_airraid": {"d": 1.18, "f": "vo_airraid.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_arty": {"d": 1.256, "f": "vo_arty.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_base": {"d": 1.191, "f": "vo_base.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_basedown": {"d": 1.392, "f": "vo_basedown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_baselost": {"d": 1.372, "f": "vo_baselost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_captured": {"d": 1.16, "f": "vo_captured.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_charges": {"d": 1.899, "f": "vo_charges.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_cleared": {"d": 2.103, "f": "vo_cleared.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_counter": {"d": 1.479, "f": "vo_counter.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_general": {"d": 1.253, "f": "vo_general.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hostages": {"d": 1.372, "f": "vo_hostages.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hq": {"d": 1.741, "f": "vo_hq.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_retake": {"d": 2.161, "f": "vo_retake.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sitelost": {"d": 0.924, "f": "vo_sitelost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_taken": {"d": 2.319, "f": "vo_taken.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_twomin": {"d": 1.246, "f": "vo_twomin.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_won": {"d": 1.179, "f": "vo_won.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_zombies": {"d": 1.397, "f": "vo_zombies.m4a", "half": 1, "lv": 1, "voice": 1}, "warn": {"d": 0.5, "f": "warn.m4a", "lf": 0.033, "lv": 0.034}, "whizz": {"d": 0.47, "f": "whizz.m4a", "lf": 0.203, "lv": 0.193}, "win": {"d": 3.0, "f": "win.m4a", "half": 1, "lf": 0.193, "lv": 0.199}, "wind": {"d": 10.406, "f": "wind.m4a", "half": 1, "loop": [0.15, 10.2565], "lv": 1}, "wreck": {"d": 0.85, "f": "wreck.m4a", "lf": 0.984, "lv": 0.961}};
 const MUS_FILES = {"city_calm": {"by": "Tsorthan Grove", "d": 77.07, "dpeak": 0.433, "f": "city_calm.m4a", "fam": "city", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 76.9195], "lufs": -23.3, "lv": 2.917, "name": "ELECTRIC CITY I", "peak": 0.423, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "city_fight": {"by": "Tsorthan Grove", "d": 76.1, "dpeak": 0.925, "f": "city_fight.m4a", "fam": "city", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 75.95], "lufs": -11.8, "lv": 0.777, "name": "ELECTRIC CITY II", "peak": 0.89, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "desert_calm": {"by": "Alexandr Zhelanov", "d": 72.27, "dpeak": 0.784, "f": "desert_calm.m4a", "fam": "desert", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 72.1197], "lufs": -17.3, "lv": 1.462, "name": "IRON WASTELAND", "peak": 0.78, "src": "https://opengameart.org/content/iron-wasteland", "title": "Iron wasteland"}, "desert_fight": {"by": "vitalezzz", "d": 93.3, "dpeak": 0.934, "f": "desert_fight.m4a", "fam": "desert", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 93.15], "lufs": -11.3, "lv": 0.729, "name": "CURSE OF THE MOON", "peak": 0.866, "src": "https://opengameart.org/content/curse-of-the-moon", "title": "Curse of the Moon"}, "farm_calm": {"by": "yd", "d": 68.3, "dpeak": 0.362, "f": "farm_calm.m4a", "fam": "farm", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -23.6, "lv": 3.02, "name": "FACTORY", "peak": 0.365, "src": "https://opengameart.org/content/factory-ambiance", "title": "Factory ambiance"}, "farm_fight": {"by": "tricksntraps", "d": 87.6, "dpeak": 0.567, "f": "farm_fight.m4a", "fam": "farm", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -16.3, "lv": 1.298, "name": "NEW FACTORY", "peak": 0.411, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "island_calm": {"by": "vitalezzz", "d": 72.72, "dpeak": 0.515, "f": "island_calm.m4a", "fam": "island", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 72.57], "lufs": -17.3, "lv": 1.462, "name": "GRAVITY TURN (CALM)", "peak": 0.519, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "island_fight": {"by": "vitalezzz", "d": 87.6, "dpeak": 0.899, "f": "island_fight.m4a", "fam": "island", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -13.5, "lv": 0.946, "name": "GRAVITY TURN (ACTION)", "peak": 0.819, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "jungle_calm": {"by": "symphony", "d": 68.3, "dpeak": 0.878, "f": "jungle_calm.m4a", "fam": "jungle", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -15.2, "lv": 1.145, "name": "INVADERLOOP", "peak": 0.89, "src": "https://opengameart.org/content/invaderloop", "title": "Invaderloop"}, "jungle_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.791, "f": "jungle_fight.m4a", "fam": "jungle", "layer": "fight", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 93.15], "lufs": -12.7, "lv": 0.862, "name": "BLACK ROCK", "peak": 0.747, "src": "https://opengameart.org/content/black-rock", "title": "Black Rock"}, "rock_calm": {"by": "Ruskerdax", "d": 68.3, "dpeak": 0.889, "f": "rock_calm.m4a", "fam": "rock", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -13.8, "lv": 0.818, "name": "MENACING OTHERWORLD", "peak": 0.89, "src": "https://opengameart.org/content/menacing-otherworld", "title": "Menacing Otherworld"}, "rock_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.911, "f": "rock_fight.m4a", "fam": "rock", "layer": "fight", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 93.15], "lufs": -10.9, "lv": 0.701, "name": "METAL AGES", "peak": 0.82, "src": "https://opengameart.org/content/metal-ages", "title": "Metal Ages"}, "snow_calm": {"by": "bluszcz", "d": 68.3, "dpeak": 0.367, "f": "snow_calm.m4a", "fam": "snow", "layer": "calm", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 68.15], "lufs": -21.3, "lv": 2.317, "name": "DIGITAL EVENING", "peak": 0.371, "src": "https://opengameart.org/content/digital-evening", "title": "digital evening"}, "snow_fight": {"by": "tricksntraps", "d": 94.3, "dpeak": 0.767, "f": "snow_fight.m4a", "fam": "snow", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 94.15], "lufs": -12.6, "lv": 0.849, "name": "AI FIGHT", "peak": 0.681, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "title": {"by": "congusbongus", "d": 92.3, "dpeak": 0.873, "f": "title.m4a", "fam": "title", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 92.15], "lufs": -12.7, "lv": 0.859, "name": "MAMMOTH", "peak": 0.89, "src": "https://opengameart.org/content/mammoth", "title": "Mammoth"}};
-const REVIEW_FILES = {"old": "e4a54fa", "new": "244f5c0", "made": "2026-12-09", "items": [{"id": "m_title", "g": "music", "name": "TITLE", "what": "MAMMOTH by congusbongus", "old": "m_title_old.m4a", "new": "m_title_new.m4a"}, {"id": "m_desert_calm", "g": "music", "name": "DESERT CALM", "what": "IRON WASTELAND by Alexandr Zhelanov", "old": "m_desert_calm_old.m4a", "new": "m_desert_calm_new.m4a"}, {"id": "m_desert_fight", "g": "music", "name": "DESERT FIGHT", "what": "CURSE OF THE MOON by vitalezzz", "old": "m_desert_fight_old.m4a", "new": "m_desert_fight_new.m4a"}, {"id": "m_snow_calm", "g": "music", "name": "SNOW CALM", "what": "DIGITAL EVENING by bluszcz", "old": "m_snow_calm_old.m4a", "new": "m_snow_calm_new.m4a"}, {"id": "m_snow_fight", "g": "music", "name": "SNOW FIGHT", "what": "AI FIGHT by tricksntraps", "old": "m_snow_fight_old.m4a", "new": "m_snow_fight_new.m4a"}, {"id": "m_city_calm", "g": "music", "name": "CITY CALM", "what": "ELECTRIC CITY I by Tsorthan Grove", "old": "m_city_calm_old.m4a", "new": "m_city_calm_new.m4a"}, {"id": "m_city_fight", "g": "music", "name": "CITY FIGHT", "what": "ELECTRIC CITY II by Tsorthan Grove", "old": "m_city_fight_old.m4a", "new": "m_city_fight_new.m4a"}, {"id": "m_jungle_calm", "g": "music", "name": "JUNGLE CALM", "what": "INVADERLOOP by symphony", "old": "m_jungle_calm_old.m4a", "new": "m_jungle_calm_new.m4a"}, {"id": "m_jungle_fight", "g": "music", "name": "JUNGLE FIGHT", "what": "BLACK ROCK by marcelofg55", "old": "m_jungle_fight_old.m4a", "new": "m_jungle_fight_new.m4a"}, {"id": "m_island_calm", "g": "music", "name": "ISLAND CALM", "what": "GRAVITY TURN (CALM) by vitalezzz", "old": "m_island_calm_old.m4a", "new": "m_island_calm_new.m4a"}, {"id": "m_island_fight", "g": "music", "name": "ISLAND FIGHT", "what": "GRAVITY TURN (ACTION) by vitalezzz", "old": "m_island_fight_old.m4a", "new": "m_island_fight_new.m4a"}, {"id": "m_rock_calm", "g": "music", "name": "ROCK CALM", "what": "MENACING OTHERWORLD by Ruskerdax", "old": "m_rock_calm_old.m4a", "new": "m_rock_calm_new.m4a"}, {"id": "m_rock_fight", "g": "music", "name": "ROCK FIGHT", "what": "METAL AGES by marcelofg55", "old": "m_rock_fight_old.m4a", "new": "m_rock_fight_new.m4a"}, {"id": "m_farm_calm", "g": "music", "name": "FARM CALM", "what": "FACTORY by yd", "old": "m_farm_calm_old.m4a", "new": "m_farm_calm_new.m4a"}, {"id": "m_farm_fight", "g": "music", "name": "FARM FIGHT", "what": "NEW FACTORY by tricksntraps", "old": "m_farm_fight_old.m4a", "new": "m_farm_fight_new.m4a"}, {"id": "w_gun", "g": "weapons", "name": "30 MM CHAIN GUN", "what": "Apache gun: near, then far off", "old": "w_gun_old.m4a", "new": "w_gun_new.m4a"}, {"id": "w_minigun", "g": "weapons", "name": "M134 MINIGUN", "what": "Gunship minigun: near, then far off", "old": "w_minigun_old.m4a", "new": "w_minigun_new.m4a"}, {"id": "w_hydra", "g": "weapons", "name": "HYDRA ROCKETS", "what": "Rocket pods: near, then far off", "old": "w_hydra_old.m4a", "new": "w_hydra_new.m4a"}, {"id": "w_hellfire", "g": "weapons", "name": "HELLFIRE", "what": "Missile launch: near, then far off", "old": "w_hellfire_old.m4a", "new": "w_hellfire_new.m4a"}, {"id": "w_maverick", "g": "weapons", "name": "MAVERICK", "what": "Gunship missile: near, then far off", "old": "w_maverick_old.m4a", "new": "w_maverick_new.m4a"}, {"id": "w_rifle", "g": "weapons", "name": "RIFLE", "what": "Your rifle: near, then far off", "old": "w_rifle_old.m4a", "new": "w_rifle_new.m4a"}, {"id": "w_ak", "g": "weapons", "name": "ENEMY RIFLE", "what": "Enemy infantry: near, then far off", "old": "w_ak_old.m4a", "new": "w_ak_new.m4a"}, {"id": "w_mg", "g": "weapons", "name": "MACHINE GUN", "what": "Vehicle machine gun: near, then far off", "old": "w_mg_old.m4a", "new": "w_mg_new.m4a"}, {"id": "w_hmg", "g": "weapons", "name": ".50 CAL", "what": "Jeep heavy gun: near, then far off", "old": "w_hmg_old.m4a", "new": "w_hmg_new.m4a"}, {"id": "w_cannon", "g": "weapons", "name": "TANK GUN", "what": "Tank cannon: near, then far off", "old": "w_cannon_old.m4a", "new": "w_cannon_new.m4a"}, {"id": "w_howitzer", "g": "weapons", "name": "ARTILLERY", "what": "Howitzer: near, then far off", "old": "w_howitzer_old.m4a", "new": "w_howitzer_new.m4a"}, {"id": "w_salvo", "g": "weapons", "name": "ROCKET SALVO", "what": "Rocket tank: near, then far off", "old": "w_salvo_old.m4a", "new": "w_salvo_new.m4a"}, {"id": "w_sniper", "g": "weapons", "name": "SNIPER", "what": "Enemy sniper: near, then far off", "old": "w_sniper_old.m4a", "new": "w_sniper_new.m4a"}, {"id": "w_rpg", "g": "weapons", "name": "RPG", "what": "Enemy rocket soldier: near, then far off", "old": "w_rpg_old.m4a", "new": "w_rpg_new.m4a"}, {"id": "v_rotor", "g": "vehicles", "name": "APACHE ROTOR", "what": "Hover, full speed, then hover again", "old": "v_rotor_old.m4a", "new": "v_rotor_new.m4a"}, {"id": "v_owntank", "g": "vehicles", "name": "YOUR TANK", "what": "Standing, full speed, then stopping", "old": "v_owntank_old.m4a", "new": "v_owntank_new.m4a"}, {"id": "v_jeep", "g": "vehicles", "name": "JEEP PASSING", "what": "An enemy jeep drives past you", "old": "v_jeep_old.m4a", "new": "v_jeep_new.m4a"}, {"id": "v_apc", "g": "vehicles", "name": "APC PASSING", "what": "An enemy APC drives past you", "old": "v_apc_old.m4a", "new": "v_apc_new.m4a"}, {"id": "v_tank", "g": "vehicles", "name": "TANK PASSING", "what": "An enemy tank drives past you", "old": "v_tank_old.m4a", "new": "v_tank_new.m4a"}, {"id": "v_heli", "g": "vehicles", "name": "HELICOPTER FLYBY", "what": "An enemy gunship flies past you", "old": "v_heli_old.m4a", "new": "v_heli_new.m4a"}, {"id": "v_jet", "g": "vehicles", "name": "JET FLYBY", "what": "A jet of the front passes over", "old": "v_jet_old.m4a", "new": "v_jet_new.m4a"}, {"id": "a_quiet", "g": "ambience", "name": "QUIET OUTDOORS", "what": "Nobody fighting near you", "old": null, "new": "a_quiet_new.m4a"}, {"id": "a_front", "g": "ambience", "name": "THE FRONT", "what": "The war fighting far off", "old": "a_front_old.m4a", "new": "a_front_new.m4a"}, {"id": "x_blast", "g": "more", "name": "BLAST AND DEBRIS", "what": "A blast near you, then one far off", "old": "x_blast_old.m4a", "new": "x_blast_new.m4a"}, {"id": "x_collapse", "g": "more", "name": "BUILDING COLLAPSE", "what": "A building comes down near you", "old": "x_collapse_old.m4a", "new": "x_collapse_new.m4a"}, {"id": "x_hits", "g": "more", "name": "HITS AND FALLS", "what": "Two soldiers shot near you, falling", "old": null, "new": "x_hits_new.m4a"}, {"id": "x_rain", "g": "more", "name": "RAIN", "what": "Rain out of doors, when weather comes", "old": null, "new": "x_rain_new.m4a"}, {"id": "x_menus", "g": "more", "name": "MENU SOUNDS", "what": "Open, switch, buy, refused, close", "old": "x_menus_old.m4a", "new": "x_menus_new.m4a"}, {"id": "x_feedback", "g": "more", "name": "GAME EVENTS", "what": "Objective done, credits, unit ready, captured", "old": "x_feedback_old.m4a", "new": "x_feedback_new.m4a"}, {"id": "x_dust", "g": "more", "name": "DUST STORM", "what": "The wind in a dust storm", "old": null, "new": "x_dust_new.m4a"}, {"id": "x_fire", "g": "more", "name": "BURNING WRECK", "what": "A wreck burning beside you, cooking off", "old": null, "new": "x_fire_new.m4a"}, {"id": "x_steps", "g": "more", "name": "FOOTSTEPS", "what": "You walking, a soldier walking by", "old": null, "new": "x_steps_new.m4a"}, {"id": "x_town", "g": "more", "name": "TOWN LIFE", "what": "A car passes, then people flee", "old": null, "new": "x_town_new.m4a"}, {"id": "x_inside", "g": "more", "name": "INDOORS", "what": "Walking indoors, then where a fight was", "old": null, "new": "x_inside_new.m4a"}, {"id": "r_base", "g": "radio", "name": "BASE ATTACKED", "what": "\"HOME BASE UNDER ATTACK\"", "old": "r_base_old.m4a", "new": "r_base_new.m4a"}, {"id": "r_counter", "g": "radio", "name": "COUNTER-ATTACK", "what": "\"COUNTER-ATTACK INBOUND ON HOME BASE\"", "old": "r_counter_old.m4a", "new": "r_counter_new.m4a"}, {"id": "r_airraid", "g": "radio", "name": "AIR RAID", "what": "\"AIR RAID WARNING: 3 GUNSHIPS INBOUND...\"", "old": "r_airraid_old.m4a", "new": "r_airraid_new.m4a"}, {"id": "r_arty", "g": "radio", "name": "ARTILLERY WARNING", "what": "\"INCOMING: ARTILLERY ON HOME BASE FROM...\"", "old": null, "new": "r_arty_new.m4a"}, {"id": "r_taken", "g": "radio", "name": "RIDGE TAKEN", "what": "\"RIDGE TAKEN. HOLD IT FOR 2:00\"", "old": null, "new": "r_taken_new.m4a"}, {"id": "r_retake", "g": "radio", "name": "RIDGE LOST", "what": "\"RIDGE IS LOST: TAKE IT BACK\"", "old": null, "new": "r_retake_new.m4a"}, {"id": "r_baselost", "g": "radio", "name": "FORWARD BASE LOST", "what": "\"YOUR FORWARD BASE WAS DESTROYED\"", "old": null, "new": "r_baselost_new.m4a"}, {"id": "r_basedown", "g": "radio", "name": "ENEMY BASE DOWN", "what": "\"ENEMY BASE DESTROYED. 2 LEFT. LAND...\"", "old": null, "new": "r_basedown_new.m4a"}, {"id": "r_cleared", "g": "radio", "name": "MAP CLEARED", "what": "\"MAP CLEARED. EVERY ZOMBIE NEST IS...\"", "old": "r_cleared_old.m4a", "new": "r_cleared_new.m4a"}, {"id": "r_hq", "g": "radio", "name": "HQ FALLEN", "what": "\"RAID: THE ENEMY HQ HAS FALLEN\"", "old": null, "new": "r_hq_new.m4a"}, {"id": "r_general", "g": "radio", "name": "GENERAL DEAD", "what": "\"THE GENERAL IS DEAD\"", "old": null, "new": "r_general_new.m4a"}, {"id": "r_charges", "g": "radio", "name": "CHARGE SET", "what": "\"CHARGE SET: 30 SECONDS. GET OUT!\"", "old": null, "new": "r_charges_new.m4a"}, {"id": "r_hostages", "g": "radio", "name": "HOSTAGES SAFE", "what": "\"THE EXECUTIONER IS DOWN: THE HOSTAGES...\"", "old": null, "new": "r_hostages_new.m4a"}, {"id": "r_zombies", "g": "radio", "name": "ZOMBIES AT BASE", "what": "\"ZOMBIES AT HOME BASE\"", "old": "r_zombies_old.m4a", "new": "r_zombies_new.m4a"}, {"id": "r_won", "g": "radio", "name": "WAR WON", "what": "\"THE CAPITAL HAS FALLEN. YOU HAVE...\"", "old": null, "new": "r_won_new.m4a"}, {"id": "r_captured", "g": "radio", "name": "RADAR CAPTURED", "what": "\"RADAR CAPTURED: RADAR SWEEP\"", "old": null, "new": "r_captured_new.m4a"}, {"id": "r_sitelost", "g": "radio", "name": "RADAR LOST", "what": "\"RADAR LOST TO THE ENEMY\"", "old": null, "new": "r_sitelost_new.m4a"}, {"id": "r_twomin", "g": "radio", "name": "TWO MINUTES", "what": "\"TWO MINUTES LEFT TO HIT THE...\"", "old": null, "new": "r_twomin_new.m4a"}], "more": {"new": "12c0664", "made": "2026-12-09"}};
-const BUILD = '3a1a7db5e3';
+const BUILD = 'a80a20495c';
 // gl2d.js: the part of the browser's 2D canvas the world drawing uses, done on WebGL and gathered into batches.
 // The world code calls ctx.drawImage / fillRect / paths / transforms exactly as before; this turns those calls into
 // triangles and sends them to the graphics chip a few hundred thousand at a time, instead of one call per sprite.
@@ -10758,7 +10752,7 @@ function wallShoot(e, def, x, y, who, dps, dt) {
   if (!(isGate(sp) || isFence(sp) || isCWall(sp)) || (who && wallSide(i) === who) || ((isCWall(sp) || isCGate(sp)) && !boom)) return false;
   e.engaged = true; e.wallT = time;
   const wx = cellX(cx, cy), wy = cellY(cx, cy) - 4, to = gangle(e.x, e.y, wx, wy);
-  if (isTank(e.type)) e.th = rotateToward(e.th, to, 2.2 * dt); else e.h = rotateToward(e.h, to, 7 * dt);
+  if (isTank(e.type)) turretTurn(e, to, dt); else e.h = rotateToward(e.h, to, 7 * dt);
   e.wcool = (e.wcool || 0) - dt;
   if (e.wcool > 0) return true;
   e.wcool = def.rate * rand(0.9, 1.1); e.fT = time;
@@ -11054,7 +11048,17 @@ function updateVehicles(dt) {
 
 // --- particles -------------------------------------------------------------------------
 const PART_CAP = PHONE ? 380 : 900;                     // particles at once (phones fewer)
-function puff(t, x, y, z, o) { if (parts.length < PART_CAP) parts.push(Object.assign({ t, x, y, z, vx: 0, vy: 0, vz: 0, age: 0, life: 1, r: 3 }, o)); }
+// Dust born at the ground (a vehicle's trail, a rotor's wash, a footfall, a round into the dirt: z <= GDUST_Z) is ground
+// dust (g): it is drawn on the ground, under all that stands (drawParticles' ground pass), and there is none at a spot
+// inside a building (2026-12-11, Michael: "dust sits at ground level, under soldiers and vehicles, and never appears
+// indoors"). Dust born higher (plaster off a wall, a collapse's cloud, a medic's sparkle) is in the air, as it was.
+const GDUST_Z = 2;
+function puff(t, x, y, z, o) {
+  if (parts.length >= PART_CAP) return;
+  const g = t === 'dust' && z <= GDUST_Z;
+  if (g && typeof insideAt === 'function' && insideAt(x, y) >= 0) return;
+  const p = Object.assign({ t, x, y, z, vx: 0, vy: 0, vz: 0, age: 0, life: 1, r: 3 }, o); if (g) p.g = 1; parts.push(p);
+}
 // Screen px that the ground under a screen position is raised by (hills).
 // Smooth: interpolated between the four tile corners around the point, so things glide up and down slopes.
 function groundAt(x, y) {
@@ -11151,7 +11155,10 @@ function muzzleDraw(sx, sy, dir, len, wid, side, f) {
   if (side) { ctx.rotate(1.0); tongue(len * side, wid * 0.7, a * 0.9); ctx.rotate(-2.0); tongue(len * side, wid * 0.7, a * 0.9); }
   ctx.restore(); ctx.globalAlpha = 1;
 }
-function drawParticles(ox, oy) {
+function drawParticles(ox, oy, ground) {
+  // ground: the pass before the rows of props and units (game.js draw): only the dust that lies on the ground (p.g).
+  // The pass after the world draws all the rest.
+  if (ground) { let any = false; for (const p of parts) if (p.g) { any = true; break; } if (!any) return; }
   // Rectangles are gathered by colour and (stepped) opacity and filled one path per group: a big fight has hundreds of
   // particles, and each fill is a draw call on the GPU. Flashes are drawn as they come.
   const VP = world.inside && typeof viewPlace === 'function' ? viewPlace() : -1, G = new Map();
@@ -11176,8 +11183,9 @@ function drawParticles(ox, oy) {
     const lv = Math.min(10, Math.round(a * 40) / 4); if (lv <= 0 || rx < 2) return;
     const key = st + '|' + (lv + ring * 0.001); let L = E.get(key); if (!L) E.set(key, (L = [])); L.push(x, y, rx, Math.max(1, ry));
   };
-  drawPlumes(ox, oy, GLD, SO, LI, soft, puff2);                         // smoke columns and fires (fx.js): under the loose particles
+  if (!ground) drawPlumes(ox, oy, GLD, SO, LI, soft, puff2);            // smoke columns and fires (fx.js): under the loose particles
   for (const p of parts) {
+    if (!p.g !== !ground) continue;
     const k = p.age / p.life, sx = Math.round(p.x - ox), sy = Math.round(p.y - oy - p.z - liftAt(p.x, p.y));
     if (sx < -60 || sy < -60 || sx > W + 60 || sy > H + 60) continue;
     if (world.inside && spotAt(p.x, p.y) !== VP) continue;              // only what's on this floor (or outside)
@@ -11306,6 +11314,7 @@ function apsFlash(e) {                                    // the intercept: a ch
 }
 let allyFire = false;          // set round a damageAt call for one of your soldiers' rounds or shells (strayLands, base.js): only your own fire can hurt a hostage
 function damageAt(x, y, blast, dmg, pi, byEnemy, src, see) {
+  if (typeof turnBlown === 'function' && authority()) turnBlown(x, y, blast, dmg);          // (a bitten body blown up stays dead: zombies.js)
   // see (a round fired indoors: { x, y } of its muzzle): it hurts only who can be seen both from where it came down and
   // from where it was fired. Not the far side of a partition, and not round the end of one from a round stopped at it.
   const seen = (o) => !see || !world.inside || (canSee(x, y, o.x, o.y) && canSee(see.x, see.y, o.x, o.y));
@@ -12034,7 +12043,7 @@ function fire(pi, slot) {
   }
   if (w.flame) { const k = Math.min(1, w.range / Math.max(1, gdist(heli.x, heli.y, x1, y1))); x1 = heli.x + (x1 - heli.x) * k + rand(-10, 10); y1 = heli.y + (y1 - heli.y) * k + rand(-5, 5); z1 = 3; }
   let T0 = Math.max(0.05, gdist(x0, y0, x1, y1) / w.speed);
-  if (kind.weapons[slot] === 7) { const ga = grenAim(x0, y0, z0, x1, y1, GREN.v.mine, false); x1 = ga.x1; y1 = ga.y1; z1 = 0; T0 = ga.T; }   // (physics.js)
+  if (kind.weapons[slot] === 7) { ({ x1, y1 } = grenIndoorReach(x0, y0, x1, y1)); const ga = grenAim(x0, y0, z0, x1, y1, GREN.v.mine, false); x1 = ga.x1; y1 = ga.y1; z1 = 0; T0 = ga.T; }   // (physics.js)
   const sh = { enemy: false, slot: kind.weapons[slot], pi, air: !!kind.air, x0, y0, z0, x1, y1, z1, zv: w.flame || kind.weapons[slot] === 7 ? 0 : zv, t: 0, T: T0, target: w.homing ? target : null, x: x0, y: y0, z: z0 };
   const twin = typeof rippleTwin === 'function' ? rippleTwin(pi, sh) : null;     // RIPPLE HELLFIRE perk: a pair
   addShot(sh);
@@ -12209,7 +12218,7 @@ function enemyFire(e, pi, at) {                       // (at: a point to fire at
   if (def.lockT) { samLaunch(e, def, pi, x0, y0); return; }
   let gx1 = x1, gy1 = y1, gz1 = veh(pi).air ? HELI_Z : 7, gT = Math.max(0.08, gdist(x0, y0, x1, y1) / def.shot);
   const ez0 = def.z + (e.gar >= 0 ? 12 : 0) + (e.post ? POST_LIFT : 0);
-  if (!rk && e.type === 'gren' && !veh(pi).air) { const ga = grenAim(x0, y0, ez0, x1, y1, GREN.v.enemy, true); gx1 = ga.x1; gy1 = ga.y1; gz1 = 0; gT = Math.max(0.08, ga.T); }   // a grenade: bounces and rolls (physics.js)
+  if (!rk && e.type === 'gren' && !veh(pi).air) { const gr = grenIndoorReach(x0, y0, x1, y1), ga = grenAim(x0, y0, ez0, gr.x1, gr.y1, GREN.v.enemy, true); gx1 = ga.x1; gy1 = ga.y1; gz1 = 0; gT = Math.max(0.08, ga.T); }   // a grenade: bounces and rolls (physics.js)
   addShot({ enemy: true, kind: rk ? 'bikerkt' : e.type, pi, x0, y0, z0: ez0, x1: gx1, y1: gy1, z1: gz1, t: 0, T: gT, dmg: def.dmg * upDmg(e) * (veh(pi).air ? 1 : (def.vsGround || 1)), hit: def.hit, x: x0, y: y0, z: def.z });
 }
 // SAM missiles: they home on the helicopter they locked (s.seek). Helicopters carry FLARES (3, refilled on a pad), let go
@@ -12276,6 +12285,10 @@ function updateShots(dt) {
         if (s.z < oh || s.z < -3 || (s.ins !== undefined && spotAt(s.x, s.y) !== s.ins)) { s.x1 = s.x; s.y1 = s.y; s.z1 = Math.max(0, s.z); s.l1 = liftAt(s.x, s.y); s.t = s.T; s.blocked = true; s.target = null; if (s.ins !== undefined && typeof coverHit === 'function' && !isGrenShot(s)) coverHit(s.x, s.y, s.dmg || (WEAPONS[s.slot] || {}).dmg || 3, s.enemy ? -1 : s.pi); }   // (indoors: the desk it hit takes it, step 7)
       }
     }
+    // a vehicle in the way (2026-12-11, physics pass a: "bullets, shells and rockets hit what's actually in the way ... and
+    // vehicles"): this frame's path against this frame's vehicles (VB), lower than the vehicle's top; not the one it was
+    // fired from nor the one it is aimed at. It stops on it: a shell or a rocket bursts there, a bullet falls there
+    if (k < 1 && !s.noHit && !s.blocked && VB.length && s.ins === undefined && s.z < 24 && !(s.enemy && !s.ally && !s.foe && s.pi >= 0 && veh(s.pi).air)) {     /* (not a round fired up at you flying: it climbs over them) */ const h = shotVehHit(s); if (h) { s.x = h.x; s.y = h.y; s.x1 = s.x; s.y1 = s.y; s.z1 = Math.max(0, s.z); s.l1 = liftAt(s.x, s.y); s.t = s.T; s.blocked = true; s.target = null; s.vehHit = h.o; } }
     s.px = s.x; s.py = s.y;
     if (s.enemy && LOOK(s.kind) === 'rocket' && Math.random() < dt * 50) puff('smoke', s.x, s.y, s.z, { vx: rand(-5, 5), vy: rand(-3, 3), vz: rand(0, 8), r: 2, life: rand(0.35, 0.7), grow: 8 });
     if (wd && wd.boom && !wd.lob && s.slot !== 5 && Math.random() < dt * 60) puff('smoke', s.x, s.y, s.z, { vx: rand(-5, 5), vy: rand(-3, 3), vz: rand(0, 8), r: s.slot === 2 || s.slot >= 18 ? 3 : 2, life: rand(0.35, 0.7), grow: 8 });
@@ -12505,9 +12518,9 @@ function updateEnemies(dt0) {
       if (z && z.alive && (!(pi >= 0 && d < def.range) || pThreatOther(pi, d, gdist(e.x, e.y, z.x, z.y)))) {
         e.cool -= dt;
         const to = gangle(e.x, e.y, z.x, z.y);
-        if (!markCloseIn(e, dt, to)) { if (isTank(e.type)) e.th = rotateToward(e.th, to, 2.0 * dt); else e.h = rotateToward(e.h, to, 6 * dt); }
+        if (!markCloseIn(e, dt, to)) { if (isTank(e.type)) turretTurn(e, to, dt); else e.h = rotateToward(e.h, to, 6 * dt); }
         e.engaged = true;
-        if (e.cool <= 0 && Math.abs(angDiff(isTank(e.type) ? e.th : e.h, to)) < 0.3) { armyFireAtZombie(e, z); e.cool = def.rate * rand(0.8, 1.25) * suppMult(e); }
+        if (e.cool <= 0 && (isTank(e.type) ? turretOn(e, to) : Math.abs(angDiff(e.h, to)) < 0.3)) { armyFireAtZombie(e, z); e.cool = def.rate * rand(0.8, 1.25) * suppMult(e); }
         continue;
       }
     }
@@ -12532,7 +12545,7 @@ function updateEnemies(dt0) {
     } else if (e.engaged && !def.air && markCloseIn(e, dt, toHeli)) {
       /* a wave sent at a mark: closing in on it while it fights (markCloseIn) */
     } else if (e.engaged) {
-      if (isTank(e.type)) e.th = rotateToward(e.th, toHeli, 2.0 * dt); else e.h = rotateToward(e.h, toHeli, (e.type === 'gunship' ? 2.2 : 6) * dt);
+      if (isTank(e.type)) turretTurn(e, toHeli, dt); else e.h = rotateToward(e.h, toHeli, (e.type === 'gunship' ? 2.2 : 6) * dt);
       if (def.hunts && !veh(pi).air && d > 260) {        // tanks close in on anything on the ground, around whatever is in the way
         e.h = rotateToward(e.h, toHeli, 1.2 * dt);
         const nx = e.x + Math.cos(e.h) * def.speed * 0.9 * dt, ny = e.y + Math.sin(e.h) * def.speed * 0.45 * dt;
@@ -12551,7 +12564,7 @@ function updateEnemies(dt0) {
       if (!def.air && onWater(nx, ny)) e.next = (e.next + 1) % e.loop.length;     // (a loop laid across water, as on the continent: on to the next point, never into it)
       else { e.x = nx; e.y = ny; e.phase += dt * 7; }
       if (gdist(e.x, e.y, wp.x, wp.y) < 14) e.next = (e.next + 1) % e.loop.length;
-      if (isTank(e.type)) { e.th = rotateToward(e.th, e.h, 1.5 * dt); if (Math.random() < dt * 5) tankDust(e); }
+      if (isTank(e.type)) { turretTurn(e, e.h, dt); if (Math.random() < dt * 5) tankDust(e); }
     }
     const aim = isTank(e.type) ? e.th : e.h;
     if (def.lockT) {                                   // a SAM locks on first (a warning tone and MISSILE LOCK for the one it's on), then fires
@@ -12563,7 +12576,7 @@ function updateEnemies(dt0) {
       if (!alertNow && e.lock < def.lockT * (radarMul(e) > 1 ? 0.6 : 1) * (world.intel ? 1.25 : 1) * (bb && bb.radarDown ? 2 : 1)) continue;      // (their codes stolen: interiors.md step 4)
       e.lock = 0;
     }
-    if (e.engaged && e.cool <= 0 && Math.abs(angDiff(aim, toHeli)) < (def.lockT ? 0.6 : 0.25)) { enemyFire(e, pi); e.cool = def.rate * rand(0.8, 1.25) * suppMult(e) * upRate(e); }
+    if (e.engaged && e.cool <= 0 && (isTank(e.type) ? turretOn(e, toHeli) : Math.abs(angDiff(aim, toHeli)) < (def.lockT ? 0.6 : 0.25))) { enemyFire(e, pi); e.cool = def.rate * rand(0.8, 1.25) * suppMult(e) * upRate(e); }
   }
 }
 
@@ -12804,6 +12817,121 @@ function carFree(c) { if (c.key !== undefined) { (c.key < 0 ? carJunctions : car
 //  - kerb:  traffic within `yieldR` px of a military ground vehicle on the move (yours at over `minV` px/s, the army's
 //           and your units' while they move) pulls over to `kerb` of a cell from the road's middle and waits `yieldT` s
 //           past the last one (carYield, updateCars). A panicking driver does not.
+// Turrets turn (2026-12-11, iPad playtest of 67d46ddee0: "tank turrets snap to new directions. Give every turret a turn
+// rate (heavier = slower) and ease in and out; the gun only fires once it's on target"). A turret swings at most
+// TURRET.rate rad/s for its type, gathering speed and slowing into its aim (`thv`: its swing, rad/s; at TURRET.acc
+// rate/s it starts and stops); its gun fires only within TURRET.on of the target (`turretOn`). The war's own (warFire)
+// snapped theirs to the target as they fired; they turn the same way now (warThink, warPromoFire).
+const TURRET = { rate: { htank: 1.0, tank: 1.5, ftank: 1.5, rtank: 1.3, arty: 0.9, apc: 2.2 }, acc: 3, on: 0.1 };
+function turretTurn(o, to, dt, type) {
+  const R = TURRET.rate[type || o.type] || 1.5, A = R * TURRET.acc, d = angDiff(o.th === undefined ? (o.th = o.h || 0) : o.th, to);
+  const want = Math.sign(d) * Math.min(R, Math.sqrt(2 * A * Math.abs(d)));       // (slowing into the aim: the most that still stops on it)
+  const v = o.thv || 0, dv = Math.max(-A * dt, Math.min(A * dt, want - v));
+  o.thv = v + dv;
+  let step = o.thv * dt; if (Math.abs(step) > Math.abs(d)) { step = d; o.thv = 0; }
+  o.th += step;
+  return Math.abs(d - step) < TURRET.on;
+}
+const turretOn = (o, to) => Math.abs(angDiff(o.th, to)) < TURRET.on;
+// Vehicles are solid (2026-12-11, iPad playtest of 67d46ddee0: "vehicles overlap and pass through each other. Give every
+// vehicle a solid footprint: no overlap, they push or stop on contact, heavier pushes lighter, and they steer around each
+// other"). Every ground vehicle is a disc of VEH_BODY.r (ground px) and a weight VEH_BODY.m. Once a frame, after all have
+// moved (`vehCollide`), two that overlap are put apart along the line between them, the lighter one moved the more (a
+// jeep that drives into a tank is pushed back; a tank that drives into a jeep shoves it); one that can't move there (a
+// wall, water, a parked vehicle, an AA gun on its mount) stays, and the other takes all of it. A driven vehicle loses its
+// speed into the other. The AI's vehicles steer round each other: a heading that takes them into another one's disc is
+// not taken (`vehBlocked`, in the direction fans of unitMove and the war's warMove), so they pick the next best one.
+// Parked vehicles block their own cell from the map's making (world.js): they are fixed here too.
+const VEH_BODY = { r: { tank: 26, ftank: 26, rtank: 26, arty: 26, htank: 30, apc: 24, jeep: 20, buggy: 18, bike: 13, aa: 20, sam: 24 },
+  m: { tank: 4, ftank: 4, rtank: 4, arty: 4, htank: 5, apc: 3, jeep: 2, buggy: 2, bike: 1 }, k: 0.92, park: 14, esc: 2 };
+const VB = [];                                            // this frame's discs: { o, x, y, r, m, fix, p (seat of a driven one) }
+function vehBodies() {
+  VB.length = 0;
+  for (const e of enemies) {
+    if (!e.alive || e.gone || e.carried) continue;
+    const r = VEH_BODY.r[e.type]; if (!r) continue;
+    VB.push({ o: e, x: e.x, y: e.y, r, m: VEH_BODY.m[e.type] || 0, fix: !VEH_BODY.m[e.type] || !(ENEMY[e.type] && ENEMY[e.type].speed > 0), p: -1 });
+  }
+  for (const v of vehicles) {
+    if (!v || !v.alive || v.by >= 0) continue;
+    // (a parked one is the size of its cell, VEH_BODY.park: it blocks that cell for the routes already, and a whole body
+    // reached past it and closed gaps the routes go through. 2026-12-11, followme map 6: a tank boxed in for good between
+    // two parked vehicles, every heading closing on one of them)
+    const r = VEH_BODY.r[v.kind]; if (r) VB.push({ o: v, x: v.x, y: v.y, r: Math.min(r, VEH_BODY.park), m: 0, fix: true, p: -1 });
+  }
+  for (let pi = 0; pi < 2; pi++) {
+    const P = players[pi]; if (!P || !P.active || P.dead) continue;
+    const r = VEH_BODY.r[P.kind]; if (!r || (VEH[P.kind] && VEH[P.kind].air)) continue;
+    const h = helis[pi]; VB.push({ o: h, x: h.x, y: h.y, r, m: VEH_BODY.m[P.kind] || 2, fix: false, p: pi });
+  }
+}
+// would a vehicle `self` (its type `t`) driving to (x, y) go into another one's disc? (only a move that closes on it: two
+// that are touching may always part)
+function vehBlocked(self, t, x, y) {
+  const r = VEH_BODY.r[t]; if (!r || !VB.length) return false;
+  for (const b of VB) {
+    if (b.o === self || (b.fix && self.vbEsc > time)) continue;     // (boxed in for VEH_BODY.esc s: it squeezes past fixed ones)
+    const rr = (r + b.r) * VEH_BODY.k, dx = x - b.x; if (dx > rr || dx < -rr) continue;
+    const d = gdist(x, y, b.x, b.y); if (d >= rr) continue;
+    if (d < gdist(self.x, self.y, b.x, b.y) - 0.01) return true;
+  }
+  return false;
+}
+// The first vehicle disc this frame's path of shot s crosses (ground plane), below its top (SHOT_VEH_H): { x, y, o } or null
+const SHOT_VEH_H = { tank: 20, ftank: 20, rtank: 20, arty: 20, htank: 22, apc: 18, jeep: 14, buggy: 13, bike: 10, aa: 18, sam: 20 };
+function shotVehHit(s) {
+  const ax = s.px === undefined ? s.x0 : s.px, ay = (s.px === undefined ? s.y0 : s.py) * 2, bx = s.x, by = s.y * 2, dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+  if (L2 < 0.01) return null;
+  let best = null, bt = 2;
+  for (const b of VB) {
+    const r = b.r * 0.8, cx = b.x, cy = b.y * 2;
+    if (Math.hypot(s.x0 - cx, s.y0 * 2 - cy) < b.r + 6 || Math.hypot(s.x1 - cx, s.y1 * 2 - cy) < b.r + 4) continue;     // (its own, the one aimed at)
+    const t = Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / L2)), px = ax + dx * t, py = ay + dy * t;
+    if (Math.hypot(px - cx, py - cy) > r) continue;
+    const ht = b.p >= 0 ? SHOT_VEH_H[players[b.p].kind] : SHOT_VEH_H[b.o.type || b.o.kind];
+    if (!(s.z < (ht || 16))) continue;
+    if (t < bt) { bt = t; best = { x: px, y: py / 2, o: b.o }; }
+  }
+  return best;
+}
+function vehCollide() {
+  vehBodies();
+  const n = VB.length; if (n < 2) return;
+  for (let i = 0; i < n; i++) {
+    const a = VB[i];
+    for (let j = i + 1; j < n; j++) {
+      const b = VB[j], rr = (a.r + b.r) * VEH_BODY.k;
+      let gx = b.x - a.x, gy = (b.y - a.y) * 2; if (gx > rr || gx < -rr || gy > rr || gy < -rr) continue;
+      let d = Math.hypot(gx, gy); if (d >= rr) continue;
+      if (d < 0.01) { gx = 1; gy = 0; d = 1; }
+      const nx = gx / d, ny = gy / d, pen = rr - d;
+      const kindOf = (q) => moveKind(q.p >= 0 ? players[q.p].kind : q.o.type);
+      const can = (q, f) => !posBlocks(kindOf(q), q.x + f * nx * pen, q.y + f * ny * pen / 2, q.p >= 0 ? 'p' : 'e');
+      const wa0 = a.fix ? 0 : 1 / (a.m * a.m), wb0 = b.fix ? 0 : 1 / (b.m * b.m);     // (1/m^2: the lighter moves the more)
+      if (!wa0 && !wb0) continue;
+      // (twice the weight: it does not give way at all, a jeep never moves a tank; unless the lighter one can't move: a
+      // buggy pinned against a wall stops the tank)
+      let wa = wa0, wb = wb0;
+      if (wa && wb && a.m >= 2 * b.m) wa = 0; else if (wa && wb && b.m >= 2 * a.m) wb = 0;
+      let sa = wa / (wa + wb), sb = wb / (wa + wb);
+      if (sa && !can(a, -sa)) { sa = 0; sb = wb0 && can(b, 1) ? 1 : 0; }
+      if (sb && !can(b, sb)) { sb = 0; sa = wa0 && can(a, -1) ? 1 : 0; }
+      if (sa) vehShift(a, -nx * pen * sa, -ny * pen * sa, nx, ny);
+      if (sb) vehShift(b, nx * pen * sb, ny * pen * sb, -nx, -ny);
+      VEH_BODY.hits = (VEH_BODY.hits || 0) + 1;
+    }
+  }
+}
+// move a disc by (sx, sy) ground px (sy on the doubled ground axis); a driven one loses its speed toward (nx, ny)
+function vehShift(q, sx, sy, nx, ny) {
+  q.x += sx; q.y += sy / 2;
+  const o = q.o; o.x = q.x; o.y = q.y;
+  if (q.p >= 0) {
+    if (o.gx !== undefined) { o.gx = o.x; o.gy = o.y * 2; }
+    const vg = o.vx * nx + o.vy * ny;                        // (its speed toward the other one: vx, vy are on the ground axes, as gx, gy)
+    if (vg > 0) { o.vx -= nx * vg; o.vy -= ny * vg; }
+  }
+}
 const VEH_PUSH = { slip: 0.5, steer: 1.6, along: 0.8, keep: 0.6, yieldR: 130, yieldT: 1.6, kerb: 0.42, minV: 18, shoved: 0, yields: 0 };
 const isCarProp = (sp) => sp >= P.CAR_X && sp <= P.CAR_Y + 3;
 // (x, y): the point a vehicle was stopped at; (sx, sy): its step on the screen that was refused. True if a car was moved.
@@ -13075,6 +13203,7 @@ function updateCombat(dt) {
     if (typeof updateMines === 'function') { updateMines(dt); updateStrip(dt); }
     if (typeof updateInteriors === 'function') updateInteriors(dt);
     updateVehicles(dt);
+    vehCollide();                                            // (vehicles are solid: VEH_BODY)
     for (let i = pending.length - 1; i >= 0; i--) {          // delayed secondary explosions
       const p = pending[i];
       if (time < p.at) continue;
@@ -13176,6 +13305,8 @@ const TREE_OVER = { set: new Set(), cap: 64, war: 0, keep: false, row: -1 };
 // in that row, drawn after its trees (drawDynamicRow), so whatever stands further forward still covers him. The living
 // only (a body on the ground stays hidden), trees only (a rock hides him), at most TREE_SEE.cap a frame.
 // TREE_SEE.on = false: off (treehide.js judges the order alone).
+// People only (2026-12-11, Michael: "tanks sitting on the treetops"): a vehicle drawn again at TREE_SEE.a over a crown
+// read as standing on it. A ground vehicle behind a tree is covered by the tree, whole.
 const TREE_SEE = { on: true, a: 0.82, cap: 40, n: 0, list: [null] };
 const NATURE = (sp) => SWAY.has(sp) || BAKE_FAR.has(sp);          // trees, bushes, rocks, cacti: one thing standing in the middle of its cell
 function treeRowBack(s, x, y) {
@@ -13242,7 +13373,7 @@ function collectDynamics(ox, oy) {
     let s = Math.round(y / (TH / 2)), over = null, gr = -1;
     if (x !== undefined && outside) {
       s = treeRowBack(s, x, y);
-      if (item.k !== 'foot' && !(item.w && (item.lo || !warTrees))) { const live = item.k === 'enemy' ? item.e.alive && !(item.e.em && !item.e.em.past) : item.k === 'civ' && item.c.alive; if (bake || live) { const n = treesOver(x, y, item.k === 'enemy' && isGroundVeh(item.e.type), live); if (item.w && bake) TREE_OVER.war += n; if (live) gr = TREE_OVER.row; } }
+      if (item.k !== 'foot' && !(item.w && (item.lo || !warTrees))) { const live = item.k === 'enemy' ? item.e.alive && !(item.e.em && !item.e.em.past) : item.k === 'civ' && item.c.alive; if (bake || live) { const wide = item.k === 'enemy' && isGroundVeh(item.e.type), n = treesOver(x, y, wide, live && !wide); if (item.w && bake) TREE_OVER.war += n; if (live && !wide) gr = TREE_OVER.row; } }
     }
     if (x !== undefined && world.inside) {                    // in a wall cell, behind its partition: drawn before the wall
       const mx = mapX(x, y), my = mapY(x, y), cx = Math.round(mx), cy = Math.round(my), i = cy * SIZE + cx, bx = iwBoxes(i);
@@ -13291,7 +13422,7 @@ function collectDynamics(ox, oy) {
   if (typeof homeRunDraw === 'function') homeRunDraw(add, vis);
   if (typeof civs !== 'undefined') for (const c of civs) if (!c.gone && c.inside < 0 && vis(c.x, c.y) && !(!c.alive && time - c.fallT > 60)) add(c.alive ? c.y : c.y - 1, { k: 'civ', c }, outside ? c.x : undefined);
   for (const p of pickups) if (!p.taken && p.hooked === undefined && vis(p.x, p.y)) add(p.y, { k: 'pickup', p });   // a hooked crate is drawn on the cable
-  for (const v of vehicles) if (v && !v.gone && vis(v.x, v.y) && !(VEH[v.kind].air && v.alive && v.alt > 3)) { const it = { k: 'veh', v }; add(v.em ? comeOutY(v) : v.y, it); if (outside && !VEH[v.kind].air && (bake || v.alive)) { treesOver(v.x, v.y, true, v.alive); if (v.alive) seen(it); } }
+  for (const v of vehicles) if (v && !v.gone && vis(v.x, v.y) && !(VEH[v.kind].air && v.alive && v.alt > 3)) { const it = { k: 'veh', v }; add(v.em ? comeOutY(v) : v.y, it); if (outside && !VEH[v.kind].air && (bake || v.alive)) treesOver(v.x, v.y, true, false); }      // (a vehicle behind a crown is covered by it: no second, faint draw over the tree. 2026-12-11)
   for (let pi = 0; pi < 2; pi++) if (players[pi].active && !players[pi].dead && players[pi].kind === 'foot' && !(players[pi].gar >= 0) && vis(helis[pi].x, helis[pi].y)) { const it = { k: 'foot', pi }; add(helis[pi].y, it, helis[pi].x); if (outside) { treesOver(helis[pi].x, helis[pi].y, false, true); seen(it); } }
   for (const c of cars) {
     const p = carPos(c), x = cellX(p.mx, p.my), y = cellY(p.mx, p.my);
@@ -14885,7 +15016,7 @@ function shotSetup(s) {
   s.noHit = (wd && wd.flame) || lk === 'flame' || s.acid;
   if ((wd && wd.boom && !wd.lob && s.slot !== 5) || lk === 'rocket' || s.kind === 'bikerkt') s.rk = Math.random() * 6;
   if (s.bul) s.tr = tracerN++ % 4 === 0;
-  if (world.inside) { const sp0 = spotAt(s.x0, s.y0); if (sp0 >= 0) { s.ins = sp0; s.mx = s.x0; s.my = s.y0; } }        // fired indoors: it stays on this floor (and the muzzle is kept: a miss flown on starts again from where it was aimed)
+  if (world.inside) { const sp0 = spotAt(s.x0, s.y0); if (sp0 >= 0) { s.ins = sp0; s.mx = s.x0; s.my = s.y0; if (grenFlies(s)) s.arc = Math.max(0, Math.min(s.arc, GREN_IN.ceil - Math.max(s.z0, s.z1, 0))); } }        // (a grenade thrown indoors keeps under the ceiling: GREN_IN) fired indoors: it stays on this floor (and the muzzle is kept: a miss flown on starts again from where it was aimed)
   if (s.enemy && typeof towerShot === 'function' && towerShot(s)) {       // one of our tower guards: over our own walls, never through (posts.js)
     s.over = true;
     if (!s.bul && !s.arc) s.arc = overWallArc(s);
@@ -14962,7 +15093,7 @@ function armyThingShot(e, def, dt) {
   if (e.tclock <= 0) { e.tclock = 0.5; e.thing = armyThingAt(e.x, e.y, Math.min(def.range, 460)); }
   const f = e.thing; if (!f || !f.alive) return;
   const to = gangle(e.x, e.y, f.x, f.y), routed = !!(e.goal || (e.loop && !e.halt) || e.wp || e.base === -2);
-  if (isTank(e.type)) e.th = rotateToward(e.th, to, 2.0 * dt);
+  if (isTank(e.type)) turretTurn(e, to, dt);
   else if (!routed) e.h = rotateToward(e.h, to, 6 * dt);
   const aim = isTank(e.type) ? e.th : e.h;
   if (e.tcool <= 0 && Math.abs(angDiff(aim, to)) < (routed && !isTank(e.type) ? 0.5 : 0.3)) { armyFireAtZombie(e, f); e.tcool = def.rate * rand(0.8, 1.25) * suppMult(e); }
@@ -15585,7 +15716,10 @@ function physStep(b, dt, cheap) {
     b.vx *= k; b.vy *= k;
   }
   let nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
-  const solid = (x, y) => physSolid(b, x, y) || (b.ins !== undefined && leafCross(b.x, b.y, x, y) >= 0);     // (a door leaf is thinner than a step)
+  // (the whole step is looked along, 2 px at a time: an indoor partition is about 3 px thick, and a grenade thrown low and
+  // fast across a room went through it in one step; 2026-12-11, grenin)
+  const solid = (x, y) => { const L = Math.hypot(x - b.x, (y - b.y) * 2), n = b.ins !== undefined ? Math.max(1, Math.ceil(L / 2)) : 1; for (let q = 1; q <= n; q++) if (physSolid(b, b.x + (x - b.x) * q / n, b.y + (y - b.y) * q / n)) return true; return b.ins !== undefined && leafCross(b.x, b.y, x, y) >= 0; };     // (a door leaf is thinner than a step)
+  if (!cheap && physSolid(b, b.x, b.y) && b.fx !== undefined) { b.x = b.fx; b.y = b.fy; b.vx *= -0.3; b.vy *= -0.3; }    // (inside something after all: back to where it last was free)
   if (!cheap && (b.vx || b.vy) && solid(nx, ny) && !physSolid(b, b.x, b.y)) {
     // walls run along the map's axes: keep the part of the move that is free, turn back the part that is not
     let U = b.vx / 64 + b.vy / 32, V = b.vy / 32 - b.vx / 64;           // map tiles/s
@@ -15597,6 +15731,7 @@ function physStep(b, dt, cheap) {
     b.vx = (U - V) * 32; b.vy = (U + V) * 16; b.hits = (b.hits || 0) + 1;
   }
   b.x = nx; b.y = ny;
+  if (!cheap && !physSolid(b, b.x, b.y)) { b.fx = b.x; b.fy = b.y; }
   if (b.ins !== undefined && world.inside) { const sp = spotAt(b.x, b.y); if (sp < 0) b.ins = undefined; }      // out through a door
   if (air) {
     b.z += b.vz * dt;
@@ -15639,6 +15774,15 @@ const GREN = { v: { mine: 165, enemy: 190 }, g: 560, arc: [12, 110], lead: 90 };
 // slow parabola and the tumbling grenade. Only the first two bounce and roll (`isGrenShot`).
 const grenFlies = (s) => (!s.enemy ? s.slot === 7 : s.kind === 'gren' && !s.siege && !s.acid && s.wall === undefined) && (!!s.ally || !!s.foe || !s.z1);
 const grenArc = (T) => Math.max(GREN.arc[0], Math.min(GREN.arc[1], GREN.g * T * T / 8));
+// Indoors (2026-12-11, iPad playtest of 67d46ddee0: "grenades indoors fly as if there's no roof, across the whole map"):
+// a throw from inside goes at most GREN_IN.range (about two rooms) whatever is locked, and its arc keeps under the ceiling
+// (shotSetup); the walls and closed doors still stop it in the air and it comes back off them on the floor (physStep).
+const GREN_IN = { range: 200, ceil: 22 };               // (ceil: the walls' height, fx.js IW.z 26, less 4: physics.js is read before fx.js)
+function grenIndoorReach(x0, y0, x1, y1) {
+  if (!world.inside || spotAt(x0, y0) < 0) return { x1, y1 };
+  const d = gdist(x0, y0, x1, y1); if (d <= GREN_IN.range) return { x1, y1 };
+  const k = GREN_IN.range / d; return { x1: x0 + (x1 - x0) * k, y1: y0 + (y1 - y0) * k };
+}
 const GREN_FUSE = { mine: 1.4, enemy: 1.2 }, GREN_V = 300, GREN_SETTLE = 0.7;   // (settle: on flat ground it lies still within ~1 s of landing)     // (s after it lands; the fastest it comes down, ground px/s)
 const isGrenShot = (s) => (!s.enemy ? s.slot === 7 : s.kind === 'gren' && !s.ally && !s.foe && !s.siege && !s.acid && s.pi >= 0);
 // Shorten a throw from (x0, y0) to (x1, y1) at ground speed `spd` by the roll; returns the new { x1, y1, T }.
@@ -15662,7 +15806,10 @@ function grenLand(s, px, py) {
   const v = Math.hypot(b.vx, b.vy * 2); if (v > GREN_V) { b.vx *= GREN_V / v; b.vy *= GREN_V / v; }     // (a lob comes down steep)
   const F = s.enemy ? GREN_FUSE.enemy : GREN_FUSE.mine;
   b.at = time + F; b.settle = Math.min(GREN_SETTLE, F - 0.45); s.gb = b;
-  if (physSolid(b, b.x, b.y)) { b.x = s.x0 + (b.x - s.x0) * 0.9; b.y = s.y0 + (b.y - s.y0) * 0.9; }   // (never start inside a wall)
+  // (never start inside a wall or a piece of furniture: back along its flight until it is free. 2026-12-11, grenin: thrown low
+  // indoors it was stopped in the air at the first point inside a desk, and came down inside it)
+  for (let q = 0; q < 40 && physSolid(b, b.x, b.y); q++) { b.x = s.x0 + (b.x - s.x0) * 0.94; b.y = s.y0 + (b.y - s.y0) * 0.94; }
+  b.fx = b.x; b.fy = b.y;
   throwns.push(b);
   return true;
 }
@@ -17582,7 +17729,7 @@ function moveWave(e, dt) {
   if (def.air || !posBlocks(moveKind(e.type), nx, ny, 'a')) { e.x = nx; e.y = ny; }
   else if (!wallShoot(e, def, nx, ny, 'a', isTank(e.type) ? 60 : 12, dt) && !breachWall(e, nx, ny, 'a', isTank(e.type) ? 60 : 12, dt)) { e.h += (Math.random() < 0.5 ? 1 : -1) * 0.8; }
   e.phase += dt * 7;
-  if (isTank(e.type)) { e.th = rotateToward(e.th, e.h, 1.5 * dt); if (Math.random() < dt * 5) tankDust(e); }
+  if (isTank(e.type)) { turretTurn(e, e.h, dt); if (Math.random() < dt * 5) tankDust(e); }
 }
 // Units besieging your home base shoot at its buildings when nobody is in range to shoot at.
 function siegeHome(e, dt) {
@@ -20601,6 +20748,7 @@ function drawZombie(e, x, y) {
   const gt = gaitOf(e, def.big ? 14 : 9), row = e.engaged || e.climb ? 3 : gt.row;      // (climbing: arms up)
   e.dY = row * h;                                                                       // (the picture it was last drawn in: its fall starts from it, combat.js dieSeq)
   ctx.drawImage(sheet, frame8(e.h) * w, row * h, w, h, x - w / 2, y - oy - (e.engaged ? 0 : gt.bob), w, h);
+  if (SKY.defer && !DOOR_GHOST.on && typeof zedEyes === 'function') zedEyes(e, x, y - (e.engaged ? 0 : gt.bob));      // (its eyes by night: fx.js)
 }
 
 // --- the bitten rise ------------------------------------------------------------------------------------------------------
@@ -20613,10 +20761,15 @@ function drawZombie(e, x, y) {
 // (zombieTurnStep, host / solo: spawnZombie where he lay, the body gone). At most TURN.cap bodies turning at once, and
 // never past the zombie cap: the rest stay dead. Shot, burned or blown up, a soldier stays dead as before.
 // Two players: 'zturn' marks the body on the guest; the zombie comes over as any other.
-const TURN = { lie: 2.4, twitch: 1.6, rise: 1.0, cap: PHONE ? 8 : 20, n: 0 };
+// 2026-12-11 (iPad playtest of 67d46ddee0: "our troops killed by zombies rise as zombies after a few seconds (same as
+// other victims), unless their body is destroyed"): a civilian rose whatever the zombie cap, a soldier stayed dead once it
+// was full (and when TURN.cap bodies were already turning), which in a big zombie fight is most of the time. Now a soldier
+// rises past the cap too, up to TURN.over more, TURN.cap is doubled, and a body blown up or burned on its way stays dead
+// (`turnBlown`, from damageAt).
+const TURN = { lie: 2.4, twitch: 1.6, rise: 1.0, cap: PHONE ? 16 : 40, over: 30, n: 0 };
 let turning = [];                                // bodies on their way (dead, in `enemies`, or a war soldier's in WAR.marks), .turnT = when he fell
 function zombieTurn(o) {
-  if (!o || o.alive || o.turnT !== undefined || !zombiesOn() || !authority() || isZed(o.type) || !isFoot(o.type) || turning.length >= TURN.cap) return;
+  if (!o || o.alive || o.blown || o.turnT !== undefined || !zombiesOn() || !authority() || isZed(o.type) || !isFoot(o.type) || turning.length >= TURN.cap) return;
   o.turnT = time; turning.push(o);
   const k = o.mark ? -1 : enemies.indexOf(o);
   if (k >= 0 && role === 'host') netSend({ t: 'zturn', k });
@@ -20628,10 +20781,16 @@ function zombieTurnStep() {
     if (u >= TURN.lie + TURN.twitch && !o.turnS) { o.turnS = true; if (typeof sfx === 'function') sfx('groan', o.x, o.y, 'zombie'); }
     if (u < TURN.lie + TURN.twitch + TURN.rise) continue;
     turning.splice(i, 1);
-    if (zAlive >= ZOMBIE_CAP()) { o.turnT = undefined; continue; }                                 // (no room for one more: he stays dead)
+    if (zAlive >= ZOMBIE_CAP() + TURN.over) { o.turnT = undefined; continue; }                     // (far past the cap: he stays dead)
     if (o.mark) WAR.marks.splice(k, 1); else { o.gone = true; if (role === 'host') netSend({ t: 'egone', k }); }
     const z = spawnZombie(o.x, o.y, -1); z.h = o.h || 0; z.th = z.h; z.cool = 0.6; z.rose = time; TURN.n++;
   }
+}
+// A blast or fire on a body on its way to turning (damageAt): destroyed, it stays dead; one not bitten yet never will be.
+function turnBlown(x, y, blast, dmg) {
+  if (!(dmg >= 20) || !turning.length) return;
+  const r = Math.max(24, blast * 0.7);
+  for (let i = turning.length - 1; i >= 0; i--) { const o = turning[i]; if (gdist(x, y, o.x, o.y) < r) { o.turnT = undefined; o.blown = true; turning.splice(i, 1); } }
 }
 // Where a turning body is: null before he starts to turn; { dx, k } while he turns (the jerk in px, 0..1 turned);
 // { rise } (0..1) while he gets up.
@@ -21614,9 +21773,38 @@ function buy(pi, id, free) {                             // (free: REQUISITION's
   if (campaign) autosave(false);
 }
 // Orders go to all of a player's units at once.
+// FOLLOW is one squad (2026-12-11, iPad playtest of 67d46ddee0: "on FOLLOW, our troops near Michael join him as one squad of up
+// to 6, nearest first"): the FOLLOW_SQ.n nearest within FOLLOW_SQ.r of you (e.fsq: your seat) follow you; the rest hold
+// (assignPost). A unit that comes later on FOLLOW (bought, out of a vehicle, made ours) joins if there is room and it is
+// near, else it holds too (followSquadTick). The squad comes into buildings with you, interior missions included
+// (interiors.js moveParty), and at a mission's door anyone of ours close by comes in with you and joins it.
+const FOLLOW_SQ = { n: 6, r: 600 };
+function followSquadOf(pi) { const seat = seatOf(pi); let n = 0; for (const e of enemies) if (e.alive && e.side === seat && e.fsq === pi && (e.order || 'FOLLOW') === 'FOLLOW') n++; return n; }
+function followSquadTick() {
+  for (let pi = 0; pi < 2; pi++) {
+    const P = players[pi]; if (!P || !P.active) continue;
+    const seat = seatOf(pi), h = helis[pi]; let n = followSquadOf(pi);
+    for (const e of enemies) {
+      if (!e.alive || e.side !== seat || (e.order || 'FOLLOW') !== 'FOLLOW' || e.fsq === pi || e.fin || e.wing) continue;
+      if (n < FOLLOW_SQ.n && gdist(e.x, e.y, h.x, h.y) < FOLLOW_SQ.r) { e.fsq = pi; n++; }
+      else { e.order = 'HOLD'; e.fsq = undefined; e.hold = null; e.dpos = null; assignPost(e); }
+    }
+  }
+}
 function setOrders(pi, o) {
   if (!authority()) { players[pi].order = o; netSend({ t: 'order', o }); return; }
   players[pi].order = o;
+  if (o === 'FOLLOW') {                                    // (the squad: the nearest FOLLOW_SQ.n within reach, the rest hold)
+    const h = helis[pi], L = myUnits(pi).filter((e) => !e.wing).sort((a, b) => gdist(a.x, a.y, h.x, h.y) - gdist(b.x, b.y, h.x, h.y));
+    let n = 0;
+    for (const e of L) {
+      e.agoal = null; e.squad = 0; e.dropped = false; e.boardTo = -1; e.sqT = undefined;
+      if (n < FOLLOW_SQ.n && gdist(e.x, e.y, h.x, h.y) < FOLLOW_SQ.r) { e.order = 'FOLLOW'; e.fsq = pi; e.hold = null; e.dpos = null; n++; }
+      else if (e.order !== 'HOLD' || !e.dpos) { e.order = 'HOLD'; e.fsq = undefined; e.hold = null; e.dpos = null; assignPost(e); }
+    }
+    sayTo(pi, !L.length ? 'NO UNITS. BUY SOME AT YOUR BASE' : n ? n + ' UNIT' + (n > 1 ? 'S' : '') + ' FOLLOW YOU' + (L.length > n ? '. ' + (L.length - n) + ' HOLD' : '') : 'NONE CLOSE ENOUGH TO FOLLOW', 3);
+    return;
+  }
   for (const e of myUnits(pi)) {
     const keep = o !== 'FOLLOW' && e.dpos && !e.squad;          // HOLD <-> ATTACK: anyone already on a post stays on it
     e.order = o; e.agoal = null; e.squad = 0; e.dropped = false; e.boardTo = -1; e.sqT = undefined;
@@ -22075,13 +22263,13 @@ function unitMove(e, def, tx, ty, dt, fast) {
   if (!inside && world.inside && typeof navStep === 'function' && insideAt(e.x, e.y) >= 0 && posBlocks(kind, e.x + Math.cos(want) * sp * dt, e.y + Math.sin(want) * sp * 0.5 * dt, who)) {
     // indoors, a door jamb in the way: get on the middle of the cell (doorways are), then straight through
     const ccx = Math.round(mapX(e.x, e.y)), ccy = Math.round(mapY(e.x, e.y)), mx = cellX(ccx, ccy), my = cellY(ccx, ccy), dm = gdist(e.x, e.y, mx, my);
-    if (dm > 0.5 && !posBlocks(kind, mx, my, who)) {
+    if (dm > 0.5 && !posBlocks(kind, mx, my, who) && !(VB.length && vehBlocked(e, e.type, e.x + (mx - e.x) * Math.min(1, sp * dt / dm), e.y + (my - e.y) * Math.min(1, sp * dt / dm)))) {
       const st = sp * dt, am = gangle(e.x, e.y, mx, my);
       if (dm <= st) { e.x = mx; e.y = my; } else { e.x += Math.cos(am) * st; e.y += Math.sin(am) * st * 0.5; }
       e.phase += dt * 7; e.moving = true; return;
     }
   }
-  let bx = e.x, by = e.y, bd = gdist(e.x, e.y, gx, gy) + (inside ? 1e6 : 0), moved = false;
+  let bx = e.x, by = e.y, bd = gdist(e.x, e.y, gx, gy) + (inside ? 1e6 : 0), moved = false, vbHit = false;
   // (inside something on land, "any way out" is never out onto water: 2026-12-07, a rifleman made real in the middle of
   // a building at the shore walked through it and the base's wall to his place and stood in the shallows, shoreline)
   const noSea = inside && !def.air && typeof onWater === 'function' && !onWater(e.x, e.y);
@@ -22090,10 +22278,21 @@ function unitMove(e, def, tx, ty, dt, fast) {
     const nx = e.x + Math.cos(a) * sp * dt, ny = e.y + Math.sin(a) * sp * 0.5 * dt;
     if (!inside && posBlocks(kind, nx, ny, who)) continue;
     if (noSea && onWater(nx, ny)) continue;
+    if (VB.length && vehBlocked(e, e.type, nx, ny)) { vbHit = true; continue; }          // (another vehicle in the way: round it, VEH_BODY)
     const d = gdist(nx, ny, gx, gy) + (inside && posBlocks(kind, nx, ny, who) ? 1e6 - 1 : 0);
     if (d < bd - 0.01) { bd = d; bx = nx; by = ny; moved = true; }
     if (a === want && moved && !inside) break;              // straight ahead is clear: take it
   }
+  // (nose to nose with another vehicle and nothing nearer the goal free: step aside, keeping right, then left; held a
+  // second so it gets clear before it turns back in: VEH_BODY)
+  if (!moved && vbHit && !inside) {
+    for (const side of e.vside && time < e.vside.t ? [e.vside.s] : [-1, 1]) {
+      const a = want + side * Math.PI / 2, nx = e.x + Math.cos(a) * sp * dt, ny = e.y + Math.sin(a) * sp * 0.5 * dt;
+      if (posBlocks(kind, nx, ny, who) || vehBlocked(e, e.type, nx, ny) || (noSea && onWater(nx, ny))) continue;
+      bx = nx; by = ny; moved = true; if (!(e.vside && time < e.vside.t)) e.vside = { s: side, t: time + 1 }; break;
+    }
+  }
+  if (vbHit && !moved) { e.vbT = (e.vbT || 0) + dt; if (e.vbT > VEH_BODY.esc) { e.vbEsc = time + VEH_BODY.esc; e.vbT = 0; } } else if (moved) e.vbT = 0;   // (boxed in by vehicles: VEH_BODY.esc)
   if (moved) { e.x = bx; e.y = by; }
   else if (world.inside && typeof navStep === 'function' && insideAt(e.x, e.y) >= 0) {   // indoors, caught on a wall post: back onto the middle of the cell, or edge round it
     const ccx = Math.round(mapX(e.x, e.y)), ccy = Math.round(mapY(e.x, e.y)), mx = cellX(ccx, ccy), my = cellY(ccx, ccy), dm = gdist(e.x, e.y, mx, my);
@@ -22313,6 +22512,7 @@ function updateFriends(dt) {
   if (squadClock <= 0) { squadClock = 1; formSquads(); }
   atkTick(dt);
   updatePits(dt);
+  followSquadTick();
   for (const e of enemies) {
     if (!e.alive || !(e.side >= 0)) continue;
     if (e.em && comeOutStep(e, dt)) continue;                               // coming out of its building
@@ -22349,18 +22549,18 @@ function updateFriends(dt) {
     const zin = e.zin && e.zin.alive && gdist(e.x, e.y, e.zin.x, e.zin.y) < ZED_REACH ? e.zin : null, free = order === 'FOLLOW' || !!e.fetch;
     if (tg) {
       const to = gangle(e.x, e.y, tg.x, tg.y);
-      if (isTank(e.type)) e.th = rotateToward(e.th, to, 2.2 * dt); else e.h = rotateToward(e.h, to, 7 * dt);
+      if (isTank(e.type)) turretTurn(e, to, dt); else e.h = rotateToward(e.h, to, 7 * dt);
       e.engaged = true;
-      if (e.cool <= 0 && Math.abs(angDiff(isTank(e.type) ? e.th : e.h, to)) < 0.3) { unitFire(e, def, tg); e.cool = def.rate * rand(0.8, 1.2) * suppMult(e); }
+      if (e.cool <= 0 && (isTank(e.type) ? turretOn(e, to) : Math.abs(angDiff(e.h, to)) < 0.3)) { unitFire(e, def, tg); e.cool = def.rate * rand(0.8, 1.2) * suppMult(e); }
       // soldiers stand and fight; tanks keep rolling (and anything fetching hostages), but not with a zombie in reach
       // (2026-12-06: nobody walks past or away from one)
       if ((!isTank(e.type) || zin) && !free) continue;
     } else e.engaged = false;
     // a zombie in reach and no shot at anything: he stands facing it until it comes round (ZED_WAIT s at most: one shut
     // in behind a wall does not hold a squad for good)
-    if (zin && !tg && !free) { e.zinT = e.zinT || time; if (time - e.zinT < ZED_WAIT) { const to = gangle(e.x, e.y, zin.x, zin.y); if (isTank(e.type)) e.th = rotateToward(e.th, to, 2.2 * dt); else e.h = rotateToward(e.h, to, 7 * dt); continue; } }
+    if (zin && !tg && !free) { e.zinT = e.zinT || time; if (time - e.zinT < ZED_WAIT) { const to = gangle(e.x, e.y, zin.x, zin.y); if (isTank(e.type)) turretTurn(e, to, dt); else e.h = rotateToward(e.h, to, 7 * dt); continue; } }
     else e.zinT = 0;
-    if (e.fetch && carryFetchMove(e, def, dt)) { if (isTank(e.type) && !tg) e.th = rotateToward(e.th, e.h, 1.5 * dt); continue; }     // fetching hostages (carry.js)
+    if (e.fetch && carryFetchMove(e, def, dt)) { if (isTank(e.type) && !tg) turretTurn(e, e.h, dt); continue; }     // fetching hostages (carry.js)
     // move
     if (e.cqb && cqbStep(e, def, dt, tg)) { /* to his corner after a room entry, and holding his arc there (interiors.js CQB) */ }
     else if (order === 'FOLLOW') {
@@ -22424,7 +22624,7 @@ function updateFriends(dt) {
       e.sqWait = wait;
       if (g && !wait && gdist(e.x, e.y, g.x, g.y) > (g.nest ? 40 : 120)) marchTo(e, def, g, dt);       // (a nest: on until it can be shot (nothing to shoot here), not 120 px short behind a house, 2026-12-05)
     }
-    if (isTank(e.type) && !tg) e.th = rotateToward(e.th, e.h, 1.5 * dt);
+    if (isTank(e.type) && !tg) turretTurn(e, e.h, dt);
   }
 }
 
@@ -25333,10 +25533,8 @@ function openFaq(back, sec) {
     $('faq-back').onclick = () => { if (back) back(); else closeMenu(); };
   } else {
     $('menu').querySelector('h2').textContent = 'FAQ · ' + S.name;
-    const listen = S.id === 'music' && typeof reviewItems === 'function' && reviewItems().length;      // (while the sound review lasts: review.js)
-    body.innerHTML = '<div class="faq">' + S.qa.map(([q, a]) => '<p><b>' + q + '</b><br>' + faqText(a) + '</p>').join('') + '</div>' + (listen ? '<div class="row rv"><button id="faq-listen">▶ LISTEN</button><button id="faq-back">BACK</button></div>' : '<button id="faq-back">BACK</button>');
+    body.innerHTML = '<div class="faq">' + S.qa.map(([q, a]) => '<p><b>' + q + '</b><br>' + faqText(a) + '</p>').join('') + '</div><button id="faq-back">BACK</button>';
     $('faq-back').onclick = () => openFaq(back);
-    if (listen) $('faq-listen').onclick = () => openReview(() => openFaq(back, 'music'));
   }
   $('menu').hidden = false;
   const box = document.querySelector('#menu .box'); if (box) box.scrollTop = 0;
@@ -25376,135 +25574,6 @@ function hintTick() {
   HINT.t = time;
   if (!HINT.said.has('heavy') && enemies.some((e) => e.alive && e.type === 'htank' && !(e.side >= 0) && gdist(e.x, e.y, heli.x, heli.y) < 520)) hintOnce('heavy');
   if (HINT.q.length && time > message.until + 0.6 && !hudInside()) sayLocal('TIP: ' + HINTS[HINT.q.shift()] + '. MORE IN THE FAQ', 6);
-}
-
-// The listening page (2026-12-09, audio: "one page that plays every new track, loop, weapon, vehicle and radio call
-// next to the old one, with approve/reject buttons that write a list Michael can send back. Link it from the FAQ under
-// MUSIC CREDITS while we review"). In the menu box, like the FAQ: from MUSIC CREDITS' LISTEN, or ?review=1.
-// Each item: the same scene played by the build before the audio work and by this one (tools/snd/review.js renders
-// both into hd/review/; REVIEW_FILES is its list, inlined by build.py). OLD and NEW play it through the game's own
-// sound context, the game's own sound held while the page is open (REVIEW.on: audioReady, sndHush); APPROVE, REJECT and NOTE mark it and are kept
-// on this device (REVIEW_KEY); SEND LIST hands the list on (the share sheet, else copied, else an e-mail).
-// Only while the review lasts: remove with tools/snd/review.js's clips once Michael has sent his list back.
-// (2026-12-11, P1 iPad 67d46ddee0: the page had a player of its own, an <audio> element, and suspended the game's
-// context while it was open and resumed it after: a second audio session in the page, and the system's session asked
-// for and handed back each time. Now one context only, never suspended: a clip is fetched, decoded and played as a
-// buffer into the context's output, beside the game's master, which is muted while the page is open; interruptsnd.)
-const REVIEW = { on: false, i: 0, back: null, node: null, clip: null, tok: null, playing: '', said: '' };
-const REVIEW_KEY = 'strike.v1.review';
-const REVIEW_G = [['music', 'MUSIC'], ['weapons', 'WEAPONS'], ['vehicles', 'VEHICLES'], ['ambience', 'AMBIENCE'], ['more', 'MORE'], ['radio', 'RADIO']];
-const reviewItems = () => (typeof REVIEW_FILES !== 'undefined' && REVIEW_FILES && REVIEW_FILES.items) || [];
-// Groups Michael has already judged, for every device (2026-12-11: "Music: Michael says it's great, so approve all music
-// items"): each of their items counts as approved unless this device marked it otherwise.
-const REVIEW_DONE = { music: '2026-12-11' };
-const reviewVotes = () => {
-  const all = lsGet(REVIEW_KEY) || {};
-  for (const it of reviewItems()) if (REVIEW_DONE[it.g] && !(all[it.id] && all[it.id].v)) all[it.id] = Object.assign({}, all[it.id], { v: 'yes' });
-  return all;
-};
-const reviewUrl = (f) => new URL('hd/review/' + f + '?v=' + BUILD, location.href).href;
-function reviewStop() {
-  const s = REVIEW.node; REVIEW.node = null; REVIEW.tok = null; REVIEW.playing = '';
-  if (s) { try { s.onended = null; s.stop(); s.disconnect(); } catch (e) { /* gone */ } }
-}
-// The game's sound held while you listen (nothing new, the loops and the music muted: audioReady, sndHush), back after.
-// The context is never suspended or resumed for it.
-function reviewOn() { REVIEW.on = true; }
-function reviewOff() { if (!REVIEW.on) return; reviewStop(); REVIEW.on = false; }
-// A clip: fetched and decoded (the last one kept, so OLD and NEW again start at once), played into the context's output.
-// The context is the game's (made by the tap's audioUnlock, as for the game, if this tap is the first); only a
-// suspended one is asked to go on, in this tap; one the system has interrupted is left alone (SOUND BUSY).
-async function reviewPlay(side) {
-  const it = reviewItems()[REVIEW.i], f = it && it[side];
-  if (!f) return;
-  if (REVIEW.playing === side) { reviewStop(); reviewDraw(); return; }
-  reviewStop();
-  const c = SND.ctx;
-  if (!c) { REVIEW.said = 'TAP AGAIN'; reviewDraw(); return; }      // (a phone makes its context a moment after its first tap)
-  if (c.state === 'interrupted') { REVIEW.said = 'SOUND BUSY'; reviewDraw(); return; }
-  if (c.state === 'suspended') { try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* the next tap */ } }
-  const url = reviewUrl(f), tok = REVIEW.tok = {}; REVIEW.playing = side; REVIEW.said = ''; reviewDraw();
-  try {
-    let b = REVIEW.clip && REVIEW.clip.url === url ? REVIEW.clip.b : null;
-    if (!b) {
-      const r = await fetch(url); if (!r.ok) throw new Error('http ' + r.status);
-      const ab = await r.arrayBuffer(); if (REVIEW.tok !== tok) return;
-      b = await smpDecode(c, ab); REVIEW.clip = { url, b };
-    }
-    if (REVIEW.tok !== tok || !REVIEW.on || SND.ctx !== c || c.state === 'interrupted') { if (REVIEW.tok === tok) { REVIEW.playing = ''; reviewDraw(); } return; }
-    const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination);
-    s.onended = () => { if (REVIEW.node === s) { REVIEW.node = null; REVIEW.playing = ''; reviewDraw(); } };
-    s.start(); REVIEW.node = s;
-  } catch (e) { if (REVIEW.tok === tok) { REVIEW.tok = null; REVIEW.playing = ''; REVIEW.said = 'COULD NOT PLAY'; reviewDraw(); } }
-}
-function reviewMark(v) {
-  const it = reviewItems()[REVIEW.i]; if (!it) return;
-  const all = reviewVotes(), cur = all[it.id] || {};
-  if (v === 'note') {
-    const t = typeof prompt === 'function' ? prompt('A NOTE ON ' + it.name, cur.note || '') : null;
-    if (t === null) return;
-    cur.note = String(t).trim().slice(0, 300);
-  } else cur.v = cur.v === v ? '' : v;
-  all[it.id] = cur; lsSet(REVIEW_KEY, all); REVIEW.said = '';
-  if (v !== 'note' && cur.v) { reviewStop(); if (REVIEW.i < reviewItems().length - 1) REVIEW.i++; }      // (marked: on to the next)
-  reviewDraw();
-}
-// The list, as text: what was approved, what was rejected (with notes), what has a note only, what was not marked.
-function reviewList() {
-  const items = reviewItems(), all = reviewVotes(), F = typeof REVIEW_FILES !== 'undefined' && REVIEW_FILES ? REVIEW_FILES : {};
-  const line = (it) => '- ' + it.name + ' [' + it.id + ']' + (all[it.id] && all[it.id].note ? ': ' + all[it.id].note : '');
-  const by = (f) => items.filter((it) => f(all[it.id] || {}));
-  const yes = by((v) => v.v === 'yes'), no = by((v) => v.v === 'no'), note = by((v) => !v.v && v.note), none = by((v) => !v.v && !v.note);
-  return ['STRIKE SOUND REVIEW (before ' + (F.old || '?') + ', after ' + (F.new || '?') + ', game ' + BUILD + ')', '',
-    'REJECTED (' + no.length + ')', ...no.map(line), '',
-    'APPROVED (' + yes.length + ')', ...yes.map(line), '',
-    ...(note.length ? ['NOTES (' + note.length + ')', ...note.map(line), ''] : []),
-    'NOT MARKED (' + none.length + ')', ...none.map((it) => '- ' + it.name + ' [' + it.id + ']')].join('\n');
-}
-async function reviewSend() {
-  const text = reviewList(), title = 'Strike sound review';
-  try { if (navigator.share) { await navigator.share({ title, text }); REVIEW.said = 'LIST SENT'; reviewDraw(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); REVIEW.said = 'LIST COPIED'; reviewDraw(); return; } } catch (e) { /* not allowed here */ }
-  location.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
-  REVIEW.said = 'LIST IN AN E-MAIL'; reviewDraw();
-}
-function reviewGroup(g) { const k = reviewItems().findIndex((it) => it.g === g); if (k >= 0) { reviewStop(); REVIEW.i = k; REVIEW.said = ''; reviewDraw(); } }
-function reviewStep(d) { const n = reviewItems().length; if (!n) return; reviewStop(); REVIEW.i = (REVIEW.i + d + n) % n; REVIEW.said = ''; reviewDraw(); }
-function reviewDraw() {
-  if (!REVIEW.on || $('menu').hidden) return;
-  const items = reviewItems(), it = items[REVIEW.i], all = reviewVotes(), mine = (it && all[it.id]) || {};
-  const ing = it ? items.filter((x) => x.g === it.g) : [], k = it ? ing.indexOf(it) + 1 : 0;
-  $('menu').querySelector('h2').textContent = 'LISTEN';
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const play = (side, label) => (it && it[side] ? '<button id="rv-' + side + '" class="' + (REVIEW.playing === side ? 'on' : '') + '">' + (REVIEW.playing === side ? '■ ' : '▶ ') + label + '</button>'
-    : '<button id="rv-' + side + '" disabled>NOTHING BEFORE</button>');
-  const mark = mine.v === 'yes' ? 'APPROVED' : mine.v === 'no' ? 'REJECTED' : 'NOT MARKED';
-  $('menu-body').innerHTML = !it ? '<p>NO CLIPS IN THIS BUILD</p><div class="row rv"><button id="rv-back">BACK</button></div>' :
-    '<div class="row rv rvg">' + REVIEW_G.map(([g, n]) => '<button data-g="' + g + '" class="' + (g === it.g ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
-    '<p class="rvn"><b>' + esc(it.name) + '</b> <span data-v>' + k + ' OF ' + ing.length + '</span></p>' +
-    '<p class="rvw">' + esc(it.what) + '</p>' +
-    '<div class="row rv">' + play('old', 'OLD') + play('new', 'NEW') + '</div>' +
-    '<div class="row rv"><button id="rv-yes" class="' + (mine.v === 'yes' ? 'on' : '') + '">APPROVE</button><button id="rv-no" class="' + (mine.v === 'no' ? 'on' : '') + '">REJECT</button><button id="rv-note">NOTE</button></div>' +
-    '<p class="rvs" data-v>' + (REVIEW.said || mark + (mine.note ? ' · ' + esc(mine.note.length > 40 ? mine.note.slice(0, 40) + '…' : mine.note) : '')) + '</p>' +
-    '<div class="row rv"><button id="rv-prev">◀ PREV</button><button id="rv-next">NEXT ▶</button></div>' +
-    '<div class="row rv"><button id="rv-send">SEND LIST</button><button id="rv-back">DONE</button></div>';
-  const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
-  for (const b of $('menu-body').querySelectorAll('.rvg button')) b.onclick = () => reviewGroup(b.dataset.g);
-  on('rv-old', () => reviewPlay('old')); on('rv-new', () => reviewPlay('new'));
-  on('rv-yes', () => reviewMark('yes')); on('rv-no', () => reviewMark('no')); on('rv-note', () => reviewMark('note'));
-  on('rv-prev', () => reviewStep(-1)); on('rv-next', () => reviewStep(1));
-  on('rv-send', () => reviewSend());
-  on('rv-back', () => { reviewOff(); if (REVIEW.back) REVIEW.back(); else closeMenu(); });
-}
-// back: where DONE goes (the FAQ's MUSIC CREDITS, or nothing: the title is still underneath)
-function openReview(back) {
-  keys.clear(); if (typeof weaponDown !== 'undefined') weaponDown.fill(false);
-  REVIEW.back = back || null; REVIEW.said = '';
-  const items = reviewItems(), all = reviewVotes(), k = items.findIndex((it) => !(all[it.id] && all[it.id].v));
-  REVIEW.i = Math.max(0, k);      // (where you left off: the first not marked)
-  $('menu').classList.remove('base');
-  reviewOn(); $('menu').hidden = false; reviewDraw();
-  const box = document.querySelector('#menu .box'); if (box) box.scrollTop = 0;
 }
 
 // --- career: merit and rank (docs/design/upgrades.md, option B) ----------------------------------------------------
@@ -26907,7 +26976,14 @@ function cqbStep(e, def, dt, tg) {
 function moveParty(pi, cx, cy, heading) {
   const h = helis[pi], x0 = h.x, y0 = h.y, from = pIns(pi), x = cellX(cx, cy), y = cellY(cx, cy);
   const party = [];
-  for (const e of enemies) if (e.alive && e.side === seatOf(pi) && (e.order || 'FOLLOW') === 'FOLLOW' && isFoot(e.type) && !(e.gar >= 0) && insideAt(e.x, e.y) === from && gdist(e.x, e.y, x0, y0) < 340) party.push(e);
+  // (your FOLLOW squad wherever it is close behind you, up to 700 px; at an interior mission's door anyone of ours on foot
+  // within 340 px of it too, whatever his order: he comes in with you and joins the squad. FOLLOW_SQ, base.js)
+  const tid = world.inside[cy * SIZE + cx], dd = tid ? world.interiors[tid - 1] : null, mis = from < 0 && !!(dd && dd.mission);
+  for (const e of enemies) {
+    if (!e.alive || e.side !== seatOf(pi) || !isFoot(e.type) || e.gar >= 0 || e.wing || insideAt(e.x, e.y) !== from) continue;
+    const d = gdist(e.x, e.y, x0, y0), fol = (e.order || 'FOLLOW') === 'FOLLOW';
+    if ((fol && (e.fsq === pi ? d < 700 : d < 340)) || (mis && d < 340)) { if (!fol || e.fsq !== pi) { e.order = 'FOLLOW'; e.fsq = pi; e.squad = 0; e.dpos = null; e.hold = null; } party.push(e); }
+  }
   const hs = hostages.filter((q) => q.alive && q.st === 0 && q.by === pi && insideAt(q.x, q.y) === from && gdist(q.x, q.y, x0, y0) < 340);
   setPlayerKind(pi, 'foot', -1, x, y, heading);
   // In from outside (2026-12-08, iPad playtest on ebc707ed2f: "our troops just appear inside with you. Make them enter
@@ -30018,7 +30094,7 @@ function markArrive() { for (const e of enemies) if (e.mu && e.alive && e.base =
 const markBound = (e) => !!(e.mu && e.goal && e.goal.zone === -5 && !ENEMY[e.type].air && !ENEMY[e.type].static);   // on its way to a mark (they don't hole up in a building on the way either: updateEnemies)
 function markCloseIn(e, dt, to) {
   if (!markBound(e)) return false;
-  if (isTank(e.type)) { const th = e.th; moveWave(e, dt); e.th = rotateToward(th, to, 2.0 * dt); return true; }
+  if (isTank(e.type)) { const th = e.th; moveWave(e, dt); e.th = th; turretTurn(e, to, dt); return true; }
   if (e.cool <= 0) return false;                     // a shot ready: stand and aim
   moveWave(e, dt); return true;
 }
@@ -32743,7 +32819,7 @@ const SKY = {
   n: { rain: 180, snow: 240, dust: 16, mote: 70 }, phone: { rain: 70, snow: 90, dust: 8, mote: 28 },
   damp: 0, soak: 25, dry: 80, wetOn: true, wetA: 0.15, pud: { share: 3, cap: 150, phoneCap: 70, c: null, last: [] },
   h: 0.2, dark: 0, sun: 1, wet: 0, kind: 'rain', k: { rain: 0, dust: 0, snow: 0 }, v: [0, 0, 0, 0], css: '#000', key: -1,
-  defer: false, q: [], lamps: [], beams: [], drawn: { veil: 0, rain: 0, snow: 0, dust: 0, mote: 0, lamps: 0, pools: 0, lights: 0, head: 0, search: 0, beams: 0, damp: 0, puddles: 0 },
+  defer: false, q: [], lamps: [], beams: [], drawn: { veil: 0, rain: 0, snow: 0, dust: 0, mote: 0, lamps: 0, pools: 0, lights: 0, head: 0, search: 0, beams: 0, damp: 0, puddles: 0, eyes: 0 },
 };
 function skyRnd(n, salt) { const x = Math.sin(SKY.seed * 12.9898 + n * 78.233 + salt * 37.719) * 43758.5453; return x - Math.floor(x); }
 function skySet(q) {
@@ -32812,11 +32888,12 @@ function skyLight(fn, a, b, c) { if (SKY.defer) SKY.q.push(fn, a, b, c); else fn
 // The veil, then the lamps and the lights kept for it, then what falls. After the world and its smoke; under the
 // cloud shadows' place, the grade and the HUD.
 function skyDraw(ox, oy) {
-  const S = SKY, v = S.v, D = S.drawn; D.veil = D.rain = D.snow = D.dust = D.mote = D.lamps = D.pools = D.lights = D.beams = 0;
+  const S = SKY, v = S.v, D = S.drawn; D.veil = D.rain = D.snow = D.dust = D.mote = D.lamps = D.pools = D.lights = D.beams = D.eyes = 0;
   D.damp = S.wetDrawn | 0; D.puddles = S.pudDrawn | 0; S.wetDrawn = S.pudDrawn = 0;       // (the wet ground and its puddles: this frame's, skyWet)
   const NL = NLIGHT, np = NL.last || []; D.head = NL.n.head; D.search = NL.n.search; NL.n.head = NL.n.search = 0; NL.last = NL.pool; NL.pool = np; np.length = 0;      // (headlights and searchlights: this frame's)
   if (S.defer) { ctx.globalAlpha = v[3]; ctx.fillStyle = S.css; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; D.veil = 1; }
   if (S.lamps.length || S.beams.length) skyLamps();
+  if (ZEYE.n) skyEyes();
   const Q = S.q;
   for (let i = 0; i < Q.length; i += 4) Q[i](Q[i + 1], Q[i + 2], Q[i + 3]);
   D.lights = Q.length / 4; Q.length = 0;
@@ -32843,6 +32920,34 @@ function skyLamps() {
     ctx.globalCompositeOperation = 'source-over';
   }
   SKY.drawn.lamps = L.length / 5; L.length = 0; SKY.beams.length = 0; ctx.globalAlpha = 1;
+}
+// Zombies' eyes by night (2026-12-11, Michael: "night zombies: glowing red eyes (two small red dots with a faint glow)
+// drawn above the night darkness so they read in the dark at CLOSE and FAR. Phones too"). Looks only. zedEyes (asked by
+// zombies.js drawZombie for each living zombie it draws, at its feet on the screen) keeps the two dots and the glow;
+// skyEyes draws them after the veil (skyDraw): the dots one path, the glows the lamps' own red stamp (WebGL: one batch;
+// the 2D canvas: one more path of squares, a stamp each there being a call each). From ZEYE.from of the night's dark
+// (none at dusk). Facing you two dots, side on they close to one, from behind none: the glow alone, dimmer.
+const ZEYE = { on: true, from: 0.58, col: '#ff2616', glow: 5.5, ga: 0.5, back: 0.45, n: 0, d: [], g: [] };
+function zedEyes(e, x, y) {
+  if (!ZEYE.on || !SKY.defer || SKY.dark <= ZEYE.from) return;
+  const big = !!ENEMY[e.type].big, c = Math.cos(e.h), s = Math.sin(e.h), k = big ? 1.6 : 1, hx = x + c * 2 * k, hy = y - (big ? 17 : 13) + s * k, a = Math.min(1, (SKY.dark - ZEYE.from) / 0.2);
+  ZEYE.n++;
+  if (s > -0.45) { const px = -s * 1.5 * k, py = c * 0.75 * k; ZEYE.d.push(Math.round(hx + px - 0.5), Math.round(hy + py - 0.5), Math.round(hx - px - 0.5), Math.round(hy - py - 0.5)); ZEYE.g.push(hx, hy, ZEYE.glow * k, ZEYE.ga * a); }
+  else ZEYE.g.push(x, y - (big ? 17 : 13), ZEYE.glow * k, ZEYE.ga * ZEYE.back * a);
+}
+function skyEyes() {
+  const D = ZEYE.d, G = ZEYE.g;
+  if (fx2d()) {
+    ctx.fillStyle = ZEYE.col; ctx.globalAlpha = 0.3; ctx.beginPath();
+    for (let q = 0; q < G.length; q += 4) { const r = Math.round(G[q + 2] * 0.5); ctx.rect(Math.round(G[q]) - r, Math.round(G[q + 1]) - r, 2 * r, 2 * r); }
+    ctx.fill();
+  } else {
+    const c = bldGlow();
+    for (let q = 0; q < G.length; q += 4) { const r = G[q + 2]; ctx.globalAlpha = G[q + 3]; ctx.drawImage(c, 64, 0, 32, 32, G[q] - r, G[q + 1] - r, 2 * r, 2 * r); }
+  }
+  if (D.length) { const z = CONFIG.viewHeight >= (PHONE ? 540 : 810) ? 2 : 1;      // (far out a dot of one art pixel is under two of the screen's: twice the size there)
+    ctx.globalAlpha = 1; ctx.fillStyle = ZEYE.col; ctx.beginPath(); for (let q = 0; q < D.length; q += 2) ctx.rect(D[q], D[q + 1], z, z); ctx.fill(); }
+  ctx.globalAlpha = 1; SKY.drawn.eyes = ZEYE.n; ZEYE.n = 0; D.length = 0; G.length = 0;
 }
 // A helicopter's lights by night: a red beacon on its back that swells and dies, a white flash on its tail.
 function skyBeacon(v, hx, hy, hub) {
@@ -34936,6 +35041,7 @@ function warPromoFire(foes, dt, guards) {
     if (!best) { e.wcool = 0.5; continue; }
     if (e.engaged) { const [pi, dp] = nearestPlayer(e.x, e.y, false, false); if (pi >= 0 && dp < bd) { e.wcool = 0.5; continue; } }
     e.wcool = (foot ? rand(1.1, 2.2) : rand(3, 4.5)) * (e.type === 'rocket' ? 2.2 : 1);
+    if (!foot && !turretTurn(e, gangle(e.x, e.y, best.x, best.y), dt)) { e.wcool = 0; continue; }     // (its turret on it first, then the shot: TURRET)
     const S = e.wsh || (e.wsh = { ws: 1, supp: 0, role: '' });
     S.x = e.x; S.y = e.y; S.type = e.type; S.h = e.h; S.th = e.th;
     warFire(S, best, bd);
@@ -35061,7 +35167,8 @@ function warThink(dt) {
     u.tgt = best; u.engaged = !!best;
     warPlan(u, push);
     u.cool -= dt;
-    if (best && u.cool <= 0 && !(WAR_ROLE[u.type] && WAR_ROLE[u.type].fire === false)) {
+    const onT = foot || !best || turretTurn(u, gangle(u.x, u.y, best.x, best.y), dt);       // (a turret swings round onto it first: TURRET)
+    if (best && onT && u.cool <= 0 && !(WAR_ROLE[u.type] && WAR_ROLE[u.type].fire === false)) {
       u.cool = (foot ? rand(1.1, 2.2) : rand(3, 4.5)) * (u.type === 'rocket' ? 2.2 : u.type === 'sniper' ? AIRLIFT.sniper.cool : 1) * (u.supp > 0.5 ? 1.8 : 1) * (u.role === 'follow' || u.role === 'cover' ? 0.75 : 1) / (u.bold ? WAR_BOLD.fire : 1);   // a base of fire shoots more; emboldened, more again
       if (u.role === 'retreat' && !u.zed && Math.random() < 0.7) continue;          // running, mostly not shooting
       warFire(u, best, bd);
@@ -35353,7 +35460,7 @@ function warDig(now) {
 function warFire(u, o, d) {
   const W0 = WAR, v = !isFoot(u.type), z0 = v ? 14 : 9;
   const a = gangle(u.x, u.y, o.x, o.y);
-  if (v) u.th = a; else u.h = a;
+  if (!v) u.h = a;                                         // (a turret is already on it: turretTurn, before the shot)
   const shell = v && (u.type === 'tank'), rocket = u.type === 'rocket', snipe = u.type === 'sniper', spd = shell ? 900 : rocket ? 520 : snipe ? AIRLIFT.sniper.spd : 1300;
   const miss = shell ? 0.5 : 1, jx = rand(-14, 14) * miss, jy = rand(-7, 7) * miss;
   // through smoke: a poor shot
@@ -36201,7 +36308,6 @@ function audioPrepare(why) {
 function audioUnlock(ev) { return sndTimed("a tap's sound (" + (ev && ev.type || 'a call') + ')', audioUnlockIn, ev); }
 function audioUnlockIn(ev) {
   if (SND.pend) return;
-  if (sndHeld() && SND.ctx) return;      // (the listening page is open: a tap there only makes the context if there is none; its clips play through it, review.js)
   if (audioAhead() && !SND.ctx) { if (ev) audioPrepare('a tap before it was ready, on ' + (ev.type || 'a call')); return; }   // (a phone: nothing is made in a tap)
   if (SND.ctx) sndState(SND.ctx);
   if (SND.ctx && SND.ctx.state === 'interrupted' && ev && !SND.hid) {            // the system has it: nothing is asked in the tap
@@ -36249,7 +36355,7 @@ function audioClick(c) { try { const t = c.createBufferSource(); t.buffer = c.cr
 function audioGraph(c) {
   SND.frameN = 0; SND.frameT = -1;      // (a new graph: a new frame for FRAME_CAP)
   SND.loops = {}; SND.active = []; SND.voices = 0; SND.last = {}; SND.lastAny = {};
-  SND.master = c.createGain(); SND.master.gain.value = SND_MASTER; SND.mHeld = false; SND.hushed = false;
+  SND.master = c.createGain(); SND.master.gain.value = SND_MASTER; SND.hushed = false;
   const glue = c.createDynamicsCompressor(); glue.threshold.value = -16; glue.knee.value = 10; glue.ratio.value = 3; glue.attack.value = 0.006; glue.release.value = 0.22;
   const makeup = c.createGain(); makeup.gain.value = 1.2;
   const lim = c.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.12;
@@ -36363,20 +36469,15 @@ function soundScreen(back) {
   $('mu-vol').oninput = (e) => { setMusVol(e.target.value / 100); $('mu-n').textContent = e.target.value; };
   $('snd-back').onclick = back;
 }
-const audioReady = () => SND.ctx && SND.ctx.state === 'running' && SND.on && !sndHeld();
-// The listening page is open (review.js): the game's own sound is held (nothing new plays, the loops and the music
-// muted) while the page plays its clips through this same context.
-const sndHeld = () => typeof REVIEW !== 'undefined' && REVIEW.on;
-// Not ready (sound off, the listening page, or the context stopped): the loops are silenced ONCE, and only on a running
+const audioReady = () => SND.ctx && SND.ctx.state === 'running' && SND.on;
+// Not ready (sound off, or the context stopped): the loops are silenced ONCE, and only on a running
 // context. A context the system has stopped is not touched at all (P1, 2026-12-11, iPad 67d46ddee0: three freezes of
 // 1.4-1.6 s, each as long as the interruption: soundTick wrote every loop's gain into the interrupted context on every
 // frame, and on an iPad each such call waits until the system gives the sound back; interruptsnd).
 function sndHush() {
   if (!SND.ctx || SND.ctx.state !== 'running') return;
   if (!SND.hushed) { SND.hushed = true; for (const k in SND.loops) SND.loops[k].out.gain.value = 0; }
-  if (sndHeld() && SND.master && !SND.mHeld) { SND.mHeld = true; SND.master.gain.setTargetAtTime(0, SND.ctx.currentTime, 0.02); }      // (the music too, recorded voices and all)
 }
-function sndHeldBack() { if (SND.mHeld && SND.master) { SND.mHeld = false; SND.master.gain.setTargetAtTime(SND_MASTER, SND.ctx.currentTime, 0.05); } }
 // The recordings still loading wait while the context is interrupted (a decode, or a loop built, is a call into it).
 const sndFree = () => new Promise((r) => { const w = () => (SND.ctx && SND.ctx.state === 'interrupted' ? setTimeout(w, 250) : r()); w(); });
 
@@ -36392,11 +36493,27 @@ const sndIndoors = () => typeof viewIns === 'function' && world && world.inside 
 const SND_W = 960;
 const sndZoom = () => (typeof W === 'number' && W > SND_W ? SND_W / W : 1);
 const sndPanW = () => Math.max(220, (typeof W === 'number' ? W : 960) * 0.62);
-function placeAt(x, y) {
+// Buildings in the way outdoors (2026-12-11, audio session): you on the ground and the sound in the open air, a
+// building (its cells, insideAt) on the line between you is heard through: OCC.g as loud, no brighter than OCC.lp. The
+// line is looked at in at most OCC.max steps of OCC.step px (longer lines, longer steps), its first and last OCC.edge
+// px left out (what stands right beside you or the sound is not between). Not in the air (you fly over), not for a
+// sound in the air (sky: the jet, a helicopter's rotor), not on phones (mixOn). SND.occ counts what was muffled.
+const OCC_SKY = { jet: 1 };
+const OCC = { g: 0.6, lp: 1100, step: 20, max: 24, edge: 14 };
+function occBetween(x, y, lx, ly) {
+  const dx = x - lx, dy = y - ly, d = Math.hypot(dx, dy), span = d - 2 * OCC.edge;
+  if (span < OCC.step || typeof insideAt !== 'function' || !world || !world.inside) return -1;
+  const n = Math.min(OCC.max, Math.ceil(span / OCC.step));
+  for (let i = 0; i <= n; i++) { const f = (OCC.edge + span * i / n) / d, b = insideAt(lx + dx * f, ly + dy * f); if (b >= 0) return b; }
+  return -1;
+}
+const occOn = () => mixOn() && !(VEH[player.kind] && VEH[player.kind].air);
+function placeAt(x, y, sky) {
   const ins = sndIndoors(), R = mixOn() ? SND.room : null;
   if (x === undefined) return { g: 1, pan: 0, lp: 18000, d: 0, delay: 0, wet: ins ? (R ? ROOM.wet[0] + ROOM.wet[1] * R.size : 0.35) : 0.04 };
   if (mixOn() && (R || !ins)) { const q = placeRoom(x, y, R); if (q) return q; }
   const p = placeFrom(x, y, cam.x, cam.y);
+  if (!ins && !sky && occOn() && occBetween(x, y, cam.x, cam.y) >= 0) { p.g *= OCC.g; p.lp = Math.min(p.lp, OCC.lp); p.occ = true; SND.occ = (SND.occ || 0) + 1; }
   if (ins) {                                              // indoors: a sound outside comes through the walls
     const here = typeof insideAt === 'function' ? insideAt(x, y) : -1;
     if (here < 0) { p.g *= 0.55; p.lp = Math.min(p.lp, 650); p.wet = 0.2; } else p.wet = 0.4;
@@ -36778,7 +36895,7 @@ function sfx(name, x, y, arg, must) {
   if (SMP_ONLY[name] && !(SMP.on && SMP.takes[name])) return;
   if (name === 'ding' && SND.ctx.currentTime - FB.objT < FB.dingIn) return;      // (the objective's own tone stands for it: questDone's ding after its line)
   sndPrune();
-  const p = placeAt(x, y);
+  const p = placeAt(x, y, OCC_SKY[name]);
   if (SND.gScale) p.g *= SND.gScale;
   if (SND.lateBy) p.delay = (p.delay || 0) + SND.lateBy;      // (sfxLate: a blast's debris and its roll, after it)
   if (p.g < 0.03) return;
@@ -37088,6 +37205,7 @@ function soundDieTick() {
 function soundSay(text, call) {
   if (!audioReady()) return;
   if (call) { const id = voiceFor(text); if (id) radioVoice(id); }
+  else { const a = ackFor(text); if (a) radioVoice('ack_' + a, ACK_SAME, ACK_WAIT); }
   if (fbSay(text)) return;
   if (/PICKED UP|RESTOCKED|REPAIRED|PATCHED UP/.test(text)) SFX.pickup();
   else if (/UNDER ATTACK|INBOUND|ZOMBIES AT|OVERRAN|OVERRUN|HORDE/.test(text)) { if (ok('alarm', 6)) SFX.alarm(); }
@@ -37111,12 +37229,20 @@ const VOICE = [['charges', /GET OUT!/], ['airraid', /AIR RAID/], ['arty', /INCOM
   ['twomin', /^TWO MINUTES LEFT/], ['captured', / CAPTURED: /], ['sitelost', / LOST TO THE ENEMY$/]];
 const VOICE_LV = 0.55, VOICE_DUCK = 0.45, VOICE_GAP = 0.8, VOICE_SAME = 20, VOICE_WAIT = 6;
 function voiceFor(text) { for (const [id, re] of VOICE) if (re.test(text)) return id; return null; }
-function radioVoice(id) {
+// Orders answered on the radio (2026-12-11, audio session): the line the game gives you for an order to all your units
+// (base.js setOrders) speaks its answer (`vo_ack_<id>`, build_voice.py): "Copy. Moving out." / "Copy. Holding
+// position." / "Roger. Right behind you.". Through radioVoice, so only with RADIO CALLS on and the file in, one call at
+// a time; an answer may come again after ACK_SAME s (orders are changed often) and waits ACK_WAIT s at most for a call
+// that is speaking (after that it is old news). No units: no answer.
+const ACK = [['attack', /^ATTACK: SQUADS MOVE OUT/], ['hold', /^\d+ UNITS?: HOLD\b/], ['follow', /^\d+ UNITS?: FOLLOW$/]];
+const ACK_SAME = 1.5, ACK_WAIT = 1.2;
+function ackFor(text) { for (const [id, re] of ACK) if (re.test(text)) return id; return null; }
+function radioVoice(id, same = VOICE_SAME, wait = VOICE_WAIT) {
   const B = SMP.on ? SMP.buf['vo_' + id] : null;
   if (!B || !SND.ctx || typeof callsOn === 'function' && !callsOn()) return false;
   const c = SND.ctx, now = c.currentTime, V = SND.vo || (SND.vo = { last: {}, busy: 0, next: null, log: [] });
-  if (now - (V.last[id] || -99) < VOICE_SAME) return false;
-  if (now < V.busy) { V.next = { id, at: now }; return 'wait'; }
+  if (now - (V.last[id] || -99) < same) return false;
+  if (now < V.busy) { V.next = { id, at: now, same, wait }; return 'wait'; }
   const s = c.createBufferSource(), g = c.createGain(), dur = B.buf.duration - B.off;
   s.buffer = B.buf; g.gain.value = VOICE_LV * B.lv; s.connect(g); g.connect(SND.master);
   s.start(now, B.off); s.onended = () => { try { s.disconnect(); g.disconnect(); } catch (e) { /* gone */ } };
@@ -37127,7 +37253,7 @@ function radioVoice(id) {
 function voiceTick(now) {                                    // (soundTick: a call that waited, when the radio is free)
   const V = SND.vo; if (!V || !V.next || now < V.busy) return;
   const n = V.next; V.next = null;
-  if (now - n.at <= VOICE_WAIT) radioVoice(n.id);
+  if (now - n.at <= (n.wait || VOICE_WAIT)) radioVoice(n.id, n.same, n.wait);
 }
 // The music pushed down to `to` from `at` until `until` (the deepest and the latest of those asked for), then back up.
 function musicDuck(to, at, until) {
@@ -37575,12 +37701,33 @@ function sndTimed(what, f, a) {
   const t0 = performance.now(), st = SND.ctx ? SND.ctx.state : 'none';
   try { return f(a); } finally { const ms = performance.now() - t0; if (ms > SND_SLOW) sndNote(what + ' took ' + Math.round(ms) + ' ms (context ' + st + ' -> ' + (SND.ctx ? SND.ctx.state : 'none') + ', ' + sndPage() + ')'); }
 }
+// Damage you can hear (2026-12-11, audio session). A hit to your vehicle or helicopter sounds by what it took (the share
+// of its armour lost in one go, dmgHit): under DMG.tick a round's tick on the hull (imp_metal), under DMG.slam the hit,
+// from DMG.slam up a slam (the hit and the round's strike together, both kept when the mix is full). On foot the thud,
+// as before. Under DMG.rough of its armour its engine or rotor runs rough (dmgCough): now and then it coughs, for DMG.len
+// s its level down by DMG.dip and its pitch by DMG.sag times how bad it is, the coughs DMG.gap s apart (closer the worse).
+const DMG = { tick: 0.04, slam: 0.15, rough: 0.25, gap: [0.45, 2.4], dip: 0.6, sag: 0.08, len: 0.14 };
+function dmgHit(kind, lost, v) {
+  const D = SND.dmg || (SND.dmg = { next: 0, until: -1, log: [] }), f = lost / (v.armor || 1);
+  const k = kind === 'foot' ? 'thud' : f < DMG.tick && SMP.takes.imp_metal ? 'tick' : f < DMG.slam ? 'hit' : 'slam';
+  if (k === 'thud') sfx('thud'); else if (k === 'tick') sfx('imp_metal', undefined, undefined, 0, true);
+  else { sfx('hit', undefined, undefined, 0, k === 'slam'); if (k === 'slam' && SMP.takes.imp_metal) sfx('imp_metal', undefined, undefined, 0, true); }
+  D.log.push(k + ' ' + f.toFixed(3)); if (D.log.length > 20) D.log.shift();
+}
+function dmgCough(t, af, on) {                              // 1, or while it coughs what is left of it
+  const D = SND.dmg || (SND.dmg = { next: 0, until: -1, log: [] }), bad = on ? Math.max(0, Math.min(1, 1 - af / DMG.rough)) : 0;
+  if (bad <= 0) { D.next = 0; D.until = -1; return 1; }
+  const gap = () => DMG.gap[1] - (DMG.gap[1] - DMG.gap[0]) * bad * (0.6 + 0.4 * Math.random());
+  if (!D.next) D.next = t + gap();
+  if (t >= D.next) { D.until = t + DMG.len; D.next = t + gap(); D.coughs = (D.coughs || 0) + 1; }
+  return t < D.until ? 1 - DMG.dip * bad : 1;
+}
 function soundTick(dt) { return sndTimed("the sound's frame", soundStep, dt); }
 function soundStep(dt) {
   if (!SND.ctx && !SND.prep && audioAhead() && ++AUDIO_PREP.n >= AUDIO_PREP.after) audioPrepare();      // (a phone: made ready a moment after the first frames)
   if (SND.ctx && SND.ctx.state !== SND.lastS) sndState(SND.ctx);
   if (!audioReady()) { sndHush(); return; }
-  SND.hushed = false; sndHeldBack();
+  SND.hushed = false;
   SND.frameN = 0; SND.frameT = SND.ctx.currentTime;
   sndPrune();
   SND.room = roomsOn() ? roomNow() : null; roomTick(SND.ctx.currentTime); soundDieTick(); uiTick(); fbTick(SND.ctx.currentTime);
@@ -37588,26 +37735,26 @@ function soundStep(dt) {
   const sp = Math.hypot(heli.vx, heli.vy), v = VEH[kind], rev = Math.min(1, sp / (v.speed || 1)), ins = sndIndoors();
   const rotor = loopNode('rotor', rotorLoop), eng = loopNode('engine', engineLoop);
   const air = !quiet && v.air, ground = !quiet && isGroundVeh(kind);
-  const W = BED_W;
+  const W = BED_W, ck = dmgCough(t, pl.armor / (v.armor || 1), air || ground), pk = 1 - DMG.sag * (1 - ck) / DMG.dip, ct = ck < 1 ? 0.03 : 0;      // (badly damaged: it coughs)
   W.rotor = air ? 0.36 + 0.12 * rev : 0; W.engine = ground ? (isTank(kind) ? 0.38 : 0.3) + 0.1 * rev : 0;      // (the engine: as loud as the rotor, no louder)
-  rotor.out.gain.setTargetAtTime(W.rotor, t, 0.15);
+  rotor.out.gain.setTargetAtTime(W.rotor * ck, t, ct || 0.15);
   rotor.lfo.frequency.setTargetAtTime((kind === 'scout' ? 13.5 : kind === 'chinook' || kind === 'heavy' ? 8.5 : 11) + 3 * rev, t, 0.3);
   rotor.whine.frequency.setTargetAtTime(580 + 130 * rev, t, 0.3); rotor.w2.frequency.setTargetAtTime(1163 + 260 * rev, t, 0.3);
   rotor.tail.frequency.setTargetAtTime(52 + 14 * rev, t, 0.3); if (!rotor.smp) rotor.wash.gain.setTargetAtTime(0.02 + 0.06 * rev, t, 0.3);
   if (rotor.smp) {
-    const key = loopFile(ROTOR_OF[kind], 'rotor'); loopUse(rotor, key, t).playbackRate.setTargetAtTime((key !== 'rotor' ? 1 : kind === 'scout' ? 1.18 : kind === 'chinook' || kind === 'heavy' ? 0.84 : 1) * (1 + 0.1 * rev), t, 0.3);
+    const key = loopFile(ROTOR_OF[kind], 'rotor'); loopUse(rotor, key, t).playbackRate.setTargetAtTime((key !== 'rotor' ? 1 : kind === 'scout' ? 1.18 : kind === 'chinook' || kind === 'heavy' ? 0.84 : 1) * (1 + 0.1 * rev) * pk, t, ct || 0.3);
     rotor.washG = SMP.buf[key].lv * (ROTOR_WASH.g[0] + ROTOR_WASH.g[1] * rev); rotor.washHz = ROTOR_WASH.f[0] + ROTOR_WASH.f[1] * rev;
     rotor.wash.gain.setTargetAtTime(rotor.washG, t, 0.3); rotor.washF.frequency.setTargetAtTime(rotor.washHz, t, 0.3);
   }
-  eng.out.gain.setTargetAtTime(W.engine, t, 0.2);
-  setEngine(eng, t, isTank(kind) ? 38 : kind === 'bike' ? 96 : 72, rev, isTank(kind), kind);
+  eng.out.gain.setTargetAtTime(W.engine * ck, t, ct || 0.2);
+  setEngine(eng, t, isTank(kind) ? 38 : kind === 'bike' ? 96 : 72, rev, isTank(kind), kind, pk);
   // the world around you, looked at 4 times a second
   SND.sceneT = (SND.sceneT || 0) - dt;
   if (SND.sceneT <= 0 || !SND.scene) { SND.sceneT = 0.25; try { SND.scene = sndScene(); } catch (e) { SND.scene = { battle: 0, city: 0 }; } }
   const S = SND.scene, other = loopNode('rotor2', rotorLoop), arm = loopNode('armor', engineLoop), bat = loopNode('battle', battleLoop), city = loopNode('city', cityLoop);
   const wind = loopNode('wind', () => ambLoopRec('wind')), birds = loopNode('birds', () => ambLoopRec('birds')), mf = musicFamily(), fam = AMB_FAM[mf] || [1, 0.8, 0];
   const surf = loopNode('surf', () => ambLoopRec('surf')), bugs = loopNode('insects', () => ambLoopRec('insects')), rain = loopNode('rain', () => ambLoopRec('rain')), fire = loopNode('fire', () => ambLoopRec('fire')), fl = S.fire || { w: 0, pan: 0 }, gk = gustK(t, AMB_GUST[mf] || 1.8), sea = S.sea || { w: 0, pan: 0 };
-  const pa = !quiet && S.air && S.air.alive ? placeAt(S.air.x, S.air.y) : null, pt = !quiet && S.armor && S.armor.alive ? placeAt(S.armor.x, S.armor.y) : null;
+  const pa = !quiet && S.air && S.air.alive ? placeAt(S.air.x, S.air.y, true) : null, pt = !quiet && S.armor && S.armor.alive ? placeAt(S.armor.x, S.armor.y) : null;
   W.rotor2 = pa ? 0.4 * pa.g : 0; W.armor = pt ? 0.3 * pt.g : 0;
   W.battle = quiet ? 0 : 0.12 * S.battle * (ins ? 0.6 : 1); W.city = quiet ? 0 : 0.07 * S.city * (1 - 0.7 * S.battle) * (ins ? 0.5 : 1);
   const hushed = S.battle > AMB.hush || t - (SND.hushAt || -99) < AMB.quiet, inVeh = air ? 0 : ground ? 0.5 : 1;
@@ -37651,7 +37798,7 @@ function soundStep(dt) {
   fireTick(t, S);
   if (S.city > 0.5 && S.battle < 0.3 && Math.random() < dt * 0.08) { const a = Math.random() * 6.283; sfx('horn', cam.x + Math.cos(a) * 700, cam.y + Math.sin(a) * 400); }
   // hit: armour went down
-  if (SND.prev.armor !== undefined && pl.armor < SND.prev.armor - 0.5 && pl.kind === SND.prev.kind && ok('hit', 0.09)) sfx(kind === 'foot' ? 'thud' : 'hit');
+  if (SND.prev.armor !== undefined && pl.armor < SND.prev.armor - 0.5 && pl.kind === SND.prev.kind && ok('hit', 0.09)) dmgHit(kind, SND.prev.armor - pl.armor, v);
   SND.prev.armor = pl.armor; SND.prev.kind = pl.kind;
   // a new lock
   const lk = pl.lock && pl.lock.ref;
@@ -37704,7 +37851,7 @@ function musicHeat() {                                  // how much is going on 
   return Math.min(1, 0.25 + n / 6);
 }
 function musicSchedule() {
-  if (!SND.ctx || SND.ctx.state !== 'running' || sndHeld()) return;
+  if (!SND.ctx || SND.ctx.state !== 'running') return;
   const c = SND.ctx, sets = musicSets(), want = musicHeat();
   if (MUS.next < c.currentTime - 0.3) MUS.next = c.currentTime + 0.05;     // after a pause: pick up from now, don't play everything missed
   MUS.heat += (want - MUS.heat) * (sets ? (want > MUS.heat ? MUSX.RISE : MUSX.FALL) : 0.02);
@@ -41571,6 +41718,7 @@ function draw(dt) {
   ctx.globalAlpha = 1;
   if (typeof drawAcid === 'function') drawAcid(ox, oy);
   if (VI < 0 && typeof drawSea === 'function') drawSea(ox, oy, sMin, sMax, dMin, dMax, hidden);     // wave crests and the wash round moored ships: on the water, under all that stands (fx.js)
+  if (VI < 0) drawParticles(ox, oy, true);                    // dust kicked up off the ground: on the ground, under all that stands (combat.js puff, GDUST_Z)
   if (VI < 0) drawWashRings(ox, oy);                          // the rotor wash's rings on water: on the water, under all that stands or flies (combat.js)
   if (VI < 0 && typeof drawMark === 'function') drawMark(ox, oy);   // the ring round a place you take (bridge house, relay station, the gap): on the ground, under all that stands (objectives.js)
 
@@ -42583,7 +42731,6 @@ function openTitle() {
   $('t-cloud').onclick = go(() => { openMaps(); cloudScreen(); });
   $('t-opts').onclick = () => openOptions(null);
   $('t-faq').onclick = () => openFaq(null);
-  if (/[?&]review=1(&|$)/.test(location.search) && !REVIEW.seen && reviewItems().length) { REVIEW.seen = true; openReview(null); }      // (the sound review's own address: review.js)
 }
 function closeTitle() { titleOpen = false; $('title').hidden = true; snapCamera(); grabFocus(); }
 function openMenu() {
@@ -42682,7 +42829,7 @@ function openOptions(back) {
   $('o-cloud').onclick = () => { closeMenu(); if (titleOpen) closeTitle(); openMaps(); cloudScreen(); };
   $('o-back').onclick = () => { if (back) back(); else closeMenu(); };
 }
-function closeMenu() { if (typeof reviewOff === 'function') reviewOff(); $('menu').hidden = true; grabFocus(); }
+function closeMenu() { $('menu').hidden = true; grabFocus(); }
 // Full screen: the browser's own full screen where it has one (computers, Android, iPad). iPhones don't allow it for
 // web pages, so there the game says how to get it: Share > Add to Home Screen, then open it from the home screen icon.
 const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

@@ -937,6 +937,27 @@
   "lf": 0.248,
   "lv": 0.248
  },
+ "vo_ack_attack": {
+  "d": 1.665,
+  "f": "vo_ack_attack.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_ack_follow": {
+  "d": 1.956,
+  "f": "vo_ack_follow.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_ack_hold": {
+  "d": 2.015,
+  "f": "vo_ack_hold.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
  "vo_airraid": {
   "d": 1.18,
   "f": "vo_airraid.m4a",
