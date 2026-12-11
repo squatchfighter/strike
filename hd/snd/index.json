@@ -923,6 +923,27 @@
   "lf": 0.135,
   "lv": 0.121
  },
+ "sh_ru_4": {
+  "d": 0.995,
+  "f": "sh_ru_4.m4a",
+  "half": 1,
+  "lf": 0.123,
+  "lv": 0.109
+ },
+ "sh_ru_5": {
+  "d": 0.947,
+  "f": "sh_ru_5.m4a",
+  "half": 1,
+  "lf": 0.152,
+  "lv": 0.135
+ },
+ "sh_ru_6": {
+  "d": 1.113,
+  "f": "sh_ru_6.m4a",
+  "half": 1,
+  "lf": 0.12,
+  "lv": 0.107
+ },
  "sh_zh": {
   "d": 1.458,
   "f": "sh_zh.m4a",
@@ -943,6 +964,27 @@
   "half": 1,
   "lf": 0.101,
   "lv": 0.089
+ },
+ "sh_zh_4": {
+  "d": 1.255,
+  "f": "sh_zh_4.m4a",
+  "half": 1,
+  "lf": 0.107,
+  "lv": 0.095
+ },
+ "sh_zh_5": {
+  "d": 0.839,
+  "f": "sh_zh_5.m4a",
+  "half": 1,
+  "lf": 0.094,
+  "lv": 0.084
+ },
+ "sh_zh_6": {
+  "d": 1.285,
+  "f": "sh_zh_6.m4a",
+  "half": 1,
+  "lf": 0.095,
+  "lv": 0.085
  },
  "shotgun": {
   "d": 0.9,
@@ -1254,6 +1296,62 @@
  "vo_sitelost": {
   "d": 0.924,
   "f": "vo_sitelost.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_sq_contact": {
+  "d": 0.752,
+  "f": "vo_sq_contact.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_sq_contact_2": {
+  "d": 1.132,
+  "f": "vo_sq_contact_2.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_sq_mandown": {
+  "d": 0.818,
+  "f": "vo_sq_mandown.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_sq_mandown_2": {
+  "d": 1.71,
+  "f": "vo_sq_mandown_2.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_sq_moving": {
+  "d": 0.619,
+  "f": "vo_sq_moving.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_sq_moving_2": {
+  "d": 0.767,
+  "f": "vo_sq_moving_2.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_sq_reload": {
+  "d": 0.676,
+  "f": "vo_sq_reload.m4a",
+  "half": 1,
+  "lv": 1,
+  "voice": 1
+ },
+ "vo_sq_reload_2": {
+  "d": 1.015,
+  "f": "vo_sq_reload_2.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
