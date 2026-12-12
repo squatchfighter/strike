@@ -1,6 +1,7 @@
 // Strike offline: keeps the game (one page) and the HD sheets on the device so the home-screen app starts with no signal.
 //  - the page: from the network when there is one (so updates arrive), else the copy kept here (3 s grace on a bad signal)
 //  - hd/ sheets: kept per build (?v=<build>), served from here first; sheets of older builds are cleared out
+//  - a sound or music file the network drops: an earlier build's copy kept here, if there is one (the game tries again)
 //  - version.txt and anything else: straight to the network (the game copes when it fails)
 const PAGE = 'strike-page', HD = 'strike-hd';
 self.addEventListener('install', (ev) => { self.skipWaiting(); ev.waitUntil(caches.open(PAGE).then((c) => c.add('./').catch(() => {}))); });
@@ -24,6 +25,6 @@ self.addEventListener('fetch', (ev) => {
         if (v) c.keys().then((ks) => ks.forEach((k) => { const u = new URL(k.url); if (u.pathname === url.pathname && u.searchParams.get('v') !== v) c.delete(k); }));
       }
       return res;
-    }))));
+    }).catch((e) => (/\/hd\/(snd|mus)\//.test(url.pathname) ? c.match(req, { ignoreSearch: true }).then((old) => old || Promise.reject(e)) : Promise.reject(e))))));
   }
 });
