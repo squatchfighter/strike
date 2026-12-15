@@ -177,6 +177,7 @@
   #menu .cpanel[data-tab=def] > .tmap { grid-column: 1; grid-row: span 4; }
   #menu .cpanel[data-tab=def] > :not(.tmap):not(.btabs):not(p.sec:first-child) { grid-column: 2; }
   #menu .cpanel[data-tab=def] .row { flex-direction: column; }
+  #menu .cpanel[data-tab=def] .row.oadr, #menu .cpanel[data-tab=def] .row.wallr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }      /* our air defence, the sentry gun and the C-RAM, and the walls: two a row (2026-12-15: five buttons, the fit rule; three a row lettered them under 8 px on the small iPads) */
   #menu .sdef { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; }          /* a site's DEFENSES (sites.js openSite): the map of the lot left, the rest right */
   #menu .sdef > p.sec:first-child { grid-column: 1 / -1; } #menu .sdef > .tmap { grid-column: 1; grid-row: span 5; }
   #menu .sdef > :not(.tmap):not(p.sec:first-child) { grid-column: 2; } #menu .sdef .row { flex-direction: column; }
@@ -339,7 +340,7 @@ const ICON_JPG = ["def_cram", "def_sentry1", "def_sentry2", "def_sentry3"];     
 const CAMO_DEF = {"ramp":{"w":{"friendly":[[0.0,"0c120c"],[0.2,"2a3420"],[0.36,"4a4a2c"],[0.52,"6c7446"],[0.72,"8c9462"],[1.0,"c4c8a4"]],"enemy":[[0.0,"0e100a"],[0.16,"282c1a"],[0.28,"40442a"],[0.42,"585e38"],[0.64,"787c50"],[1.0,"b4b68e"]]},"d":{"friendly":[[0.0,"16120c"],[0.2,"4e4230"],[0.36,"80704e"],[0.52,"b2a078"],[0.72,"cdbd94"],[1.0,"eee4c6"]],"enemy":[[0.0,"17110b"],[0.16,"544630"],[0.28,"7e6c50"],[0.42,"a28e6a"],[0.64,"bcaa86"],[1.0,"e0d2b0"]]},"u":{"friendly":[[0.0,"0e1012"],[0.2,"30363a"],[0.36,"50585c"],[0.52,"78828a"],[0.72,"9aa4aa"],[1.0,"d2d8dc"]],"enemy":[[0.0,"100e0e"],[0.16,"2e2c2c"],[0.28,"4a4644"],[0.42,"68625e"],[0.64,"8a847e"],[1.0,"c0bab4"]]}},"helmet":{"w":"3e3a24","d":"6a583c","u":"423e3a"}};
 const SND_FILES = {"ak": {"d": 0.7, "f": "ak.m4a", "lf": 0.092, "lv": 0.118}, "ak_2": {"d": 0.7, "f": "ak_2.m4a", "lf": 0.092, "lv": 0.118}, "ak_3": {"d": 0.75, "f": "ak_3.m4a", "lf": 0.09, "lv": 0.115}, "alarm": {"d": 0.7, "f": "alarm.m4a", "lf": 0.023, "lv": 0.023}, "alarmhorn": {"d": 2.601, "f": "alarmhorn.m4a", "half": 1, "loop": [0.15, 2.4513], "lv": 1}, "arrive": {"d": 0.68, "f": "arrive.m4a", "half": 1, "lf": 0.096, "lv": 0.097}, "battle": {"d": 12.3, "f": "battle.m4a", "half": 1, "loop": [0.15, 12.15], "lv": 1.59}, "bike": {"d": 3.625, "f": "bike.m4a", "loop": [0.15, 3.4748], "lv": 0.834}, "birds": {"d": 10.24, "f": "birds.m4a", "half": 1, "loop": [0.15, 10.0898], "lv": 1}, "bodyfall": {"d": 0.512, "f": "bodyfall.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_2": {"d": 0.5, "f": "bodyfall_2.m4a", "lf": 0.11, "lv": 0.096}, "bodyfall_3": {"d": 0.35, "f": "bodyfall_3.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_in": {"d": 0.565, "f": "bodyfall_in.m4a", "lf": 0.097, "lv": 0.084}, "boom_far": {"d": 2.6, "f": "boom_far.m4a", "half": 1, "lf": 2.303, "lv": 2.303}, "boom_far_2": {"d": 2.6, "f": "boom_far_2.m4a", "half": 1, "lf": 1.974, "lv": 1.974}, "boom_l": {"d": 3.2, "f": "boom_l.m4a", "lf": 2.364, "lv": 2.418}, "boom_l_2": {"d": 2.199, "f": "boom_l_2.m4a", "lf": 1.592, "lv": 1.61}, "boom_m": {"d": 1.6, "f": "boom_m.m4a", "lf": 1.816, "lv": 1.847}, "boom_m_2": {"d": 1.8, "f": "boom_m_2.m4a", "lf": 1.903, "lv": 1.909}, "boom_s": {"d": 0.712, "f": "boom_s.m4a", "lf": 2.195, "lv": 2.249}, "boom_s_2": {"d": 0.603, "f": "boom_s_2.m4a", "lf": 3.304, "lv": 3.264}, "boom_xl": {"d": 4.43, "f": "boom_xl.m4a", "lf": 2.899, "lv": 2.97}, "breach": {"d": 0.95, "f": "breach.m4a", "lf": 1.052, "lv": 1.09}, "buy": {"d": 0.8, "f": "buy.m4a", "lf": 0.083, "lv": 0.084}, "buzz": {"d": 0.16, "f": "buzz.m4a", "lf": 0.165, "lv": 0.167}, "cannon": {"d": 1.786, "f": "cannon.m4a", "lf": 0.642, "lv": 0.656}, "cannon_2": {"d": 1.8, "f": "cannon_2.m4a", "lf": 1.186, "lv": 1.225}, "cannon_3": {"d": 1.795, "f": "cannon_3.m4a", "lf": 1.036, "lv": 1.101}, "cannon_far": {"d": 1.8, "f": "cannon_far.m4a", "half": 1, "lf": 1.084, "lv": 1.084}, "capture": {"d": 3.193, "f": "capture.m4a", "half": 1, "lf": 0.344, "lv": 0.354}, "cardoor": {"d": 0.36, "f": "cardoor.m4a", "lf": 0.083, "lv": 0.072}, "carpass": {"d": 4.0, "f": "carpass.m4a", "half": 1, "lf": 0.097, "lv": 0.085}, "carpass_2": {"d": 4.0, "f": "carpass_2.m4a", "half": 1, "lf": 0.052, "lv": 0.046}, "cash": {"d": 0.7, "f": "cash.m4a", "lf": 0.166, "lv": 0.175}, "city": {"d": 10.312, "f": "city.m4a", "half": 1, "loop": [0.15, 10.1619], "lv": 1.314}, "click": {"d": 0.117, "f": "click.m4a", "lf": 0.027, "lv": 0.028}, "climb": {"d": 0.268, "f": "climb.m4a", "half": 1, "lf": 0.087, "lv": 0.077}, "climb_2": {"d": 0.35, "f": "climb_2.m4a", "half": 1, "lf": 0.065, "lv": 0.057}, "climb_3": {"d": 0.29, "f": "climb_3.m4a", "half": 1, "lf": 0.057, "lv": 0.05}, "clunk": {"d": 0.354, "f": "clunk.m4a", "lf": 0.131, "lv": 0.113}, "collapse": {"d": 2.991, "f": "collapse.m4a", "half": 1, "lf": 1.202, "lv": 1.235}, "collapse_2": {"d": 2.976, "f": "collapse_2.m4a", "half": 1, "lf": 0.821, "lv": 0.827}, "cookoff": {"d": 1.447, "f": "cookoff.m4a", "half": 1, "lf": 0.333, "lv": 0.294}, "cookoff_2": {"d": 1.532, "f": "cookoff_2.m4a", "half": 1, "lf": 0.312, "lv": 0.276}, "crack": {"d": 0.39, "f": "crack.m4a", "lf": 0.137, "lv": 0.123}, "creak": {"d": 0.929, "f": "creak.m4a", "half": 1, "lf": 0.182, "lv": 0.163}, "creak_2": {"d": 1.032, "f": "creak_2.m4a", "half": 1, "lf": 0.129, "lv": 0.115}, "crickets": {"d": 8.153, "f": "crickets.m4a", "half": 1, "loop": [0.15, 8.0029], "lv": 1}, "debris_dirt": {"d": 2.49, "f": "debris_dirt.m4a", "half": 1, "lf": 3.555, "lv": 3.384}, "debris_dirt_2": {"d": 2.0, "f": "debris_dirt_2.m4a", "half": 1, "lf": 4.369, "lv": 2.112}, "debris_stone": {"d": 2.191, "f": "debris_stone.m4a", "half": 1, "lf": 0.905, "lv": 0.918}, "debris_stone_2": {"d": 2.0, "f": "debris_stone_2.m4a", "half": 1, "lf": 0.732, "lv": 0.742}, "deck": {"d": 0.473, "f": "deck.m4a", "lf": 0.121, "lv": 0.106}, "diesel": {"d": 3.309, "f": "diesel.m4a", "loop": [0.15, 3.1586], "lv": 0.86}, "ding": {"d": 1.0, "f": "ding.m4a", "lf": 0.253, "lv": 0.257}, "door": {"d": 0.8, "f": "door.m4a", "lf": 0.215, "lv": 0.217}, "dooropen": {"d": 1.002, "f": "dooropen.m4a", "lf": 0.297, "lv": 0.301}, "dry": {"d": 0.284, "f": "dry.m4a", "lf": 0.049, "lv": 0.044}, "dry_2": {"d": 0.137, "f": "dry_2.m4a", "lf": 0.142, "lv": 0.096}, "engine": {"d": 3.499, "f": "engine.m4a", "loop": [0.15, 3.3488], "lv": 0.876}, "farburst": {"d": 1.478, "f": "farburst.m4a", "half": 1, "lf": 0.163, "lv": 0.166}, "farburst_2": {"d": 1.351, "f": "farburst_2.m4a", "half": 1, "lf": 0.18, "lv": 0.18}, "farpop": {"d": 0.95, "f": "farpop.m4a", "half": 1, "lf": 0.225, "lv": 0.237}, "farpop_2": {"d": 0.95, "f": "farpop_2.m4a", "half": 1, "lf": 0.247, "lv": 0.25}, "farpop_3": {"d": 0.95, "f": "farpop_3.m4a", "half": 1, "lf": 0.302, "lv": 0.314}, "fire": {"d": 6.152, "f": "fire.m4a", "half": 1, "loop": [0.15, 6.0019], "lv": 1}, "flak": {"d": 0.591, "f": "flak.m4a", "lf": 0.227, "lv": 0.241}, "flame": {"d": 0.4, "f": "flame.m4a", "lf": 0.101, "lv": 0.101}, "flesh": {"d": 0.152, "f": "flesh.m4a", "lf": 0.261, "lv": 0.235}, "flesh_2": {"d": 0.16, "f": "flesh_2.m4a", "lf": 0.121, "lv": 0.102}, "flesh_3": {"d": 0.16, "f": "flesh_3.m4a", "lf": 0.141, "lv": 0.118}, "flesh_4": {"d": 0.17, "f": "flesh_4.m4a", "lf": 0.141, "lv": 0.111}, "glass": {"d": 0.964, "f": "glass.m4a", "lf": 0.478, "lv": 0.362}, "groan": {"d": 2.5, "f": "groan.m4a", "half": 1, "lf": 0.097, "lv": 0.1}, "groan_2": {"d": 1.597, "f": "groan_2.m4a", "half": 1, "lf": 0.184, "lv": 0.187}, "groan_3": {"d": 3.226, "f": "groan_3.m4a", "half": 1, "lf": 0.136, "lv": 0.135}, "groan_4": {"d": 1.367, "f": "groan_4.m4a", "half": 1, "lf": 0.223, "lv": 0.223}, "growl": {"d": 2.242, "f": "growl.m4a", "half": 1, "lf": 0.171, "lv": 0.171}, "growl_2": {"d": 2.17, "f": "growl_2.m4a", "half": 1, "lf": 0.133, "lv": 0.136}, "growl_3": {"d": 2.4, "f": "growl_3.m4a", "half": 1, "lf": 0.08, "lv": 0.079}, "gun": {"d": 0.448, "f": "gun.m4a", "lf": 0.442, "lv": 0.449}, "gun_2": {"d": 0.27, "f": "gun_2.m4a", "lf": 0.446, "lv": 0.454}, "gun_3": {"d": 0.265, "f": "gun_3.m4a", "lf": 0.464, "lv": 0.473}, "gundrop": {"d": 0.484, "f": "gundrop.m4a", "lf": 0.34, "lv": 0.215}, "gundrop_2": {"d": 0.368, "f": "gundrop_2.m4a", "lf": 0.022, "lv": 0.019}, "hatch": {"d": 0.338, "f": "hatch.m4a", "lf": 0.299, "lv": 0.273}, "hit": {"d": 0.372, "f": "hit.m4a", "lf": 0.277, "lv": 0.284}, "hmg": {"d": 0.6, "f": "hmg.m4a", "lf": 0.267, "lv": 0.275}, "hmg_2": {"d": 0.6, "f": "hmg_2.m4a", "lf": 0.223, "lv": 0.229}, "hmg_3": {"d": 0.45, "f": "hmg_3.m4a", "lf": 0.223, "lv": 0.23}, "horn": {"d": 0.548, "f": "horn.m4a", "lf": 0.067, "lv": 0.076}, "howitzer": {"d": 1.795, "f": "howitzer.m4a", "lf": 0.826, "lv": 0.846}, "howitzer_2": {"d": 1.75, "f": "howitzer_2.m4a", "lf": 0.755, "lv": 0.77}, "imp_dirt": {"d": 0.268, "f": "imp_dirt.m4a", "lf": 0.193, "lv": 0.167}, "imp_dirt_2": {"d": 0.28, "f": "imp_dirt_2.m4a", "lf": 0.096, "lv": 0.091}, "imp_metal": {"d": 0.33, "f": "imp_metal.m4a", "lf": 0.261, "lv": 0.205}, "imp_stone": {"d": 0.4, "f": "imp_stone.m4a", "lf": 0.245, "lv": 0.216}, "imp_water": {"d": 0.3, "f": "imp_water.m4a", "lf": 0.329, "lv": 0.299}, "insects": {"d": 8.228, "f": "insects.m4a", "half": 1, "loop": [0.15, 8.0779], "lv": 1}, "jet": {"d": 3.8, "f": "jet.m4a", "lf": 0.331, "lv": 0.338}, "klaxon": {"d": 1.578, "f": "klaxon.m4a", "lf": 0.767, "lv": 0.816}, "lmg": {"d": 0.095, "f": "lmg.m4a", "lf": 0.623, "lv": 0.612}, "lmg_2": {"d": 0.095, "f": "lmg_2.m4a", "lf": 0.604, "lv": 0.589}, "lmg_3": {"d": 0.086, "f": "lmg_3.m4a", "lf": 0.648, "lv": 0.608}, "lob": {"d": 0.35, "f": "lob.m4a", "lf": 0.302, "lv": 0.308}, "lock": {"d": 0.148, "f": "lock.m4a", "lf": 0.037, "lv": 0.037}, "lowammo": {"d": 0.098, "f": "lowammo.m4a", "lf": 0.071, "lv": 0.075}, "maverick": {"d": 2.392, "f": "maverick.m4a", "lf": 0.666, "lv": 0.691}, "mg": {"d": 0.298, "f": "mg.m4a", "lf": 0.219, "lv": 0.22}, "mg_2": {"d": 0.35, "f": "mg_2.m4a", "lf": 0.244, "lv": 0.248}, "mg_3": {"d": 0.1, "f": "mg_3.m4a", "lf": 0.24, "lv": 0.242}, "mg_far": {"d": 0.5, "f": "mg_far.m4a", "half": 1, "lf": 0.554, "lv": 0.554}, "mg_far_2": {"d": 0.491, "f": "mg_far_2.m4a", "half": 1, "lf": 0.531, "lv": 0.531}, "minigun": {"d": 0.26, "f": "minigun.m4a", "lf": 0.496, "lv": 0.505}, "minigun_2": {"d": 0.26, "f": "minigun_2.m4a", "lf": 0.519, "lv": 0.529}, "missile": {"d": 1.6, "f": "missile.m4a", "lf": 0.527, "lv": 0.568}, "missile_2": {"d": 1.6, "f": "missile_2.m4a", "lf": 0.682, "lv": 0.676}, "objective": {"d": 1.1, "f": "objective.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "pickup": {"d": 0.149, "f": "pickup.m4a", "lf": 0.118, "lv": 0.119}, "pistol": {"d": 0.42, "f": "pistol.m4a", "lf": 0.077, "lv": 0.101}, "pistol_2": {"d": 0.62, "f": "pistol_2.m4a", "lf": 0.094, "lv": 0.12}, "plop": {"d": 0.3, "f": "plop.m4a", "lf": 0.156, "lv": 0.131}, "plop_2": {"d": 0.481, "f": "plop_2.m4a", "lf": 0.234, "lv": 0.203}, "plunge": {"d": 1.273, "f": "plunge.m4a", "lf": 0.207, "lv": 0.151}, "radio": {"d": 0.189, "f": "radio.m4a", "lf": 0.056, "lv": 0.059}, "rain": {"d": 8.241, "f": "rain.m4a", "half": 1, "loop": [0.15, 8.0911], "lv": 1}, "rearm": {"d": 0.85, "f": "rearm.m4a", "lf": 0.176, "lv": 0.157}, "reload": {"d": 0.586, "f": "reload.m4a", "lf": 0.155, "lv": 0.119}, "reload_2": {"d": 0.82, "f": "reload_2.m4a", "lf": 0.18, "lv": 0.158}, "ric": {"d": 0.42, "f": "ric.m4a", "lf": 0.329, "lv": 0.254}, "ric_2": {"d": 0.403, "f": "ric_2.m4a", "lf": 0.366, "lv": 0.303}, "ric_3": {"d": 0.497, "f": "ric_3.m4a", "lf": 0.402, "lv": 0.316}, "rifle": {"d": 0.699, "f": "rifle.m4a", "lf": 0.129, "lv": 0.171}, "rifle_2": {"d": 0.689, "f": "rifle_2.m4a", "lf": 0.152, "lv": 0.202}, "rifle_3": {"d": 0.694, "f": "rifle_3.m4a", "lf": 0.137, "lv": 0.18}, "rifle_far": {"d": 1.6, "f": "rifle_far.m4a", "half": 1, "lf": 0.125, "lv": 0.125}, "rifle_far_2": {"d": 1.594, "f": "rifle_far_2.m4a", "half": 1, "lf": 0.23, "lv": 0.23}, "rocket": {"d": 0.5, "f": "rocket.m4a", "lf": 0.354, "lv": 0.325}, "rocket_2": {"d": 0.55, "f": "rocket_2.m4a", "lf": 0.322, "lv": 0.318}, "ropedrop": {"d": 0.95, "f": "ropedrop.m4a", "half": 1, "lf": 0.099, "lv": 0.087}, "rotor": {"d": 2.411, "f": "rotor.m4a", "loop": [0.15, 2.261], "lv": 0.6}, "rotor_heavy": {"d": 2.985, "f": "rotor_heavy.m4a", "loop": [0.15, 2.8346], "lv": 0.598}, "rotor_light": {"d": 2.891, "f": "rotor_light.m4a", "loop": [0.15, 2.7407], "lv": 0.603}, "rpg": {"d": 1.6, "f": "rpg.m4a", "lf": 0.472, "lv": 0.48}, "rumble": {"d": 2.495, "f": "rumble.m4a", "half": 1, "lf": 0.563, "lv": 0.563}, "salvo": {"d": 1.599, "f": "salvo.m4a", "lf": 0.419, "lv": 0.429}, "scream": {"d": 1.8, "f": "scream.m4a", "half": 1, "lf": 0.076, "lv": 0.071}, "scream_2": {"d": 1.8, "f": "scream_2.m4a", "half": 1, "lf": 0.084, "lv": 0.077}, "sh_ru": {"d": 1.534, "f": "sh_ru.m4a", "half": 1, "lf": 0.142, "lv": 0.128}, "sh_ru_2": {"d": 1.34, "f": "sh_ru_2.m4a", "half": 1, "lf": 0.117, "lv": 0.105}, "sh_ru_3": {"d": 1.527, "f": "sh_ru_3.m4a", "half": 1, "lf": 0.135, "lv": 0.121}, "sh_ru_4": {"d": 0.995, "f": "sh_ru_4.m4a", "half": 1, "lf": 0.123, "lv": 0.109}, "sh_ru_5": {"d": 0.947, "f": "sh_ru_5.m4a", "half": 1, "lf": 0.152, "lv": 0.135}, "sh_ru_6": {"d": 1.113, "f": "sh_ru_6.m4a", "half": 1, "lf": 0.12, "lv": 0.107}, "sh_zh": {"d": 1.458, "f": "sh_zh.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_2": {"d": 1.036, "f": "sh_zh_2.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_3": {"d": 1.768, "f": "sh_zh_3.m4a", "half": 1, "lf": 0.101, "lv": 0.089}, "sh_zh_4": {"d": 1.255, "f": "sh_zh_4.m4a", "half": 1, "lf": 0.107, "lv": 0.095}, "sh_zh_5": {"d": 0.839, "f": "sh_zh_5.m4a", "half": 1, "lf": 0.094, "lv": 0.084}, "sh_zh_6": {"d": 1.285, "f": "sh_zh_6.m4a", "half": 1, "lf": 0.095, "lv": 0.085}, "shotgun": {"d": 0.9, "f": "shotgun.m4a", "lf": 0.224, "lv": 0.229}, "sink": {"d": 3.163, "f": "sink.m4a", "half": 1, "lf": 0.923, "lv": 0.939}, "siren": {"d": 5.634, "f": "siren.m4a", "half": 1, "loop": [0.15, 5.4843], "lv": 1}, "sitelost": {"d": 1.462, "f": "sitelost.m4a", "lf": 0.151, "lv": 0.15}, "sniper": {"d": 0.897, "f": "sniper.m4a", "lf": 0.481, "lv": 0.481}, "splash": {"d": 1.6, "f": "splash.m4a", "lf": 1.151, "lv": 1.131}, "spray": {"d": 6.294, "f": "spray.m4a", "loop": [0.15, 6.1442], "lv": 1}, "step_dirt": {"d": 0.285, "f": "step_dirt.m4a", "half": 1, "lf": 0.135, "lv": 0.126}, "step_dirt_2": {"d": 0.293, "f": "step_dirt_2.m4a", "half": 1, "lf": 0.139, "lv": 0.127}, "step_floor": {"d": 0.338, "f": "step_floor.m4a", "half": 1, "lf": 0.229, "lv": 0.211}, "step_floor_2": {"d": 0.34, "f": "step_floor_2.m4a", "half": 1, "lf": 0.061, "lv": 0.053}, "step_glass": {"d": 0.378, "f": "step_glass.m4a", "half": 1, "lf": 0.198, "lv": 0.177}, "step_glass_2": {"d": 0.374, "f": "step_glass_2.m4a", "half": 1, "lf": 0.287, "lv": 0.206}, "step_snow": {"d": 0.34, "f": "step_snow.m4a", "half": 1, "lf": 0.103, "lv": 0.09}, "step_snow_2": {"d": 0.291, "f": "step_snow_2.m4a", "half": 1, "lf": 0.065, "lv": 0.058}, "step_stone": {"d": 0.202, "f": "step_stone.m4a", "half": 1, "lf": 0.087, "lv": 0.076}, "step_stone_2": {"d": 0.294, "f": "step_stone_2.m4a", "half": 1, "lf": 0.095, "lv": 0.083}, "step_water": {"d": 0.419, "f": "step_water.m4a", "half": 1, "lf": 0.154, "lv": 0.141}, "step_water_2": {"d": 0.399, "f": "step_water_2.m4a", "half": 1, "lf": 0.221, "lv": 0.19}, "sting": {"d": 4.0, "f": "sting.m4a", "lf": 0.31, "lv": 0.31}, "surf": {"d": 10.153, "f": "surf.m4a", "half": 1, "loop": [0.15, 10.0025], "lv": 1}, "tank": {"d": 4.08, "f": "tank.m4a", "loop": [0.15, 3.9305], "lv": 0.807}, "tap": {"d": 0.043, "f": "tap.m4a", "lf": 0.242, "lv": 0.23}, "thud": {"d": 0.35, "f": "thud.m4a", "lf": 0.162, "lv": 0.162}, "toggle": {"d": 0.067, "f": "toggle.m4a", "lf": 0.278, "lv": 0.208}, "toggle_2": {"d": 0.101, "f": "toggle_2.m4a", "lf": 0.231, "lv": 0.204}, "tree": {"d": 4.0, "f": "tree.m4a", "half": 1, "lf": 0.523, "lv": 0.556}, "tree_2": {"d": 3.6, "f": "tree_2.m4a", "half": 1, "lf": 0.789, "lv": 0.796}, "treehit": {"d": 0.863, "f": "treehit.m4a", "half": 1, "lf": 0.648, "lv": 0.652}, "ui_close": {"d": 0.317, "f": "ui_close.m4a", "lf": 0.033, "lv": 0.033}, "ui_open": {"d": 0.328, "f": "ui_open.m4a", "lf": 0.248, "lv": 0.248}, "vo_ack_attack": {"d": 1.665, "f": "vo_ack_attack.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_follow": {"d": 1.956, "f": "vo_ack_follow.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_hold": {"d": 2.015, "f": "vo_ack_hold.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_airraid": {"d": 1.18, "f": "vo_airraid.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_arty": {"d": 1.256, "f": "vo_arty.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_base": {"d": 1.191, "f": "vo_base.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_basedown": {"d": 1.392, "f": "vo_basedown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_baselost": {"d": 1.372, "f": "vo_baselost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_captured": {"d": 1.16, "f": "vo_captured.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_charges": {"d": 1.899, "f": "vo_charges.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_cleared": {"d": 2.103, "f": "vo_cleared.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_counter": {"d": 1.479, "f": "vo_counter.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_general": {"d": 1.253, "f": "vo_general.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hostages": {"d": 1.372, "f": "vo_hostages.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hq": {"d": 1.741, "f": "vo_hq.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_retake": {"d": 2.161, "f": "vo_retake.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sitelost": {"d": 0.924, "f": "vo_sitelost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact": {"d": 0.752, "f": "vo_sq_contact.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact_2": {"d": 1.132, "f": "vo_sq_contact_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover": {"d": 0.834, "f": "vo_sq_cover.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover_2": {"d": 0.733, "f": "vo_sq_cover_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering": {"d": 0.637, "f": "vo_sq_covering.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering_2": {"d": 1.036, "f": "vo_sq_covering_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank": {"d": 0.759, "f": "vo_sq_flank.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank_2": {"d": 1.131, "f": "vo_sq_flank_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown": {"d": 0.818, "f": "vo_sq_mandown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown_2": {"d": 1.71, "f": "vo_sq_mandown_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving": {"d": 0.619, "f": "vo_sq_moving.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving_2": {"d": 0.767, "f": "vo_sq_moving_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload": {"d": 0.676, "f": "vo_sq_reload.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload_2": {"d": 1.015, "f": "vo_sq_reload_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_taken": {"d": 2.319, "f": "vo_taken.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_twomin": {"d": 1.246, "f": "vo_twomin.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_won": {"d": 1.179, "f": "vo_won.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_zombies": {"d": 1.397, "f": "vo_zombies.m4a", "half": 1, "lv": 1, "voice": 1}, "warn": {"d": 0.5, "f": "warn.m4a", "lf": 0.033, "lv": 0.034}, "whizz": {"d": 0.47, "f": "whizz.m4a", "lf": 0.203, "lv": 0.193}, "win": {"d": 3.0, "f": "win.m4a", "half": 1, "lf": 0.193, "lv": 0.199}, "wind": {"d": 10.406, "f": "wind.m4a", "half": 1, "loop": [0.15, 10.2565], "lv": 1}, "wreck": {"d": 0.85, "f": "wreck.m4a", "lf": 0.984, "lv": 0.961}};
 const MUS_FILES = {"city_calm": {"by": "Tsorthan Grove", "d": 77.07, "dpeak": 0.433, "f": "city_calm.m4a", "fam": "city", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 76.9195], "lufs": -23.3, "lv": 2.917, "name": "ELECTRIC CITY I", "peak": 0.423, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "city_fight": {"by": "Tsorthan Grove", "d": 76.1, "dpeak": 0.925, "f": "city_fight.m4a", "fam": "city", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 75.95], "lufs": -11.8, "lv": 0.777, "name": "ELECTRIC CITY II", "peak": 0.89, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "desert_calm": {"by": "Alexandr Zhelanov", "d": 72.27, "dpeak": 0.784, "f": "desert_calm.m4a", "fam": "desert", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 72.1197], "lufs": -17.3, "lv": 1.462, "name": "IRON WASTELAND", "peak": 0.78, "src": "https://opengameart.org/content/iron-wasteland", "title": "Iron wasteland"}, "desert_fight": {"by": "vitalezzz", "d": 93.3, "dpeak": 0.934, "f": "desert_fight.m4a", "fam": "desert", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 93.15], "lufs": -11.3, "lv": 0.729, "name": "CURSE OF THE MOON", "peak": 0.866, "src": "https://opengameart.org/content/curse-of-the-moon", "title": "Curse of the Moon"}, "farm_calm": {"by": "yd", "d": 68.3, "dpeak": 0.362, "f": "farm_calm.m4a", "fam": "farm", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -23.6, "lv": 3.02, "name": "FACTORY", "peak": 0.365, "src": "https://opengameart.org/content/factory-ambiance", "title": "Factory ambiance"}, "farm_fight": {"by": "tricksntraps", "d": 87.6, "dpeak": 0.567, "f": "farm_fight.m4a", "fam": "farm", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -16.3, "lv": 1.298, "name": "NEW FACTORY", "peak": 0.411, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "island_calm": {"by": "vitalezzz", "d": 72.72, "dpeak": 0.515, "f": "island_calm.m4a", "fam": "island", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 72.57], "lufs": -17.3, "lv": 1.462, "name": "GRAVITY TURN (CALM)", "peak": 0.519, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "island_fight": {"by": "vitalezzz", "d": 87.6, "dpeak": 0.899, "f": "island_fight.m4a", "fam": "island", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -13.5, "lv": 0.946, "name": "GRAVITY TURN (ACTION)", "peak": 0.819, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "jungle_calm": {"by": "symphony", "d": 68.3, "dpeak": 0.878, "f": "jungle_calm.m4a", "fam": "jungle", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -15.2, "lv": 1.145, "name": "INVADERLOOP", "peak": 0.89, "src": "https://opengameart.org/content/invaderloop", "title": "Invaderloop"}, "jungle_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.791, "f": "jungle_fight.m4a", "fam": "jungle", "layer": "fight", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 93.15], "lufs": -12.7, "lv": 0.862, "name": "BLACK ROCK", "peak": 0.747, "src": "https://opengameart.org/content/black-rock", "title": "Black Rock"}, "rock_calm": {"by": "Ruskerdax", "d": 68.3, "dpeak": 0.889, "f": "rock_calm.m4a", "fam": "rock", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -13.8, "lv": 0.818, "name": "MENACING OTHERWORLD", "peak": 0.89, "src": "https://opengameart.org/content/menacing-otherworld", "title": "Menacing Otherworld"}, "rock_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.911, "f": "rock_fight.m4a", "fam": "rock", "layer": "fight", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 93.15], "lufs": -10.9, "lv": 0.701, "name": "METAL AGES", "peak": 0.82, "src": "https://opengameart.org/content/metal-ages", "title": "Metal Ages"}, "snow_calm": {"by": "bluszcz", "d": 68.3, "dpeak": 0.367, "f": "snow_calm.m4a", "fam": "snow", "layer": "calm", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 68.15], "lufs": -21.3, "lv": 2.317, "name": "DIGITAL EVENING", "peak": 0.371, "src": "https://opengameart.org/content/digital-evening", "title": "digital evening"}, "snow_fight": {"by": "tricksntraps", "d": 94.3, "dpeak": 0.767, "f": "snow_fight.m4a", "fam": "snow", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 94.15], "lufs": -12.6, "lv": 0.849, "name": "AI FIGHT", "peak": 0.681, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "title": {"by": "congusbongus", "d": 92.3, "dpeak": 0.873, "f": "title.m4a", "fam": "title", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 92.15], "lufs": -12.7, "lv": 0.859, "name": "MAMMOTH", "peak": 0.89, "src": "https://opengameart.org/content/mammoth", "title": "Mammoth"}};
-const BUILD = '5f61fff302';
+const BUILD = 'abdcc80388';
 // gl2d.js: the part of the browser's 2D canvas the world drawing uses, done on WebGL and gathered into batches.
 // The world code calls ctx.drawImage / fillRect / paths / transforms exactly as before; this turns those calls into
 // triangles and sends them to the graphics chip a few hundred thousand at a time, instead of one call per sprite.
@@ -10623,6 +10624,14 @@ const ENEMY = {
   nasams:  { name: 'NASAMS',  hp: 240, range: 1100, rate: 6.5, dmg: 180, hit: 70, speed: 0, shot: 560, score: 600, radius: 24, z: 24, boom: 34, airOnly: true, look: 'rocket', site: true },
   patriot: { name: 'PATRIOT', hp: 320, range: 1600, rate: 8,   dmg: 260, hit: 70, speed: 0, shot: 700, score: 800, radius: 24, z: 24, boom: 36, airOnly: true, look: 'rocket', site: true },
   avenger: { name: 'AVENGER', hp: 150, range: 800,  rate: 2.4, dmg: 70,  hit: 60, speed: 0, shot: 640, score: 400, radius: 20, z: 20, boom: 26, airOnly: true, look: 'rocket', site: true },
+  // The sentry gun and the C-RAM (2026-12-15, Michael: base-defense.md #668, "make the C-RAM and sentry gun buyable in DEFENSES
+  // now"; base.js OURAD, cramThink). Stand-in numbers until the counters pass: the sentry an MG on a mount (bullet, a light
+  // vehicle's armour) that fires at infantry, zombies and light vehicles only (`soft`); the C-RAM AA at aircraft close in
+  // (a structure), its rounds at the ground (`cramg`, bullet, a splash) in its ground mode. A burst is CRAM.burst s of
+  // shots `rate` apart; the doc's 8 rounds a second are 5 here, each 4: the same fire in fewer shots.
+  sentry1: { name: 'SENTRY GUN', hp: 120, range: 300, rate: 0.2, dmg: 4, hit: 30, speed: 0, shot: 1300, score: 150, radius: 14, z: 12, boom: 18, look: 'mg', site: true, soft: true },
+  cram:    { name: 'C-RAM', hp: 240, range: 360, rate: 0.1, dmg: 6, hit: 40, speed: 0, shot: 1500, score: 500, radius: 20, z: 22, boom: 30, airOnly: true, look: 'aa', site: true, cram: true },
+  cramg:   { name: 'C-RAM', hp: 1, range: 300, rate: 0.1, dmg: 22, hit: 40, speed: 0, shot: 1500, score: 0, radius: 10, z: 22, boom: 0, look: 'aa' },     // its rounds at the ground (shots only)
   bikerkt: { name: 'MOTORCYCLE', hp: 1, range: 560, rate: 5, dmg: 24, hit: 38, speed: 0, shot: 800, score: 0, radius: 10, z: 8, boom: 0, look: 'rocket' },   // a bike's rocket (shots only)
 };
 const towPic = () => (IMG.tow ? 'tow' : 'jeep');      // (the TOW Humvee's own sheet once Art & GUI's is in the page; the jeep's till then)
@@ -11624,14 +11633,14 @@ const COUNTER_APC = { bullet: 0.3, he: 0.8 };
 // Armour class of everything that can be hit, by its type (units) or kind (your vehicles; 'foot' is you on foot).
 // Anything not listed is worked out by armourOf: on foot or a zombie, infantry; in the air, aircraft.
 const ARMOUR_CLASS = { tank: 'heavy', htank: 'heavy', ftank: 'heavy', rtank: 'heavy', arty: 'heavy',
-  jeep: 'light', tow: 'light', buggy: 'light', bike: 'light', bikerkt: 'light', apc: 'light', aa: 'light', avenger: 'light',
-  sam: 'struct', nasams: 'struct', patriot: 'struct', foot: 'inf', apache: 'air', scout: 'air', heavy: 'air', chinook: 'air', gunship: 'air' };
+  jeep: 'light', tow: 'light', buggy: 'light', bike: 'light', bikerkt: 'light', apc: 'light', aa: 'light', avenger: 'light', sentry1: 'light',
+  sam: 'struct', nasams: 'struct', patriot: 'struct', cram: 'struct', foot: 'inf', apache: 'air', scout: 'air', heavy: 'air', chinook: 'air', gunship: 'air' };
 // Damage type of what each shooter fires (an enemy's or your unit's type, as a shot's kind; and the odd kinds hurt
 // is given). Not listed (a mine, a charge, a building coming down): the hit in full.
 const DMG_TYPE = { inf: 'bullet', mg: 'bullet', shield: 'bullet', radio: 'bullet', general: 'bullet', officer: 'bullet', breacher: 'bullet',
   sniper: 'bullet', commando: 'bullet', medic: 'bullet', eng: 'bullet', rifle: 'bullet', gren: 'he', rocket: 'ap', flame: 'flame',
   tank: 'he', htank: 'he', arty: 'he', ftank: 'flame', rtank: 'ap', tow: 'ap', jeep: 'bullet', buggy: 'bullet', bike: 'bullet', apc: 'bullet',
-  chinook: 'bullet', gunship: 'bullet', bikerkt: 'ap', aa: 'aa', sam: 'aa', nasams: 'aa', patriot: 'aa', avenger: 'aa',
+  chinook: 'bullet', gunship: 'bullet', bikerkt: 'ap', aa: 'aa', sam: 'aa', nasams: 'aa', patriot: 'aa', avenger: 'aa', cram: 'aa', cramg: 'bullet', sentry1: 'bullet',
   zombie: 'bullet', runner: 'bullet', brute: 'bullet', spitter: 'flame' };
 // Your weapons (WEAPONS index): the chain gun, machine guns and rifles bullets; Hydras, the cannon, grenades and the
 // howitzer HE; Hellfires, Mavericks, the rocket soldier's, the rocket tank's and the bike's rockets AP; the flamers flame.
@@ -12914,7 +12923,7 @@ function updateShots(dt) {
 const TRL = [];
 function streak(x, y, ang, len, wid, foe, a, head) { TRL.push(x, y, ang, len, wid, foe, a, head); }
 function exhaust(x, y, ang, len, wid, r) { TRL.push(x, y, ang, len, wid, 0, 1, -r); }
-const STREAM = { cram: 26 };              // (the streak's length, px)
+const STREAM = { cram: 26, cramg: 26 };              // (the streak's length, px)
 function tracersDraw() {
   if (!TRL.length) return;
   const sm0 = ctx.imageSmoothingEnabled, hot = glowSprite('hot'); ctx.imageSmoothingEnabled = true; ctx.globalCompositeOperation = 'lighter';
@@ -14950,7 +14959,7 @@ function drawDynamicRow(list, ox, oy0) {
       }
       if (isGroundVeh(e.type)) { const rk = recoilOff(e), ra = isTank(e.type) ? e.th : e.h; drawArmour(e.type, e.side >= 0 ? '_f' : '', e.alive ? '' : '_dead', x - Math.cos(ra) * rk, y - Math.sin(ra) * rk * 0.5, e.h, e.th, true, e.alive ? e : null); if (e.alive) { drawScorch(e, x, y, e.h); if (SKY.defer && !DOOR_GHOST.on) skyHead(e.type, x, y, e.h); } }      // (its headlights by night: fx.js)
       else if (e.type === 'aa') { const pc = adPic('aa', e.x, e.y); if (e.alive || !drawWreckPic(pc, '', x, y, e.h, e.h)) ctx.drawImage(IMG[pc], frame16(e.h) * 64, 0, 64, 72, x - 32, y - 50, 64, 72); }      // (a ZU-23-2 or a Shilka: game.js adPic)
-      else if (ENEMY[e.type].site) drawOurAd(e, x, y);      // (NASAMS, Patriot, Avenger: base.js OURAD)
+      else if (ENEMY[e.type].site) drawOurAd(e, x, y);      // (NASAMS, Patriot, Avenger, the sentry gun, the C-RAM: base.js OURAD)
       else if (e.type === 'sam') { const pc = adPic('sam', e.x, e.y); if (e.alive || !drawWreckPic(pc, '', x, y, e.h, e.h)) ctx.drawImage(IMG[pc], frame16(e.h) * 80, 0, 80, 88, x - 40, y - 60, 80, 88); }     // (a Pantsir or a Tor)
       else if (isZed(e.type)) {
         const fk = e.alive ? flinchK(e, e.hp, flinchSrc(e), true) : 0;        // (hit and still coming: knocked back a step's worth, FLINCH)
@@ -23238,12 +23247,13 @@ function hostileNear(e, def, range, clear) {
   for (const o of enemies) {
     if (!o.alive || o.side >= 0 || o.gone) continue;
     if (ENEMY[o.type].air ? !air && !def.airOnly : def.airOnly) continue;      // (air defence of yours: aircraft only, OURAD)
+    if (def.soft && !(ENEMY[o.type].foot || ENEMY[o.type].zombie || armourOf(o.type) === 'light')) continue;      // (the sentry gun: infantry, zombies, light vehicles; never armour)
     const d = gdist(e.x, e.y, o.x, o.y);
     if (d >= range || (world.inside && !canSee(e.x, e.y, o.x, o.y))) continue;
     if (ENEMY[o.type].zombie) { if (d < NEST_FIRST) onHim = true; if (d < zd) { zd = d; zin = o; } }
     take(d, troopTier(e, o, d), o, o.x, o.y, 0);
   }
-  if (def.airOnly) { e.zin = null; return bRef ? { ref: bRef, x: bx, y: by } : null; }
+  if (def.airOnly || def.soft) { e.zin = null; return bRef ? { ref: bRef, x: bx, y: by } : null; }
   { const p = nearestPost(e.x, e.y, range, true); if (p) take(gdist(e.x, e.y, p.x, p.y), 2, p, p.x, p.y, 0); }
   // an enemy bunker itself, manned or not, for a weapon that bursts (rockets, grenades, guns): it is worn down to rubble
   // and its gunner bails out (2026-12-13, Michael; rifles go for the gunner at its slits, above)
@@ -24476,7 +24486,7 @@ function iconWarm(plain) {
 // tower's guard is the soldier's own picture; the walls, the wire, the bunkers and the tower to man again have a render
 // of the prop's model (gen_icons.py def_*). `defPic` is the picture in front of a button's name, or nothing where
 // there is no file to fetch (the page opened from a file): the name alone says it then.
-const DEF_PICS = ['def_wall', 'def_wire', 'def_bunker', 'def_tower', 'def_nasams', 'def_patriot', 'def_avenger'], BLANK_PIC = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const DEF_PICS = ['def_wall', 'def_wire', 'def_bunker', 'def_tower', 'def_nasams', 'def_patriot', 'def_avenger', 'def_sentry1', 'def_cram'], BLANK_PIC = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 function defPic(type) { return iconUrl(type) ? thumbImg(type) : ''; }
 function thumbImg(type) {
   const url = iconUrl(type);
@@ -24679,14 +24689,19 @@ function layerButtons() {
 // structures (a tank's HE takes 1.5 of a shell off them, a rifle almost nothing), the Avenger a light vehicle. NASAMS has
 // the SAM site's numbers; the Patriot reaches further and hits harder, slower; the Avenger is the short-range one. An
 // enemy GUNSHIP goes down to one NASAMS or Patriot missile, two of the Avenger's (counters.md, "Our air defence").
-const OURAD = { nasams: { cost: 700, radar: 'nasams_radar' }, patriot: { cost: 1000, radar: 'patriot_radar' }, avenger: { cost: 450 } };
+const OURAD = { nasams: { cost: 700, radar: 'nasams_radar' }, patriot: { cost: 1000, radar: 'patriot_radar' }, avenger: { cost: 450 },
+  sentry1: { cost: 250, max: 4, gap: 40, label: 'SENTRY' }, cram: { cost: 800 } };      // (2026-12-15, base-defense.md #668: up to 4 sentry guns a base, 40 px apart; one C-RAM)
+const ourAdMax = (kind) => (OURAD[kind] && OURAD[kind].max) || 1;
 const OURAD_RING = [4, 3, 5, 6, 7, 8];                      // (cells out from the pad's middle, first tried first: inside the fence first)
 const ourAdPic = (k) => (adReady(k) ? k : 'sam');
-function ourAdAt(p, kind) {                                 // the one of that kind at this base, or null
+function ourAdCount(p, kind) {                              // how many of that kind stand at this base
   const r = padRect(p);
-  if (!r) return null;
-  for (const e of enemies) if (e.alive && e.type === kind && e.side >= 0 && inBaseRect(r, Math.floor(mapX(e.x, e.y)), Math.floor(mapY(e.x, e.y)), 3)) return e;
-  return null;
+  if (!r) return 0;
+  let n = 0; for (const e of enemies) if (e.alive && e.type === kind && e.side >= 0 && inBaseRect(r, Math.floor(mapX(e.x, e.y)), Math.floor(mapY(e.x, e.y)), 3)) n++;
+  return n;
+}
+function ourAdAt(p, kind) {                                 // the base has all it may have of that kind (OURAD .max, else one)
+  return ourAdCount(p, kind) >= ourAdMax(kind);
 }
 // Placing it (2026-12-14, Michael's iPad playtest on 58d9e65c74: "Air defence placement: buying a defence enters a
 // placement mode with valid tiles highlighted inside your base; tap to place"). The button no longer puts it on the first
@@ -24697,17 +24712,18 @@ function ourAdAt(p, kind) {                                 // the one of that k
 // Credits are taken when it is placed. ourAdBuy(pi, zone, kind, cell): with no cell, the old ring (a save's guest, tests).
 const AD_PLACE = { secs: 30 };
 let adPlace = null;                                         // { kind, zone, cells: [[x, y]], t }
-function adSpotOk(x, y, others) {
+function adSpotOk(x, y, others, gap = 70) {
   if (x < 1 || y < 1 || x >= SIZE - 1 || y >= SIZE - 1) return false;
   const i = y * SIZE + x, px = cellX(x, y), py = cellY(x, y);
   if (cellBlocks('tank', x, y) || world.ground[i] === T.ROAD || world.small[i] >= 0 || world.large[i] >= 0 || (world.xlOf && world.xlOf[i] >= 0)) return false;
-  if (others.some((o) => gdist(o.x, o.y, px, py) < 70) || vehicles.some((v) => v && !v.gone && gdist(v.x, v.y, px, py) < 50)) return false;
+  if (others.some((o) => gdist(o.x, o.y, px, py) < gap) || vehicles.some((v) => v && !v.gone && gdist(v.x, v.y, px, py) < 50)) return false;
   return true;
 }
-function adSpots(p) {
+function adSpots(p, kind) {
   const r = padRect(p); if (!r) return [];
+  const gap = (OURAD[kind] && OURAD[kind].gap) || 70;
   const others = enemies.filter((e) => e.alive && ENEMY[e.type].site), out = [];
-  for (let y = r.y; y < r.y + baseH(r); y++) for (let x = r.x; x < r.x + baseW(r); x++) if (adSpotOk(x, y, others)) out.push([x, y]);
+  for (let y = r.y; y < r.y + baseH(r); y++) for (let x = r.x; x < r.x + baseW(r); x++) if (adSpotOk(x, y, others, gap)) out.push([x, y]);
   return out;
 }
 function adPlaceStart(zone, kind) {
@@ -24715,7 +24731,7 @@ function adPlaceStart(zone, kind) {
   if (!p || !A || p.zone !== zone || ourAdAt(p, kind)) return;
   if (credits(me) < A.cost) { sayLocal('NOT ENOUGH CREDITS', 2); return; }
   if (!samePad(baseAt(me), p)) { ourAdBuy(me, zone, kind); return; }      // (a base picked from afar: put in its ring for you, OURAD_RING)
-  const cells = adSpots(p);
+  const cells = adSpots(p, kind);
   if (!cells.length) { sayLocal('NO ROOM AT ' + baseName(p), 2); return; }
   adPlace = { kind, zone, cells, t: time };
   closeMenu();
@@ -24763,13 +24779,14 @@ function ourAdBuy(pi, zone, kind, cell) {
   if (credits(pi) < A.cost) { sayTo(pi, 'NOT ENOUGH CREDITS', 2); return; }
   const others = enemies.filter((e) => e.alive && ENEMY[e.type].site);
   let at = null;
-  if (cell) { const r = padRect(p); if (!inBaseRect(r, cell[0], cell[1]) || !adSpotOk(cell[0], cell[1], others)) { sayTo(pi, 'CANNOT PLACE IT THERE', 2); return; } at = [cellX(cell[0], cell[1]), cellY(cell[0], cell[1])]; }
+  const gap = A.gap || 70;
+  if (cell) { const r = padRect(p); if (!inBaseRect(r, cell[0], cell[1]) || !adSpotOk(cell[0], cell[1], others, gap)) { sayTo(pi, 'CANNOT PLACE IT THERE', 2); return; } at = [cellX(cell[0], cell[1]), cellY(cell[0], cell[1])]; }
   for (const k of cell ? [] : OURAD_RING) {
     for (let y = p.cy - k; y <= p.cy + k && !at; y++) for (let x = p.cx - k; x <= p.cx + k && !at; x++) {
       if (Math.max(Math.abs(x - p.cx), Math.abs(y - p.cy)) !== k || x < 1 || y < 1 || x >= SIZE - 1 || y >= SIZE - 1) continue;
       const i = y * SIZE + x, px = cellX(x, y), py = cellY(x, y);
       if (cellBlocks('tank', x, y) || world.ground[i] === T.ROAD || world.small[i] >= 0) continue;
-      if (others.some((o) => gdist(o.x, o.y, px, py) < 70) || vehicles.some((v) => v && !v.gone && gdist(v.x, v.y, px, py) < 50)) continue;
+      if (others.some((o) => gdist(o.x, o.y, px, py) < gap) || vehicles.some((v) => v && !v.gone && gdist(v.x, v.y, px, py) < 50)) continue;
       at = [px, py];
     }
     if (at) break;
@@ -24804,12 +24821,114 @@ function ourAdIntercept(e, dt) {
   return true;
 }
 function ourAdThink(e, def, dt, tg) {
+  if (def.cram) return cramThink(e, def, dt, tg);
   e.moving = false; e.engaged = !!tg;
   if (ourAdIntercept(e, dt)) return;
   if (!tg) return;
   const to = gangle(e.x, e.y, tg.x, tg.y);
   e.h = rotateToward(e.h, to, 2.5 * dt);
   if (e.cool <= 0 && Math.abs(angDiff(e.h, to)) < 0.35) { unitFire(e, def, tg); e.cool = def.rate * rand(0.85, 1.15); }
+}
+// The C-RAM (2026-12-15, Michael: base-defense.md #668 §3, "make the C-RAM and sentry gun buyable in DEFENSES now"). One
+// gun, one thing at a time: it slews (CRAM.slew) to it and fires a burst (CRAM.burst s of `cram` rounds, a stream of
+// tracer: combat.js STREAM). What it takes, in order, each CRAM.scan s:
+//   1. a shot of the enemy's in flight (cramThreat: a shell, a raid's rocket, a missile) coming down within CRAM.reach, or
+//      already in it, seen from CRAM.radar out: the one landing soonest. The gun slews to it as it comes, fires once it is
+//      in reach, and after CRAM.cept s of fire it is down at CRAM.pk[its kind] (a shell at 380 px/s crosses the reach in
+//      under a second: the doc's 1.2 s burst would never finish). A salvo bigger than it can follow gets through.
+//   2. an aircraft within its range (hostileNear: airOnly): AA rounds, the counters' aa row.
+//   3. ground mode: a crowd of zombies, CRAM.crowd or more within CRAM.cone of one line and CRAM.groundReach (cramCrowd):
+//      `cramg` rounds, bullet, each a small splash. Against people only with ?cram=ground (CRAM.groundWar, Michael decides
+//      after playing it). Each ground burst adds CRAM.heat; at 1 it overheats and is silent CRAM.cool s, intercepts too.
+// Every burst comes out of the magazine (CRAM.mag bursts). Decided without Michael until REARM is built: it refills one
+// burst every CRAM.refill s by itself, so an emptied gun is not silent for good.
+const CRAM = { reach: 360, radar: 800, slew: 4, burst: 1.2, cept: 0.5, aim: 0.2, mag: 17, refill: 30, scan: 0.25, pk: { shell: 0.85, rocket: 0.7, missile: 0.6 },
+  heat: 0.34, drain: 0.05, cool: 12, cone: 8 * Math.PI / 180, groundReach: 300, crowd: 6, groundWar: /[?&]cram=ground/.test(location.search),
+  n: 0, tried: 0, ground: 0, over: 0 };
+function cramThreat(s) {                                    // what a C-RAM sees in a shot of the enemy's: 'shell', 'rocket', 'missile' or null
+  if (!s.enemy || s.ally || s.t >= s.T) return null;
+  if (s.siege || LOOK(s.kind) === 'arty') return 'shell';
+  if (s.strike) return 'rocket';
+  if (LOOK(s.kind) === 'rocket') return s.target || s.kind === 'sam' || s.kind === 'tor' ? 'missile' : 'rocket';
+  return null;
+}
+function cramCrowd(e) {                                     // the densest crowd in a cone of fire within reach, or null: { x, y, n }
+  const R = CRAM.groundReach, C = [];
+  for (const o of enemies) {
+    if (!o.alive || o.side >= 0 || o.gone || ENEMY[o.type].air) continue;
+    if (!ENEMY[o.type].zombie && !CRAM.groundWar) continue;
+    const d = gdist(e.x, e.y, o.x, o.y); if (d < 24 || d > R) continue;
+    C.push({ o, a: gangle(e.x, e.y, o.x, o.y) });
+  }
+  if (C.length < CRAM.crowd) return null;
+  let best = null;
+  for (const c of C) {
+    let n = 0, sx = 0, sy = 0;
+    for (const q of C) if (Math.abs(angDiff(q.a, c.a)) <= CRAM.cone) { n++; sx += q.o.x; sy += q.o.y; }
+    if (n >= CRAM.crowd && (!best || n > best.n)) best = { x: sx / n, y: sy / n, n };
+  }
+  return best;
+}
+function cramStart(e, kind, ref) {
+  e.B = { kind, ref, t: 0, wait: 0, aim: false, next: 0, x: ref.x, y: ref.y };
+  e.mag--;
+  if (kind === 'ground') { e.heat += CRAM.heat; CRAM.ground++; }
+  if (kind === 'cept') CRAM.tried++;
+}
+function cramShot(e, def, B, tx, ty, tz) {
+  const pi = playerAt(e.side), x0 = e.x, y0 = e.y, z0 = def.z;
+  if (B.kind === 'air') { unitFire(e, def, { ref: B.ref, x: tx, y: ty }); return; }
+  const g = B.kind === 'ground', x1 = g ? tx + rand(-18, 18) : tx, y1 = g ? ty + rand(-9, 9) : ty, z1 = g ? 4 : tz;
+  const G = g ? ENEMY.cramg : def, T = Math.max(0.05, gdist(x0, y0, x1, y1) / G.shot);
+  addShot({ enemy: true, ally: true, kind: g ? 'cramg' : 'cram', pi: pi >= 0 ? pi : -2, foe: null, blast: g ? 14 : 0, noHit: !g, x0, y0, z0, x1, y1, z1, t: 0, T, dmg: g ? G.dmg : 0, hit: 0, x: x0, y: y0, z: z0 });
+}
+function cramKill(e, s) {                                   // a burst's end on a shot in flight: down at CRAM.pk
+  const i = shots.indexOf(s); if (i < 0) return;
+  if (Math.random() >= CRAM.pk[cramThreat(s) || 'rocket']) return;
+  shots.splice(i, 1);
+  puff('flash', s.x, s.y, s.z, { r: 14, life: 0.1 });
+  for (let k = 0; k < 8; k++) puff('spark', s.x, s.y, s.z, { vx: rand(-110, 110), vy: rand(-55, 55), vz: rand(-40, 80), life: rand(0.25, 0.5) });
+  puff('smoke', s.x, s.y, s.z, { r: 7, life: 1.4, grow: 12, a: 0.55 });
+  CRAM.n++;
+  if (!e.said) { e.said = true; const pi = playerAt(e.side); if (pi >= 0) sayTo(pi, 'C-RAM: INCOMING DOWN', 3); }
+}
+function cramThink(e, def, dt, tg) {
+  e.moving = false;
+  if (e.mag === undefined) { e.mag = CRAM.mag; e.heat = 0; e.overT = 0; e.fillT = 0; e.B = null; }
+  e.heat = Math.max(0, e.heat - CRAM.drain * dt);
+  if (e.mag < CRAM.mag && (e.fillT += dt) >= CRAM.refill) { e.fillT = 0; e.mag++; }
+  if (e.overT > time) { e.engaged = false; e.B = null; if (Math.random() < dt * 4) puff('smoke', e.x, e.y, def.z + 4, { vx: rand(-6, 6), vz: rand(10, 24), r: 2.5, life: 0.9, grow: 9, a: 0.4 }); return; }      // (overheated: the barrels smoke)
+  const B = e.B;
+  if (B) {
+    const gone = B.kind === 'cept' ? !shots.includes(B.ref) : B.kind === 'air' ? !B.ref.alive : false;
+    if (gone) { e.B = null; return; }
+    const tx = B.kind === 'ground' ? B.x : B.ref.x, ty = B.kind === 'ground' ? B.y : B.ref.y, tz = B.kind === 'cept' ? B.ref.z : B.kind === 'air' ? (B.ref.z || 40) : 4;
+    const to = gangle(e.x, e.y, tx, ty); e.h = rotateToward(e.h, to, CRAM.slew * dt); e.engaged = true;
+    if (!B.aim) { if (Math.abs(angDiff(e.h, to)) > CRAM.aim) { if ((B.wait += dt) > 1.5) e.B = null; return; } B.aim = true; }
+    if (B.kind === 'cept' && gdist(e.x, e.y, tx, ty) > CRAM.reach) return;      // (tracking it in: not yet in reach)
+    const len = B.kind === 'cept' ? CRAM.cept : CRAM.burst;
+    B.t += dt; B.next -= dt;
+    while (B.next <= 0 && B.t <= len) { B.next += def.rate; cramShot(e, def, B, tx, ty, tz); }
+    if (B.t >= len) {
+      if (B.kind === 'cept') cramKill(e, B.ref);
+      e.B = null;
+      if (e.heat >= 1) { e.overT = time + CRAM.cool; e.heat = 0; CRAM.over++; }
+    }
+    return;
+  }
+  e.engaged = !!tg;
+  if (e.mag <= 0) return;
+  if ((e.cscan = (e.cscan || 0) - dt) > 0) return;
+  e.cscan = CRAM.scan;
+  let best = null, bt = 1e9;
+  for (const s of shots) {
+    if (!cramThreat(s) || gdist(e.x, e.y, s.x, s.y) > CRAM.radar) continue;
+    if (gdist(e.x, e.y, s.x, s.y) > CRAM.reach && gdist(e.x, e.y, s.x1, s.y1) > CRAM.reach) continue;      // (passing by, out of reach all the way)
+    const left = s.T - s.t; if (left < bt) { bt = left; best = s; }
+  }
+  if (best) return cramStart(e, 'cept', best);
+  if (tg && tg.ref.alive) return cramStart(e, 'air', tg.ref);
+  const g = cramCrowd(e); if (g) cramStart(e, 'ground', g);
 }
 function drawOurAd(e, x, y) {
   const A = OURAD[e.type], pc = ourAdPic(e.type);
@@ -24819,15 +24938,15 @@ function drawOurAd(e, x, y) {
 function ourAdButtons() {
   const p = baseHere(me);
   if (!p || !padRect(p)) return '';
-  return '<div class="row">' + Object.keys(OURAD).map((k) => {      // (no heading of its own: each has its picture and name, and the tab fits an iPhone with its bars, menufit)
-    const up = !!ourAdAt(p, k), c = OURAD[k].cost;
-    return '<button class="oad pict" data-zone="' + p.zone + '" data-kind="' + k + '"' + (up || credits(me) < c ? ' disabled' : '') + '>' + defPic('def_' + k) + ENEMY[k].name + (up ? ' UP' : ' <i data-v>' + c + '</i>') + '</button>';
+  return '<div class="row oadr">' + Object.keys(OURAD).map((k) => {      // (no heading of its own: each has its picture and name; two a row since the sentry gun and the C-RAM joined (template.html .oadr), so the tab fits an iPhone with its bars, menufit)
+    const up = ourAdAt(p, k), c = OURAD[k].cost, mx = ourAdMax(k), n = mx > 1 ? ourAdCount(p, k) : 0;      // (a kind there may be more of shows how many once there is one: 2/4, a readout; its name short, OURAD .label: the cell's width, menufit)
+    return '<button class="oad pict" data-zone="' + p.zone + '" data-kind="' + k + '"' + (up || credits(me) < c ? ' disabled' : '') + '>' + defPic('def_' + k) + (OURAD[k].label || ENEMY[k].name) + (n ? ' <i data-v>' + n + '/' + mx + '</i>' : '') + (up ? (mx > 1 ? '' : ' UP') : ' <i data-v>' + c + '</i>') + '</button>';
   }).join('') + '</div>';
 }
 function wallsHtml() {
   const fp = fencedHere(me), list = fp ? [fp] : [], extra = layerButtons();
-  if (!list.length) return extra ? '<p class="sec">WALLS</p><div class="row">' + extra + '</div>' : '';
-  return '<p class="sec">WALLS</p><div class="row">' + list.map((p) =>
+  if (!list.length) return extra ? '<p class="sec">WALLS</p><div class="row wallr">' + extra + '</div>' : '';
+  return '<p class="sec">WALLS</p><div class="row wallr">' + list.map((p) =>
     '<button class="cwall pict" data-zone="' + p.zone + '"' + (credits(me) < CWALL_COST ? ' disabled' : '') + '>' + defPic('def_wall') + 'CONCRETE WALLS <i data-v>' + CWALL_COST + '</i></button>').join('') + extra + '</div>';
 }
 function baseShopWire(body) {
