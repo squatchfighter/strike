@@ -1,7 +1,8 @@
 // Strike offline: keeps the game (one page) and the HD sheets on the device so the home-screen app starts with no signal.
 //  - the page: from the network when there is one (so updates arrive), else the copy kept here (3 s grace on a bad signal)
 //  - hd/ sheets: kept per build (?v=<build>), served from here first; sheets of older builds are cleared out
-//  - a sound or music file the network drops: an earlier build's copy kept here, if there is one (the game tries again)
+//  - a sound or music file the network drops: an earlier build's copy kept here, if there is one, else the network once more
+//    (the game tries again, its last try with ?direct, which this leaves alone)
 //  - version.txt and anything else: straight to the network (the game copes when it fails)
 const PAGE = 'strike-page', HD = 'strike-hd';
 self.addEventListener('install', (ev) => { self.skipWaiting(); ev.waitUntil(caches.open(PAGE).then((c) => c.add('./').catch(() => {}))); });
@@ -10,6 +11,7 @@ const timeout = (ms) => new Promise((_, no) => setTimeout(() => no(new Error('sl
 self.addEventListener('fetch', (ev) => {
   const req = ev.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.searchParams.has('direct')) return;                    // (the game's last try at a sound or music file: straight to the network, not through here)
   if (req.mode === 'navigate') {
     ev.respondWith(Promise.race([fetch(req), timeout(3000)]).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(PAGE).then((c) => c.put('./', copy)); }
@@ -25,6 +27,8 @@ self.addEventListener('fetch', (ev) => {
         if (v) c.keys().then((ks) => ks.forEach((k) => { const u = new URL(k.url); if (u.pathname === url.pathname && u.searchParams.get('v') !== v) c.delete(k); }));
       }
       return res;
-    }).catch((e) => (/\/hd\/(snd|mus)\//.test(url.pathname) ? c.match(req, { ignoreSearch: true }).then((old) => old || Promise.reject(e)) : Promise.reject(e))))));
+    }).catch((e) => (/\/hd\/(snd|mus)\//.test(url.pathname)
+      ? c.match(req, { ignoreSearch: true }).then((old) => old || new Promise((ok) => setTimeout(ok, 800)).then(() => fetch(req)))     // (no copy kept: once more from the network, 2026-12-15: jungle_calm.m4a "Load failed" here on an iPad)
+      : Promise.reject(e))))));
   }
 });
