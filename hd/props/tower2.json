@@ -1,0 +1,41 @@
+{
+ "cell": [
+  64,
+  96
+ ],
+ "origin": [
+  32,
+  80
+ ],
+ "stages": [
+  "whole",
+  "damaged",
+  "ruined"
+ ],
+ "sheets": {
+  "2": "props/tower2.png",
+  "4": "props/tower2_4.png",
+  "shadow": "props/tower2_shadow.png"
+ },
+ "shadow_cell": [
+  144,
+  56
+ ],
+ "shadow_origin": [
+  40,
+  24
+ ],
+ "mount": {
+  "tower": {
+   "dx": 0.0,
+   "dy": -61.14,
+   "z": 70.6
+  },
+  "tower2": {
+   "dx": 0.0,
+   "dy": -56.55,
+   "z": 65.3
+  }
+ },
+ "note": "mount: the turret's ground point, in game px from the tower cell's origin (x right, y down). tower = props_small cell 41; tower2 = these sheets. Phones: the 2x sheet only."
+}
