@@ -1,0 +1,35 @@
+{
+ "cells": [
+  "gate0_x_hit",
+  "gate0_x_ruin",
+  "gate0_y_hit",
+  "gate0_y_ruin",
+  "gate1_x_hit",
+  "gate1_x_ruin",
+  "gate1_y_hit",
+  "gate1_y_ruin"
+ ],
+ "w": 64,
+ "h": 96,
+ "sw": 144,
+ "sh": 56,
+ "sizes": [
+  1,
+  2,
+  4
+ ],
+ "shadows": [
+  1,
+  2
+ ],
+ "of": {
+  "gate0": [
+   91,
+   92
+  ],
+  "gate1": [
+   120,
+   121
+  ]
+ }
+}
