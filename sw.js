@@ -13,10 +13,12 @@ self.addEventListener('fetch', (ev) => {
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (url.searchParams.has('direct')) return;                    // (the game's last try at a sound or music file: straight to the network, not through here)
   if (req.mode === 'navigate') {
-    ev.respondWith(Promise.race([fetch(req), timeout(3000)]).then((res) => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(PAGE).then((c) => c.put('./', copy)); }
-      return res;
-    }).catch(() => caches.open(PAGE).then((c) => c.match('./')).then((hit) => hit || fetch(req))));
+    // (2026-12-19, Jake's iPhone: the page is 8.6 MB, over 3 s on his signal, so the update the game asked for came back as
+    // the kept old page, and the new one, arriving later, was never kept: he stayed on a days-old build. Now the network's
+    // copy is kept whenever it arrives, and an update the game asks for (?v=) waits for it: swupdate)
+    const net = fetch(req).then((res) => { if (res && res.ok) { const copy = res.clone(); caches.open(PAGE).then((c) => c.put('./', copy)); } return res; });
+    ev.waitUntil(net.catch(() => {}));
+    ev.respondWith(Promise.race([net, timeout(url.searchParams.has('v') ? 30000 : 3000)]).catch(() => caches.open(PAGE).then((c) => c.match('./')).then((hit) => hit || net)));
     return;
   }
   if (url.pathname.includes('/hd/')) {
