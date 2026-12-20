@@ -4,21 +4,63 @@
 //  - a sound or music file the network drops: an earlier build's copy kept here, if there is one, else the network once more
 //    (the game tries again, its last try with ?direct, which this leaves alone)
 //  - version.txt and anything else: straight to the network (the game copes when it fails)
-const PAGE = 'strike-page', HD = 'strike-hd';
+const PAGE = 'strike-page', HD = 'strike-hd', STAGE = 'strike-stage';
+// An update fetched in the background before the game offers it (2026-12-20, Jake's iPhone, Astra round 16: on slow 3G the
+// 8.6 MB page took 94-108 s, so the reload the banner started came back as the kept old page). The game asks ('stage', v)
+// when version.txt names a newer build; this downloads that page while the old one keeps playing, checks it is whole and
+// is build v (its BUILD), and keeps it (the cache write inside waitUntil) before it answers ('staged', v, 'ok'); only then
+// does the game show the banner. The reload's ?v= is answered from that copy. A cut download or another build: 'cut' /
+// 'other', nothing kept, the old page stays (the game asks again at its next check): swupdate.
+const stageKey = (v) => './?v=' + v;
+const staging = new Map();
+function stage(v) {
+  if (!staging.has(v)) staging.set(v, (async () => {
+    const c = await caches.open(STAGE);
+    if (await c.match(stageKey(v))) return 'ok';
+    const res = await fetch(stageKey(v), { cache: 'no-store' });
+    if (!res.ok) return 'http ' + res.status;
+    const txt = await res.text();
+    if (txt.indexOf("const BUILD = '" + v + "'") < 0) return 'other';
+    if (!/<\/html>\s*$/.test(txt)) return 'cut';
+    await c.put(stageKey(v), new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    for (const k of await c.keys()) if (new URL(k.url).searchParams.get('v') !== v) await c.delete(k);
+    return 'ok';
+  })().catch(() => 'cut').then((r) => { if (r !== 'ok') staging.delete(v); return r; }));
+  return staging.get(v);
+}
+self.addEventListener('message', (ev) => {
+  const m = ev.data || {};
+  if (m.t !== 'stage' || !/^[0-9a-f]{6,}$/.test(m.v || '')) return;
+  ev.waitUntil(stage(m.v).then((r) => self.clients.matchAll({ includeUncontrolled: true }).then((cs) => cs.forEach((cl) => cl.postMessage({ t: 'staged', v: m.v, r })))));
+});
 self.addEventListener('install', (ev) => { self.skipWaiting(); ev.waitUntil(caches.open(PAGE).then((c) => c.add('./').catch(() => {}))); });
 self.addEventListener('activate', (ev) => { ev.waitUntil(self.clients.claim()); });
 const timeout = (ms) => new Promise((_, no) => setTimeout(() => no(new Error('slow')), ms));
+// The page from the network when it comes within the grace, else the kept copy.
+// (2026-12-19, Jake's iPhone: the page is 8.6 MB, over 3 s on his signal, so the update the game asked for came back as
+// the kept old page, and the new one, arriving later, was never kept: he stayed on a days-old build. Now the network's
+// copy is kept whenever it arrives, and an update the game asks for (?v=) that was not staged waits for it: swupdate)
+const keep = (ev, p) => { try { ev.waitUntil(p); } catch (e) { /* (past the event: the write goes on unheld) */ } };
+function navPage(ev, req, url) {
+  const net = fetch(req).then((res) => { if (res && res.ok) { const copy = res.clone(); caches.open(PAGE).then((c) => c.put('./', copy)); } return res; });
+  keep(ev, net.catch(() => {}));
+  return Promise.race([net, timeout(url.searchParams.has('v') ? 30000 : 3000)]).catch(() => caches.open(PAGE).then((c) => c.match('./')).then((hit) => hit || net));
+}
 self.addEventListener('fetch', (ev) => {
   const req = ev.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (url.searchParams.has('direct')) return;                    // (the game's last try at a sound or music file: straight to the network, not through here)
   if (req.mode === 'navigate') {
-    // (2026-12-19, Jake's iPhone: the page is 8.6 MB, over 3 s on his signal, so the update the game asked for came back as
-    // the kept old page, and the new one, arriving later, was never kept: he stayed on a days-old build. Now the network's
-    // copy is kept whenever it arrives, and an update the game asks for (?v=) waits for it: swupdate)
-    const net = fetch(req).then((res) => { if (res && res.ok) { const copy = res.clone(); caches.open(PAGE).then((c) => c.put('./', copy)); } return res; });
-    ev.waitUntil(net.catch(() => {}));
-    ev.respondWith(Promise.race([net, timeout(url.searchParams.has('v') ? 30000 : 3000)]).catch(() => caches.open(PAGE).then((c) => c.match('./')).then((hit) => hit || net)));
+    const sv = url.searchParams.get('v');
+    if (sv) {                                                    // (the update's reload: the staged copy, kept as the page too)
+      ev.respondWith(caches.open(STAGE).then((c) => c.match(stageKey(sv))).then((hit) => {
+        if (!hit) return navPage(ev, req, url);
+        const copy = hit.clone(); keep(ev, caches.open(PAGE).then((c) => c.put('./', copy)));
+        return hit;
+      }));
+      return;
+    }
+    ev.respondWith(navPage(ev, req, url));
     return;
   }
   if (url.pathname.includes('/hd/')) {
