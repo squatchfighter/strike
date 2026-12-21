@@ -1805,6 +1805,87 @@
   "lv": 1,
   "voice": 1
  },
+ "vo_sqr_contact": {
+  "d": 0.617,
+  "f": "vo_sqr_contact.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_contact_2": {
+  "d": 0.785,
+  "f": "vo_sqr_contact_2.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_cover": {
+  "d": 0.909,
+  "f": "vo_sqr_cover.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_cover_2": {
+  "d": 1.419,
+  "f": "vo_sqr_cover_2.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_covering": {
+  "d": 1.128,
+  "f": "vo_sqr_covering.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_mandown": {
+  "d": 1.177,
+  "f": "vo_sqr_mandown.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_mandown_2": {
+  "d": 0.815,
+  "f": "vo_sqr_mandown_2.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_reload": {
+  "d": 0.649,
+  "f": "vo_sqr_reload.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_reload_2": {
+  "d": 0.888,
+  "f": "vo_sqr_reload_2.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
  "vo_taken": {
   "d": 2.319,
   "f": "vo_taken.m4a",
