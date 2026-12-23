@@ -1850,6 +1850,15 @@
   "new": 1,
   "voice": 1
  },
+ "vo_sqr_incoming": {
+  "d": 1.154,
+  "f": "vo_sqr_incoming.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
  "vo_sqr_mandown": {
   "d": 1.177,
   "f": "vo_sqr_mandown.m4a",
@@ -1862,6 +1871,24 @@
  "vo_sqr_mandown_2": {
   "d": 0.815,
   "f": "vo_sqr_mandown_2.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_pinned": {
+  "d": 1.133,
+  "f": "vo_sqr_pinned.m4a",
+  "half": 1,
+  "lf": 1,
+  "lv": 1,
+  "new": 1,
+  "voice": 1
+ },
+ "vo_sqr_pinned_2": {
+  "d": 1.347,
+  "f": "vo_sqr_pinned_2.m4a",
   "half": 1,
   "lf": 1,
   "lv": 1,
