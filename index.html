@@ -329,6 +329,77 @@
   @media (pointer: coarse) and (min-width: 1300px) and (min-height: 950px) { :root { --ms: 1.45; } }
   /* a short phone: every menu's header and the won-map line take less room (the fit rule) */
   @media (max-height: 430px) { #camp .win { font-size: 12px; margin: 0 0 4px; } .hd { padding-top: 6px; padding-bottom: 5px; margin-bottom: 6px; } }
+  /* ===== PHONES: every menu fills the screen (#1638, 2026-12-22; fitPhone, game.js) ==========================
+     A solid ground, no frame, no game behind. --u: a pixel of the screen; --sl --sr --st --sb: the notch's and the
+     home bar's room. What is left over goes to the buttons and the pictures. The title is as it was. */
+  html.phone #mp, html.phone #place, html.phone #camp, html.phone #menu { display: block; padding: 0; background: #12181d; overflow: hidden; }
+  html.phone #mp[hidden], html.phone #place[hidden], html.phone #camp[hidden], html.phone #menu[hidden] { display: none; }
+  html.phone #mp .box, html.phone #place .box, html.phone #camp .box, html.phone #menu .box, html.phone #menu.base .box { position: absolute; left: 0; top: 0; max-width: none; border: 0; border-radius: 0; box-shadow: none;
+        background: #12181d; display: flex; flex-direction: column; padding: 0 calc(var(--sr) + 10 * var(--u)) calc(var(--sb) + 8 * var(--u)) calc(var(--sl) + 10 * var(--u)); }
+  html.phone .box > .hd { flex: none; border-radius: 0; margin: 0 calc(-1 * var(--sr) - 10 * var(--u)) calc(8 * var(--u)) calc(-1 * var(--sl) - 10 * var(--u));
+        padding: calc(var(--st) + 4 * var(--u)) calc(var(--sr) + 6 * var(--u)) calc(4 * var(--u)) calc(var(--sl) + 14 * var(--u)); }
+  html.phone .box > .hd h2 { font-size: calc(17 * var(--u)); }
+  html.phone #mp .hd button.x, html.phone #place .hd button.x, html.phone #camp .hd button.x, html.phone #menu .hd button.x { width: calc(44 * var(--u)) !important; height: calc(44 * var(--u)); line-height: calc(42 * var(--u)); font-size: calc(20 * var(--u)) !important; color: var(--text); }
+  html.phone .box > div:last-child { flex: 1 1 auto; min-height: 0; }
+  html.phone #menu-body { align-content: stretch; grid-template-rows: auto; }
+  html.phone #menu-body:has(> p:first-child) { grid-template-rows: min-content; }
+  html.phone #menu-body > p, html.phone #menu-body > .optver { align-self: center; }
+  html.phone #camp-body, html.phone #mp-body, html.phone #place-body, html.phone #menu.base #menu-body, html.phone #menu-body:has(> .faq) { display: flex; flex-direction: column; }
+  html.phone #camp-body > .row:not(.modes), html.phone #mp-body > .row { flex: 0 1 auto; } html.phone #camp-body > .row:not(.modes) > button, html.phone #mp-body > .row > button { min-height: calc(48 * var(--u)); } html.phone #camp-body > .row.more > button { min-height: calc(38 * var(--u)); }
+  html.phone #menu-body > button { min-height: calc(33 * var(--u)); } html.phone #camp button.map { min-height: calc(34 * var(--u)); } html.phone #camp button.mode { min-height: calc(36 * var(--u)); }
+  html.phone #camp-body > .maps { flex: 1 1 auto; grid-auto-rows: 1fr; }
+  html.phone #camp-body > .career { flex: 1 1 auto; display: flex; flex-direction: column; }
+  html.phone #menu-body > .faq { flex: 1 1 auto; }
+  html.phone #menu.base .cpanel:not([hidden]) { flex: 1 1 auto; }
+  /* the buy pages: four tiles a row, two rows, each picture as big as its tile */
+  html.phone #menu .cpanel:not([hidden]):has(> .shop) { display: flex; flex-direction: column; }
+  html.phone #menu .shop { flex: 1 1 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 5px; }
+  html.phone #menu .shop button.buy { grid-template-rows: minmax(52px, 1fr) auto; font-size: 12px; max-height: calc(var(--pic) * 0.75 + 40 * var(--u)); }
+  html.phone #menu .shop button.buy .pic { position: absolute; inset: 1px; grid-area: auto; container-type: size; }
+  html.phone #menu .shop button.buy .pic img { position: absolute; inset: 0; margin: auto; width: min(100cqw, 133.33cqh, var(--pic)); height: auto; max-width: none; max-height: 100%; }      /* (its own shape, 4:3, as big as the tile has room and its file has pixels) */
+  html.phone #menu .shop button.buy b, html.phone #menu .shop button.buy i { grid-row: 2; position: relative; z-index: 1; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+  html.phone #menu .shop button.buy .pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: linear-gradient(180deg, rgba(12,16,20,0) 0%, rgba(12,16,20,0.72) 55%, rgba(12,16,20,0.92) 100%); pointer-events: none; }
+  html.phone #menu .shop button.buy .pic span { z-index: 1; color: #c4ccc0; } html.phone #menu .shop button.buy .pic .cnt { color: var(--yellow); } html.phone #menu .shop button.buy .pic .own { color: var(--cyan); }
+  html.phone #menu .shop button.buy .pts { bottom: 1.9em; } html.phone #menu .kits button.kit img { max-width: min(100%, var(--pic)); }
+  html.phone #menu .shop button.buy:disabled i { position: absolute; grid-area: auto; left: 0; right: 0; top: 32%; text-align: center; font-size: 1em; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+  /* the career's pane, the briefing's map */
+  html.phone #camp .career .cpane { flex: 1 1 auto; } html.phone #camp .carfoot:has(> #car-tip:empty) { display: none; }
+  html.phone #camp .career[data-tab=rank] .cpane[data-p=rank], html.phone #camp .career[data-tab=doc] .cpane[data-p=doc], html.phone #camp .career[data-tab=badge] .cpane[data-p=badge] { display: flex; flex-direction: column; }
+  html.phone #camp .career .cpane > .ladder, html.phone #camp .career .cpane > .docs, html.phone #camp .career .cpane > .badges { flex: 1 1 auto; max-height: calc(170 * var(--u)); grid-auto-rows: 1fr; }
+  html.phone #camp .career .ladder > div, html.phone #camp button.doc { align-content: center; }
+  /* a phone on its side: the line that needs no row of its own stands in the heading's bar */
+  @media (max-width: 620px) { html.phone #menu .shop { grid-template-columns: repeat(2, minmax(0, 1fr)); } html.phone #menu .tpanel:has(> button:nth-of-type(5) > img), html.phone #menu .tpanel:has(.oadr button:nth-of-type(5) > img) { grid-template-columns: repeat(3, minmax(0, 1fr)); } html.phone #menu .cpanel[data-tab=def] .row.oadr:has(> button:nth-of-type(5) > img) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  html.phone #menu .tpanel button.pict:has(> img) { position: relative; } html.phone #menu .tpanel button.pict:has(> img) i { position: absolute; top: 2px; right: 5px; text-shadow: 0 1px 2px #000, 0 0 4px #000; }      /* (a defence's price on its picture's corner: its name has the line) */
+  @media (min-width: 621px) {
+    html.phone #menu .tpanel { --tile: min(82px, 9.4vw, 20.5vh); } html.phone #menu .wallr { --tile: 42px; }
+    html.phone #menu.base #menu-body > p.note:first-child, html.phone #camp-body > .row.modes {
+      position: absolute; top: calc(var(--st) + 4 * var(--u)); left: calc(var(--sl) + 200 * var(--u)); right: calc(var(--sr) + 180 * var(--u)); height: calc(44 * var(--u)); line-height: calc(44 * var(--u)); min-height: 0;
+      margin: 0 !important; padding: 0 !important; border: 0; background: none; text-align: center; white-space: nowrap; font-size: calc(14 * var(--u)); }
+    html.phone #camp-body > .row.modes { left: calc(var(--sl) + 150 * var(--u)); right: calc(var(--sr) + 62 * var(--u)); display: flex; flex-wrap: nowrap; gap: calc(6 * var(--u)); } html.phone #camp-body > .row.modes .lbl { font-size: calc(11 * var(--u)); }
+    html.phone #camp button.mode { height: calc(38 * var(--u)); padding: 0 !important; line-height: 1; font-size: calc(12 * var(--u)); letter-spacing: 0; } html.phone #camp-body > p:first-child { margin: 0 0 2px; }
+    html.phone #camp-body > .row:not(.modes):not(.more), html.phone #mp-body > .row { flex: 1 1 auto; max-height: calc(76 * var(--u)); flex-wrap: nowrap; }
+    html.phone #menu-body:has(> #m-resume) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    html.phone #menu-body:has(> #m-resume) > button { grid-column: span 2; } html.phone #menu-body:has(> #m-resume) > #m-resume { grid-column: 1 / -1; }
+    html.phone #menu-body:has(> #m-resume) > button#m-restart, html.phone #menu-body:has(> #m-restart) > #m-quit { grid-column: span 3; }
+    html.phone #menu-body:has(> #o-gl) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    html.phone #menu-body:has(> .bmap) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr min-content auto; column-gap: 12px; }
+    html.phone #menu-body > .obj.two:first-child { grid-column: 1; grid-row: 1; align-self: center; } html.phone #menu-body > .bmap { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 100%; height: auto; }
+    html.phone #menu-body > .obj.two > div { flex-wrap: wrap; } html.phone #menu-body > .obj.two i { width: 100%; } html.phone #menu-body > p.bkey { grid-column: 1; grid-row: 2; letter-spacing: 0; white-space: nowrap; }
+  }
+  @media (min-width: 621px) and (max-width: 799px), (min-width: 621px) and (max-height: 369px) {      /* (the SE, and under Safari's bars: the gaps go first, so the plan's dots keep their size. Astra round 28) */
+    html.phone #menu .cpanel[data-tab=def] > p.sec:first-child, html.phone #menu .sdef > p.sec:first-child { margin: 0 !important; line-height: 1.1; } html.phone #menu.base .ctabs { margin: 0 0 4px; }
+    html.phone #menu .wallr { --tile: 36px; } html.phone #menu .cpanel[data-tab=def] .tmap, html.phone #menu .sdef .tmap { zoom: 0.62; }
+  }
+  @media (max-width: 620px) {      /* (upright: the tiles' pictures take what height is left over, so the plan keeps its size) */
+    html.phone #menu .cpanel[data-tab=def] .tpanel, html.phone #menu .sdef .tpanel { --tile: min(82px, 7.6vh); } html.phone #menu .wallr { --tile: min(64px, 6vh); }
+    html.phone #menu .cpanel[data-tab=def] > p.sec:first-child, html.phone #menu .sdef > p.sec:first-child { margin: 0 !important; line-height: 1.1; } html.phone #menu.base .ctabs { margin: 0 0 4px; }
+  }
+  @media (min-width: 800px) and (min-height: 370px) {      /* (not the SE, nor under Safari's bars: no room) */
+    html.phone #menu .cpanel[data-tab=def] .tmap, html.phone #menu .sdef .tmap { zoom: 0.68; }
+    html.phone #menu .cpanel[data-tab=def] > p.sec:first-child, html.phone #menu .sdef > p.sec:first-child { margin: 0 !important; line-height: 1.1; } html.phone #menu.base .ctabs { margin: 0 0 4px; }
+    html.phone #menu .tpanel > b, html.phone #menu .tpanel > span, html.phone #menu .tpanel button.pict, html.phone #menu .wallr button.pict { font-size: 12px !important; }
+    html.phone #menu .wallr { --tile: 34px; } html.phone #menu .tpanel { --tile: min(74px, 9.4vw, 18.5vh); }
+  }
 </style>
 </head>
 <body>
@@ -353,8 +424,8 @@ const ICON_JPG = [];      // (the hero cards among them: .jpg, the rest .png)
 const CAMO_DEF = {"ramp":{"w":{"friendly":[[0.0,"0c120c"],[0.2,"2a3420"],[0.36,"4a4a2c"],[0.52,"6c7446"],[0.72,"8c9462"],[1.0,"c4c8a4"]],"enemy":[[0.0,"0e100a"],[0.16,"282c1a"],[0.28,"40442a"],[0.42,"585e38"],[0.64,"787c50"],[1.0,"b4b68e"]]},"d":{"friendly":[[0.0,"16120c"],[0.2,"4e4230"],[0.36,"80704e"],[0.52,"b2a078"],[0.72,"cdbd94"],[1.0,"eee4c6"]],"enemy":[[0.0,"17110b"],[0.16,"544630"],[0.28,"7e6c50"],[0.42,"a28e6a"],[0.64,"bcaa86"],[1.0,"e0d2b0"]]},"u":{"friendly":[[0.0,"0e1012"],[0.2,"30363a"],[0.36,"50585c"],[0.52,"78828a"],[0.72,"9aa4aa"],[1.0,"d2d8dc"]],"enemy":[[0.0,"100e0e"],[0.16,"2e2c2c"],[0.28,"4a4644"],[0.42,"68625e"],[0.64,"8a847e"],[1.0,"c0bab4"]]}},"helmet":{"w":"3e3a24","d":"6a583c","u":"423e3a"}};
 const SND_FILES = {"ak": {"d": 0.7, "f": "ak.m4a", "lf": 0.092, "lv": 0.118}, "ak_2": {"d": 0.7, "f": "ak_2.m4a", "lf": 0.092, "lv": 0.118}, "ak_3": {"d": 0.75, "f": "ak_3.m4a", "lf": 0.09, "lv": 0.115}, "akr": {"d": 0.532, "f": "akr.m4a", "lf": 0.153, "lv": 0.201, "new": 1}, "akr_2": {"d": 0.55, "f": "akr_2.m4a", "lf": 0.158, "lv": 0.208, "new": 1}, "akr_3": {"d": 0.5, "f": "akr_3.m4a", "lf": 0.162, "lv": 0.214, "new": 1}, "alarm": {"d": 0.7, "f": "alarm.m4a", "lf": 0.023, "lv": 0.023}, "alarmhorn": {"d": 2.601, "f": "alarmhorn.m4a", "half": 1, "loop": [0.15, 2.4513], "lv": 1}, "arrive": {"d": 0.68, "f": "arrive.m4a", "half": 1, "lf": 0.096, "lv": 0.097}, "battle": {"d": 12.3, "f": "battle.m4a", "half": 1, "loop": [0.15, 12.15], "lv": 1.59}, "bike": {"d": 3.625, "f": "bike.m4a", "loop": [0.15, 3.4748], "lv": 0.834}, "birds": {"d": 10.24, "f": "birds.m4a", "half": 1, "loop": [0.15, 10.0898], "lv": 1}, "bodyfall": {"d": 0.512, "f": "bodyfall.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_2": {"d": 0.5, "f": "bodyfall_2.m4a", "lf": 0.11, "lv": 0.096}, "bodyfall_3": {"d": 0.35, "f": "bodyfall_3.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_in": {"d": 0.565, "f": "bodyfall_in.m4a", "lf": 0.097, "lv": 0.084}, "boom_far": {"d": 2.6, "f": "boom_far.m4a", "half": 1, "lf": 2.303, "lv": 2.303}, "boom_far_2": {"d": 2.6, "f": "boom_far_2.m4a", "half": 1, "lf": 1.974, "lv": 1.974}, "boom_l": {"d": 3.2, "f": "boom_l.m4a", "lf": 2.364, "lv": 2.418}, "boom_l_2": {"d": 2.199, "f": "boom_l_2.m4a", "lf": 1.592, "lv": 1.61}, "boom_m": {"d": 1.6, "f": "boom_m.m4a", "lf": 1.816, "lv": 1.847}, "boom_m_2": {"d": 1.8, "f": "boom_m_2.m4a", "lf": 1.903, "lv": 1.909}, "boom_s": {"d": 0.712, "f": "boom_s.m4a", "lf": 2.195, "lv": 2.249}, "boom_s_2": {"d": 0.603, "f": "boom_s_2.m4a", "lf": 3.304, "lv": 3.264}, "boom_xl": {"d": 4.43, "f": "boom_xl.m4a", "lf": 2.899, "lv": 2.97}, "brass": {"d": 0.45, "f": "brass.m4a", "lf": 0.236, "lv": 0.111, "new": 1}, "brass_2": {"d": 0.441, "f": "brass_2.m4a", "lf": 0.191, "lv": 0.165, "new": 1}, "breach": {"d": 0.95, "f": "breach.m4a", "lf": 1.052, "lv": 1.09}, "buy": {"d": 0.8, "f": "buy.m4a", "lf": 0.083, "lv": 0.084}, "buzz": {"d": 0.16, "f": "buzz.m4a", "lf": 0.165, "lv": 0.167}, "cannon": {"d": 1.786, "f": "cannon.m4a", "lf": 0.642, "lv": 0.656}, "cannon_2": {"d": 1.8, "f": "cannon_2.m4a", "lf": 1.186, "lv": 1.225}, "cannon_3": {"d": 1.795, "f": "cannon_3.m4a", "lf": 1.036, "lv": 1.101}, "cannon_far": {"d": 1.8, "f": "cannon_far.m4a", "half": 1, "lf": 1.084, "lv": 1.084}, "capture": {"d": 3.193, "f": "capture.m4a", "half": 1, "lf": 0.344, "lv": 0.354}, "cardoor": {"d": 0.36, "f": "cardoor.m4a", "lf": 0.083, "lv": 0.072}, "carpass": {"d": 4.0, "f": "carpass.m4a", "half": 1, "lf": 0.097, "lv": 0.085}, "carpass_2": {"d": 4.0, "f": "carpass_2.m4a", "half": 1, "lf": 0.052, "lv": 0.046}, "cash": {"d": 0.7, "f": "cash.m4a", "lf": 0.166, "lv": 0.175}, "cg": {"d": 0.27, "f": "cg.m4a", "lf": 0.511, "lv": 0.516, "new": 1}, "cg_2": {"d": 0.27, "f": "cg_2.m4a", "lf": 0.524, "lv": 0.531, "new": 1}, "cg_3": {"d": 0.27, "f": "cg_3.m4a", "lf": 0.489, "lv": 0.494, "new": 1}, "cg_pop": {"d": 0.319, "f": "cg_pop.m4a", "lf": 0.171, "lv": 0.152, "new": 1}, "cg_tail": {"d": 1.3, "f": "cg_tail.m4a", "lf": 0.307, "lv": 0.313, "new": 1}, "city": {"d": 10.312, "f": "city.m4a", "half": 1, "loop": [0.15, 10.1619], "lv": 1.314}, "click": {"d": 0.117, "f": "click.m4a", "lf": 0.027, "lv": 0.028}, "climb": {"d": 0.268, "f": "climb.m4a", "half": 1, "lf": 0.087, "lv": 0.077}, "climb_2": {"d": 0.35, "f": "climb_2.m4a", "half": 1, "lf": 0.065, "lv": 0.057}, "climb_3": {"d": 0.29, "f": "climb_3.m4a", "half": 1, "lf": 0.057, "lv": 0.05}, "clunk": {"d": 0.354, "f": "clunk.m4a", "lf": 0.131, "lv": 0.113}, "collapse": {"d": 2.991, "f": "collapse.m4a", "half": 1, "lf": 1.202, "lv": 1.235}, "collapse_2": {"d": 2.976, "f": "collapse_2.m4a", "half": 1, "lf": 0.821, "lv": 0.827}, "cookoff": {"d": 1.447, "f": "cookoff.m4a", "half": 1, "lf": 0.333, "lv": 0.294}, "cookoff_2": {"d": 1.532, "f": "cookoff_2.m4a", "half": 1, "lf": 0.312, "lv": 0.276}, "crack": {"d": 0.39, "f": "crack.m4a", "lf": 0.137, "lv": 0.123}, "creak": {"d": 0.929, "f": "creak.m4a", "half": 1, "lf": 0.182, "lv": 0.163}, "creak_2": {"d": 1.032, "f": "creak_2.m4a", "half": 1, "lf": 0.129, "lv": 0.115}, "crickets": {"d": 8.153, "f": "crickets.m4a", "half": 1, "loop": [0.15, 8.0029], "lv": 1}, "debris_dirt": {"d": 2.49, "f": "debris_dirt.m4a", "half": 1, "lf": 3.555, "lv": 3.384}, "debris_dirt_2": {"d": 2.0, "f": "debris_dirt_2.m4a", "half": 1, "lf": 4.369, "lv": 2.112}, "debris_stone": {"d": 2.191, "f": "debris_stone.m4a", "half": 1, "lf": 0.905, "lv": 0.918}, "debris_stone_2": {"d": 2.0, "f": "debris_stone_2.m4a", "half": 1, "lf": 0.732, "lv": 0.742}, "deck": {"d": 0.473, "f": "deck.m4a", "lf": 0.121, "lv": 0.106}, "diesel": {"d": 3.309, "f": "diesel.m4a", "loop": [0.15, 3.1586], "lv": 0.86}, "ding": {"d": 1.0, "f": "ding.m4a", "lf": 0.253, "lv": 0.257}, "door": {"d": 0.8, "f": "door.m4a", "lf": 0.215, "lv": 0.217}, "dooropen": {"d": 1.002, "f": "dooropen.m4a", "lf": 0.297, "lv": 0.301}, "dry": {"d": 0.284, "f": "dry.m4a", "lf": 0.049, "lv": 0.044}, "dry_2": {"d": 0.137, "f": "dry_2.m4a", "lf": 0.142, "lv": 0.096}, "engine": {"d": 3.499, "f": "engine.m4a", "loop": [0.15, 3.3488], "lv": 0.876}, "farburst": {"d": 1.478, "f": "farburst.m4a", "half": 1, "lf": 0.163, "lv": 0.166}, "farburst_2": {"d": 1.351, "f": "farburst_2.m4a", "half": 1, "lf": 0.18, "lv": 0.18}, "farpop": {"d": 0.95, "f": "farpop.m4a", "half": 1, "lf": 0.225, "lv": 0.237}, "farpop_2": {"d": 0.95, "f": "farpop_2.m4a", "half": 1, "lf": 0.247, "lv": 0.25}, "farpop_3": {"d": 0.95, "f": "farpop_3.m4a", "half": 1, "lf": 0.302, "lv": 0.314}, "fire": {"d": 6.152, "f": "fire.m4a", "half": 1, "loop": [0.15, 6.0019], "lv": 1}, "flak": {"d": 0.591, "f": "flak.m4a", "lf": 0.227, "lv": 0.241}, "flame": {"d": 0.4, "f": "flame.m4a", "lf": 0.101, "lv": 0.101}, "flesh": {"d": 0.152, "f": "flesh.m4a", "lf": 0.261, "lv": 0.235}, "flesh_2": {"d": 0.16, "f": "flesh_2.m4a", "lf": 0.121, "lv": 0.102}, "flesh_3": {"d": 0.16, "f": "flesh_3.m4a", "lf": 0.141, "lv": 0.118}, "flesh_4": {"d": 0.17, "f": "flesh_4.m4a", "lf": 0.141, "lv": 0.111}, "glass": {"d": 0.964, "f": "glass.m4a", "lf": 0.478, "lv": 0.362}, "groan": {"d": 2.5, "f": "groan.m4a", "half": 1, "lf": 0.097, "lv": 0.1}, "groan_2": {"d": 1.597, "f": "groan_2.m4a", "half": 1, "lf": 0.184, "lv": 0.187}, "groan_3": {"d": 3.226, "f": "groan_3.m4a", "half": 1, "lf": 0.136, "lv": 0.135}, "groan_4": {"d": 1.367, "f": "groan_4.m4a", "half": 1, "lf": 0.223, "lv": 0.223}, "growl": {"d": 2.242, "f": "growl.m4a", "half": 1, "lf": 0.171, "lv": 0.171}, "growl_2": {"d": 2.17, "f": "growl_2.m4a", "half": 1, "lf": 0.133, "lv": 0.136}, "growl_3": {"d": 2.4, "f": "growl_3.m4a", "half": 1, "lf": 0.08, "lv": 0.079}, "gsh": {"d": 0.22, "f": "gsh.m4a", "lf": 0.587, "lv": 0.59, "new": 1}, "gsh_2": {"d": 0.22, "f": "gsh_2.m4a", "lf": 0.582, "lv": 0.585, "new": 1}, "gun": {"d": 0.448, "f": "gun.m4a", "lf": 0.442, "lv": 0.449}, "gun_2": {"d": 0.27, "f": "gun_2.m4a", "lf": 0.446, "lv": 0.454}, "gun_3": {"d": 0.265, "f": "gun_3.m4a", "lf": 0.464, "lv": 0.473}, "gundrop": {"d": 0.484, "f": "gundrop.m4a", "lf": 0.34, "lv": 0.215}, "gundrop_2": {"d": 0.368, "f": "gundrop_2.m4a", "lf": 0.022, "lv": 0.019}, "hatch": {"d": 0.338, "f": "hatch.m4a", "lf": 0.299, "lv": 0.273}, "hit": {"d": 0.372, "f": "hit.m4a", "lf": 0.277, "lv": 0.284}, "hmg": {"d": 0.6, "f": "hmg.m4a", "lf": 0.267, "lv": 0.275}, "hmg_2": {"d": 0.6, "f": "hmg_2.m4a", "lf": 0.223, "lv": 0.229}, "hmg_3": {"d": 0.45, "f": "hmg_3.m4a", "lf": 0.223, "lv": 0.23}, "horde_rec": {"d": 6.393, "f": "horde_rec.m4a", "half": 1, "loop": [0.15, 6.2429], "lv": 1.022, "new": 1}, "horn": {"d": 0.548, "f": "horn.m4a", "lf": 0.067, "lv": 0.076}, "howitzer": {"d": 1.795, "f": "howitzer.m4a", "lf": 0.826, "lv": 0.846}, "howitzer_2": {"d": 1.75, "f": "howitzer_2.m4a", "lf": 0.755, "lv": 0.77}, "hx_l": {"d": 1.9, "f": "hx_l.m4a", "lf": 1.095, "lv": 1.106, "new": 1}, "hx_l_2": {"d": 1.9, "f": "hx_l_2.m4a", "lf": 1.055, "lv": 1.068, "new": 1}, "hx_m": {"d": 1.0, "f": "hx_m.m4a", "lf": 2.028, "lv": 2.06, "new": 1}, "hx_m_2": {"d": 1.778, "f": "hx_m_2.m4a", "lf": 1.232, "lv": 1.243, "new": 1}, "hx_s": {"d": 0.541, "f": "hx_s.m4a", "lf": 2.052, "lv": 2.084, "new": 1}, "hx_s_2": {"d": 0.79, "f": "hx_s_2.m4a", "lf": 2.099, "lv": 2.121, "new": 1}, "imp_dirt": {"d": 0.268, "f": "imp_dirt.m4a", "lf": 0.193, "lv": 0.167}, "imp_dirt_2": {"d": 0.28, "f": "imp_dirt_2.m4a", "lf": 0.096, "lv": 0.091}, "imp_metal": {"d": 0.33, "f": "imp_metal.m4a", "lf": 0.261, "lv": 0.205}, "imp_stone": {"d": 0.4, "f": "imp_stone.m4a", "lf": 0.245, "lv": 0.216}, "imp_water": {"d": 0.3, "f": "imp_water.m4a", "lf": 0.329, "lv": 0.299}, "insects": {"d": 8.228, "f": "insects.m4a", "half": 1, "loop": [0.15, 8.0779], "lv": 1}, "jet": {"d": 3.8, "f": "jet.m4a", "lf": 0.331, "lv": 0.338}, "klaxon": {"d": 1.578, "f": "klaxon.m4a", "lf": 0.767, "lv": 0.816}, "lmg": {"d": 0.095, "f": "lmg.m4a", "lf": 0.623, "lv": 0.612}, "lmg_2": {"d": 0.095, "f": "lmg_2.m4a", "lf": 0.604, "lv": 0.589}, "lmg_3": {"d": 0.086, "f": "lmg_3.m4a", "lf": 0.648, "lv": 0.608}, "lob": {"d": 0.35, "f": "lob.m4a", "lf": 0.302, "lv": 0.308}, "lock": {"d": 0.148, "f": "lock.m4a", "lf": 0.037, "lv": 0.037}, "lowammo": {"d": 0.098, "f": "lowammo.m4a", "lf": 0.071, "lv": 0.075}, "m2": {"d": 0.085, "f": "m2.m4a", "lf": 0.416, "lv": 0.433, "new": 1}, "m2_2": {"d": 0.085, "f": "m2_2.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "m2_3": {"d": 0.085, "f": "m2_3.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "maverick": {"d": 2.392, "f": "maverick.m4a", "lf": 0.666, "lv": 0.691}, "mg": {"d": 0.298, "f": "mg.m4a", "lf": 0.219, "lv": 0.22}, "mg_2": {"d": 0.35, "f": "mg_2.m4a", "lf": 0.244, "lv": 0.248}, "mg_3": {"d": 0.1, "f": "mg_3.m4a", "lf": 0.24, "lv": 0.242}, "mg_far": {"d": 0.5, "f": "mg_far.m4a", "half": 1, "lf": 0.554, "lv": 0.554}, "mg_far_2": {"d": 0.491, "f": "mg_far_2.m4a", "half": 1, "lf": 0.531, "lv": 0.531}, "minigun": {"d": 0.26, "f": "minigun.m4a", "lf": 0.496, "lv": 0.505}, "minigun_2": {"d": 0.26, "f": "minigun_2.m4a", "lf": 0.519, "lv": 0.529}, "missile": {"d": 1.6, "f": "missile.m4a", "lf": 0.527, "lv": 0.568}, "missile_2": {"d": 1.6, "f": "missile_2.m4a", "lf": 0.682, "lv": 0.676}, "objective": {"d": 1.1, "f": "objective.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "pickup": {"d": 0.149, "f": "pickup.m4a", "lf": 0.118, "lv": 0.119}, "pistol": {"d": 0.42, "f": "pistol.m4a", "lf": 0.077, "lv": 0.101}, "pistol_2": {"d": 0.62, "f": "pistol_2.m4a", "lf": 0.094, "lv": 0.12}, "plop": {"d": 0.3, "f": "plop.m4a", "lf": 0.156, "lv": 0.131}, "plop_2": {"d": 0.481, "f": "plop_2.m4a", "lf": 0.234, "lv": 0.203}, "plunge": {"d": 1.273, "f": "plunge.m4a", "lf": 0.207, "lv": 0.151}, "radio": {"d": 0.189, "f": "radio.m4a", "lf": 0.056, "lv": 0.059}, "rain": {"d": 8.241, "f": "rain.m4a", "half": 1, "loop": [0.15, 8.0911], "lv": 1}, "rearm": {"d": 0.85, "f": "rearm.m4a", "lf": 0.176, "lv": 0.157}, "reload": {"d": 0.586, "f": "reload.m4a", "lf": 0.155, "lv": 0.119}, "reload_2": {"d": 0.82, "f": "reload_2.m4a", "lf": 0.18, "lv": 0.158}, "ric": {"d": 0.42, "f": "ric.m4a", "lf": 0.329, "lv": 0.254}, "ric_2": {"d": 0.403, "f": "ric_2.m4a", "lf": 0.366, "lv": 0.303}, "ric_3": {"d": 0.497, "f": "ric_3.m4a", "lf": 0.402, "lv": 0.316}, "ric_4": {"d": 0.533, "f": "ric_4.m4a", "half": 1, "lf": 0.18, "lv": 0.165, "new": 1}, "ric_5": {"d": 0.5, "f": "ric_5.m4a", "half": 1, "lf": 0.347, "lv": 0.305, "new": 1}, "ric_6": {"d": 0.45, "f": "ric_6.m4a", "half": 1, "lf": 0.497, "lv": 0.4, "new": 1}, "ric_7": {"d": 0.45, "f": "ric_7.m4a", "half": 1, "lf": 0.449, "lv": 0.39, "new": 1}, "rifle": {"d": 0.699, "f": "rifle.m4a", "lf": 0.129, "lv": 0.171}, "rifle_2": {"d": 0.689, "f": "rifle_2.m4a", "lf": 0.152, "lv": 0.202}, "rifle_3": {"d": 0.694, "f": "rifle_3.m4a", "lf": 0.137, "lv": 0.18}, "rifle_far": {"d": 1.6, "f": "rifle_far.m4a", "half": 1, "lf": 0.125, "lv": 0.125}, "rifle_far_2": {"d": 1.594, "f": "rifle_far_2.m4a", "half": 1, "lf": 0.23, "lv": 0.23}, "rk": {"d": 0.868, "f": "rk.m4a", "lf": 0.319, "lv": 0.322, "new": 1}, "rk_2": {"d": 0.877, "f": "rk_2.m4a", "lf": 0.304, "lv": 0.308, "new": 1}, "rk_3": {"d": 0.87, "f": "rk_3.m4a", "lf": 0.285, "lv": 0.288, "new": 1}, "rk_hiss": {"d": 2.4, "f": "rk_hiss.m4a", "lf": 0.259, "lv": 0.267, "new": 1}, "rocket": {"d": 0.5, "f": "rocket.m4a", "lf": 0.354, "lv": 0.325}, "rocket_2": {"d": 0.55, "f": "rocket_2.m4a", "lf": 0.322, "lv": 0.318}, "ropedrop": {"d": 0.95, "f": "ropedrop.m4a", "half": 1, "lf": 0.099, "lv": 0.087}, "rotor": {"d": 2.411, "f": "rotor.m4a", "loop": [0.15, 2.261], "lv": 0.6}, "rotor_heavy": {"d": 2.985, "f": "rotor_heavy.m4a", "loop": [0.15, 2.8346], "lv": 0.598}, "rotor_light": {"d": 2.891, "f": "rotor_light.m4a", "loop": [0.15, 2.7407], "lv": 0.603}, "rpg": {"d": 1.6, "f": "rpg.m4a", "lf": 0.472, "lv": 0.48}, "rt_ch47": {"d": 3.088, "f": "rt_ch47.m4a", "loop": [0.15, 2.9378], "lv": 0.602, "new": 1}, "rumble": {"d": 2.495, "f": "rumble.m4a", "half": 1, "lf": 0.563, "lv": 0.563}, "salvo": {"d": 1.599, "f": "salvo.m4a", "lf": 0.419, "lv": 0.429}, "scream": {"d": 1.8, "f": "scream.m4a", "half": 1, "lf": 0.076, "lv": 0.071}, "scream_2": {"d": 1.8, "f": "scream_2.m4a", "half": 1, "lf": 0.084, "lv": 0.077}, "sh_ru": {"d": 1.534, "f": "sh_ru.m4a", "half": 1, "lf": 0.142, "lv": 0.128}, "sh_ru_2": {"d": 1.34, "f": "sh_ru_2.m4a", "half": 1, "lf": 0.117, "lv": 0.105}, "sh_ru_3": {"d": 1.527, "f": "sh_ru_3.m4a", "half": 1, "lf": 0.135, "lv": 0.121}, "sh_ru_4": {"d": 0.995, "f": "sh_ru_4.m4a", "half": 1, "lf": 0.123, "lv": 0.109}, "sh_ru_5": {"d": 0.947, "f": "sh_ru_5.m4a", "half": 1, "lf": 0.152, "lv": 0.135}, "sh_ru_6": {"d": 1.113, "f": "sh_ru_6.m4a", "half": 1, "lf": 0.12, "lv": 0.107}, "sh_zh": {"d": 1.458, "f": "sh_zh.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_2": {"d": 1.036, "f": "sh_zh_2.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_3": {"d": 1.768, "f": "sh_zh_3.m4a", "half": 1, "lf": 0.101, "lv": 0.089}, "sh_zh_4": {"d": 1.255, "f": "sh_zh_4.m4a", "half": 1, "lf": 0.107, "lv": 0.095}, "sh_zh_5": {"d": 0.839, "f": "sh_zh_5.m4a", "half": 1, "lf": 0.094, "lv": 0.084}, "sh_zh_6": {"d": 1.285, "f": "sh_zh_6.m4a", "half": 1, "lf": 0.095, "lv": 0.085}, "shotgun": {"d": 0.9, "f": "shotgun.m4a", "lf": 0.224, "lv": 0.229}, "sink": {"d": 3.163, "f": "sink.m4a", "half": 1, "lf": 0.923, "lv": 0.939}, "siren": {"d": 5.634, "f": "siren.m4a", "half": 1, "loop": [0.15, 5.4843], "lv": 1}, "sitelost": {"d": 1.462, "f": "sitelost.m4a", "lf": 0.151, "lv": 0.15}, "sn_boom": {"d": 2.0, "f": "sn_boom.m4a", "lf": 0.389, "lv": 0.415, "new": 1}, "sniper": {"d": 0.897, "f": "sniper.m4a", "lf": 0.481, "lv": 0.481}, "splash": {"d": 1.6, "f": "splash.m4a", "lf": 1.151, "lv": 1.131}, "spray": {"d": 6.294, "f": "spray.m4a", "loop": [0.15, 6.1442], "lv": 1}, "step_dirt": {"d": 0.285, "f": "step_dirt.m4a", "half": 1, "lf": 0.135, "lv": 0.126}, "step_dirt_2": {"d": 0.293, "f": "step_dirt_2.m4a", "half": 1, "lf": 0.139, "lv": 0.127}, "step_floor": {"d": 0.338, "f": "step_floor.m4a", "half": 1, "lf": 0.229, "lv": 0.211}, "step_floor_2": {"d": 0.34, "f": "step_floor_2.m4a", "half": 1, "lf": 0.061, "lv": 0.053}, "step_glass": {"d": 0.378, "f": "step_glass.m4a", "half": 1, "lf": 0.198, "lv": 0.177}, "step_glass_2": {"d": 0.374, "f": "step_glass_2.m4a", "half": 1, "lf": 0.287, "lv": 0.206}, "step_snow": {"d": 0.34, "f": "step_snow.m4a", "half": 1, "lf": 0.103, "lv": 0.09}, "step_snow_2": {"d": 0.291, "f": "step_snow_2.m4a", "half": 1, "lf": 0.065, "lv": 0.058}, "step_stone": {"d": 0.202, "f": "step_stone.m4a", "half": 1, "lf": 0.087, "lv": 0.076}, "step_stone_2": {"d": 0.294, "f": "step_stone_2.m4a", "half": 1, "lf": 0.095, "lv": 0.083}, "step_water": {"d": 0.419, "f": "step_water.m4a", "half": 1, "lf": 0.154, "lv": 0.141}, "step_water_2": {"d": 0.399, "f": "step_water_2.m4a", "half": 1, "lf": 0.221, "lv": 0.19}, "sting": {"d": 4.0, "f": "sting.m4a", "lf": 0.31, "lv": 0.31}, "surf": {"d": 10.153, "f": "surf.m4a", "half": 1, "loop": [0.15, 10.0025], "lv": 1}, "tank": {"d": 4.08, "f": "tank.m4a", "loop": [0.15, 3.9305], "lv": 0.807}, "tap": {"d": 0.043, "f": "tap.m4a", "lf": 0.242, "lv": 0.23}, "tg_breech": {"d": 0.7, "f": "tg_breech.m4a", "half": 1, "lf": 0.161, "lv": 0.14, "new": 1}, "tg_clank": {"d": 0.74, "f": "tg_clank.m4a", "half": 1, "lf": 0.128, "lv": 0.099, "new": 1}, "tg_load": {"d": 0.891, "f": "tg_load.m4a", "half": 1, "lf": 0.121, "lv": 0.11, "new": 1}, "tgun": {"d": 3.586, "f": "tgun.m4a", "lf": 0.613, "lv": 0.625, "new": 1}, "tgun_2": {"d": 3.56, "f": "tgun_2.m4a", "lf": 1.052, "lv": 1.111, "new": 1}, "tgun_3": {"d": 3.552, "f": "tgun_3.m4a", "lf": 1.119, "lv": 1.181, "new": 1}, "thud": {"d": 0.35, "f": "thud.m4a", "lf": 0.162, "lv": 0.162}, "tk_m1": {"d": 3.629, "f": "tk_m1.m4a", "loop": [0.15, 3.479], "lv": 0.838, "new": 1}, "tk_ru": {"d": 3.754, "f": "tk_ru.m4a", "loop": [0.15, 3.6041], "lv": 0.776, "new": 1}, "toggle": {"d": 0.067, "f": "toggle.m4a", "lf": 0.278, "lv": 0.208}, "toggle_2": {"d": 0.101, "f": "toggle_2.m4a", "lf": 0.231, "lv": 0.204}, "tree": {"d": 4.0, "f": "tree.m4a", "half": 1, "lf": 0.523, "lv": 0.556}, "tree_2": {"d": 3.6, "f": "tree_2.m4a", "half": 1, "lf": 0.789, "lv": 0.796}, "treehit": {"d": 0.863, "f": "treehit.m4a", "half": 1, "lf": 0.648, "lv": 0.652}, "trk": {"d": 3.241, "f": "trk.m4a", "loop": [0.15, 3.091], "lv": 0.804, "new": 1}, "ui_close": {"d": 0.317, "f": "ui_close.m4a", "lf": 0.033, "lv": 0.033}, "ui_open": {"d": 0.328, "f": "ui_open.m4a", "lf": 0.248, "lv": 0.248}, "vo_ack_attack": {"d": 1.665, "f": "vo_ack_attack.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_follow": {"d": 1.956, "f": "vo_ack_follow.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_hold": {"d": 2.015, "f": "vo_ack_hold.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_airraid": {"d": 1.18, "f": "vo_airraid.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_arty": {"d": 1.256, "f": "vo_arty.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_base": {"d": 1.191, "f": "vo_base.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_basedown": {"d": 1.392, "f": "vo_basedown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_baselost": {"d": 1.372, "f": "vo_baselost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_captured": {"d": 1.16, "f": "vo_captured.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_charges": {"d": 1.899, "f": "vo_charges.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_cleared": {"d": 2.103, "f": "vo_cleared.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_counter": {"d": 1.479, "f": "vo_counter.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_general": {"d": 1.253, "f": "vo_general.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hostages": {"d": 1.372, "f": "vo_hostages.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hq": {"d": 1.741, "f": "vo_hq.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_retake": {"d": 2.161, "f": "vo_retake.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sitelost": {"d": 0.924, "f": "vo_sitelost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact": {"d": 0.752, "f": "vo_sq_contact.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact_2": {"d": 1.132, "f": "vo_sq_contact_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover": {"d": 0.834, "f": "vo_sq_cover.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover_2": {"d": 0.733, "f": "vo_sq_cover_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering": {"d": 0.637, "f": "vo_sq_covering.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering_2": {"d": 1.036, "f": "vo_sq_covering_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank": {"d": 0.759, "f": "vo_sq_flank.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank_2": {"d": 1.131, "f": "vo_sq_flank_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown": {"d": 0.818, "f": "vo_sq_mandown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown_2": {"d": 1.71, "f": "vo_sq_mandown_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving": {"d": 0.619, "f": "vo_sq_moving.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving_2": {"d": 0.767, "f": "vo_sq_moving_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload": {"d": 0.676, "f": "vo_sq_reload.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload_2": {"d": 1.015, "f": "vo_sq_reload_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sqr_contact": {"d": 0.617, "f": "vo_sqr_contact.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_contact_2": {"d": 0.785, "f": "vo_sqr_contact_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover": {"d": 0.909, "f": "vo_sqr_cover.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover_2": {"d": 1.419, "f": "vo_sqr_cover_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_covering": {"d": 1.128, "f": "vo_sqr_covering.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown": {"d": 1.177, "f": "vo_sqr_mandown.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown_2": {"d": 0.815, "f": "vo_sqr_mandown_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload": {"d": 0.649, "f": "vo_sqr_reload.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload_2": {"d": 0.888, "f": "vo_sqr_reload_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_taken": {"d": 2.319, "f": "vo_taken.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_twomin": {"d": 1.246, "f": "vo_twomin.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_won": {"d": 1.179, "f": "vo_won.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_zombies": {"d": 1.397, "f": "vo_zombies.m4a", "half": 1, "lv": 1, "voice": 1}, "warn": {"d": 0.5, "f": "warn.m4a", "lf": 0.033, "lv": 0.034}, "whizz": {"d": 0.47, "f": "whizz.m4a", "lf": 0.203, "lv": 0.193}, "win": {"d": 3.0, "f": "win.m4a", "half": 1, "lf": 0.193, "lv": 0.199}, "wind": {"d": 10.406, "f": "wind.m4a", "half": 1, "loop": [0.15, 10.2565], "lv": 1}, "wreck": {"d": 0.85, "f": "wreck.m4a", "lf": 0.984, "lv": 0.961}};
 const MUS_FILES = {"city_calm": {"by": "Tsorthan Grove", "d": 77.07, "dpeak": 0.433, "f": "city_calm.m4a", "fam": "city", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 76.9195], "lufs": -23.3, "lv": 2.917, "name": "ELECTRIC CITY I", "peak": 0.423, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "city_fight": {"by": "Tsorthan Grove", "d": 76.1, "dpeak": 0.925, "f": "city_fight.m4a", "fam": "city", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 75.95], "lufs": -11.8, "lv": 0.777, "name": "ELECTRIC CITY II", "peak": 0.89, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "desert_calm": {"by": "Alexandr Zhelanov", "d": 72.27, "dpeak": 0.784, "f": "desert_calm.m4a", "fam": "desert", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 72.1197], "lufs": -17.3, "lv": 1.462, "name": "IRON WASTELAND", "peak": 0.78, "src": "https://opengameart.org/content/iron-wasteland", "title": "Iron wasteland"}, "desert_fight": {"by": "vitalezzz", "d": 93.3, "dpeak": 0.934, "f": "desert_fight.m4a", "fam": "desert", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 93.15], "lufs": -11.3, "lv": 0.729, "name": "CURSE OF THE MOON", "peak": 0.866, "src": "https://opengameart.org/content/curse-of-the-moon", "title": "Curse of the Moon"}, "farm_calm": {"by": "yd", "d": 68.3, "dpeak": 0.362, "f": "farm_calm.m4a", "fam": "farm", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -23.6, "lv": 3.02, "name": "FACTORY", "peak": 0.365, "src": "https://opengameart.org/content/factory-ambiance", "title": "Factory ambiance"}, "farm_fight": {"by": "tricksntraps", "d": 87.6, "dpeak": 0.567, "f": "farm_fight.m4a", "fam": "farm", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -16.3, "lv": 1.298, "name": "NEW FACTORY", "peak": 0.411, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "island_calm": {"by": "vitalezzz", "d": 72.72, "dpeak": 0.515, "f": "island_calm.m4a", "fam": "island", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 72.57], "lufs": -17.3, "lv": 1.462, "name": "GRAVITY TURN (CALM)", "peak": 0.519, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "island_fight": {"by": "vitalezzz", "d": 87.6, "dpeak": 0.899, "f": "island_fight.m4a", "fam": "island", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -13.5, "lv": 0.946, "name": "GRAVITY TURN (ACTION)", "peak": 0.819, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "jungle_calm": {"by": "symphony", "d": 68.3, "dpeak": 0.878, "f": "jungle_calm.m4a", "fam": "jungle", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -15.2, "lv": 1.145, "name": "INVADERLOOP", "peak": 0.89, "src": "https://opengameart.org/content/invaderloop", "title": "Invaderloop"}, "jungle_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.791, "f": "jungle_fight.m4a", "fam": "jungle", "layer": "fight", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 93.15], "lufs": -12.7, "lv": 0.862, "name": "BLACK ROCK", "peak": 0.747, "src": "https://opengameart.org/content/black-rock", "title": "Black Rock"}, "rock_calm": {"by": "Ruskerdax", "d": 68.3, "dpeak": 0.889, "f": "rock_calm.m4a", "fam": "rock", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -13.8, "lv": 0.818, "name": "MENACING OTHERWORLD", "peak": 0.89, "src": "https://opengameart.org/content/menacing-otherworld", "title": "Menacing Otherworld"}, "rock_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.911, "f": "rock_fight.m4a", "fam": "rock", "layer": "fight", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 93.15], "lufs": -10.9, "lv": 0.701, "name": "METAL AGES", "peak": 0.82, "src": "https://opengameart.org/content/metal-ages", "title": "Metal Ages"}, "snow_calm": {"by": "bluszcz", "d": 68.3, "dpeak": 0.367, "f": "snow_calm.m4a", "fam": "snow", "layer": "calm", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 68.15], "lufs": -21.3, "lv": 2.317, "name": "DIGITAL EVENING", "peak": 0.371, "src": "https://opengameart.org/content/digital-evening", "title": "digital evening"}, "snow_fight": {"by": "tricksntraps", "d": 94.3, "dpeak": 0.767, "f": "snow_fight.m4a", "fam": "snow", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 94.15], "lufs": -12.6, "lv": 0.849, "name": "AI FIGHT", "peak": 0.681, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "title": {"by": "congusbongus", "d": 92.3, "dpeak": 0.873, "f": "title.m4a", "fam": "title", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 92.15], "lufs": -12.7, "lv": 0.859, "name": "MAMMOTH", "peak": 0.89, "src": "https://opengameart.org/content/mammoth", "title": "Mammoth"}};
-const BUILD = '4fce0386af';
-const VNUM = 'v1.15';      // (the readable number, v1.00 then +0.01 a deploy: deploy.sh's counter in the site repo; '' in a local build)
+const BUILD = 'd0f17f6462';
+const VNUM = 'v1.16';      // (the readable number, v1.00 then +0.01 a deploy: deploy.sh's counter in the site repo; '' in a local build)
 // gl2d.js: the part of the browser's 2D canvas the world drawing uses, done on WebGL and gathered into batches.
 // The world code calls ctx.drawImage / fillRect / paths / transforms exactly as before; this turns those calls into
 // triangles and sends them to the graphics chip a few hundred thousand at a time, instead of one call per sprite.
@@ -381,7 +452,7 @@ const PHONE = (() => {
 const GLR = (() => {
   let gl = null, prog = null, ok = false, lost = false, screen = null, maxTex = 4096;
   const QUADS = 12000, STRIDE = 24, VMAX = QUADS * 6;
-  const buf = new ArrayBuffer(VMAX * STRIDE), F = new Float32Array(buf), U8 = new Uint8Array(buf);
+  const buf = new ArrayBuffer(VMAX * STRIDE), F = new Float32Array(buf), U8 = new Uint8Array(buf), U32 = new Uint32Array(buf);
   let n = 0;                                                   // vertices in the batch
   const TEX = new WeakMap();                                   // image / canvas -> { tiles, w, h, ver }
   const live = new Set();                                      // every texture made (to drop on context loss)
@@ -1565,10 +1636,13 @@ void main() { vec4 c; float i = vI; ${chain}
     if (px) img.__px = null;
   }
   let deferred = false; const hdBy = (k) => { const B = stats.hdBy || (stats.hdBy = {}); B[k] = (B[k] || 0) + 1; };      // (which way each HD piece went up: cut on the spot, the pump, a whole sheet; pinchsmooth)                                        // (texOf said no to an HD sheet this frame: draw its twin)
+  // A loaded <img>'s size, asked of the browser once and kept on it (nothing here gives one a second file): it was asked four
+  // times a draw, some 700 draws a frame (2026-12-23, #1682). 0: not an <img>, or not loaded (a canvas's size may change: asked each time)
+  function imgW(img) { if (!(img instanceof HTMLImageElement) || !img.naturalWidth) return 0; img.__ih = img.naturalHeight; return (img.__iw = img.naturalWidth); }
   function texOf(img) {
     if (img instanceof RT) return img.ent;
     let e = TEX.get(img);
-    const w = img.naturalWidth || img.videoWidth || img.width, h = img.naturalHeight || img.videoHeight || img.height;
+    const kw = img.__iw || imgW(img), w = kw || img.videoWidth || img.width, h = kw ? img.__ih : img.videoHeight || img.height;
     const ver = img.__gv | 0;
     if (!e) { e = { w, h, ver: -1, tiles: null }; TEX.set(img, e); if (img instanceof HTMLCanvasElement) CAN.set(img, e); }
     e.last = frameNo;
@@ -1859,7 +1933,7 @@ void main() { vec4 c; float i = vI; ${chain}
       if (!ok || !img) return;
       let sx, sy, sw, sh, dx, dy, dw, dh;
       const isRT = img instanceof RT;
-      const iw = isRT ? img._w : img.naturalWidth || img.width, ih = isRT ? img._h : img.naturalHeight || img.height;
+      const kw = isRT ? 0 : img.__iw || imgW(img), iw = isRT ? img._w : kw || img.width, ih = isRT ? img._h : kw ? img.__ih : img.height;
       // (which form by the arguments themselves, never `arguments`: in a sloppy function it is an object made for every call,
       // ~10 MB a second on a phone at CLOSE, #1224; nobody passes an explicit undefined)
       if (c === undefined) { sx = 0; sy = 0; sw = iw; sh = ih; dx = a; dy = b; dw = iw; dh = ih; }
@@ -2004,8 +2078,14 @@ void main() { vec4 c; float i = vI; ${chain}
       if (n >= VMAX - 12) { const s = [bTarget, bBlend, bSc, bSt]; flush(); [bTarget, bBlend, bSc, bSt] = s; }
       const i = slotOf(tex), m = this.m, m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5], xw = x + w, yh = y + h;
       const ax = m0 * x + m2 * y + m4, ay = m1 * x + m3 * y + m5, bx = m0 * xw + m2 * y + m4, by = m1 * xw + m3 * y + m5, cx = m0 * x + m2 * yh + m4, cy = m1 * x + m3 * yh + m5, dx = m0 * xw + m2 * yh + m4, dy = m1 * xw + m3 * yh + m5;
-      vert(ax, ay, u0, v0, i, r, g, b, a); vert(bx, by, u1, v0, i, r, g, b, a); vert(cx, cy, u0, v1, i, r, g, b, a);
-      vert(bx, by, u1, v0, i, r, g, b, a); vert(dx, dy, u1, v1, i, r, g, b, a); vert(cx, cy, u0, v1, i, r, g, b, a);
+      // (the two triangles written straight in, not through six calls of vert with nine numbers each: every sprite comes this way, #1682)
+      let o = n * 6; const col = (((a & 255) << 24) | ((b & 255) << 16) | ((g & 255) << 8) | (r & 255)) >>> 0;
+      F[o] = ax; F[o + 1] = ay; F[o + 2] = u0; F[o + 3] = v0; F[o + 4] = i; U32[o + 5] = col; o += 6;
+      F[o] = bx; F[o + 1] = by; F[o + 2] = u1; F[o + 3] = v0; F[o + 4] = i; U32[o + 5] = col; o += 6;
+      F[o] = cx; F[o + 1] = cy; F[o + 2] = u0; F[o + 3] = v1; F[o + 4] = i; U32[o + 5] = col; o += 6;
+      F[o] = bx; F[o + 1] = by; F[o + 2] = u1; F[o + 3] = v0; F[o + 4] = i; U32[o + 5] = col; o += 6;
+      F[o] = dx; F[o + 1] = dy; F[o + 2] = u1; F[o + 3] = v1; F[o + 4] = i; U32[o + 5] = col; o += 6;
+      F[o] = cx; F[o + 1] = cy; F[o + 2] = u0; F[o + 3] = v1; F[o + 4] = i; U32[o + 5] = col; n += 6;
     }
     _rgba(style) {                                             // premultiplied bytes for a flat colour
       const c = colour(style); if (!c) return null;
@@ -11747,6 +11827,9 @@ function msgCrit(text) { for (const [rank, kind, re, to] of MSG_CRIT) if (re.tes
 // waits (one, the most critical, `keep` s at most). The same kind not again within `again` s, but for a missile and an answer; a base's
 // news in the same words (one long attack) not within `siege` s.
 const MSGL = { secs: 3, again: 30, siege: 60, keep: 8, text: '', rank: 9, kind: '', at: -1e9, until: -1e9, last: {}, lastBase: '', wait: null, low: { hurt: false, fuel: false }, n: 0 };
+// The partner's link is one state (#1676: dropped and back within seconds, PARTNER DISCONNECTED was the last thing shown): the newest news of it takes
+// the place of the opposite, on the line or waiting for it, and is not held back by `again` once the opposite has been shown.
+const MSG_OPP = { link: 'joined', joined: 'link' };
 function msgReset() { MSGL.text = ''; MSGL.until = MSGL.at = -1e9; MSGL.last = {}; MSGL.lastBase = ''; MSGL.wait = null; MSGL.low.hurt = MSGL.low.fuel = false; }
 const msgUp = () => time < MSGL.until && time >= MSGL.at;
 function msgPut(c) { MSGL.text = c.text; MSGL.rank = c.rank; MSGL.kind = c.kind; MSGL.at = MSGL.last[c.kind] = time; MSGL.until = time + MSGL.secs; MSGL.n++; if (c.kind === 'base') MSGL.lastBase = c.text; }
@@ -11755,8 +11838,10 @@ function msgShow(text) {
   if (c.rank === 4 && shopAt >= 0 && typeof $ === 'function' && $('menu') && !$('menu').hidden) return false;      // (the panel's own line answers it)
   const free = c.kind === 'missile' || c.rank === 4, was = MSGL.last[c.kind];
   if (msgUp() && MSGL.kind === c.kind && MSGL.text === c.text && free) { MSGL.until = time + MSGL.secs; return true; }      // (the same again: it stays, it does not flash)
-  if (!free && was !== undefined && time >= was && time - was < (c.kind === 'base' && c.text === MSGL.lastBase ? MSGL.siege : MSGL.again)) return false;
-  if (msgUp() && (MSGL.rank < c.rank || (MSGL.rank === c.rank && !free))) {
+  const op = MSG_OPP[c.kind]; if (op && MSGL.wait && MSGL.wait.kind === op) MSGL.wait = null;
+  const turn = !!op && MSGL.last[op] !== undefined && !(was > MSGL.last[op]);
+  if (!free && !turn && was !== undefined && time >= was && time - was < (c.kind === 'base' && c.text === MSGL.lastBase ? MSGL.siege : MSGL.again)) return false;
+  if (msgUp() && (MSGL.rank < c.rank || (MSGL.rank === c.rank && !free && !(op && MSGL.kind === op)))) {
     if (c.rank < 4 && !(MSGL.wait && (MSGL.wait.kind === c.kind || (MSGL.wait.rank <= c.rank && time - MSGL.wait.t < MSGL.keep)))) MSGL.wait = Object.assign(c, { t: time });
     return false;
   }
@@ -13057,7 +13142,7 @@ function damageAt(x, y, blast, dmg, pi, byEnemy, src, see) {
 // (VEH_BODY.m 2 or less: jeeps, buggies, bikes) slides up to BLAST_PUSH.veh px. You, on foot or in something light, get
 // the shove as speed (game.js takes it from there, walls and all). A big blast (BLAST_PUSH.big) throws BLAST_PUSH.chunks
 // lumps that tumble, bounce and lie where they settle BLAST_PUSH.lie s (puff 'chunk': physics.js). Host / solo.
-const BLAST_PUSH = { min: 14, dmg: 8, foot: 26, veh: 18, fly: 0.3, down: 0.9, you: 400, youVeh: 220, big: 24, chunks: PHONE ? 2 : 4, lie: [6, 10], lying: PHONE ? 6 : 16, n: 0 };   // (lying: lumps on the ground at once, all blasts together: a war's salvos threw dozens, each one more picture a frame)
+const BLAST_PUSH = { min: 14, dmg: 8, foot: 26, veh: 18, fly: 0.3, down: 0.9, you: 480, youVeh: 220, big: 24, chunks: PHONE ? 2 : 4, lie: [6, 10], lying: PHONE ? 6 : 16, n: 0 };   // (lying: lumps on the ground at once, all blasts together: a war's salvos threw dozens, each one more picture a frame)
 function blastPush(x, y, blast, dmg) {
   if (!authority() || blast < BLAST_PUSH.min || dmg < BLAST_PUSH.dmg) return;
   const pw = Math.min(1, dmg / 40), R = blast + 12, ins = world.inside && insideAt(x, y) >= 0;
@@ -14907,17 +14992,28 @@ function updateShots(dt) {
         if (hw === true) { s.x = ax + (s.x - ax) * (q - 1) / n; s.y = ay + (s.y - ay) * (q - 1) / n; s.x1 = s.x; s.y1 = s.y; s.z1 = Math.max(0, s.z); s.l1 = liftAt(s.x, s.y); s.t = s.T; s.blocked = true; s.target = null; break; }
       }
     }
+    // indoors, the furniture (2026-12-23, #1688): this frame's whole path is looked along, as for the partitions above, wherever the frame ends. It
+    // was looked at only on a frame that ended over 18 px short of the aim point, so a round aimed at a desk or a fuel tank stepped over its near edge
+    // and landed on it untouched: half of them at 60 frames a second, two in three at 30 (one step a frame there, #1578). `tankrate`
+    if (s.ins !== undefined && !s.noHit && !s.blocked && s.travel > 0) {
+      const k0 = Math.max(0, Math.min(1, (s.t - dt) / s.T)), a0 = s.travel * k0, a1 = s.travel * k, near = s.z0 > 12 ? 100 : 26, n = Math.min(60, Math.ceil((a1 - a0) / 3));
+      const ax = s.px === undefined ? s.x0 : s.px, ay = s.px === undefined ? s.y0 : s.py, bx = s.x, by = s.y;
+      for (let q = 1; q <= n; q++) {
+        const g = a0 + (a1 - a0) * q / n; if (g <= near) continue; if (s.travel - g <= 18) break;
+        const qx = ax + (bx - ax) * q / n, qy = ay + (by - ay) * q / n, kq = g / s.travel, z = (s.z0 + s.l0) + ((s.z1 + s.l1) - (s.z0 + s.l0)) * kq + s.arc * 4 * kq * (1 - kq) - liftAt(qx, qy), oh = obstacleH(qx, qy);
+        if (oh > 0 && z < oh && !(typeof ownCover === 'function' && ownCover(s, qx, qy)) && !(s.over && ownWorksAt(qx, qy)) && !(s.ally && ownFenceAt(qx, qy))) {
+          s.x = s.x1 = qx; s.y = s.y1 = qy; s.z = z; s.z1 = Math.max(0, z); s.l1 = liftAt(qx, qy); s.t = s.T; s.blocked = true; s.target = null;
+          if (typeof coverHit === 'function' && !isGrenShot(s)) coverHit(qx, qy, s.dmg || (WEAPONS[s.slot] || {}).dmg || 3, s.enemy ? -1 : s.pi); break;
+        }
+      }
+    }
     if (k < 1 && !s.noHit && !s.blocked && s.travel > 0) {
       const gone = s.travel * k, left = s.travel - gone;
       if (gone > (s.z0 > 12 ? 100 : 26) && left > 18) {        // (clear of the shooter's own building or tower)
         // (the desk you hug: your rounds go over it; so does a tower guard's fire over his own wall; and our units' fire is
         // never stopped by our own fences and gates: before, a soldier holding a base had to shoot his own fence down first)
         const obs = (x, y) => { const h = obstacleH(x, y); return h > 0 && ((typeof ownCover === 'function' && ownCover(s, x, y)) || (s.over && ownWorksAt(x, y)) || (s.ally && ownFenceAt(x, y))) ? 0 : h; };
-        let oh = obs(s.x, s.y);
-        if (s.ins !== undefined && s.px !== undefined && !(s.z < oh)) {          // indoors the walls are thin: look along this frame's path
-          const L = Math.hypot(s.x - s.px, s.y - s.py), n = Math.min(40, Math.ceil(L / 3));
-          for (let q = 1; q < n; q++) { const qx = s.px + (s.x - s.px) * q / n, qy = s.py + (s.y - s.py) * q / n, h2 = obs(qx, qy); if (s.z < h2) { s.x = qx; s.y = qy; oh = h2; break; } }
-        }
+        const oh = obs(s.x, s.y);
         if (s.z < oh || s.z < -3 || (s.ins !== undefined && spotAt(s.x, s.y) !== s.ins)) { s.x1 = s.x; s.y1 = s.y; s.z1 = Math.max(0, s.z); s.l1 = liftAt(s.x, s.y); s.t = s.T; s.blocked = true; s.target = null; if (s.ins !== undefined && typeof coverHit === 'function' && !isGrenShot(s)) coverHit(s.x, s.y, s.dmg || (WEAPONS[s.slot] || {}).dmg || 3, s.enemy ? -1 : s.pi); }   // (indoors: the desk it hit takes it, step 7)
       }
     }
@@ -16085,8 +16181,9 @@ function propBands(sp) {
   const n = SMALL.h >> 3, B = new Int8Array(n * 2);
   for (let k = 0; k < n; k++) { B[k * 2] = -SMALL.ax; B[k * 2 + 1] = SMALL.w - SMALL.ax; }          // (the sheet can't be read: the whole sprite)
   try {
-    const c = document.createElement('canvas'); c.width = SMALL.w; c.height = SMALL.h;
-    const g = c.getContext('2d'); g.drawImage(IMG.props_small, (sp % SMALL.cols) * SMALL.w, ((sp / SMALL.cols) | 0) * SMALL.h, SMALL.w, SMALL.h, 0, 0, SMALL.w, SMALL.h);
+    // (one small canvas in plain memory for all of them: read back, a phone's own waits for its graphics chip)
+    let c = propBands.c; if (!c) { c = propBands.c = document.createElement('canvas'); c.width = SMALL.w; c.height = SMALL.h; propBands.g = c.getContext('2d', { willReadFrequently: true }); }
+    const g = propBands.g; g.clearRect(0, 0, SMALL.w, SMALL.h); g.drawImage(IMG.props_small, (sp % SMALL.cols) * SMALL.w, ((sp / SMALL.cols) | 0) * SMALL.h, SMALL.w, SMALL.h, 0, 0, SMALL.w, SMALL.h);
     const a = g.getImageData(0, 0, SMALL.w, SMALL.h).data;
     for (let k = 0; k < n; k++) {
       let l = 127, r = -128;
@@ -16602,10 +16699,10 @@ function poolShape(x, y, k, seed, s, zed) {
 // and sand as on grass and street. OWN_RING.n counts the rings drawn (`ownring`).
 const OWN_RING = { rx: 12, ry: 6, dark: 'rgba(12,15,22,0.5)', pale: 'rgba(236,240,246,0.55)', wd: 2.2, wp: 0.9, n: 0, at: null, pic: {} };
 // The ring's two lines: a dark one in the HUD plate's colour and a thin pale one inside it, so one shows on any ground.
-function ownRingPath(g, x, y, rx, ry, wd, wp) {
+function ownRingPath(g, x, y, rx, ry, wd, wp, pale) {
   const R = OWN_RING;
   g.lineWidth = wd; g.strokeStyle = R.dark; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.stroke();
-  g.lineWidth = wp; g.strokeStyle = R.pale; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.stroke();
+  g.lineWidth = wp; g.strokeStyle = pale || R.pale; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.stroke();
 }
 function ownRing(x, y) {
   const k = manK(), R = OWN_RING;
@@ -17454,7 +17551,7 @@ function squadBarList() {
   const L = SQB.list; L.length = 0;
   if (typeof seatOf !== 'function' || !players[me] || !players[me].active) return L;
   const seat = seatOf(me);
-  for (const e of enemies) { if (e.alive && e.side === seat && e.fsq === me && (e.order || 'FOLLOW') === 'FOLLOW' && !e.gone) { L.push(e); if (L.length >= SQB.n) break; } }
+  for (const e of enemies) { if (followsMe(e, seat)) { L.push(e); if (L.length >= SQB.n) break; } }
   L.sort((a, b) => (a.fsg === 1) - (b.fsg === 1)); SQB.nA = L.filter((e) => e.fsg !== 1).length;
   return L;
 }
@@ -17523,6 +17620,31 @@ function squadBarTap(x, y) {
   if (e) SQB.sel = SQB.sel === e ? null : e;
   if (e && SQB.sel === e && unitKit(e.type)) { baseTab = 'sup'; openBase(e); }     // (a soldier: the base screen's kit row is his: setManKit)
   return true;
+}
+// A RING UNDER EVERYTHING THAT FOLLOWS YOU (2026-12-22, #1630, Michael). The units on FOLLOW with you, soldiers and vehicles (`followsMe`: the
+// squad bar's own rule, FOLLOW_SQ.n at most), each player only his own: the two lines of your own soldier's ring (ownRing), the thin one in the
+// map's green for yours, so your own man still stands out. Sized to the unit: a man's from his drawn size (manK), a vehicle's from its body
+// (VEH_BODY.r). On the ground, under all that stands (game.js draw, before squadSelDraw). One small picture a size, kept, so one draw a unit
+// (fightcount, drawcount). FOL_RING.at: what the last frame drew (`followring`).
+const FOL_RING = { pale: 'rgba(112,232,112,0.85)', veh: 1.12, pic: new Map(), at: [], off: false };
+const followsMe = (e, seat) => e.alive && e.side === seat && e.fsq === me && (e.order || 'FOLLOW') === 'FOLLOW' && !e.gone;
+function followRings(ox, oy) {
+  const F = FOL_RING; F.at.length = 0;
+  if (F.off || typeof seatOf !== 'function' || !players[me] || !players[me].active) return;
+  const seat = seatOf(me), VP = world.inside ? viewPlace() : -1, gl = typeof GLR !== 'undefined' && GLR.on, s = (gl && ctx.m ? Math.abs(ctx.m[0]) : RES) || 1, k = manK();
+  let n = 0;
+  for (const e of enemies) {
+    if (!followsMe(e, seat)) continue;
+    if (++n > SQB.n) break;
+    if (e.gar >= 0 || e.tower >= 0 || (e.em && !e.em.past) || (world.inside && spotAt(e.x, e.y) !== VP)) continue;      // (in a post or on a tower, still coming out, or on another floor: not standing where you look)
+    const rx = isFoot(e.type) ? OWN_RING.rx * k : (VEH_BODY.r[e.type] || 18) * F.veh, x = e.x - ox, y = e.y - oy - liftAt(e.x, e.y);
+    if (x < -rx || x > W + rx || y < -rx || y > H + rx) continue;
+    const rp = Math.max(4, Math.round(rx * s / 2) * 2), ry = Math.round(rp / 2), w = 2 * (rp + 4), h = 2 * (ry + 4);
+    let c = F.pic.get(rp);
+    if (!c) { if (F.pic.size > 24) F.pic.clear(); c = document.createElement('canvas'); c.width = w; c.height = h; c.__gllin = true; const u = Math.min(2.4, s) * (rx > 14 ? 1.2 : 1); ownRingPath(c.getContext('2d'), w / 2, h / 2, rp, ry, Math.max(2, OWN_RING.wd * u), Math.max(1, OWN_RING.wp * u), F.pale); F.pic.set(rp, c); }
+    ctx.drawImage(c, Math.round((x - w / 2 / s) * s) / s, Math.round((y - h / 2 / s) * s) / s, w / s, h / s);
+    F.at.push([e, x, y, rx]);
+  }
 }
 // The one picked: a ring round its feet, on the ground, under all that stands (game.js draw)
 function squadSelDraw(ox, oy) {
@@ -19759,6 +19881,7 @@ function quickResume(was) {
 // --- host -> guest ------------------------------------------------------------------------------------
 function netHello() {                                 // everything a (re)joining player needs to match our world
   if (typeof tourHello === 'function' && (TOUR.on || TOUR.starting)) { if (TOUR.on && !TOUR.starting) tourHello('join'); return; }   // (a WORLD TOUR has its own: the window, tour.js S5)
+  world.ringSaid = null;                                // (their world is made new: what REPAIR WALLS costs is told again, base.js ringTick, #1675)
   const aliveCars = new Set(cars.map((c) => c.id));
   netSend({
     t: 'hello', seed, place: currentPlace, tl: targetsLeft, who: myName(), crew: currentCrew(),
@@ -19776,6 +19899,15 @@ function netHello() {                                 // everything a (re)joinin
     fw: FOGW.on ? 1 : 0,                                       // the fog of war on or off: the guest takes ours (fogReset)
     fg: typeof fogPack === 'function' ? fogPack() : null,      // (?fog=1: the ground our side has explored, fog.js)
   });
+}
+// Who follows player 2 (2026-12-22, #1630): the host keeps the orders, and player 2's own device never heard who was in their squad (`e.fsq`), so
+// it had no ring under them and no squad bar. Their places in the list x 2, + 1 for squad 2 (`e.fsg`): FOLLOW_SQ.n numbers at most.
+function followPack() { const L = [], seat = seatOf(1); enemies.forEach((e, k) => { if (e.alive && !e.gone && e.side === seat && e.fsq === 1 && (e.order || 'FOLLOW') === 'FOLLOW') L.push(k * 2 + (e.fsg === 1 ? 1 : 0)); }); return L; }
+let followHad = [];
+function followUnpack(L) {
+  for (const e of followHad) if (e.fsq === me) e.fsq = undefined;
+  followHad = [];
+  for (const q of L) { const e = enemies[q >> 1]; if (e && e.alive && !e.gone) { e.fsq = me; e.fsg = q & 1; e.order = 'FOLLOW'; followHad.push(e); } }
 }
 function buildSnapshot() {
   const g = helis[1], h = helis[0], r = Math.round;
@@ -19795,7 +19927,7 @@ function buildSnapshot() {
     if (!ve || ve.gone || (ve.by < 0 && gdist(ve.x, ve.y, g.x, g.y) > 1900)) continue;
     v.push(ve.id, r(ve.x), r(ve.y), +ve.h.toFixed(2), +ve.th.toFixed(2), ve.by, ve.alive ? 1 : 0);
   }
-  return { t: 'snap', sk: Math.round(skyClock()), tw: TOUR.on ? TOUR.wx0 + ',' + TOUR.wy0 : undefined, h: [r(h.x), r(h.y), r(h.vx), r(h.vy), +h.heading.toFixed(2)], p: [pl(players[0]), pl(players[1])], e, c, v, cv: typeof packCivs === 'function' ? packCivs(g) : [], hg: typeof hostages !== 'undefined' && hostages.some((q) => q.st === 0) ? packHostages() : undefined, hc: typeof hcPack === 'function' ? hcPack() : undefined, tl: targetsLeft, wp: typeof warPoolPack === 'function' && warPoolPack() ? warPoolPack().p : undefined, am: typeof atkMark === 'function' ? (atkMark() ? [atkMark().cx, atkMark().cy] : 0) : undefined, ad: typeof adGaugePack === 'function' ? adGaugePack(g) : undefined, bg: typeof bgPack === 'function' && BG.groups.length ? bgPack() : undefined };
+  return { t: 'snap', sk: Math.round(skyClock()), tw: TOUR.on ? TOUR.wx0 + ',' + TOUR.wy0 : undefined, h: [r(h.x), r(h.y), r(h.vx), r(h.vy), +h.heading.toFixed(2)], p: [pl(players[0]), pl(players[1])], e, c, v, fq: followPack(), cv: typeof packCivs === 'function' ? packCivs(g) : [], hg: typeof hostages !== 'undefined' && hostages.some((q) => q.st === 0) ? packHostages() : undefined, hc: typeof hcPack === 'function' ? hcPack() : undefined, tl: targetsLeft, wp: typeof warPoolPack === 'function' && warPoolPack() ? warPoolPack().p : undefined, am: typeof atkMark === 'function' ? (atkMark() ? [atkMark().cx, atkMark().cy] : 0) : undefined, ad: typeof adGaugePack === 'function' ? adGaugePack(g) : undefined, bg: typeof bgPack === 'function' && BG.groups.length ? bgPack() : undefined };
 }
 
 // --- incoming -----------------------------------------------------------------------------------------------
@@ -20010,6 +20142,7 @@ function netMessage(m) {
         if (a[11] !== undefined) { const k = players.indexOf(pl); if (campaign) { if (!campaign.credits) campaign.credits = [0, 0]; campaign.credits[seatOf(k)] = a[11]; } else pl.credits = a[11]; pl.order = a[12]; }
         if (a[10] !== undefined) { if (a[10] >= 0 && pl.gar !== a[10] && pl === player) { const bp = bpos(a[10]); heli.x = bp.x; heli.y = bp.y; heli.gx = bp.x; heli.gy = bp.y * 2; } pl.gar = a[10]; }
       }
+      if (m.fq) followUnpack(m.fq);
       const ES = m.e.length % 7 === 0 && (m.e.length === 0 || m.e[6] !== undefined) ? 7 : 6, inSnap = new Set(), want = [];   // (7: with the kind; an older host sends 6)
       for (let i = 0; i < m.e.length; i += ES) {
         const k = m.e[i], e = enemies[k];
@@ -20792,7 +20925,7 @@ function captureState() {
   return {
     v: SAVE_V, id: campaign.id, t: Date.now(), elapsed: Math.round(campaign.elapsed), wave: Math.round(campaign.waveClock), waves: campaign.waves, won: campaign.won,
     wb: typeof warPoolPack === 'function' ? warPoolPack() : null,     // (the war block: the reserves, war.js WAR_POOL)
-    cells: [...changedCells].map((i) => [i, world.small[i], world.large[i]]),
+    cells: [...changedCells].map((i) => [i, world.ringFix && world.ringFix.has(i) ? wallFixOrig(i) : world.small[i], world.large[i]]),      // (a wall piece paid for that waits for somebody to step out: mended, base.js ringMend)
     it: world.intel || 0,                             // (intel got out in this battle: their air defence laid bare, radar.js; Astra round 5 #20)
     sk: players.map((p) => [p.score || 0, p.kills || {}]),       // (each seat's score and kill breakdown: Continue keeps them, Astra round 5 #10)
     built: campaign.built.slice(), bt: Object.assign({}, campaign.bt || {}),
@@ -22110,7 +22243,7 @@ let cloudBad = false;                                   // GitHub turned the key
 function setCloud(c, quiet) {
   if (!c || !c.repo || !c.token) return;
   lsSet(CLOUD_KEY, { repo: c.repo, token: c.token }); lsSet('strike.v1.hadcloud', 1); cloudBad = false;
-  cloudMirror({ repo: c.repo, token: c.token });
+  cloudMirror({ repo: c.repo, token: c.token }); if (typeof repAuto === 'function' && typeof REP !== 'undefined') repAuto();      // (its games are recorded and reported: report.js)
   if (!quiet && typeof sayLocal === 'function') sayLocal('CLOUD SAVE ON FOR THIS DEVICE', 4);
 }
 function keepDb(fn) {
@@ -22143,7 +22276,7 @@ function cloudRefused(status) {
   if (!cloudBad && typeof sayLocal === 'function') sayLocal('CLOUD KEY REFUSED: OPEN CLOUD SAVE', 8);
   cloudBad = true; cloudState.status = 'CLOUD KEY EXPIRED OR REVOKED';
 }
-const cloudState = { pending: new Map(), sha: new Map(), last: 0, busy: false, status: '' };
+const cloudState = { pending: new Map(), sha: new Map(), last: 0, busy: false, status: '', puts: 0 };      // (puts: writes on their way; a play report waits for them, report.js)
 const b64enc = (s) => btoa(unescape(encodeURIComponent(s)));
 const b64dec = (s) => decodeURIComponent(escape(atob(s.replace(/\s/g, ''))));
 async function cloudGet(name) {
@@ -22159,7 +22292,8 @@ async function cloudPut(name, data, keepalive) {
   const c = cloudCfg(); if (!c) return;
   const body = { message: 'save ' + name, content: b64enc(JSON.stringify(data)) };
   const sha = cloudState.sha.get(name); if (sha) body.sha = sha;
-  const r = await fetch('https://api.github.com/repos/' + c.repo + '/contents/' + name.split('/').map(encodeURIComponent).join('/') + '.json', { method: 'PUT', keepalive: !!keepalive, headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' }, body: JSON.stringify(body) });
+  repStop(); cloudState.puts++;
+  let r; try { r = await fetch('https://api.github.com/repos/' + c.repo + '/contents/' + name.split('/').map(encodeURIComponent).join('/') + '.json', { method: 'PUT', keepalive: !!keepalive, headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' }, body: JSON.stringify(body) }); } finally { cloudState.puts--; }
   if (r.status === 409 || r.status === 422) return 'conflict';
   if (!r.ok) { cloudRefused(r.status); throw new Error('GitHub answered ' + r.status); }
   const j = await r.json();
@@ -22202,7 +22336,7 @@ async function cloudFlush(leaving) {
     if (out) { if (cloudState.pending.get(name) === data) cloudState.pending.delete(name); } else left++;
   }
   cloudState.busy = false;
-  if (!left && !cloudState.pending.size) { CLOUD_RETRY.n = 0; cloudState.status = 'SAVED ' + new Date().toLocaleTimeString().slice(0, 5); return; }
+  if (!left && !cloudState.pending.size) { CLOUD_RETRY.n = 0; cloudState.status = 'SAVED ' + new Date().toLocaleTimeString().slice(0, 5); if (document.hidden) repTick(); return; }
   if (left) { cloudState.status = cloudBad ? 'CLOUD KEY EXPIRED OR REVOKED' : why ? 'CLOUD SAVE FAILED: ' + why : 'CLOUD SAVE WAITING'; CLOUD_RETRY.n++; }
   clearTimeout(CLOUD_RETRY.t); if (left && cloudBad) return;           // (a revoked key: no use trying again till a new one is typed in)
   CLOUD_RETRY.t = setTimeout(() => cloudFlush(false), left ? Math.min(CLOUD_RETRY.max, CLOUD_RETRY.base * 2 ** (CLOUD_RETRY.n - 1)) * 1000 : 0);   // (a newer copy queued while writing: at once)
@@ -22309,7 +22443,7 @@ function cloudScreen() {
   if (!storageWorks()) $('cloud-status').textContent = 'NOTHING IS KEPT: PRIVATE BROWSING';
   $('cloud-back').onclick = () => { if (eng) keep(); mapsScreen(); };
   if (on) {
-    $('cloud-off').onclick = () => { if (!confirmOff()) return; LS_MEM.delete(CLOUD_KEY); try { localStorage.removeItem(CLOUD_KEY); localStorage.removeItem('strike.v1.hadcloud'); } catch (err) { /* ignore */ } cloudMirror(null); mapsScreen(); };
+    $('cloud-off').onclick = () => { if (!confirmOff()) return; LS_MEM.delete(CLOUD_KEY); try { localStorage.removeItem(CLOUD_KEY); localStorage.removeItem('strike.v1.hadcloud'); } catch (err) { /* ignore */ } cloudMirror(null); repAuto(); mapsScreen(); };
     $('cloud-link').onclick = async () => {
       const url = cloudLink(); if (!url) return;
       try { if (navigator.share) { await navigator.share({ title: 'Strike cloud save', url }); return; } } catch (err) { /* cancelled */ }
@@ -28680,8 +28814,9 @@ function wallFixTick() {
 // REPAIR WALLS (2026-12-22, #1633, Michael: "Need to be able to repair the concrete walls when damaged, it can be the same but
 // [buy] button"): with a piece of a concrete ring damaged or gone, the CONCRETE WALLS tile (wallTile) is REPAIR WALLS, and one tap mends
 // the whole ring, its gates too, to full health. Priced by what is lost: a piece gone is its share of a new ring (CWALL_COST), one hurt
-// the same share of its health; never above a new ring. A piece somebody stands in is mended, and paid for, once it is clear (`ringTick`,
-// world.ringFix: cell -> player). The host does it, and tells player 2 the price for the base they are at ('wring': what a standing wall has lost is only
+// the same share of its health; never above a new ring. The price on the tile is taken once, at the tap (#1675: a piece that waited was
+// charged again, rounded up again, or dropped for want of credits). A piece somebody stands in is mended once it is clear (`ringTick`,
+// world.ringFix: the cells paid for; a save has them mended, captureState). The host does it, and tells player 2 the price for the base they are at ('wring': what a standing wall has lost is only
 // known on the host). One piece by hand (REPAIR WALL) stays, and a fence ring still sells CONCRETE WALLS.
 const RING_FIX = { step: 5, every: 0.3 };
 function ringLost(i) { const o = wallFixOrig(i); return world.small[i] !== o ? 1 : Math.max(0.05, Math.min(1, (propHp[i] || 0) / SMALL_DEF[o].hp)); }
@@ -28698,24 +28833,17 @@ function ringUp(i) { world.small[i] = wallFixOrig(i); propHp[i] = 0; cellChanged
 function ringMend(pi, zone, box) {
   const { list, one } = ringBroken(zone, box); if (!list.length) return;
   if (credits(pi) < ringCost(list, one)) { sayTo(pi, 'NOT ENOUGH CREDITS', 2); return; }
-  const now = list.filter((i) => wallClear(i)), wait = world.ringFix || (world.ringFix = new Map());
-  const cost = ringCost(now, one);
+  const now = list.filter((i) => wallClear(i)), wait = world.ringFix || (world.ringFix = new Set()), cost = ringCost(list, one);
   for (const i of now) ringUp(i);
-  for (const i of list) if (!now.includes(i)) wait.set(i, { pi, one });
-  if (cost) addCredits(pi, -cost);
+  for (const i of list) if (!now.includes(i)) wait.add(i);
+  addCredits(pi, -cost);
   if (typeof soundRepair === 'function') soundRepair(helis[pi].x, helis[pi].y, 'done');
   sayTo(pi, 'WALLS REPAIRED. ' + credits(pi) + ' CREDITS LEFT', 3);
   if (campaign) autosave(false);
 }
 function ringTick() {                                        // host: the pieces that waited for somebody to step out; player 2's price
   if (time < (world.ringT || 0)) return; world.ringT = time + RING_FIX.every;
-  if (world.ringFix) for (const [i, w] of world.ringFix) {
-    if (!wallBroken(i)) { world.ringFix.delete(i); continue; }
-    if (!wallClear(i)) continue;
-    const c = ringCost([i], w.one); world.ringFix.delete(i);
-    if (credits(w.pi) < c) continue;                          // (not enough left: the tile asks again)
-    ringUp(i); addCredits(w.pi, -c);
-  }
+  if (world.ringFix) for (const i of world.ringFix) if (!wallBroken(i)) world.ringFix.delete(i); else if (wallClear(i)) { world.ringFix.delete(i); ringUp(i); }
   if (role !== 'host' || !players[1].active) return;
   const k = siteHere(1), p = baseHere(1), zone = p ? p.zone : k >= 0 ? -10 - k : null; if (zone === null) return;
   const n = ringPrice(zone, p ? ringBox(p) : null), was = world.ringSaid;
@@ -29700,7 +29828,7 @@ function reinforceTower(pi, i) {
   const p = posts.find((q) => q.i === i && q.side !== 'army') || posts.find((q) => q.i === i);
   if (!towerHome(pi)) { towerNo(pi, 'reinforce', 'away', AWAY_TEXT); return; }
   if (!p) { towerNo(pi, 'reinforce', 'no post', 'NO TOWER THERE'); return; }
-  if (p.side === 'army' || p.side !== seatOf(pi)) { towerNo(pi, 'reinforce', 'not ours', 'NOT OUR TOWER'); return; }
+  if (!ourPost(pi, p)) { towerNo(pi, 'reinforce', 'not ours', 'NOT OUR TOWER'); return; }
   if (world.small[i] === P.TOWER2) { towerNo(pi, 'reinforce', 'done already', 'ALREADY REINFORCED'); return; }
   if (world.small[i] !== P.TOWER) { towerNo(pi, 'reinforce', 'tower hit (' + world.small[i] + ')', 'REPAIR THE TOWER FIRST'); return; }
   if (!herePosts(pi).includes(p)) { towerNo(pi, 'reinforce', 'other base', 'NOT AT THIS BASE'); return; }
@@ -29719,7 +29847,7 @@ function mountTurret(pi, i, kind) {
   const p = posts.find((q) => q.i === i && q.side !== 'army') || posts.find((q) => q.i === i), b = towerHome(pi), A = OURAD[kind];
   if (!b) { towerNo(pi, w, 'away', AWAY_TEXT); return; }
   if (!p || !A) { towerNo(pi, w, 'no post', 'NO TOWER THERE'); return; }
-  if (p.side === 'army' || p.side !== seatOf(pi)) { towerNo(pi, w, 'not ours', 'NOT OUR TOWER'); return; }
+  if (!ourPost(pi, p)) { towerNo(pi, w, 'not ours', 'NOT OUR TOWER'); return; }
   if (!towerStands(i) || !(TOWER_MOUNT.kinds[world.small[i]] || []).includes(kind)) { towerNo(pi, w, 'tower ' + world.small[i], 'REPAIR THE TOWER FIRST'); return; }
   if (mountedOn(i)) { towerNo(pi, w, 'armed already', 'TOWER ALREADY ARMED'); return; }
   if (!herePosts(pi).includes(p)) { towerNo(pi, w, 'other base', 'NOT AT THIS BASE'); return; }
@@ -29860,7 +29988,8 @@ const myPosts = (pi) => posts.filter((p) => p.side === seatOf(pi) && isTwr(world
 // The towers of the base you're at (anyone's on our side, in co-op): the BASE screen mans and upgrades only these
 // Only towers we hold (2026-12-20, #1225, Michael's iPad on ddc30a74ec: REINFORCE tapped six times and TOWER GUN once on a
 // tower of the other seat's, each refused 'not ours' with only a tap sound: the panel listed every numbered side's towers).
-const ourPost = (pi, p) => !!p && p.side === seatOf(pi);
+// Alone, every base is yours (base.js ownsPad), so HOME 2's towers are too (2026-12-23, #1634: they were player 2's, whoever played).
+const ourPost = (pi, p) => !!p && (p.side === seatOf(pi) || (!twoUp() && typeof p.side === 'number' && p.side >= 0));
 function herePosts(pi) {
   const b = baseHere(pi), r = b && padRect(b);
   if (!r) { const k = siteHere(pi); return k >= 0 ? sitePosts(k).filter((p) => ourPost(pi, p)) : []; }            // a site of yours (sites.js): its own towers
@@ -29925,10 +30054,12 @@ function postShop() {
   // the base you're at only (base.js baseHere): its towers on a map of it
   const mine = herePosts(me), cr = credits(me), hp = baseHere(me), hr = hp && padRect(hp);
   const sk = hp ? -1 : siteHere(me);
-  const wl = !mine.length ? null : sk >= 0 ? { id: -10 - sk, r: siteRect(world.sites[sk]), sides: '' } : wallOf(mine[0]) || (hr && { id: hp.zone, r: hr, sides: '' });
+  // (the picture is drawn from the base itself, never from its towers: with none of yours standing there was no picture and no
+  // ground spots, though the tiles still sold. 2026-12-23, #1634)
+  const hm = hr && baseMid(hr), wl = sk >= 0 ? { id: -10 - sk, r: siteRect(world.sites[sk]), sides: '' } : hr ? (world.walls || []).find((w) => inBaseRect(w.r, hm.x, hm.y)) || { id: hp.zone, r: hr, sides: '' } : null;
   const gh = hp && hr ? hp : sk >= 0 ? sitePad(sk) : null;      // (where the ground spots are sold: the base, else the site you stand on: base.js sitePad)
   const gPanel = (kind) => '<div class="tpanel" data-ts><b>GROUND SPOT</b><span data-v>' + (kind ? OURAD[kind].label || ENEMY[kind].name : 'EMPTY') + '</span>' + ourAdTiles(gh, kind) + '</div>';
-  if (!wl) return '<p class="sec" data-ts>TOWERS</p><p class="fine" data-ts>No towers at this ' + (sk >= 0 ? 'site' : 'base') + '.</p>' + (gh ? gPanel() : '');      // (a forward base with no towers still sells what stands on the ground)
+  if (!wl) return '';      // (at no base and no site)
   towerView.wall = wl.id;
   const tabs = '';
   // iso diagram: cell (x, y) of the base -> px
@@ -32214,7 +32345,7 @@ const FAQ = [
   ] },
   { id: 'save', name: 'SAVING', qa: [
     ['Is my game saved?', 'The battle saves as you play, in this browser. Free play and real places are not saved.'],
-    ['What is CLOUD SAVE?', 'It keeps your progress across devices. ADD A DEVICE sends a link that switches it on there: send it only to your own devices, it carries the key. The first device is set up with DIAGNOSTICS on: five quick touches on the OPTIONS heading.'],
+    ['What is CLOUD SAVE?', 'It keeps your progress across devices. It also sends a short report of each game (device, speed, errors; no names) to the same place, where anyone can read it. ADD A DEVICE sends a link that switches it on there: send it only to your own devices, it carries the key. The first device is set up with DIAGNOSTICS on: five quick touches on the OPTIONS heading.'],
     ['What are the two RESTART buttons?', 'Both are in the MENU. RESTART plays the map again with the same bases. RESTART: NEW BASES lays the enemy\'s bases out again.'],
   ] },
   // (what each switch in OPTIONS does: it was a paragraph under the buttons until the GUI rule, 2026-12-08)
@@ -41615,9 +41746,10 @@ function updateScars(dt) {
 }
 
 // --- drawing -------------------------------------------------------------------------------------------------------
+const SCAR_ROWS = 3;                                                  // (trees alone burn and fall, TREE_SP: all in the sheet's first three rows. The whole sheet was 4.1 MB of a phone's memory: 2026-12-23, #1682)
 let SCAR_DARK = null;                                                 // the props sheet burnt black (a burning tree, a falling one)
 function scarDark() {
-  if (!SCAR_DARK && IMG.props_small) { SCAR_DARK = darkened(IMG.props_small); if (typeof GLR !== 'undefined' && GLR.touch) GLR.touch(SCAR_DARK); }
+  if (!SCAR_DARK && IMG.props_small) { SCAR_DARK = darkened(IMG.props_small, SMALL.h * SCAR_ROWS); if (typeof GLR !== 'undefined' && GLR.touch) GLR.touch(SCAR_DARK); }
   return SCAR_DARK;
 }
 // Into the draw rows (collectDynamics): falling trees, burning ones (blackening), wrecks whose vehicle is gone.
@@ -49571,7 +49703,8 @@ const DIAG_CRASH_ROWS = 24, DIAG_CRASH_KEEP = 3, DIAG_CRASH_EV = 12;
 const DIAG_PH = ['step', 'war', 'civ', 'fx', 'ground', 'drawT', 'hud', 'glT', 'upD', 'hills', 'units', 'rows'];        // (raw times; diagSplit makes the phases)
 const DIAG_SHOW = ['sim', 'war', 'civ', 'fx', 'ground', 'draw', 'hud', 'up', 'gl', 'other'];
 const DIAG = {
-  on: false, log: null, timer: 0, win: null, frames: 0, skip: false, audio: '', audioCtx: null, orient: '', last: {},
+  on: false, auto: false, log: null, timer: 0,      // (auto: only because cloud save is on, report.js: shorter, and not shown in OPTIONS)
+  win: null, frames: 0, skip: false, audio: '', audioCtx: null, orient: '', last: {},
   ph: Object.fromEntries(DIAG_PH.map((k) => [k, 0])), prev: null,
   arm: /^#join=/.test(location.hash), load: 0,             // (diagGame: the next game started begins a new report)
 };
@@ -49663,8 +49796,9 @@ function diagNote(kind, detail) {
   if (!DIAG.on || !DIAG.log) return;
   const ev = DIAG.log.events, d = String(detail === undefined ? '' : detail).replace(/\s+/g, ' ').slice(0, 200), prev = ev[ev.length - 1];
   if (prev && prev.k === kind && prev.d === d && diagT() - prev.t < 60) { prev.n = (prev.n || 1) + 1; return; }      // the same thing again: counted, not repeated
+  if (kind === 'error') repSee(DIAG.log);
   ev.push({ t: diagT(), k: kind, d });
-  if (ev.length > DIAG_MAX_EVENTS) ev.splice(0, ev.length - DIAG_MAX_EVENTS);
+  const most = DIAG.auto ? REP.EVENTS : DIAG_MAX_EVENTS; if (ev.length > most) ev.splice(0, ev.length - most);
   DIAG.log.counts[kind] = (DIAG.log.counts[kind] || 0) + 1;
 }
 // every frame, from frame() in game.js (only while on)
@@ -49727,14 +49861,14 @@ function diagTick() {
   const m1 = (v) => (w.n ? Math.round(v / w.n * 10) / 10 : 0), see = [0, 0];
   if (typeof enemies !== 'undefined' && typeof onScreen === 'function') for (const e of enemies) if (e.alive && !e.gone && onScreen(e.x, e.y, 0)) see[typeof isZed === 'function' && isZed(e.type) ? 0 : 1]++;
   const row = { js: [m1(w.js), m1(w.sim), m1(w.drw), m1(w.glm)], see, t: Math.round(diagT()), fps, min, sp: w.spikes.slice(0, 40), spN: w.spikes.length, det: detail, zoom, res: hd.res, hd: hd.sheets, gl: hd.gl ? hd.gl.sent + '/' + hd.gl.dropped + (hd.gl.waiting ? '~' + hd.gl.waiting : '') + ' ' + hd.gl.mb + 'MB' : '2D', heap: diagHeap(), au: diagAudio(), hid: document.hidden ? 1 : 0 };
-  const L = DIAG.log; L.rows.push(row); if (L.rows.length > DIAG_MAX_ROWS) L.rows.splice(0, L.rows.length - DIAG_MAX_ROWS);
+  const L = DIAG.log; L.rows.push(row); { const most = DIAG.auto ? REP.ROWS : DIAG_MAX_ROWS; if (L.rows.length > most) L.rows.splice(0, L.rows.length - most); }
   L.frames += w.n; L.frameMs += w.sum; L.spikes += w.spikes.length; L.worst = Math.max(L.worst, ...w.spikes, 0);
   if (w.n) L.minFps = Math.min(L.minFps === null ? Infinity : L.minFps, min);
   if (DIAG.last.det && DIAG.last.det !== detail) diagNote('detail', DIAG.last.det + ' -> ' + detail);
   if (DIAG.last.zoom && DIAG.last.zoom !== zoom) diagNote('zoom', DIAG.last.zoom + ' -> ' + zoom);
   if (DIAG.last.hd && DIAG.last.hd !== hd.sheets) diagNote('hd', DIAG.last.hd + ' -> ' + hd.sheets);
   DIAG.last = { det: detail, zoom, hd: hd.sheets };
-  L.end = Date.now(); diagNewWindow(); diagSave();
+  L.end = Date.now(); repPlayed(L); diagNewWindow(); diagSave(); repTick();
 }
 function diagSave() { if (DIAG.log) diagLs(DIAG_LOG_KEY, JSON.stringify(DIAG.log)); }
 function diagOrient() {                                    // the window's shape decides (what the game lays out for); the screen's own type is noted too
@@ -49780,7 +49914,7 @@ function diagGame(id) {
   DIAG.arm = false;
   const C = DIAG.log.crashes || [], g = C.filter((c) => c.game), last = (g.length ? g : C).slice(-1)[0];
   const tap = DIAG.log.events.filter((e) => e.k === 'tap').slice(-1)[0], now = diagT();
-  diagStart(true);
+  repLeft(DIAG.log); diagStart(true); repGame();
   if (tap && now - tap.t < 3) diagNote('tap', tap.d);      // (the tap that started it, the sound's first too, is this game's)
   if (last) DIAG.log.last = last;
   DIAG.log.game = true; DIAG.probe = null; IRQ.cur = null;
@@ -49808,6 +49942,7 @@ function diagStart(fresh) {
       const from = old.pageStart || 0, rows = old.rows.filter((r) => r.t >= from).slice(-DIAG_CRASH_ROWS);
       old.crashes = (old.crashes || []).concat([{ load: old.loads - 1, from: Math.round(from), end: Math.round((old.end - old.t0) / 1000), rows, game: old.game !== false, hid: ((old.events.filter((e) => e.k === 'page' && /^(hidden|shown)$/.test(e.d)).slice(-1)[0]) || {}).d === 'hidden', build: was, at: old.end, ev: old.events.filter((e) => e.t >= from).slice(-DIAG_CRASH_EV) }]).slice(-DIAG_CRASH_KEEP);
     }
+    if (old.rep && old.game && ended !== 'closed normally') old.rep.died = true;      // (its report goes now: report.js)
     diagNote('page', 'reload #' + old.loads + ', previous page ' + ended + ' at ' + Math.round((old.end - old.t0) / 1000) + ' s');
     old.game = false;                                      // (until play begins: diagArm)
   } else {
@@ -49820,7 +49955,7 @@ function diagStart(fresh) {
   DIAG.prev = null; diagNewWindow(); clearInterval(DIAG.timer); DIAG.timer = setInterval(diagTick, DIAG_EVERY); diagSave();
 }
 function diagStop() { if (DIAG.on) { diagTick(); diagNote('page', 'recording stopped'); diagSave(); } DIAG.on = false; clearInterval(DIAG.timer); DIAG.win = null; }
-function diagSet(on) { diagLs(DIAG_ON_KEY, on ? '1' : null); if (on) diagStart(true); else diagStop(); }
+function diagSet(on) { diagLs(DIAG_ON_KEY, on ? '1' : null); if (on) { DIAG.auto = false; diagStart(true); } else { diagStop(); repAuto(); } }
 
 // --- the report ---------------------------------------------------------------------------------------------------------
 function diagBrowser(ua) {
@@ -49850,6 +49985,12 @@ function diagGPU() {
   } catch (e) { return '?'; }
 }
 const diagDur = (s) => { s = Math.round(s); return (s >= 3600 ? Math.floor(s / 3600) + 'h' : '') + (s >= 60 ? Math.floor(s % 3600 / 60) + 'm' : '') + (s % 60) + 's'; };
+// lines of COPY REPORT that a play report (report.js) carries too
+const diagRowLine = (r) => r.t + ' ' + r.fps + '/' + r.min + ' ' + (r.spN ? r.spN + ':' + r.sp.join(',') + (r.spN > r.sp.length ? '..' : '') : '0') + ' ' + r.det + ' ' + r.zoom + ' ' + r.res + ' ' + r.hd.replace(' ', ':') + ' ' + r.gl.replace(' ', ',') + ' ' + r.heap + ' ' + r.au + (r.js ? ' js ' + r.js.join('/') + ' see ' + r.see[0] + 'z+' + r.see[1] : '') + (r.hid ? ' HIDDEN' : '');
+const diagSlowLine = (f) => f.t + ' ' + f.ms + 'ms ' + f.zoom + ' | js ' + f.js + ' = ' + DIAG_SHOW.map((k) => k + ' ' + f[k] + (k === 'draw' && Array.isArray(f.dp) ? ' [' + f.dp.join(' / ') + ']' : '')).join(' ') + ' (trim ' + f.trim + '; cut ' + (f.cut || 0) + ' resize ' + (f.rz || 0) + '; flush ' + f.flush + ' pump ' + f.pump + (f.pb ? ' [' + f.pb + ']' : '') + '; ' + f.mb + ' MB / ' + f.un + (f.ub ? ' [' + f.ub + ']' : '') + '; first drawn ' + (f.fd || 0) + ' ' + (f.fdMB || 0) + ' MB, warmed ' + (f.wm || 0) + ') | out ' + f.out;
+const diagEvLine = (e) => (e ? e.t + ' ' + e.k + ' ' + e.d + (e.n > 1 ? ' (x' + e.n + ')' : '') : '?');
+const diagDevLine = () => 'DEVICE ' + diagDevice(navigator.userAgent) + ' · screen ' + screen.width + 'x' + screen.height + ' @' + (window.devicePixelRatio || 1) + 'x · window ' + innerWidth + 'x' + innerHeight + ' · touch ' + (navigator.maxTouchPoints || 0) + ' · cores ' + (navigator.hardwareConcurrency || '?') + ' · mem ' + (navigator.deviceMemory ? navigator.deviceMemory + 'GB' : '?') + (typeof MOBILE !== 'undefined' && MOBILE ? ' · mobile' : '');
+function diagSumLine(L) { const c = L.counts || {}, n = (k, re) => (L.events || []).filter((e) => e && e.k === k && re.test(e.d)).reduce((s, e) => s + (e.n || 1), 0); const avg = L.frames ? Math.round(L.frames * 10000 / Math.max(1, L.frameMs)) / 10 : 0; return 'SUMMARY fps avg ' + avg + ' min ' + (L.minFps === null ? '?' : L.minFps) + ' · spikes>' + DIAG_SPIKE + 'ms ' + L.spikes + ' (worst ' + L.worst + 'ms) · gl lost ' + n('gl', /lost/) + ' restored ' + n('gl', /restored/) + ' · text fallbacks ' + (c.text || 0) + ' · errors ' + (c.error || 0) + ' · audio changes ' + (c.audio || 0) + ' · orientation changes ' + (c.orient || 0); }
 // (#1644: a part that throws is a line in the report, `part`, and the rest goes on)
 function diagReport() {
   const out = [], why = (e) => ' failed: ' + (e && e.message), part = (name, fn) => { try { const v = fn(); if (v) out.push(...(Array.isArray(v) ? v : [v])); } catch (e) { out.push(name + why(e)); } };
@@ -49857,26 +49998,25 @@ function diagReport() {
   const L = DIAG.log;
   if (!L) return 'STRIKE DIAG: nothing recorded (turn DIAGNOSTICS on in OPTIONS, play, then COPY REPORT)';
   const ua = navigator.userAgent, c = L.counts || {}, builds = L.builds || [], rows = L.rows || [], dur = (L.end - L.t0) / 1000, day = (t) => (Number.isFinite(t) ? new Date(t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '?');
-  const avg = L.frames ? Math.round(L.frames * 10000 / Math.max(1, L.frameMs)) / 10 : 0;
   part('STRIKE DIAG', () => 'STRIKE DIAG · ' + (VNUM ? VNUM + ' (build ' + BUILD + ')' : 'build ' + BUILD) + (builds.length > 1 ? ' (also ' + builds.filter((b) => b !== BUILD).join(',') + ')' : '') + ' · ' + day(Date.now()));
   part('DURATION', () => 'DURATION ' + diagDur(dur) + ' recorded since ' + day(L.t0) + ' · page loads ' + L.loads + (DIAG.on ? '' : ' · recording OFF'));
   if (tick) out.push(tick);
-  part('DEVICE', () => 'DEVICE ' + diagDevice(ua) + ' · screen ' + screen.width + 'x' + screen.height + ' @' + (window.devicePixelRatio || 1) + 'x · window ' + innerWidth + 'x' + innerHeight + ' · touch ' + (navigator.maxTouchPoints || 0) + ' · cores ' + (navigator.hardwareConcurrency || '?') + ' · mem ' + (navigator.deviceMemory ? navigator.deviceMemory + 'GB' : '?') + (typeof MOBILE !== 'undefined' && MOBILE ? ' · mobile' : ''));
+  part('DEVICE', diagDevLine);
   part('BROWSER', () => 'BROWSER ' + diagBrowser(ua) + (typeof standalone === 'function' && standalone() ? ' · home screen app' : '') + ' · ' + ua);
   part('GPU', () => 'GPU ' + diagGPU());
   part('NOW', () => 'NOW detail ' + diagDetail() + ' · zoom ' + diagZoom() + ' · RES ' + (typeof RES !== 'undefined' ? RES : '?') + (typeof SUP !== 'undefined' && SUP > 1 ? ' x' + SUP + ' (4x cells ' + V4.cells.size + ', ' + Math.round(V4.bytes / 1048576) + ' of ' + Math.round(V4.MAX / 1048576) + ' MB)' : '') + ' · heap MB ' + diagHeap() + ' · audio ' + diagAudio() + ' · orient ' + DIAG.orient);
-  part('SUMMARY', () => 'SUMMARY fps avg ' + avg + ' min ' + (L.minFps === null ? '?' : L.minFps) + ' · spikes>' + DIAG_SPIKE + 'ms ' + L.spikes + ' (worst ' + L.worst + 'ms) · gl lost ' + diagCount('gl', /lost/) + ' restored ' + diagCount('gl', /restored/) + ' · text fallbacks ' + (c.text || 0) + ' · errors ' + (c.error || 0) + ' · audio changes ' + (c.audio || 0) + ' · orientation changes ' + (c.orient || 0));
+  part('SUMMARY', () => diagSumLine(L));
   part('ROWS', () => 'ROWS every 5s, last ' + Math.min(DIAG_REPORT_ROWS, rows.length) + ' of ' + rows.length + ': t fps/min spikes(ms) detail zoom res hd(sheets) gl(pieces sent/dropped MB) heapMB audio js(mean ms a frame: script/step/draw/webgl) see(zombies+others on screen)');
   if (typeof perfLine === 'function') { try { out.push(perfLine()); } catch (e) { /* the report goes on */ } }     // (what AUTO detail is at and waiting for: game.js)
   if (typeof ordersDiag === 'function') { try { const o = ordersDiag(me); if (o) out.push(o); } catch (e) { /* the report goes on */ } }      // (ATTACK / DEFEND / FOLLOW counts: base.js)
   if (typeof warDiag === 'function') part('WAR', () => warDiag());
   if (typeof nestReport === 'function') { let n = null; try { n = nestReport(); } catch (e) { n = ['NESTS report failed: ' + (e && e.message)]; } if (n) for (const l of n) out.push(l); }      // (each nest: health, hits by source, who aims at it: zombies.js)
-  const rowText = (r) => { try { return rowLine(r); } catch (e) { return 'a row' + why(e); } }, rowLine = (r) => r.t + ' ' + r.fps + '/' + r.min + ' ' + (r.spN ? r.spN + ':' + r.sp.join(',') + (r.spN > r.sp.length ? '..' : '') : '0') + ' ' + r.det + ' ' + r.zoom + ' ' + r.res + ' ' + r.hd.replace(' ', ':') + ' ' + r.gl.replace(' ', ',') + ' ' + r.heap + ' ' + r.au + (r.js ? ' js ' + r.js.join('/') + ' see ' + r.see[0] + 'z+' + r.see[1] : '') + (r.hid ? ' HIDDEN' : '');
+  const rowText = (r) => { try { return diagRowLine(r); } catch (e) { return 'a row' + why(e); } };
   for (const r of rows.slice(-DIAG_REPORT_ROWS)) out.push(rowText(r));
-  const evText = (e) => (e ? e.t + ' ' + e.k + ' ' + e.d + (e.n > 1 ? ' (x' + e.n + ')' : '') : '?');
+  const evText = diagEvLine;
   if (L.last) part('THE LAST GAME', () => {                // the game before this one, when its page ended without closing (diagGame). Any field may be
     const c = L.last, R = c.rows || [], E = c.ev || [];     // missing: a record an older build left (#1644: no `at`, and the report threw)
-    return [(c.game ? 'LAST GAME ENDED WITHOUT CLOSING (' : 'THE PAGE BEFORE ENDED WITHOUT CLOSING, ON THE TITLE (') + (c.hid ? 'while hidden: the system may have closed it' : 'killed or crashed?') + '): build ' + (c.build || '?') + ' · ' + (c.end >= c.from ? diagDur(c.end - c.from) : '?') + ' long, to ' + day(c.at) + ' · its last ' + R.length + ' rows and ' + E.length + ' events:',
+    return [(c.game === undefined ? 'THE PAGE BEFORE ENDED WITHOUT CLOSING, IN A GAME OR ON THE TITLE: UNKNOWN (' : c.game ? 'LAST GAME ENDED WITHOUT CLOSING (' : 'THE PAGE BEFORE ENDED WITHOUT CLOSING, ON THE TITLE (') + (c.hid ? 'while hidden: the system may have closed it' : 'killed or crashed?') + '): build ' + (c.build || '?') + ' · ' + (c.end >= c.from ? diagDur(c.end - c.from) : '?') + ' long, to ' + day(c.at) + ' · its last ' + R.length + ' rows and ' + E.length + ' events:',
       ...R.map(rowText), ...E.map((e) => '  ' + evText(e))];
   });
   for (const c of L.crashes || []) part('A PAGE THAT ENDED', () => ['PAGE ' + c.load + ' ENDED WITHOUT CLOSING at ' + c.end + ' (its rows from ' + c.from + '), last ' + (c.rows || []).length + ':', ...(c.rows || []).map(rowText)]);      // pages that ended without closing: their last rows, always
@@ -49885,7 +50025,7 @@ function diagReport() {
   part('SOUND TAKEN AWAY', irqLines);
   const slow = L.slow || [];
   out.push('SLOW FRAMES worst ' + slow.length + ' of ' + (L.slowN || 0) + ' over ' + DIAG_SPIKE + 'ms (ms; the work of the frame before the gap; out = outside the script: GPU, GC, browser): t gap zoom | js = ' + DIAG_SHOW.join(' ') + ' ([draw: hills made ahead / what moves and its shadows / what stands, row by row]; trim; cut = pieces cut out of sheets and resize = the canvases of the view remade, both inside draw; gl = flush + pump [its scan, send, tex = texture objects made, crop, dec; wk = HD cut in the worker] + the rest; uploads MB / calls) | out');
-  for (const f of slow) part('a slow frame', () => f.t + ' ' + f.ms + 'ms ' + f.zoom + ' | js ' + f.js + ' = ' + DIAG_SHOW.map((k) => k + ' ' + f[k] + (k === 'draw' && Array.isArray(f.dp) ? ' [' + f.dp.join(' / ') + ']' : '')).join(' ') + ' (trim ' + f.trim + '; cut ' + (f.cut || 0) + ' resize ' + (f.rz || 0) + '; flush ' + f.flush + ' pump ' + f.pump + (f.pb ? ' [' + f.pb + ']' : '') + '; ' + f.mb + ' MB / ' + f.un + (f.ub ? ' [' + f.ub + ']' : '') + '; first drawn ' + (f.fd || 0) + ' ' + (f.fdMB || 0) + ' MB, warmed ' + (f.wm || 0) + ') | out ' + f.out);
+  for (const f of slow) part('a slow frame', () => diagSlowLine(f));
   const ev = L.events || [];
   out.push('EVENTS ' + ev.length + ': t kind detail');
   for (const e of ev) out.push(evText(e));
@@ -49911,13 +50051,15 @@ function diagCount(kind, re) { return DIAG.log ? DIAG.log.events.filter((e) => e
 // to the clipboard: the Clipboard API, else the old copy command, else the text shown in the menu to copy by hand. The button
 // always says something (#1644): COPYING at the tap, and a clipboard that has not answered in DIAG_COPY_MS is not waited for
 const DIAG_COPY_MS = 2000;
+let diagTap = 0;                                           // (each tap owns its wait: an earlier one's answer never writes over a later one's, #1670)
 function diagCopy(btn, body) {
-  const done = (how) => { if (btn) btn.textContent = how; };
+  const tap = ++diagTap, done = (how) => { if (btn && tap === diagTap) btn.textContent = how; };
   done('COPYING');
   let txt;
   try { diagProbe(); txt = diagReport(); } catch (e) { txt = 'STRIKE DIAG · build ' + BUILD + ' · the report failed: ' + (e && e.message) + ' ' + String((e && e.stack) || '').slice(0, 400) + '\n' + navigator.userAgent; }
   window.__diagLastReport = txt;
   const byHand = () => {
+    if (tap !== diagTap) return;
     let ta = body && body.querySelector('#o-diagtext');
     if (body && !ta) { ta = document.createElement('textarea'); ta.id = 'o-diagtext'; ta.rows = 8; ta.readOnly = true; ta.style.cssText = 'grid-column: 1 / -1; width: 100%; box-sizing: border-box; font: 10px B612 Mono, ui-monospace, Menlo, monospace; background: #0c1014; color: #8fd8ec;'; body.appendChild(ta); }
     if (ta) { ta.value = txt; ta.focus(); ta.select(); }
@@ -49935,7 +50077,7 @@ function diagCopy(btn, body) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       let over = false;                                    // (it answered, or the wait is over)
       const late = setTimeout(() => { over = true; byHand(); }, DIAG_COPY_MS);
-      navigator.clipboard.writeText(txt).then(() => { clearTimeout(late); done('COPIED (' + Math.ceil(txt.length / 1024) + ' KB)'); }, () => { clearTimeout(late); if (!over) old(); });
+      navigator.clipboard.writeText(txt).then(() => { clearTimeout(late); done('COPIED (' + Math.ceil(txt.length / 1024) + ' KB)'); }, () => { clearTimeout(late); if (!over && tap === diagTap) old(); });
       return txt;
     }
   } catch (e) { /* fall through */ }
@@ -49944,7 +50086,7 @@ function diagCopy(btn, body) {
 // OPTIONS hook: five taps on the title unlock the two buttons (remembered); they go in just before BACK
 // (unlocked: kept in storage, and in memory for a browser that keeps nothing: private browsing)
 let diagUnl = false;
-const diagUnlocked = () => diagUnl || diagLs(DIAG_UNLOCK_KEY) === '1', diagShown = () => diagUnlocked() || DIAG.on;
+const diagUnlocked = () => diagUnl || diagLs(DIAG_UNLOCK_KEY) === '1', diagShown = () => diagUnlocked() || (DIAG.on && !DIAG.auto);
 function diagUnlock(on) { diagUnl = !!on; diagLs(DIAG_UNLOCK_KEY, on ? '1' : null); }
 function diagOptions(body, again) {
   const h2 = $('menu').querySelector('h2'); let taps = [];
@@ -49955,11 +50097,11 @@ function diagOptions(body, again) {
   };
   if (!diagShown()) return;
   const back = body.querySelector('#o-back');
-  const on = document.createElement('button'); on.id = 'o-diag'; on.textContent = 'DIAGNOSTICS: ' + (DIAG.on ? 'ON' : 'OFF');
+  const on = document.createElement('button'); on.id = 'o-diag'; on.textContent = 'DIAGNOSTICS: ' + (DIAG.on && !DIAG.auto ? 'ON' : 'OFF');
   const cp = document.createElement('button'); cp.id = 'o-diagcopy'; cp.textContent = 'COPY REPORT'; cp.disabled = !DIAG.log;
   const ad = document.createElement('button'); ad.id = 'o-aimdbg'; ad.textContent = 'AIM DEBUG: ' + (AIM_DBG.on ? 'ON' : 'OFF');
   body.insertBefore(on, back); body.insertBefore(cp, back); body.insertBefore(ad, back);
-  on.onclick = () => { diagSet(!DIAG.on); again(); };
+  on.onclick = () => { diagSet(!DIAG.on || DIAG.auto); again(); };
   ad.onclick = () => { AIM_DBG.on = !AIM_DBG.on; diagLs(AIM_DBG_KEY, AIM_DBG.on ? '1' : null); again(); };     // (the aim line and a box on the pick: `drawAimDebug`)
   cp.onclick = () => diagCopy(cp, body);
 }
@@ -49990,10 +50132,134 @@ function tapName(e) {
     return x < UW * 0.5 ? 'screen: stick' : 'screen: ground';
   }
   if (!el) return (t && t.tagName ? t.tagName.toLowerCase() : 'page');
+  if (el.tagName === 'BUTTON' && ((el.dataset && el.dataset.crew) || el.classList.contains('hit'))) return 'button (a name)';      // (a crew, a place found: never in a report)
   const words = String(el.textContent || '').replace(/\s+/g, ' ').trim().split(' ').slice(0, 3).join(' ');
   return (el.tagName === 'BUTTON' ? 'button' : el.tagName.toLowerCase()) + (el.id ? ' #' + el.id : '') + (words && el.tagName === 'BUTTON' ? ' "' + words + '"' : '');
 }
 document.addEventListener('pointerdown', (e) => { if (DIAG.on && DIAG.log) { let n = '?'; try { n = tapName(e); } catch (err) { n = 'unnamed (' + (err && err.message) + ')'; } diagNote('tap', n); } }, true);
+// --- play reports that send themselves (issue #1645, 2026-12-23; Michael: "Couldn't we just have reports auto send each time we play?") ---
+// A device with cloud save on records every game by itself (diag.js, `DIAG.auto`: shorter, and OPTIONS shows nothing of it) and sends its report as
+// one text file a game into the crew's own folder of the saves' repository: <crew>/reports/<device>-<time>.txt. When: once each time the game is
+// paused, put away or back at the title (`repQuiet`), and every REP.EVERY in play; a game whose page died, or was closed before its last minutes
+// went, is sent at the next start under the same name. With cloud save off nothing is recorded, made or sent.
+//  - The saves come first: a report starts only when no save is being written or tried again, every write of a save stops a report on its way (`repStop`,
+//    from cloudPut), and one that failed is dropped quietly: the next one carries the same lines and more.
+//  - No frame pays for it: in play the text is made in slices of REP.SLICE ms between frames (cleaned and encoded a piece at a time).
+//  - The repository is public (Michael, 22 Dec: reports may be read there). So the file is made of listed parts only (repLines: device, screen,
+//    browser, build, figures, events, button names), and every line goes through `repClean`: no key, link, invite or reply code, e-mail, crew's or
+//    player's name, place typed in. A button that shows a name or a place is `a name` already in the recording (tapName, diag.js).
+//  - The last REP.KEEP files of a device are kept; older ones of its own are taken away (repPrune).
+// Guard: autoreport.js.
+const REP = { EVERY: 240, MIN: 20, FIRST: 10, KEEP: 20, SLICE: 1, GAP: 40, ROWS: 240, EVENTS: 250, DEV: 'strike.v1.repdev', old: [], job: null, ctl: null, sha: {}, sentQ: false, tries: 0, was: false, last: 0, t0: performance.now(), pruned: false, n: 0, worst: 0 };
+const repOn = () => DIAG.on && !!cloudCfg() && !cloudBad;
+// this device: its kind and four letters made once and kept (nothing of the player in it)
+function repDev() {
+  let d = lsGet(REP.DEV); if (typeof d === 'string' && /^[a-z]+-[a-z0-9]{4}$/.test(d)) return d;
+  const k = /^[A-Za-z]+/.exec(diagDevice(navigator.userAgent)); d = (k ? k[0] : 'device').toLowerCase() + '-' + (Math.random().toString(36) + '0000').slice(2, 6); lsSet(REP.DEV, d); return d;
+}
+// recording follows cloud save (setCloud, TURN OFF, diagSet)
+function repAuto() {
+  const want = !!cloudCfg(), own = diagLs(DIAG_ON_KEY) === '1';
+  if (want && !own && !DIAG.on) { DIAG.auto = true; diagStart(false); } else if (DIAG.auto && (!want || own)) { DIAG.auto = false; if (!own) { diagStop(); repStop(); REP.old = []; } }
+}
+// a new game's recording: its file's name (diagGame); the game before hands over what has not gone yet
+function repGame() { if (cloudCfg()) { DIAG.log.rep = { n: cloudName('reports/') + repDev() + '-' + new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-'), end: DIAG.log.t0, at: 0, put: 0 }; REP.sentQ = false; REP.last = performance.now(); } }
+function repLeft(L) { if (L && repDue(L)) { REP.old.push(L); if (REP.old.length > 3) REP.old.shift(); } }
+// rep: { n: the file, end: when it was last played (repPlayed: not the title after it), at: up to when it has gone, put: asked for once, died }
+const repDue = (L) => !!(L && L.rep && L.rows.length && (L.rep.died || L.rep.end - L.rep.at > 6000) && L.rep.end - L.t0 > REP.MIN * 1000);
+function repPlayed(L) { repSee(L); if (L.rep && L.game) L.rep.end = L.end; }
+
+const REP_CUT = [[/\b(?:github_pat_|gh[a-z]_)\w+/gi, '[key]'], [/\bBearer\s+\S+/gi, '[key]'], [/\b(?:https?|wss?|blob|data|file|ftp):\S+/gi, '[link]'], [/\bwww\.\S+/gi, '[link]'], [/[#?&]\w+=\S+/g, '[code]'], [/[^\s@]+@[^\s@]+\.[a-z]{2,}/gi, '[mail]'],
+  [/[A-Za-z0-9+/_=%-]{20,}/g, (s) => ((/\d/.test(s) && /[A-Z]/.test(s) && /[a-z]/.test(s)) || s.length >= 40 ? '[code]' : s)]];
+// What was typed on this device or came with the partner. Kept with the recording (L.hide: on the device only) as it is seen, at each error and every
+// 5 s, so a place left since or a page before this one is still known when the report is made.
+function repSee(L) {
+  if (!L || !L.rep) return; const H = L.hide || (L.hide = []), add = (v) => { v = String(v || '').trim(); if (v.length > 1 && !H.includes(v)) { H.push(v); if (H.length > 60) H.shift(); } };
+  try { for (const p of players) add(p.who); if (typeof currentPlace !== 'undefined' && currentPlace) add(currentPlace.name); for (const id of ['place-q', 'who-name', 'cloud-repo', 'mp-invite', 'mp-reply', 'mp-code']) { const el = document.getElementById(id); if (el && el.value) add(el.value.slice(0, 80)); } } catch (e) { /* not up yet */ }
+}
+function repNames(L) {                                      // longest first
+  const s = new Set(), add = (v) => { v = String(v || '').trim(); if (v.length > 1 && !/^(?:PLAYER|PLAYER 1|PLAYER 2)$/i.test(v)) s.add(v); }, c = cloudCfg();
+  repSee(L); (L.hide || []).forEach(add);
+  try { add(myName()); for (const k of (lsGet(CREWS_KEY) || []).concat(currentCrew())) for (const n of String(k).split('+')) { add(n); add(n.replace(/ /g, '_')); } for (const p of players) add(p.who); if (typeof campaign !== 'undefined' && campaign && campaign.seats) campaign.seats.forEach(add); } catch (e) { /* none yet */ }
+  if (c) { add(c.token); add(c.repo); for (const q of c.repo.split('/')) add(q); }
+  return [...s].sort((a, b) => b.length - a.length).map((n) => new RegExp('(?<![A-Za-z0-9])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])', 'gi'));
+}
+function repClean(line, names) {
+  let s = String(line); for (const re of names) s = s.replace(re, '[name]');
+  for (const [re, to] of REP_CUT) s = s.replace(re, to);
+  return s.replace(/[·→]/g, (c) => (c === '·' ? '|' : '>')).replace(/[^\n\x20-\x7e]/g, '?').slice(0, 900);      // (plain letters only: a piece at a time can be encoded)
+}
+function* repLines(L) {
+  const try1 = (n, f) => { try { return f() || ''; } catch (e) { return n + ' failed: ' + (e && e.message); } }, live = L === DIAG.log && L.game, day = (t) => (Number.isFinite(t) ? new Date(t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '?');
+  yield 'STRIKE PLAY REPORT 1 · build ' + (L.build || '?') + (VNUM && L.build === BUILD ? ' (' + VNUM + ')' : '') + ' · game began ' + day(L.t0) + ' · to ' + day(L.rep.end) + ' · ' + diagDur((L.rep.end - L.t0) / 1000) + ' · page loads ' + (L.loads || 1);
+  yield try1('DEVICE', diagDevLine); yield try1('BROWSER', () => 'BROWSER ' + diagBrowser(navigator.userAgent) + (typeof standalone === 'function' && standalone() ? ' · home screen app' : '')); yield try1('GPU', () => 'GPU ' + diagGPU());
+  yield try1('SUMMARY', () => diagSumLine(L));
+  if (live) for (const f of [['AUTO', perfLine], ['ORDERS', () => ordersDiag(me)], ['WAR', warDiag], ['NESTS', nestReport], ['SOUND', irqLines], ['UPLOADS', () => diagUp().filter((s) => s !== DIAG.probe)]]) { const v = try1(...f); if (v) yield* [].concat(v); }
+  const till = (L.rep.end - L.t0) / 1000 + 2, rows = L.rows.filter((r) => r && !(r.t > till)), ev = (L.events || []).filter((e) => e && (!(e.t > till) || e.k === 'page' || e.k === 'error'));
+  yield 'ROWS every 5 s, ' + rows.length + ': t fps/min spikes(ms) detail zoom res hd gl heapMB audio js(script/step/draw/webgl) see(zombies+others)';
+  for (const r of rows) yield try1('a row', () => diagRowLine(r));
+  yield 'SLOW FRAMES worst ' + (L.slow || []).length + ' of ' + (L.slowN || 0); for (const f of L.slow || []) yield try1('a slow frame', () => diagSlowLine(f));
+  yield 'EVENTS ' + ev.length; for (const e of ev) yield diagEvLine(e);
+  yield 'END';
+}
+// The text of one report, encoded as it goes: false while there is more to do, true when it is whole
+function repMake(J, ms) {
+  const t0 = performance.now();
+  try {
+    if (!J.names) { J.names = repNames(J.L); if (performance.now() - t0 > ms) return false; }
+    for (;;) {
+      const q = J.it.next(); if (!q.done) J.buf += repClean(q.value, J.names) + '\n';
+      if (q.done || J.buf.length > 3000) { const n = q.done ? J.buf.length : J.buf.length - J.buf.length % 3; J.out.push(btoa(J.buf.slice(0, n))); J.buf = J.buf.slice(n); }
+      if (q.done) return true;
+      if (performance.now() - t0 > ms) return false;
+    }
+  } finally { if (ms < 5) REP.worst = Math.max(REP.worst, performance.now() - t0); }
+}
+const repBusy = () => cloudState.busy || cloudState.puts > 0 || CLOUD_RETRY.n > 0;      // (one that only waits for its turn, every 45 s in play, is let by: it stops a report when it goes)
+function repStop() { if (REP.ctl) { const c = REP.ctl; REP.ctl = null; c.abort(); } }      // (a save is about to be written: cloudPut)
+async function repAsk(path, method, body) {                 // GitHub, for a report only: never a message, never the saves' state
+  const c = cloudCfg(); if (!c || cloudBad || repBusy()) return null;
+  const ctl = REP.ctl = typeof AbortController === 'function' ? new AbortController() : { abort() {} };
+  try { return await fetch('https://api.github.com/repos/' + c.repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/') + (method === 'GET' ? '?t=' + Date.now() : ''), { method, signal: ctl.signal, cache: 'no-store', headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' }, body }); }
+  catch (e) { return null; } finally { if (REP.ctl === ctl) REP.ctl = null; }
+}
+async function repSend(J) {
+  const L = J.L, name = L.rep.n + '.txt';
+  if (L.rep.put && !REP.sha[name]) { const g = await repAsk(name, 'GET'); if (g && g.ok) REP.sha[name] = (await g.json()).sha; else if (!g || g.status !== 404) return false; }
+  L.rep.put = 1; if (L === DIAG.log) diagSave();              // (said before it goes: a page that dies meanwhile asks what is there first)
+  const sha = REP.sha[name], r = await repAsk(name, 'PUT', '{"message":"play report",' + (sha ? '"sha":' + JSON.stringify(sha) + ',' : '') + '"content":"' + J.out.join('') + '"}');
+  if (!r || !r.ok) { delete REP.sha[name]; return false; }
+  REP.sha[name] = (await r.json()).content.sha; L.rep.at = J.end; L.rep.died = false; REP.n++; if (L === DIAG.log) diagSave();
+  return true;
+}
+async function repPrune() {                                 // this device's own files over KEEP, the oldest first
+  const dir = DIAG.log && DIAG.log.rep ? DIAG.log.rep.n.replace(/\/[^/]*$/, '') : cloudName('reports'), r = await repAsk(dir, 'GET'); if (!r || !r.ok) return;
+  const mine = new RegExp('^' + repDev() + '-\\d{8}-\\d{6}\\.txt$'), all = await r.json(); if (!Array.isArray(all)) return;
+  const old = all.filter((f) => mine.test(f.name)).sort((a, b) => (a.name < b.name ? -1 : 1)).slice(0, -REP.KEEP);
+  for (const f of old) { const d = await repAsk(dir + '/' + f.name, 'DELETE', JSON.stringify({ message: 'old play report', sha: f.sha })); if (!d || !d.ok) return; }
+  REP.pruned = true;
+}
+const repQuiet = () => document.hidden || paused();
+// Is there one to send? Called every 5 s (diagTick), when the page is put away, and when the saves are written (cloudFlush)
+function repTick() {
+  if (REP.job || !repOn() || repBusy()) return;
+  const L = DIAG.log, q = repQuiet(), now = performance.now(); if (!q) REP.sentQ = false; if (q !== REP.was) { REP.was = q; REP.tries = 0; }
+  if (now - REP.t0 < REP.FIRST * 1000 && !document.hidden) return;                      // (the page is still starting)
+  let G = REP.old[0] || null;
+  if (!G && repDue(L) && (q ? !REP.sentQ : L.game && now - REP.last > REP.EVERY * 1000)) { G = L; if (q) REP.sentQ = true; REP.last = now; }
+  if (!G) return;
+  const J = REP.job = { L: G, it: repLines(G), names: null, buf: '', out: [], end: G.rep.end };
+  const done = async () => {
+    let sent = false; try { sent = await repSend(J); if (sent && !REP.pruned) await repPrune(); } catch (e) { /* dropped */ }
+    REP.job = null; if (REP.old[0] === G) REP.old.shift(); 
+    if (sent) REP.tries = 0; else if (G === L && ++REP.tries < 3) { REP.sentQ = false; REP.last = performance.now() - REP.EVERY * 1000 + 30000; }      // (a save came first: again, twice at most)
+    if (sent && REP.old.length) setTimeout(repTick, 1000);
+  };
+  const go = () => { if (repMake(J, document.hidden ? 1e9 : repQuiet() ? 6 : REP.SLICE)) done(); else setTimeout(go, REP.GAP); };
+  try { go(); } catch (e) { REP.job = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (DIAG.on) diagTick(); repTick(); } });
+repAuto();
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The MAP screen as a live picture of the battle (2026-11-23; simplified the same day). drawBigMap (game.js) draws the
@@ -50246,7 +50512,7 @@ function bmPhoneUi(B, L) {
 }
 // The view it opens on: where you are, moved just so far that no marker on it starts under a button. [dx, dy], HUD units.
 function bmClear(B, marks) {
-  const R = [B.close, B.plus, B.minus, B.centre, B.mark, B.bar, ...B.chips], m = 9, hid = (dx, dy) => { let n = 0; for (const [x, y] of marks) if (R.some((r) => x + dx > r[0] - m && y + dy > r[1] - m && x + dx < r[0] + r[2] + m && y + dy < r[1] + r[3] + m)) n++; return n; };
+  const R = [B.close, B.plus, B.minus, B.centre, B.mark, B.clear, B.bar, ...B.chips], m = 9, hid = (dx, dy) => { let n = 0; for (const [x, y] of marks) if (R.some((r) => x + dx > r[0] - m && y + dy > r[1] - m && x + dx < r[0] + r[2] + m && y + dy < r[1] + r[3] + m)) n++; return n; };
   let best = [0, 0], bn = hid(0, 0);
   for (let d = 4; d <= B.b * 2.4 && bn; d += 4) for (let k = 0; k < 16 && bn; k++) { const a = k * Math.PI / 8, dx = Math.round(Math.cos(a) * d), dy = Math.round(Math.sin(a) * d), n = hid(dx, dy); if (n < bn) { bn = n; best = [dx, dy]; } }
   return best;
@@ -50980,7 +51246,7 @@ function hdSrc(im, url, lo) {
 // from it) stays decoded as long as its <img> lives, though WebGL only ever draws it from pieces decoded off its file:
 // ~30 MB held for nothing. Once that work is done it is swapped for a fresh <img> of the same file, not yet decoded,
 // and the decoded one goes (11-23).
-const HDREL = { n: 0 };                                 // (swaps under way: phonesoak samples once they are done)
+const HDREL = { n: 0, q: null, per: 3 };                                 // (swaps under way: phonesoak samples once they are done)
 function hdRelease(lo) {
   const old = lo && lo.__hd;
   if (!PHONE || !GLR.on || !old || !old.__blob || old.__rel) return;
@@ -50994,7 +51260,16 @@ function hdRelease(lo) {
 }
 // Zoomed out (FAR / FARTHEST, RES 1): no HD is drawn, its pieces have gone (GLR.hdOff), and a sheet some canvas work
 // decoded close up (a damaged building's canvas, the hill tiles) goes too.
-function hdReleaseAll() { if (PHONE) for (const k in IMG) hdRelease(IMG[k]); }
+// (2026-12-23, #1682, Michael's iPhone: 28-71 ms of drawing in the frames that zoom out: asked for in the zoom's own frame, some sixty
+// new pictures at once, 12 of its ms on a slowed phone. A few a frame now, once the zoom's motion is done: hdReleaseTick. Zoomed in again
+// before the end: the rest stay, they are in use.)
+function hdReleaseAll() { if (PHONE) HDREL.q = Object.keys(IMG).filter((k) => IMG[k] && IMG[k].__hd); }
+function hdReleaseTick() {
+  const q = HDREL.q; if (!q || !q.length) return;
+  if (RES > 1) { HDREL.q = null; return; }
+  if (ZH.on || ZC.on || PZ.on) return;
+  for (let k = 0; k < HDREL.per && q.length; k++) hdRelease(IMG[q.pop()]);
+}
 // --- The enemy's transport on a phone (2026-12-17, the soak's P1 on 22b8371fbc) ----------------------------------------
 // The enemy's aircraft each have a sheet of their own, 9 MB decoded at a phone's size, and once drawn one stayed decoded
 // for good (the soak's decoded pictures rose a step each time a type first flew in and never came down; first on
@@ -51004,7 +51279,9 @@ function hdReleaseAll() { if (PHONE) for (const k in IMG) hdRelease(IMG[k]); }
 // let go AIRMEM.idle s after its last use (swapped for a fresh, undecoded <img> of the same file, as hdRelease does; its
 // pieces on the chip stay theirs, GLR.retarget), and decoded ahead, off the frame (img.decode), as one comes near. One
 // farther off needs nothing: a war keeps aircraft alive over their own objectives.
-const AIRMEM = { sheets: ['mi17', 'mi17_shadow'], idle: 20, near: 2400, used: new Map(), released: 0, ahead: 0 };
+// (2026-12-23, #1682: our light helicopter's and our Chinook's too, `ours`: 9 MB decoded each, decoded at a war's start (PHONE_WARM)
+// and held for good, though a war may never show one. Held while one stands or flies within `nearOurs`: a base's parked ones held them from 2400 px off)
+const AIRMEM = { sheets: ['mi17', 'mi17_shadow', 'scout', 'chinook'], ours: ['scout', 'chinook'], idle: 20, near: 2400, nearOurs: 1200, used: new Map(), released: 0, ahead: 0 };
 function airUse(im) { if (PHONE && im && (AIRMEM.used.has(im) || AIRMEM.sheets.some((k) => IMG[k] === im))) AIRMEM.used.set(im, time); }
 function airRelease(k) {
   const old = IMG[k];
@@ -51014,14 +51291,25 @@ function airRelease(k) {
   im.onload = () => { im.onload = im.onerror = null; for (const n in IMG) if (IMG[n] === old) IMG[n] = im; if (im.__hd && im.__hd.__lo === old) im.__hd.__lo = im; if (GLR.retarget) GLR.retarget(old, im); old.__drop = true; old.removeAttribute('src'); };
   im.onerror = () => { im.onload = im.onerror = null; old.__rel = false; };
   im.src = old.src; AIRMEM.used.delete(old); AIRMEM.released++;
+  { const W = PHONE_WARM.done; if (W && W.has(old)) W.add(im); }      // (sent once already: not again by the once-a-second warm-up, which would decode it anew)
   return true;
+}
+// one of ours of that kind within reach of the screen: a vehicle, the front's airlift (war.js: Chinooks in no vehicle list, seen from
+// farther off, they fly in), or the light helicopter called to the roof of the building you are in (intmissions.js)
+function ourAirNear(k) {
+  if (vehicles.some((v) => v && !v.gone && v.kind === k && !v.sheet && !v.hv && onScreen(v.x, v.y, AIRMEM.nearOurs))) return true;
+  if (k === 'chinook') return typeof airlifts === 'function' && airlifts().some((a) => onScreen(a.x, a.y, AIRMEM.near));
+  const m = typeof viewIns === 'function' && viewIns() >= 0 && typeof intState !== 'undefined' && intState ? intState[viewIns()] : null;
+  return !!m && !!(m.pk || m.pkHere);
 }
 function airMem() {
   if (!PHONE || !GLR.on) return;
   const near = (o) => onScreen(o.x, o.y, AIRMEM.near);
-  const want = enemies.some((e) => e && e.alive && !e.gone && !(e.side >= 0) && e.type === 'chinook' && near(e)) || vehicles.some((v) => v && !v.gone && v.sheet === 'chinook_e' && near(v));
+  const mi17 = enemies.some((e) => e && e.alive && !e.gone && !(e.side >= 0) && e.type === 'chinook' && near(e)) || vehicles.some((v) => v && !v.gone && v.sheet === 'chinook_e' && near(v));
   for (const k of AIRMEM.sheets) {
     const im = IMG[k]; if (!im) continue;
+    const want = AIRMEM.ours.includes(k) ? ourAirNear(k) : mi17;
+    if (AIRMEM.used.get(im) > time) AIRMEM.used.set(im, time);      // (a new map's clock starts again)
     if (want) {                                            // (needed: kept, and decoded ahead if it was let go)
       if (!AIRMEM.used.has(im) && im instanceof HTMLImageElement && im.decode && !im.__dw && !im.__q) {      // (never with a half-size sheet in: that decodes the whole one, AIRQ)
        im.__dw = true; im.decode().catch(() => {}); AIRMEM.ahead++; }
@@ -51682,9 +51970,9 @@ function loadImages() {
     im.src = ASSETS[name];
   }))).then(() => { CAMO.names = Object.keys(IMG).filter(camoName); camoBoot(); });
 }
-function darkened(img) {                 // burnt-out copy of a sprite sheet, for wrecks
+function darkened(img, rows) {           // burnt-out copy of a sprite sheet, for wrecks (`rows`: only so many pixels of its top)
   const c = document.createElement('canvas');
-  c.width = img.width; c.height = img.height;
+  c.width = img.width; c.height = Math.min(img.height, rows || img.height);
   const g = c.getContext('2d');
   g.drawImage(img, 0, 0);
   g.globalCompositeOperation = 'source-atop';
@@ -52783,6 +53071,12 @@ function touchReset(all) {
   PINCH.ptrs.clear(); PINCH.on = false;
   if (all) { keys.clear(); if (typeof mouseButtons === 'function') mouseButtons(0); if (typeof player !== 'undefined' && player) { player.cruise = 0; player.thumbAt = null; } }      // (focus lost: cruise ends)
 }
+// A press that began on the game never clicks a menu (2026-12-22, #1638): the HUD's MENU button opens its menu as the finger
+// goes down, and the click that ends the same tap landed on what had opened under it. With a phone's X in the corner where
+// MENU is, every tap opened the menu and shut it (ui_touch).
+let downOn = null;
+window.addEventListener('pointerdown', (e) => { downOn = e.target; }, true);
+window.addEventListener('click', (e) => { if (e.isTrusted && e.detail > 0 && downOn === canvas && e.target !== canvas) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 canvas.addEventListener('pointerup', pointerEnd);
 canvas.addEventListener('pointercancel', pointerEnd);
 canvas.addEventListener('lostpointercapture', pointerEnd);
@@ -52824,6 +53118,7 @@ function fitScreen() {
   const box = el.querySelector('.box');
   FIT.busy = true;
   try {
+    if (PHONE && box) { fitPhone(el, box); return; }
     for (const b of el.querySelectorAll('button, button small, button.doc b, button.doc span')) if (b.offsetParent !== null) fitLabel(b);
     if (!box) return;
     box.style.transform = 'none'; box.style.maxHeight = 'none'; box.style.overflow = 'visible';
@@ -52834,6 +53129,45 @@ function fitScreen() {
     box.dataset.fit = k.toFixed(3);
   } finally { FIT.busy = false; }
 }
+// A PHONE'S MENUS FILL THE SCREEN (2026-12-22, Michael, #1638: "menus on the iPhone should just be full screen, don't try
+// and have the game in the background, it's wasted real estate"). One frame for all of them (template.html, html.phone): a
+// solid ground to every edge, the menu's box the whole screen, clear of the notch and the home bar inside it. The box is
+// laid out at the screen's size over k and drawn at k, the largest up to KMAX at which all of it fits; the height still
+// over goes to its buttons and pictures (the page's flex rules). --u is one CSS pixel of the screen at that k: the
+// heading's bar and its X are a finger high whatever k is, so the X is in the same place on every menu and on the MAP.
+FIT.KMAX = 1.5; FIT.was = {};
+function nameHits(box) {                                   // (a tile's name over its price: drawn too big for its tile)
+  const rg = document.createRange();
+  for (const e of box.querySelectorAll('.ladder > div, .badges > div')) if (e.offsetParent !== null && e.scrollWidth > e.clientWidth + 1) return true;
+  for (const i of box.querySelectorAll('button.buy:not(:disabled) > i, button.pict > i, button.doc > em')) {
+    if (i.offsetParent === null) continue;
+    for (const n of i.parentNode.childNodes) if (n !== i && (n.nodeType === 3 ? n.textContent.trim() : n.tagName === 'B')) {
+      rg.selectNodeContents(n); const a = rg.getBoundingClientRect(), b = i.getBoundingClientRect();
+      if (a.right > b.left - 1 && a.left < b.right && a.bottom > b.top + 2 && a.top < b.bottom - 2) return true;
+    }
+  }
+  return false;
+}
+function fitPhone(el, box) {
+  const W = el.clientWidth, H = el.clientHeight, [L, R, T, B] = safeSides(), st = box.style, h2 = box.querySelector('h2');
+  const key = [el.id, el.className, h2 ? h2.textContent : '', W, H].join('|');
+  const lay = (k) => {
+    st.setProperty('--u', (1 / k).toFixed(5) + 'px'); st.setProperty('--pic', (480 / (window.devicePixelRatio || 1) / k).toFixed(2) + 'px'); st.setProperty('--sl', L / k + 'px'); st.setProperty('--sr', R / k + 'px'); st.setProperty('--st', T / k + 'px'); st.setProperty('--sb', B / k + 'px');
+    st.width = W / k + 'px'; st.height = 'auto';
+    return box.offsetHeight * k <= H + 0.5 && box.scrollWidth <= box.clientWidth + 1 && (k <= 0.85 || !nameHits(box));
+  };
+  const names = [...box.querySelectorAll('button, button small, button.doc b, button.doc span')].filter((b) => b.offsetParent !== null);
+  for (const b of names) { b.style.letterSpacing = ''; b.style.fontSize = ''; }      // (measured at their own size, not the last fit's)
+  st.maxHeight = 'none'; st.overflow = 'visible'; st.transform = 'none'; st.transformOrigin = '0 0';
+  // (the size it had last time first: a buy page is rebuilt every few seconds, and each try is a layout)
+  let k = FIT.was[key] || 0;
+  if (!(k && lay(k) && (k >= FIT.KMAX || !lay(k + 0.05)))) { k = FIT.KMAX; while (k > 0.5 && !lay(k)) k = Math.round((k - 0.05) * 100) / 100; }
+  lay(k); FIT.was[key] = k;
+  st.height = H / k + 'px'; st.transform = k === 1 ? 'none' : 'scale(' + k + ')';
+  box.dataset.fit = k.toFixed(3);
+  for (const b of names) fitLabel(b);
+}
+if (PHONE) document.documentElement.classList.add('phone');
 function watchFit() {
   if (typeof MutationObserver === 'undefined') return;
   const mo = new MutationObserver(() => fitScreen());
@@ -53744,6 +54078,7 @@ function phoneWarmNext() {
     const f0 = GLR.upFree; if (LOADH.on) GLR.upFree = true;
     let sent = false; GLR.tag = 'sheet'; try { sent = GLR.prime(im); } finally { GLR.upFree = f0; GLR.tag = ''; }
     if (!sent && typeof im.decode === 'function' && !GLR.has(im)) im.decode().catch(() => {});   // (a sheet sent in pieces as they are wanted, the chinook's: decoded ahead, off the frame)
+    if (AIRMEM.ours.includes(n)) AIRMEM.used.set(im, time);      // (decoded by the sending: let go again if none is near, airMem)
     done.add(im); return true;
   }
   return false;
@@ -54125,11 +54460,26 @@ function swayBend(sp, v, half, R) {
   }
   return out;
 }
-const SWAYAT = { key: '', img: null, R: 1, half: 1, idx: new Map(), byR: {}, made: 0 };
-function swayAtlas() {
+const SWAYAT = { wide: PHONE ? 384 : 512, key: '', img: null, R: 1, half: 1, idx: new Map(), byR: {}, made: 0 };
+// What the first zoom out needs, made before it (2026-12-23, #1682): the outlines of the props painted into the ground there (propBands: each
+// read back out of a canvas, 18 of the zoom frame's ms on a slowed phone, and a wait for the graphics chip on a real one) and the swaying
+// trees' sheet at that detail (13 ms). One piece a frame, under the loading screen or in the first second of play. True while there is some left.
+const ZPREP = { q: null, n: 0 };
+function zoomPrep() {
+  if (!IMG.props_small || (ZPREP.q && !ZPREP.q.length && SWAYAT.byR[1])) return false;
+  if (!ZPREP.q) ZPREP.q = [...SWAY, ...FLAGS, ...BAKE_FAR];
+  while (ZPREP.q.length) { const sp = ZPREP.q.pop(); if (!PROP_BANDS[sp]) { propBands(sp); ZPREP.n++; return true; } }
+  if (!SWAYAT.byR[1]) {
+    const was = { key: SWAYAT.key, img: SWAYAT.img, R: SWAYAT.R, half: SWAYAT.half, idx: SWAYAT.idx };
+    swayAtlas(1); if (was.key) Object.assign(SWAYAT, was);
+    ZPREP.n++; return true;
+  }
+  return false;
+}
+function swayAtlas(at) {
   const small = IMG.props_small;
   if (!small) return null;
-  const R = RES >= 2 && small.__hd ? 2 : 1, key = String(R);        // (RES 1's is cut from the normal sheet, HD loaded or not)
+  const R = at || (RES >= 2 && small.__hd ? 2 : 1), key = String(R);        // (RES 1's is cut from the normal sheet, HD loaded or not)
   if (SWAYAT.key === key) return SWAYAT;
   // one kept for each RES (11-26, iPad: every zoom change between CLOSE and FAR rebuilt it, the CLOSE one from the
   // whole HD sheet, and sent it again: 5.5 MB in that frame); a zoom back finds it made and on the graphics chip
@@ -54138,28 +54488,45 @@ function swayAtlas() {
   // (a phone's at 2x: 3 leans a tree, a whole pixel each, as before 12-09, not the 5 in half pixels: those made it
   // 660 x 3648, 9.2 MB decoded and again on the graphics chip where it had been 5.5, with the iPhone crash open and
   // phoneguest at its 200 MB of decoded pictures. `step`: device pixels a lean. 2026-12-09)
-  const list = [...SWAY, ...FLAGS], src = R === 2 ? small.__hd : small, SW = SMALL.w + 2, half = PHONE ? 1 : R, step = R / half, NV = 2 * half + 1;
-  const c = document.createElement('canvas'); c.width = NV * SW * R; c.height = list.length * SMALL.h * R;
+  const list = [...SWAY, ...FLAGS], src = R === 2 ? small.__hd : small, half = PHONE ? 1 : R, step = R / half, NV = 2 * half + 1;
+  // (2026-12-23, #1682: each kind only as wide and as high as its outline is, the tallest first in rows: whole 64 x 96 cells were half
+  // empty, and the sheet lies on the graphics chip and decoded both. `box`: its part of the cell, in cell px, with a pixel spare a side for the lean)
+  const ic = document.createElement('canvas'); ic.width = SMALL.w * R; ic.height = SMALL.h * R; const ig = ic.getContext('2d', { willReadFrequently: true });
+  const box = new Map(list.map((sp) => {
+    let x0 = SMALL.w, x1 = 0, y0 = SMALL.h, y1 = 0;
+    try {
+      ig.clearRect(0, 0, ic.width, ic.height); ig.drawImage(src, (sp % SMALL.cols) * ic.width, ((sp / SMALL.cols) | 0) * ic.height, ic.width, ic.height, 0, 0, ic.width, ic.height);
+      const A = ig.getImageData(0, 0, ic.width, ic.height).data; let l = ic.width, r = -1, u = ic.height, d = -1;
+      for (let y = 0, q = 3; y < ic.height; y++) for (let x = 0; x < ic.width; x++, q += 4) if (A[q]) { if (x < l) l = x; if (x > r) r = x; if (y < u) u = y; if (y > d) d = y; }
+      x0 = Math.floor(l / R); x1 = Math.ceil((r + 1) / R); y0 = Math.floor(u / R); y1 = Math.ceil((d + 1) / R);
+    } catch (e) { x0 = 0; x1 = SMALL.w; y0 = 0; y1 = SMALL.h; }      // (the sheet can't be read: the whole cell)
+    return [sp, { x: x0, y: y0, w: Math.max(1, x1 - x0) + 2, h: Math.max(1, y1 - y0), ax: 0, ay: 0 }];
+  }));
+  ic.width = ic.height = 0;
+  const wide = SWAYAT.wide; let rx = 0, ry = 0, rh = 0;
+  for (const sp of [...list].sort((a, b) => box.get(b).h - box.get(a).h || box.get(b).w - box.get(a).w)) {
+    const b = box.get(sp), w = b.w * NV; if (rx + w > wide) { ry += rh; rx = 0; rh = 0; } if (!rx) rh = b.h;
+    b.ax = rx; b.ay = ry; rx += w;
+  }
+  const c = document.createElement('canvas'); c.width = wide * R; c.height = (ry + rh) * R;
   const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
   SWAYAT.idx = new Map();
-  list.forEach((sp, k) => {
-    const tree = SWAY.has(sp), sx0 = (sp % SMALL.cols) * SMALL.w * R, sy0 = ((sp / SMALL.cols) | 0) * SMALL.h * R, oy = k * SMALL.h * R;
+  for (const sp of list) {
+    const tree = SWAY.has(sp), b = box.get(sp), sx0 = ((sp % SMALL.cols) * SMALL.w + b.x) * R, cy0 = ((sp / SMALL.cols) | 0) * SMALL.h * R, w = (b.w - 2) * R, top = b.y * R, bot = (b.y + b.h) * R, oy = b.ay * R - top;
+    const part = (y0, y1, ox) => { y0 = Math.max(y0, top); y1 = Math.min(y1, bot); if (y1 > y0) g.drawImage(src, sx0, cy0 + y0, w, y1 - y0, ox, oy + y0, w, y1 - y0); };
     for (let L = -half; L <= half; L++) {
-      const ox = ((L + half) * SW + 1) * R;
-      if (tree) for (const [y0, y1, sh] of swayBend(sp, L * step, half, R)) g.drawImage(src, sx0, sy0 + y0, SMALL.w * R, y1 - y0, ox + sh, oy + y0, SMALL.w * R, y1 - y0);
-      else if (Math.abs(L) <= 1) {
-        g.drawImage(src, sx0, sy0, SMALL.w * R, 46 * R, ox + L * R, oy, SMALL.w * R, 46 * R);
-        g.drawImage(src, sx0, sy0 + 46 * R, SMALL.w * R, (SMALL.h - 46) * R, ox, oy + 46 * R, SMALL.w * R, (SMALL.h - 46) * R);
-      }
+      const ox = (b.ax + (L + half) * b.w + 1) * R;
+      if (tree) for (const [y0, y1, sh] of swayBend(sp, L * step, half, R)) part(y0, y1, ox + sh);
+      else if (Math.abs(L) <= 1) { part(0, 46 * R, ox + L * R); part(46 * R, SMALL.h * R, ox); }
     }
-    SWAYAT.idx.set(sp, k);
-  });
+    SWAYAT.idx.set(sp, b);
+  }
   Object.assign(SWAYAT, { key, img: c, R, half }); SWAYAT.made++;
   const mine = SWAYAT.byR[R] = { key, img: c, R, half, idx: SWAYAT.idx };
   if (R === 2) hdRelease(small);                             // (cut once: the atlas has what it needs)
   // (the handler is cleared once it has run: kept, its closure held this function's scope, and so the decoded HD sheet
   // in `src`, as long as the atlas lived: 13.5 MB on a phone, 11-23)
-  if (WEBKIT && c.toBlob) c.toBlob((b) => { if (!b || SWAYAT.key !== key) return; const im = new Image(); im.onload = () => { im.onload = null; (im.decode ? im.decode() : Promise.resolve()).then(() => { im.__was = c; mine.img = im; if (SWAYAT.key === key) SWAYAT.img = im; setTimeout(() => { im.__was = null; freeCanvas(c); }, KEEP_WAS_MS); }, () => {}); }; im.src = URL.createObjectURL(b); });
+  if (WEBKIT && c.toBlob) c.toBlob((b) => { if (!b || SWAYAT.byR[R] !== mine) return; const im = new Image(); im.onload = () => { im.onload = null; (im.decode ? im.decode() : Promise.resolve()).then(() => { im.__was = c; mine.img = im; if (SWAYAT.key === key) SWAYAT.img = im; setTimeout(() => { im.__was = null; freeCanvas(c); }, KEEP_WAS_MS); }, () => {}); }; im.src = URL.createObjectURL(b); });
   // (__was, 2026-12-12: the canvas stands in for the picture's pieces for 1.5 s, gl2d, so the trees are not left out on the
   // frame of the swap while its pieces upload: zoomglide, the iPhone. Then it goes, as below)
   // (freeCanvas, 2026-12-09: the canvas the picture was made from is let go with its texture as soon as the picture
@@ -54300,6 +54667,7 @@ function treeShade() {
     TSHADE.c = c; TSHADE.idx = idx; TSHADE.K = K; TSHADE.n = N; TSHADE.made++; TSHADE.off = false; TSHADE.hd = !!hd;
     if (old) old.__stay = false;                               // (the first one's texture goes with the sweep)
     if (hd) { if (hd.close) hd.close(); TSHADE.src2 = null; }
+    if (PHONE) imgFresh('props_small_shadow');                  // (its whole sheet, 5.4 MB, was decoded for this alone: a phone draws the half. 2026-12-23, #1682)
   } catch (e) { if (hd) { TSHADE.hdBad = true; TSHADE.src2 = null; TSHADE.c = old; } else TSHADE.c = null; }
   return TSHADE.c;
 }
@@ -54447,6 +54815,7 @@ function draw(dt) {
   if (typeof drawAcid === 'function') drawAcid(ox, oy);
   if (VI < 0 && typeof drawSea === 'function') drawSea(ox, oy, sMin, sMax, dMin, dMax, hidden);     // wave crests and the wash round moored ships: on the water, under all that stands (fx.js)
   if (VI < 0) drawParticles(ox, oy, true);                    // dust kicked up off the ground: on the ground, under all that stands (combat.js puff, GDUST_Z)
+  if (typeof followRings === 'function') followRings(ox, oy);      // a ring under everything that follows you (combat.js, #1630)
   if (typeof squadSelDraw === 'function') squadSelDraw(ox, oy);     // the one picked on the squad bar: a ring round its feet
   if (VI < 0) drawWashRings(ox, oy);                          // the rotor wash's rings on water: on the water, under all that stands or flies (combat.js)
   if (VI < 0 && typeof drawMark === 'function') drawMark(ox, oy);   // the ring round a place you take (bridge house, relay station, the gap): on the ground, under all that stands (objectives.js)
@@ -54500,11 +54869,11 @@ function draw(dt) {
         else if (sway) {                       // wind: a tree bends, a flag flutters (pre-leaned: one draw each)
           const at = swayAtlas(), k = at && at.idx.get(sp);
           const lean = k === undefined ? 0 : sway === 46 ? Math.round(Math.sin(time * 7 + x * 0.7 + y * 1.3)) : swayLean(x, y, at.half);
-          const ax = k === undefined ? 0 : (lean + at.half) * (SMALL.w + 2) * at.R, ay = k === undefined ? 0 : k * SMALL.h * at.R, aw = k === undefined ? 0 : (SMALL.w + 2) * at.R, ah = k === undefined ? 0 : SMALL.h * at.R;
+          const ax = k === undefined ? 0 : (k.ax + (lean + at.half) * k.w) * at.R, ay = k === undefined ? 0 : k.ay * at.R, aw = k === undefined ? 0 : k.w * at.R, ah = k === undefined ? 0 : k.h * at.R;
           // (its piece of the atlas not on the chip this frame, as the first frame back at CLOSE after FAR let it go: drawn
           // unleant from the sheet meanwhile, never left out. zoomcycle, 2026-12-17; gl2d rectIn)
           if (k !== undefined && GLR.rectIn(at.img, ax, ay, aw, ah)) {
-            ctx.drawImage(at.img, ax, ay, aw, ah, dx - 1, dy, SMALL.w + 2, SMALL.h);
+            ctx.drawImage(at.img, ax, ay, aw, ah, dx + k.x - 1, dy + k.y, k.w, k.h);
           } else {
             const lean = sway === 46 ? Math.round(Math.sin(time * 7 + x * 0.7 + y * 1.3)) : swayLean(x, y, 1);
             ctx.drawImage(small, sx0, sy0, SMALL.w, sway, dx + lean, dy, SMALL.w, sway);
@@ -55895,7 +56264,7 @@ function frame(now) {
   if (DIAG.on) diagFrame(gap, performance.now() - w0);   // (diag.js: off unless turned on in OPTIONS)
   HUDSKIP.last = performance.now() - w0; perfWatch(gap, HUDSKIP.last); if (BACK.at) backTick(gap, performance.now() - w0); FPS.calls = DRAWN; DRAWN = 0; FPS.wcalls = WDRAWN; WDRAWN = 0; FPS.frames = (FPS.frames || 0) + 1;
   if (++fontTick >= 300) { fontTick = 0; fontCheck(); }    // (every ~5 s: coloured text must never go missing)
-  if (LOADH.on) loadTick();
+  if (LOADH.on) loadTick(); else if (!ZH.on && !ZC.on && !PZ.on) { hdReleaseTick(); if (HUDSKIP.last < 12) zoomPrep(); }
   if (!BOOTM.backend && !LOADH.on && !document.getElementById('loading')) { bootMark('frame'); BOOTM.backend = GLR.on ? 'gl' : '2d'; bootMark('backend', BOOTM.backend); }   // (the first frame in play, #1323)
   requestAnimationFrame(frame);
 }
@@ -55925,7 +56294,8 @@ function loadEnd(why) { bootMark('overlay', why); LOADH.on = false; GLR.upFree =
 function loadTick() {
   LOADH.frames++;
   const ms = performance.now() - LOADH.t0, busy = hdState === 'loading' || (RES > 1 && (GLR.streaming > 0 || GLR.decoding > 0 || GLR.cropping > 0));
-  LOADH.calm = busy || phoneWarmNext() ? 0 : LOADH.calm + 1;     // (a phone sends the war's sheets meanwhile, one a frame: PHONE_WARM)
+  const prep = zoomPrep();                                  // (what the first zoom out needs: made here, unseen)
+  LOADH.calm = busy || phoneWarmNext() || prep ? 0 : LOADH.calm + 1;     // (a phone sends the war's sheets meanwhile, one a frame: PHONE_WARM)
   const key = hdState + ':' + hdSheetsLeft + ':' + GLR.streaming + ':' + (GLR.decoding || 0) + ':' + (GLR.cropping || 0) + ':' + (GLR.stats.hd || 0), now = performance.now();
   if (key !== LOADH.key) { LOADH.key = key; LOADH.keyT = now; }                // something moved on: the load is alive
   if (busy && now - LOADH.keyT >= LOAD_STALL) { loadEnd('stalled'); return; }    // nothing has moved for LOAD_STALL ms: it can't progress, play
