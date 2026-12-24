@@ -158,7 +158,7 @@
   #menu button.kit span:not(.pic) { display: block; font-size: 0.75em; line-height: 1.25; color: var(--dim); }
   #menu button.kit.on { border-color: var(--yellow); background: #2e3a28; } #menu button.kit.on b { color: var(--yellow); }
   #menu button.buy i { font-style: normal; font-size: 1em; color: var(--yellow); text-align: right; }
-  #menu button.buy:disabled { opacity: 1; } #menu button.buy:disabled img { opacity: 0.4; } #menu button.buy:disabled b { color: var(--dim); } #menu button.buy:disabled i { color: var(--red); font-size: 0.85em; }
+  #menu button.buy:disabled { opacity: 1; } #menu button.buy:disabled img { opacity: 0.4; } #menu button.buy:disabled b { color: var(--dim); } #menu button.buy:disabled i { position: absolute; left: 0; right: 0; top: 32%; text-align: center; color: var(--red); text-shadow: 0 1px 2px #000, 0 0 4px #000; }      /* (why not, over the picture, as on phones: beside the name NO BARRACKS ran into it on a narrow iPad, #1986) */
   #menu button.buy .pic span { text-shadow: 0 1px 2px #000, 0 0 3px #000; }      /* (over a hero card's painting) */
   #menu button.buy .cnt { position: absolute; left: 1px; top: 1px; color: var(--yellow); font-size: 11px; }
   #menu button.buy .own { position: absolute; right: 1px; top: 1px; color: var(--cyan); font-size: 9px; }
@@ -432,8 +432,8 @@ const ICON_JPG = [];      // (the hero cards among them: .jpg, the rest .png)
 const CAMO_DEF = {"ramp":{"w":{"friendly":[[0.0,"0d140d"],[0.2,"2d3922"],[0.36,"5d5d34"],[0.52,"879253"],[0.72,"afba75"],[1.0,"f5fbc9"]],"enemy":[[0.0,"130f0b"],[0.12,"413325"],[0.22,"6a563e"],[0.38,"c29c6f"],[0.6,"e4bf91"],[1.0,"fffbd8"]]},"d":{"friendly":[[0.0,"1b150e"],[0.2,"5c4e39"],[0.36,"9a865e"],[0.52,"d6c090"],[0.72,"f6e3b2"],[1.0,"ffffee"]],"enemy":[[0.0,"130e0a"],[0.12,"4e3b29"],[0.22,"7c5b3f"],[0.38,"d49f6d"],[0.6,"ffd094"],[1.0,"ebc9a4"]]},"u":{"friendly":[[0.0,"111415"],[0.2,"394045"],[0.36,"606a6e"],[0.52,"909ca6"],[0.72,"b9c5cc"],[1.0,"fcffff"]],"enemy":[[0.0,"130f0b"],[0.12,"3f3023"],[0.22,"664f38"],[0.38,"b38d65"],[0.6,"d6af83"],[1.0,"fff1d0"]]}},"helmet":{"w":"614c36","d":"6c503a","u":"584532"}};
 const SND_FILES = {"ak": {"d": 0.7, "f": "ak.m4a", "lf": 0.092, "lv": 0.118}, "ak_2": {"d": 0.7, "f": "ak_2.m4a", "lf": 0.092, "lv": 0.118}, "ak_3": {"d": 0.75, "f": "ak_3.m4a", "lf": 0.09, "lv": 0.115}, "akr": {"d": 0.532, "f": "akr.m4a", "lf": 0.153, "lv": 0.201, "new": 1}, "akr_2": {"d": 0.55, "f": "akr_2.m4a", "lf": 0.158, "lv": 0.208, "new": 1}, "akr_3": {"d": 0.5, "f": "akr_3.m4a", "lf": 0.162, "lv": 0.214, "new": 1}, "alarm": {"d": 0.7, "f": "alarm.m4a", "lf": 0.023, "lv": 0.023}, "alarmhorn": {"d": 2.601, "f": "alarmhorn.m4a", "half": 1, "loop": [0.15, 2.4513], "lv": 1}, "arrive": {"d": 0.68, "f": "arrive.m4a", "half": 1, "lf": 0.096, "lv": 0.097}, "battle": {"d": 12.3, "f": "battle.m4a", "half": 1, "loop": [0.15, 12.15], "lv": 1.59}, "bike": {"d": 3.625, "f": "bike.m4a", "loop": [0.15, 3.4748], "lv": 0.834}, "birds": {"d": 10.24, "f": "birds.m4a", "half": 1, "loop": [0.15, 10.0898], "lv": 1}, "bodyfall": {"d": 0.512, "f": "bodyfall.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_2": {"d": 0.5, "f": "bodyfall_2.m4a", "lf": 0.11, "lv": 0.096}, "bodyfall_3": {"d": 0.35, "f": "bodyfall_3.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_in": {"d": 0.565, "f": "bodyfall_in.m4a", "lf": 0.097, "lv": 0.084}, "boom_far": {"d": 2.6, "f": "boom_far.m4a", "half": 1, "lf": 2.303, "lv": 2.303}, "boom_far_2": {"d": 2.6, "f": "boom_far_2.m4a", "half": 1, "lf": 1.974, "lv": 1.974}, "boom_l": {"d": 3.2, "f": "boom_l.m4a", "lf": 2.364, "lv": 2.418}, "boom_l_2": {"d": 2.199, "f": "boom_l_2.m4a", "lf": 1.592, "lv": 1.61}, "boom_m": {"d": 1.6, "f": "boom_m.m4a", "lf": 1.816, "lv": 1.847}, "boom_m_2": {"d": 1.8, "f": "boom_m_2.m4a", "lf": 1.903, "lv": 1.909}, "boom_s": {"d": 0.712, "f": "boom_s.m4a", "lf": 2.195, "lv": 2.249}, "boom_s_2": {"d": 0.603, "f": "boom_s_2.m4a", "lf": 3.304, "lv": 3.264}, "boom_xl": {"d": 4.43, "f": "boom_xl.m4a", "lf": 2.899, "lv": 2.97}, "brass": {"d": 0.45, "f": "brass.m4a", "lf": 0.236, "lv": 0.111, "new": 1}, "brass_2": {"d": 0.441, "f": "brass_2.m4a", "lf": 0.191, "lv": 0.165, "new": 1}, "breach": {"d": 0.95, "f": "breach.m4a", "lf": 1.052, "lv": 1.09}, "buy": {"d": 0.8, "f": "buy.m4a", "lf": 0.083, "lv": 0.084}, "buzz": {"d": 0.16, "f": "buzz.m4a", "lf": 0.165, "lv": 0.167}, "cannon": {"d": 1.786, "f": "cannon.m4a", "lf": 0.642, "lv": 0.656}, "cannon_2": {"d": 1.8, "f": "cannon_2.m4a", "lf": 1.186, "lv": 1.225}, "cannon_3": {"d": 1.795, "f": "cannon_3.m4a", "lf": 1.036, "lv": 1.101}, "cannon_far": {"d": 1.8, "f": "cannon_far.m4a", "half": 1, "lf": 1.084, "lv": 1.084}, "capture": {"d": 3.193, "f": "capture.m4a", "half": 1, "lf": 0.344, "lv": 0.354}, "cardoor": {"d": 0.36, "f": "cardoor.m4a", "lf": 0.083, "lv": 0.072}, "carpass": {"d": 4.0, "f": "carpass.m4a", "half": 1, "lf": 0.097, "lv": 0.085}, "carpass_2": {"d": 4.0, "f": "carpass_2.m4a", "half": 1, "lf": 0.052, "lv": 0.046}, "cash": {"d": 0.7, "f": "cash.m4a", "lf": 0.166, "lv": 0.175}, "cg": {"d": 0.27, "f": "cg.m4a", "lf": 0.511, "lv": 0.516, "new": 1}, "cg_2": {"d": 0.27, "f": "cg_2.m4a", "lf": 0.524, "lv": 0.531, "new": 1}, "cg_3": {"d": 0.27, "f": "cg_3.m4a", "lf": 0.489, "lv": 0.494, "new": 1}, "cg_pop": {"d": 0.319, "f": "cg_pop.m4a", "lf": 0.171, "lv": 0.152, "new": 1}, "cg_tail": {"d": 1.3, "f": "cg_tail.m4a", "lf": 0.307, "lv": 0.313, "new": 1}, "city": {"d": 10.312, "f": "city.m4a", "half": 1, "loop": [0.15, 10.1619], "lv": 1.314}, "click": {"d": 0.117, "f": "click.m4a", "lf": 0.027, "lv": 0.028}, "climb": {"d": 0.268, "f": "climb.m4a", "half": 1, "lf": 0.087, "lv": 0.077}, "climb_2": {"d": 0.35, "f": "climb_2.m4a", "half": 1, "lf": 0.065, "lv": 0.057}, "climb_3": {"d": 0.29, "f": "climb_3.m4a", "half": 1, "lf": 0.057, "lv": 0.05}, "clunk": {"d": 0.354, "f": "clunk.m4a", "lf": 0.131, "lv": 0.113}, "collapse": {"d": 2.991, "f": "collapse.m4a", "half": 1, "lf": 1.202, "lv": 1.235}, "collapse_2": {"d": 2.976, "f": "collapse_2.m4a", "half": 1, "lf": 0.821, "lv": 0.827}, "cookoff": {"d": 1.447, "f": "cookoff.m4a", "half": 1, "lf": 0.333, "lv": 0.294}, "cookoff_2": {"d": 1.532, "f": "cookoff_2.m4a", "half": 1, "lf": 0.312, "lv": 0.276}, "crack": {"d": 0.39, "f": "crack.m4a", "lf": 0.137, "lv": 0.123}, "creak": {"d": 0.929, "f": "creak.m4a", "half": 1, "lf": 0.182, "lv": 0.163}, "creak_2": {"d": 1.032, "f": "creak_2.m4a", "half": 1, "lf": 0.129, "lv": 0.115}, "crickets": {"d": 8.153, "f": "crickets.m4a", "half": 1, "loop": [0.15, 8.0029], "lv": 1}, "debris_dirt": {"d": 2.49, "f": "debris_dirt.m4a", "half": 1, "lf": 3.555, "lv": 3.384}, "debris_dirt_2": {"d": 2.0, "f": "debris_dirt_2.m4a", "half": 1, "lf": 4.369, "lv": 2.112}, "debris_stone": {"d": 2.191, "f": "debris_stone.m4a", "half": 1, "lf": 0.905, "lv": 0.918}, "debris_stone_2": {"d": 2.0, "f": "debris_stone_2.m4a", "half": 1, "lf": 0.732, "lv": 0.742}, "deck": {"d": 0.473, "f": "deck.m4a", "lf": 0.121, "lv": 0.106}, "diesel": {"d": 3.309, "f": "diesel.m4a", "loop": [0.15, 3.1586], "lv": 0.86}, "ding": {"d": 1.0, "f": "ding.m4a", "lf": 0.253, "lv": 0.257}, "door": {"d": 0.8, "f": "door.m4a", "lf": 0.215, "lv": 0.217}, "dooropen": {"d": 1.002, "f": "dooropen.m4a", "lf": 0.297, "lv": 0.301}, "dry": {"d": 0.284, "f": "dry.m4a", "lf": 0.049, "lv": 0.044}, "dry_2": {"d": 0.137, "f": "dry_2.m4a", "lf": 0.142, "lv": 0.096}, "engine": {"d": 3.499, "f": "engine.m4a", "loop": [0.15, 3.3488], "lv": 0.876}, "farburst": {"d": 1.478, "f": "farburst.m4a", "half": 1, "lf": 0.163, "lv": 0.166}, "farburst_2": {"d": 1.351, "f": "farburst_2.m4a", "half": 1, "lf": 0.18, "lv": 0.18}, "farpop": {"d": 0.95, "f": "farpop.m4a", "half": 1, "lf": 0.225, "lv": 0.237}, "farpop_2": {"d": 0.95, "f": "farpop_2.m4a", "half": 1, "lf": 0.247, "lv": 0.25}, "farpop_3": {"d": 0.95, "f": "farpop_3.m4a", "half": 1, "lf": 0.302, "lv": 0.314}, "fire": {"d": 6.152, "f": "fire.m4a", "half": 1, "loop": [0.15, 6.0019], "lv": 1}, "flak": {"d": 0.591, "f": "flak.m4a", "lf": 0.227, "lv": 0.241}, "flame": {"d": 0.4, "f": "flame.m4a", "lf": 0.101, "lv": 0.101}, "flesh": {"d": 0.152, "f": "flesh.m4a", "lf": 0.261, "lv": 0.235}, "flesh_2": {"d": 0.16, "f": "flesh_2.m4a", "lf": 0.121, "lv": 0.102}, "flesh_3": {"d": 0.16, "f": "flesh_3.m4a", "lf": 0.141, "lv": 0.118}, "flesh_4": {"d": 0.17, "f": "flesh_4.m4a", "lf": 0.141, "lv": 0.111}, "glass": {"d": 0.964, "f": "glass.m4a", "lf": 0.478, "lv": 0.362}, "groan": {"d": 2.5, "f": "groan.m4a", "half": 1, "lf": 0.097, "lv": 0.1}, "groan_2": {"d": 1.597, "f": "groan_2.m4a", "half": 1, "lf": 0.184, "lv": 0.187}, "groan_3": {"d": 3.226, "f": "groan_3.m4a", "half": 1, "lf": 0.136, "lv": 0.135}, "groan_4": {"d": 1.367, "f": "groan_4.m4a", "half": 1, "lf": 0.223, "lv": 0.223}, "growl": {"d": 2.242, "f": "growl.m4a", "half": 1, "lf": 0.171, "lv": 0.171}, "growl_2": {"d": 2.17, "f": "growl_2.m4a", "half": 1, "lf": 0.133, "lv": 0.136}, "growl_3": {"d": 2.4, "f": "growl_3.m4a", "half": 1, "lf": 0.08, "lv": 0.079}, "gsh": {"d": 0.22, "f": "gsh.m4a", "lf": 0.587, "lv": 0.59, "new": 1}, "gsh_2": {"d": 0.22, "f": "gsh_2.m4a", "lf": 0.582, "lv": 0.585, "new": 1}, "gun": {"d": 0.448, "f": "gun.m4a", "lf": 0.442, "lv": 0.449}, "gun_2": {"d": 0.27, "f": "gun_2.m4a", "lf": 0.446, "lv": 0.454}, "gun_3": {"d": 0.265, "f": "gun_3.m4a", "lf": 0.464, "lv": 0.473}, "gundrop": {"d": 0.484, "f": "gundrop.m4a", "lf": 0.34, "lv": 0.215}, "gundrop_2": {"d": 0.368, "f": "gundrop_2.m4a", "lf": 0.022, "lv": 0.019}, "hatch": {"d": 0.338, "f": "hatch.m4a", "lf": 0.299, "lv": 0.273}, "hit": {"d": 0.372, "f": "hit.m4a", "lf": 0.277, "lv": 0.284}, "hmg": {"d": 0.6, "f": "hmg.m4a", "lf": 0.267, "lv": 0.275}, "hmg_2": {"d": 0.6, "f": "hmg_2.m4a", "lf": 0.223, "lv": 0.229}, "hmg_3": {"d": 0.45, "f": "hmg_3.m4a", "lf": 0.223, "lv": 0.23}, "horde_rec": {"d": 6.393, "f": "horde_rec.m4a", "half": 1, "loop": [0.15, 6.2429], "lv": 1.022, "new": 1}, "horn": {"d": 0.548, "f": "horn.m4a", "lf": 0.067, "lv": 0.076}, "howitzer": {"d": 1.795, "f": "howitzer.m4a", "lf": 0.826, "lv": 0.846}, "howitzer_2": {"d": 1.75, "f": "howitzer_2.m4a", "lf": 0.755, "lv": 0.77}, "hx_l": {"d": 1.9, "f": "hx_l.m4a", "lf": 1.095, "lv": 1.106, "new": 1}, "hx_l_2": {"d": 1.9, "f": "hx_l_2.m4a", "lf": 1.055, "lv": 1.068, "new": 1}, "hx_m": {"d": 1.0, "f": "hx_m.m4a", "lf": 2.028, "lv": 2.06, "new": 1}, "hx_m_2": {"d": 1.778, "f": "hx_m_2.m4a", "lf": 1.232, "lv": 1.243, "new": 1}, "hx_s": {"d": 0.541, "f": "hx_s.m4a", "lf": 2.052, "lv": 2.084, "new": 1}, "hx_s_2": {"d": 0.79, "f": "hx_s_2.m4a", "lf": 2.099, "lv": 2.121, "new": 1}, "imp_dirt": {"d": 0.268, "f": "imp_dirt.m4a", "lf": 0.193, "lv": 0.167}, "imp_dirt_2": {"d": 0.28, "f": "imp_dirt_2.m4a", "lf": 0.096, "lv": 0.091}, "imp_metal": {"d": 0.33, "f": "imp_metal.m4a", "lf": 0.261, "lv": 0.205}, "imp_stone": {"d": 0.4, "f": "imp_stone.m4a", "lf": 0.245, "lv": 0.216}, "imp_water": {"d": 0.3, "f": "imp_water.m4a", "lf": 0.329, "lv": 0.299}, "insects": {"d": 8.228, "f": "insects.m4a", "half": 1, "loop": [0.15, 8.0779], "lv": 1}, "jet": {"d": 3.8, "f": "jet.m4a", "lf": 0.331, "lv": 0.338}, "klaxon": {"d": 1.578, "f": "klaxon.m4a", "lf": 0.767, "lv": 0.816}, "lmg": {"d": 0.095, "f": "lmg.m4a", "lf": 0.623, "lv": 0.612}, "lmg_2": {"d": 0.095, "f": "lmg_2.m4a", "lf": 0.604, "lv": 0.589}, "lmg_3": {"d": 0.086, "f": "lmg_3.m4a", "lf": 0.648, "lv": 0.608}, "lob": {"d": 0.35, "f": "lob.m4a", "lf": 0.302, "lv": 0.308}, "lock": {"d": 0.148, "f": "lock.m4a", "lf": 0.037, "lv": 0.037}, "lowammo": {"d": 0.098, "f": "lowammo.m4a", "lf": 0.071, "lv": 0.075}, "m2": {"d": 0.085, "f": "m2.m4a", "lf": 0.416, "lv": 0.433, "new": 1}, "m2_2": {"d": 0.085, "f": "m2_2.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "m2_3": {"d": 0.085, "f": "m2_3.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "maverick": {"d": 2.392, "f": "maverick.m4a", "lf": 0.666, "lv": 0.691}, "mg": {"d": 0.298, "f": "mg.m4a", "lf": 0.219, "lv": 0.22}, "mg_2": {"d": 0.35, "f": "mg_2.m4a", "lf": 0.244, "lv": 0.248}, "mg_3": {"d": 0.1, "f": "mg_3.m4a", "lf": 0.24, "lv": 0.242}, "mg_far": {"d": 0.5, "f": "mg_far.m4a", "half": 1, "lf": 0.554, "lv": 0.554}, "mg_far_2": {"d": 0.491, "f": "mg_far_2.m4a", "half": 1, "lf": 0.531, "lv": 0.531}, "minigun": {"d": 0.26, "f": "minigun.m4a", "lf": 0.496, "lv": 0.505}, "minigun_2": {"d": 0.26, "f": "minigun_2.m4a", "lf": 0.519, "lv": 0.529}, "missile": {"d": 1.6, "f": "missile.m4a", "lf": 0.527, "lv": 0.568}, "missile_2": {"d": 1.6, "f": "missile_2.m4a", "lf": 0.682, "lv": 0.676}, "objective": {"d": 1.1, "f": "objective.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "pickup": {"d": 0.149, "f": "pickup.m4a", "lf": 0.118, "lv": 0.119}, "pistol": {"d": 0.42, "f": "pistol.m4a", "lf": 0.077, "lv": 0.101}, "pistol_2": {"d": 0.62, "f": "pistol_2.m4a", "lf": 0.094, "lv": 0.12}, "plop": {"d": 0.3, "f": "plop.m4a", "lf": 0.156, "lv": 0.131}, "plop_2": {"d": 0.481, "f": "plop_2.m4a", "lf": 0.234, "lv": 0.203}, "plunge": {"d": 1.273, "f": "plunge.m4a", "lf": 0.207, "lv": 0.151}, "radio": {"d": 0.189, "f": "radio.m4a", "lf": 0.056, "lv": 0.059}, "rain": {"d": 8.241, "f": "rain.m4a", "half": 1, "loop": [0.15, 8.0911], "lv": 1}, "rearm": {"d": 0.85, "f": "rearm.m4a", "lf": 0.176, "lv": 0.157}, "reload": {"d": 0.586, "f": "reload.m4a", "lf": 0.155, "lv": 0.119}, "reload_2": {"d": 0.82, "f": "reload_2.m4a", "lf": 0.18, "lv": 0.158}, "ric": {"d": 0.42, "f": "ric.m4a", "lf": 0.329, "lv": 0.254}, "ric_2": {"d": 0.403, "f": "ric_2.m4a", "lf": 0.366, "lv": 0.303}, "ric_3": {"d": 0.497, "f": "ric_3.m4a", "lf": 0.402, "lv": 0.316}, "ric_4": {"d": 0.533, "f": "ric_4.m4a", "half": 1, "lf": 0.18, "lv": 0.165, "new": 1}, "ric_5": {"d": 0.5, "f": "ric_5.m4a", "half": 1, "lf": 0.347, "lv": 0.305, "new": 1}, "ric_6": {"d": 0.45, "f": "ric_6.m4a", "half": 1, "lf": 0.497, "lv": 0.4, "new": 1}, "ric_7": {"d": 0.45, "f": "ric_7.m4a", "half": 1, "lf": 0.449, "lv": 0.39, "new": 1}, "rifle": {"d": 0.699, "f": "rifle.m4a", "lf": 0.129, "lv": 0.171}, "rifle_2": {"d": 0.689, "f": "rifle_2.m4a", "lf": 0.152, "lv": 0.202}, "rifle_3": {"d": 0.694, "f": "rifle_3.m4a", "lf": 0.137, "lv": 0.18}, "rifle_far": {"d": 1.6, "f": "rifle_far.m4a", "half": 1, "lf": 0.125, "lv": 0.125}, "rifle_far_2": {"d": 1.594, "f": "rifle_far_2.m4a", "half": 1, "lf": 0.23, "lv": 0.23}, "rk": {"d": 0.868, "f": "rk.m4a", "lf": 0.319, "lv": 0.322, "new": 1}, "rk_2": {"d": 0.877, "f": "rk_2.m4a", "lf": 0.304, "lv": 0.308, "new": 1}, "rk_3": {"d": 0.87, "f": "rk_3.m4a", "lf": 0.285, "lv": 0.288, "new": 1}, "rk_hiss": {"d": 2.4, "f": "rk_hiss.m4a", "lf": 0.259, "lv": 0.267, "new": 1}, "rocket": {"d": 0.5, "f": "rocket.m4a", "lf": 0.354, "lv": 0.325}, "rocket_2": {"d": 0.55, "f": "rocket_2.m4a", "lf": 0.322, "lv": 0.318}, "ropedrop": {"d": 0.95, "f": "ropedrop.m4a", "half": 1, "lf": 0.099, "lv": 0.087}, "rotor": {"d": 2.411, "f": "rotor.m4a", "loop": [0.15, 2.261], "lv": 0.6}, "rotor_heavy": {"d": 2.985, "f": "rotor_heavy.m4a", "loop": [0.15, 2.8346], "lv": 0.598}, "rotor_light": {"d": 2.891, "f": "rotor_light.m4a", "loop": [0.15, 2.7407], "lv": 0.603}, "rpg": {"d": 1.6, "f": "rpg.m4a", "lf": 0.472, "lv": 0.48}, "rt_ch47": {"d": 3.088, "f": "rt_ch47.m4a", "loop": [0.15, 2.9378], "lv": 0.602, "new": 1}, "rumble": {"d": 2.495, "f": "rumble.m4a", "half": 1, "lf": 0.563, "lv": 0.563}, "salvo": {"d": 1.599, "f": "salvo.m4a", "lf": 0.419, "lv": 0.429}, "scream": {"d": 1.8, "f": "scream.m4a", "half": 1, "lf": 0.076, "lv": 0.071}, "scream_2": {"d": 1.8, "f": "scream_2.m4a", "half": 1, "lf": 0.084, "lv": 0.077}, "sh_ru": {"d": 1.534, "f": "sh_ru.m4a", "half": 1, "lf": 0.142, "lv": 0.128}, "sh_ru_2": {"d": 1.34, "f": "sh_ru_2.m4a", "half": 1, "lf": 0.117, "lv": 0.105}, "sh_ru_3": {"d": 1.527, "f": "sh_ru_3.m4a", "half": 1, "lf": 0.135, "lv": 0.121}, "sh_ru_4": {"d": 0.995, "f": "sh_ru_4.m4a", "half": 1, "lf": 0.123, "lv": 0.109}, "sh_ru_5": {"d": 0.947, "f": "sh_ru_5.m4a", "half": 1, "lf": 0.152, "lv": 0.135}, "sh_ru_6": {"d": 1.113, "f": "sh_ru_6.m4a", "half": 1, "lf": 0.12, "lv": 0.107}, "sh_zh": {"d": 1.458, "f": "sh_zh.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_2": {"d": 1.036, "f": "sh_zh_2.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_3": {"d": 1.768, "f": "sh_zh_3.m4a", "half": 1, "lf": 0.101, "lv": 0.089}, "sh_zh_4": {"d": 1.255, "f": "sh_zh_4.m4a", "half": 1, "lf": 0.107, "lv": 0.095}, "sh_zh_5": {"d": 0.839, "f": "sh_zh_5.m4a", "half": 1, "lf": 0.094, "lv": 0.084}, "sh_zh_6": {"d": 1.285, "f": "sh_zh_6.m4a", "half": 1, "lf": 0.095, "lv": 0.085}, "shotgun": {"d": 0.9, "f": "shotgun.m4a", "lf": 0.224, "lv": 0.229}, "sink": {"d": 3.163, "f": "sink.m4a", "half": 1, "lf": 0.923, "lv": 0.939}, "siren": {"d": 5.634, "f": "siren.m4a", "half": 1, "loop": [0.15, 5.4843], "lv": 1}, "sitelost": {"d": 1.462, "f": "sitelost.m4a", "lf": 0.151, "lv": 0.15}, "sn_boom": {"d": 2.0, "f": "sn_boom.m4a", "lf": 0.389, "lv": 0.415, "new": 1}, "sniper": {"d": 0.897, "f": "sniper.m4a", "lf": 0.481, "lv": 0.481}, "splash": {"d": 1.6, "f": "splash.m4a", "lf": 1.151, "lv": 1.131}, "spray": {"d": 6.294, "f": "spray.m4a", "loop": [0.15, 6.1442], "lv": 1}, "step_dirt": {"d": 0.285, "f": "step_dirt.m4a", "half": 1, "lf": 0.135, "lv": 0.126}, "step_dirt_2": {"d": 0.293, "f": "step_dirt_2.m4a", "half": 1, "lf": 0.139, "lv": 0.127}, "step_floor": {"d": 0.338, "f": "step_floor.m4a", "half": 1, "lf": 0.229, "lv": 0.211}, "step_floor_2": {"d": 0.34, "f": "step_floor_2.m4a", "half": 1, "lf": 0.061, "lv": 0.053}, "step_glass": {"d": 0.378, "f": "step_glass.m4a", "half": 1, "lf": 0.198, "lv": 0.177}, "step_glass_2": {"d": 0.374, "f": "step_glass_2.m4a", "half": 1, "lf": 0.287, "lv": 0.206}, "step_snow": {"d": 0.34, "f": "step_snow.m4a", "half": 1, "lf": 0.103, "lv": 0.09}, "step_snow_2": {"d": 0.291, "f": "step_snow_2.m4a", "half": 1, "lf": 0.065, "lv": 0.058}, "step_stone": {"d": 0.202, "f": "step_stone.m4a", "half": 1, "lf": 0.087, "lv": 0.076}, "step_stone_2": {"d": 0.294, "f": "step_stone_2.m4a", "half": 1, "lf": 0.095, "lv": 0.083}, "step_water": {"d": 0.419, "f": "step_water.m4a", "half": 1, "lf": 0.154, "lv": 0.141}, "step_water_2": {"d": 0.399, "f": "step_water_2.m4a", "half": 1, "lf": 0.221, "lv": 0.19}, "sting": {"d": 4.0, "f": "sting.m4a", "lf": 0.31, "lv": 0.31}, "surf": {"d": 10.153, "f": "surf.m4a", "half": 1, "loop": [0.15, 10.0025], "lv": 1}, "tank": {"d": 4.08, "f": "tank.m4a", "loop": [0.15, 3.9305], "lv": 0.807}, "tap": {"d": 0.043, "f": "tap.m4a", "lf": 0.242, "lv": 0.23}, "tg_breech": {"d": 0.7, "f": "tg_breech.m4a", "half": 1, "lf": 0.161, "lv": 0.14, "new": 1}, "tg_clank": {"d": 0.74, "f": "tg_clank.m4a", "half": 1, "lf": 0.128, "lv": 0.099, "new": 1}, "tg_load": {"d": 0.891, "f": "tg_load.m4a", "half": 1, "lf": 0.121, "lv": 0.11, "new": 1}, "tgun": {"d": 3.586, "f": "tgun.m4a", "lf": 0.613, "lv": 0.625, "new": 1}, "tgun_2": {"d": 3.56, "f": "tgun_2.m4a", "lf": 1.052, "lv": 1.111, "new": 1}, "tgun_3": {"d": 3.552, "f": "tgun_3.m4a", "lf": 1.119, "lv": 1.181, "new": 1}, "thud": {"d": 0.35, "f": "thud.m4a", "lf": 0.162, "lv": 0.162}, "tk_m1": {"d": 3.629, "f": "tk_m1.m4a", "loop": [0.15, 3.479], "lv": 0.838, "new": 1}, "tk_ru": {"d": 3.754, "f": "tk_ru.m4a", "loop": [0.15, 3.6041], "lv": 0.776, "new": 1}, "toggle": {"d": 0.067, "f": "toggle.m4a", "lf": 0.278, "lv": 0.208}, "toggle_2": {"d": 0.101, "f": "toggle_2.m4a", "lf": 0.231, "lv": 0.204}, "tree": {"d": 4.0, "f": "tree.m4a", "half": 1, "lf": 0.523, "lv": 0.556}, "tree_2": {"d": 3.6, "f": "tree_2.m4a", "half": 1, "lf": 0.789, "lv": 0.796}, "treehit": {"d": 0.863, "f": "treehit.m4a", "half": 1, "lf": 0.648, "lv": 0.652}, "trk": {"d": 3.241, "f": "trk.m4a", "loop": [0.15, 3.091], "lv": 0.804, "new": 1}, "ui_close": {"d": 0.317, "f": "ui_close.m4a", "lf": 0.033, "lv": 0.033}, "ui_open": {"d": 0.328, "f": "ui_open.m4a", "lf": 0.248, "lv": 0.248}, "vo_ack_attack": {"d": 1.665, "f": "vo_ack_attack.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_follow": {"d": 1.956, "f": "vo_ack_follow.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_hold": {"d": 2.015, "f": "vo_ack_hold.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_airraid": {"d": 1.18, "f": "vo_airraid.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_arty": {"d": 1.256, "f": "vo_arty.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_base": {"d": 1.191, "f": "vo_base.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_basedown": {"d": 1.392, "f": "vo_basedown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_baselost": {"d": 1.372, "f": "vo_baselost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_captured": {"d": 1.16, "f": "vo_captured.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_charges": {"d": 1.899, "f": "vo_charges.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_cleared": {"d": 2.103, "f": "vo_cleared.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_counter": {"d": 1.479, "f": "vo_counter.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_general": {"d": 1.253, "f": "vo_general.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hostages": {"d": 1.372, "f": "vo_hostages.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hq": {"d": 1.741, "f": "vo_hq.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_retake": {"d": 2.161, "f": "vo_retake.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sitelost": {"d": 0.924, "f": "vo_sitelost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact": {"d": 0.752, "f": "vo_sq_contact.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact_2": {"d": 1.132, "f": "vo_sq_contact_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover": {"d": 0.834, "f": "vo_sq_cover.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover_2": {"d": 0.733, "f": "vo_sq_cover_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering": {"d": 0.637, "f": "vo_sq_covering.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering_2": {"d": 1.036, "f": "vo_sq_covering_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank": {"d": 0.759, "f": "vo_sq_flank.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank_2": {"d": 1.131, "f": "vo_sq_flank_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown": {"d": 0.818, "f": "vo_sq_mandown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown_2": {"d": 1.71, "f": "vo_sq_mandown_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving": {"d": 0.619, "f": "vo_sq_moving.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving_2": {"d": 0.767, "f": "vo_sq_moving_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload": {"d": 0.676, "f": "vo_sq_reload.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload_2": {"d": 1.015, "f": "vo_sq_reload_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sqr_contact": {"d": 0.617, "f": "vo_sqr_contact.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_contact_2": {"d": 0.785, "f": "vo_sqr_contact_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover": {"d": 0.909, "f": "vo_sqr_cover.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover_2": {"d": 1.419, "f": "vo_sqr_cover_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_covering": {"d": 1.128, "f": "vo_sqr_covering.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_incoming": {"d": 1.154, "f": "vo_sqr_incoming.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown": {"d": 1.177, "f": "vo_sqr_mandown.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown_2": {"d": 0.815, "f": "vo_sqr_mandown_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_pinned": {"d": 1.133, "f": "vo_sqr_pinned.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_pinned_2": {"d": 1.347, "f": "vo_sqr_pinned_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload": {"d": 0.649, "f": "vo_sqr_reload.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload_2": {"d": 0.888, "f": "vo_sqr_reload_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_taken": {"d": 2.319, "f": "vo_taken.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_twomin": {"d": 1.246, "f": "vo_twomin.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_won": {"d": 1.179, "f": "vo_won.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_zombies": {"d": 1.397, "f": "vo_zombies.m4a", "half": 1, "lv": 1, "voice": 1}, "warn": {"d": 0.5, "f": "warn.m4a", "lf": 0.033, "lv": 0.034}, "whizz": {"d": 0.47, "f": "whizz.m4a", "lf": 0.203, "lv": 0.193}, "win": {"d": 3.0, "f": "win.m4a", "half": 1, "lf": 0.193, "lv": 0.199}, "wind": {"d": 10.406, "f": "wind.m4a", "half": 1, "loop": [0.15, 10.2565], "lv": 1}, "wreck": {"d": 0.85, "f": "wreck.m4a", "lf": 0.984, "lv": 0.961}};
 const MUS_FILES = {"city_calm": {"by": "Tsorthan Grove", "d": 77.07, "dpeak": 0.433, "f": "city_calm.m4a", "fam": "city", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 76.9195], "lufs": -23.3, "lv": 2.917, "name": "ELECTRIC CITY I", "peak": 0.423, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "city_fight": {"by": "Tsorthan Grove", "d": 76.1, "dpeak": 0.925, "f": "city_fight.m4a", "fam": "city", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 75.95], "lufs": -11.8, "lv": 0.777, "name": "ELECTRIC CITY II", "peak": 0.89, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "desert_calm": {"by": "Alexandr Zhelanov", "d": 72.27, "dpeak": 0.784, "f": "desert_calm.m4a", "fam": "desert", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 72.1197], "lufs": -17.3, "lv": 1.462, "name": "IRON WASTELAND", "peak": 0.78, "src": "https://opengameart.org/content/iron-wasteland", "title": "Iron wasteland"}, "desert_fight": {"by": "vitalezzz", "d": 93.3, "dpeak": 0.934, "f": "desert_fight.m4a", "fam": "desert", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 93.15], "lufs": -11.3, "lv": 0.729, "name": "CURSE OF THE MOON", "peak": 0.866, "src": "https://opengameart.org/content/curse-of-the-moon", "title": "Curse of the Moon"}, "farm_calm": {"by": "yd", "d": 68.3, "dpeak": 0.362, "f": "farm_calm.m4a", "fam": "farm", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -23.6, "lv": 3.02, "name": "FACTORY", "peak": 0.365, "src": "https://opengameart.org/content/factory-ambiance", "title": "Factory ambiance"}, "farm_fight": {"by": "tricksntraps", "d": 87.6, "dpeak": 0.567, "f": "farm_fight.m4a", "fam": "farm", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -16.3, "lv": 1.298, "name": "NEW FACTORY", "peak": 0.411, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "island_calm": {"by": "vitalezzz", "d": 72.72, "dpeak": 0.515, "f": "island_calm.m4a", "fam": "island", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 72.57], "lufs": -17.3, "lv": 1.462, "name": "GRAVITY TURN (CALM)", "peak": 0.519, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "island_fight": {"by": "vitalezzz", "d": 87.6, "dpeak": 0.899, "f": "island_fight.m4a", "fam": "island", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -13.5, "lv": 0.946, "name": "GRAVITY TURN (ACTION)", "peak": 0.819, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "jungle_calm": {"by": "symphony", "d": 68.3, "dpeak": 0.878, "f": "jungle_calm.m4a", "fam": "jungle", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -15.2, "lv": 1.145, "name": "INVADERLOOP", "peak": 0.89, "src": "https://opengameart.org/content/invaderloop", "title": "Invaderloop"}, "jungle_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.791, "f": "jungle_fight.m4a", "fam": "jungle", "layer": "fight", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 93.15], "lufs": -12.7, "lv": 0.862, "name": "BLACK ROCK", "peak": 0.747, "src": "https://opengameart.org/content/black-rock", "title": "Black Rock"}, "rock_calm": {"by": "Ruskerdax", "d": 68.3, "dpeak": 0.889, "f": "rock_calm.m4a", "fam": "rock", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -13.8, "lv": 0.818, "name": "MENACING OTHERWORLD", "peak": 0.89, "src": "https://opengameart.org/content/menacing-otherworld", "title": "Menacing Otherworld"}, "rock_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.911, "f": "rock_fight.m4a", "fam": "rock", "layer": "fight", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 93.15], "lufs": -10.9, "lv": 0.701, "name": "METAL AGES", "peak": 0.82, "src": "https://opengameart.org/content/metal-ages", "title": "Metal Ages"}, "snow_calm": {"by": "bluszcz", "d": 68.3, "dpeak": 0.367, "f": "snow_calm.m4a", "fam": "snow", "layer": "calm", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 68.15], "lufs": -21.3, "lv": 2.317, "name": "DIGITAL EVENING", "peak": 0.371, "src": "https://opengameart.org/content/digital-evening", "title": "digital evening"}, "snow_fight": {"by": "tricksntraps", "d": 94.3, "dpeak": 0.767, "f": "snow_fight.m4a", "fam": "snow", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 94.15], "lufs": -12.6, "lv": 0.849, "name": "AI FIGHT", "peak": 0.681, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "title": {"by": "congusbongus", "d": 92.3, "dpeak": 0.873, "f": "title.m4a", "fam": "title", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 92.15], "lufs": -12.7, "lv": 0.859, "name": "MAMMOTH", "peak": 0.89, "src": "https://opengameart.org/content/mammoth", "title": "Mammoth"}};
-const BUILD = '86fd06c2f2';
-const VNUM = 'v1.32';      // (the readable number, v1.00 then +0.01 a deploy: deploy.sh's counter in the site repo; '' in a local build)
+const BUILD = 'd111c3e528';
+const VNUM = 'v1.33';      // (the readable number, v1.00 then +0.01 a deploy: deploy.sh's counter in the site repo; '' in a local build)
 // gl2d.js: the part of the browser's 2D canvas the world drawing uses, done on WebGL and gathered into batches.
 // The world code calls ctx.drawImage / fillRect / paths / transforms exactly as before; this turns those calls into
 // triangles and sends them to the graphics chip a few hundred thousand at a time, instead of one call per sprite.
@@ -947,6 +947,8 @@ void main() { vec4 c; float i = vI; ${chain}
     if (pri < 0 && e.ts > 0) { (e.wf || (e.wf = new Map())).set(key, frameNo); e.ownF = frameNo; }      // (a sheet sent a cell a piece: the helicopters)      // (the player's own: when last asked for, OWN.stale, OWN.hold)
     e.img = img; e.sgen = GEN; if (!streams.has(e)) e.since = frameNo; streams.add(e);
   }
+  let SMP = null;      // the watchdog's look at the screen, on its way back (ask, answer)
+  const colours = (px) => { const seen = new Set(); for (let k = 0; k < px.length; k += 4) seen.add(px[k] << 16 | px[k + 1] << 8 | px[k + 2]); return seen.size; };
   // Can a cropped ImageBitmap be sent straight to a texture with its alpha already premultiplied (as the canvas path
   // gives)? Checked once on this browser with a 1 x 1 picture read back; until then, and if not, pieces go via a canvas.
   function probeDirect() {
@@ -2503,6 +2505,7 @@ void main() { vec4 c; float i = vI; ${chain}
     init, canvas, endFrame, flush, hdOff, hdWarm,
     // a canvas or picture sent to its texture now, without drawing it (warmIndoor: the floor's wall pieces before you go in)
     // can img be drawn this frame without passing the frame's upload budget? (its texture is current, or it fits)
+    drawn(img) { return TEX.has(img) || !!img.__hd && TEX.has(img.__hd); },      // (has it been drawn at all: its pixels are decoded)
     upOK(img) { if (!ok || !img) return true; const e = TEX.get(img); if (e && e.tiles && e.gen === GEN && e.ver === (img.__gv | 0) && !(e.pg && e.pg.dead)) return true; return upRoom((img.width || 0) * (img.height || 0) * 4); },
     get easeLeft() { return Math.max(0, slowUntil - frameNo); },      // (frames of the eased budget still to run: tests)
     caps2: { UPCAP, UPN, UPSLOW, STRIP, STRIP2 }, set frozen(v) { frozen = !!v; }, set covered(v) { heldCov = !!v && PHONE; }, set under(v) { if (!v && under) flush(); under = !!v && ok && !!held; }, get under() { return under; }, set tag(v) { upGame = v || ''; }, set phase(v) { upPhase = v || ''; }, get phase() { return upPhase; }, get frozen() { return frozen; }, set warmCap(v) { warmCap = v || 0; }, set noStood(v) { noStood = !!v; }, ease(frames, wait) { slowUntil = Math.max(slowUntil, frameNo + frames); if (wait) stripFrom = Math.max(stripFrom, frameNo + wait); }, easeEnd() { slowUntil = 0; stripFrom = 0; }, get easing() { return frameNo < slowUntil; },
@@ -2612,18 +2615,33 @@ void main() { vec4 c; float i = vI; ${chain}
       CAN.delete(c); TEX.delete(c);
     },
     // for the watchdog in game.js: the pending GL error (0 = none; a lost context doesn't count), and how many different
-    // colours a 5 x 5 grid of points on the screen shows (1 = one flat colour: nothing is being drawn), read straight
+    // colours a 5 x 5 grid of points on the screen shows (1 = one flat colour: nothing is being drawn), asked straight
     // after a frame
     error() { if (!ok) return 0; if (fault) return fault.err; return glChk('a call before frame ' + frameNo, null); },
     get fault() { return fault; }, get refused() { return refused; }, onRefused: null, set checkFrames(v) { chkUntil = frameNo + Math.max(0, v | 0); chkEnd = performance.now() + CHK_MS; }, get checkFrames() { return Math.max(0, chkUntil - frameNo); },
-    sample() {
-      if (!ok) return -1;
+    // ask() has the chip put those points in a buffer and goes on; answer() is null until they are there, then the number
+    // (-1: could not be read). A chip that has not answered after 120 looks (a stopped one is what the watchdog is for) is read the
+    // old way, once. Else never a wait under WebGL 2; WebGL 1 has no such buffer and reads at once (#2086)
+    ask(wait) {
+      SMP = null; if (!ok) { SMP = { n: -1 }; return; }
       try {
         flush(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); bTarget = undefined;
-        const px = new Uint8Array(4), seen = new Set(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
-        for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) { gl.readPixels(Math.floor(w * (i + 0.5) / 5), Math.floor(h * (j + 0.5) / 5), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); seen.add(px[0] << 16 | px[1] << 8 | px[2]); }
-        return seen.size;
-      } catch (err) { return -1; }
+        const two = !wait && typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext, w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = two ? null : new Uint8Array(100);
+        const each = (f) => { for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) f(Math.floor(w * (i + 0.5) / 5), Math.floor(h * (j + 0.5) / 5), (j * 5 + i) * 4); };
+        if (!two) { each((x, y, k) => gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px.subarray(k, k + 4))); SMP = { n: colours(px) }; return; }
+        const buf = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, buf);
+        try { gl.bufferData(gl.PIXEL_PACK_BUFFER, 100, gl.STREAM_READ); each((x, y, k) => gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, k)); } finally { gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); }
+        SMP = { buf, at: gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), gl, left: 120 }; gl.flush();
+      } catch (err) { SMP = { n: -1 }; }
+    },
+    answer() {
+      const S = SMP; if (!S) return -1; if (S.n !== undefined) { SMP = null; return S.n; }
+      if (!ok || S.gl !== gl) { SMP = null; return -1; }
+      try {
+        const st = gl.getSyncParameter(S.at, gl.SYNC_STATUS); if (st !== gl.SIGNALED) { if (--S.left > 0) return null; gl.deleteBuffer(S.buf); gl.deleteSync(S.at); this.ask(true); const v = SMP.n; SMP = null; return v; }
+        const px = new Uint8Array(100); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, S.buf); try { gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px); } finally { gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); }
+        gl.deleteBuffer(S.buf); gl.deleteSync(S.at); SMP = null; return colours(px);
+      } catch (err) { SMP = null; return -1; }
     },
   };
 })();
@@ -12008,7 +12026,7 @@ function threatUp(e, thr, el) {                        // an enemy as its area's
 }
 const aimsFree = (e) => isTank(e.type) || (e.type === 'jeep' && !!e.crewIn) || pilTwo(e);      // (its gun turns on its own: a turret, or the man on the back of a motorcycle, carry.js PILLION)
 const aimOf = (e) => (aimsFree(e) ? e.th : e.h);
-const isFoot = (type) => !!(ENEMY[type] && ENEMY[type].foot);
+const FOOTT = new Map(), isFoot = (t) => { let v = FOOTT.get(t); if (v === undefined) { v = !!(ENEMY[t] && ENEMY[t].foot); if (ENEMY[t]) FOOTT.set(t, v); } return v; };      // (kept by type: isZed, zombies.js)
 const PLAYER_MAX = { armor: 600, fuel: 100 };
 const FUEL_SECONDS = 260;                    // a full tank lasts this long
 const HELI_Z = 35;                           // airframe height above its ground point, screen px
@@ -12186,7 +12204,7 @@ const MSG_CRIT = [
   [1, 'hurt', /^(ARMOR CRITICAL|BADLY HURT)$/, '$1'], [1, 'fuel', /^LOW FUEL$/, 'LOW FUEL'],
   [2, 'base', /^HOME BASE UNDER ATTACK.*$/, 'BASE UNDER ATTACK'], [2, 'base', /^(?:A FORWARD BASE IS|YOUR FOB) UNDER ATTACK.*$/, 'FOB UNDER ATTACK'], [2, 'base', /^(?:PLAYER 2|P2) HOME BASE UNDER ATTACK.*$/, 'P2 BASE ATTACKED'],
   [2, 'base', /^AIR RAID: HELICOPTERS INBOUND ON (.+)$/, baseShort('AIR RAID')], [2, 'base', /^INCOMING ROCKETS: (.+)$/, baseShort('ROCKETS')], [2, 'base', /^AIR RAID WARNING: .*$/, 'BASE: AIR RAID'],
-  [2, 'base', /^INCOMING: ARTILLERY ON HOME BASE.*$/, 'BASE: ARTILLERY'], [2, 'base', /^INCOMING: .* IS SHELLING (.+)$/, baseShort('ARTILLERY')], [2, 'base', /^ZOMBIES AT (.+)$/, baseShort('ZOMBIES')],
+  [2, 'base', /^INCOMING: ARTILLERY ON HOME BASE.*$/, 'BASE: ARTILLERY'], [2, 'base', /^INCOMING: (.+) IS SHELLING (.+)$/, (all, from, b) => (BASE_SHORT[b] || 'BASE') + ' SHELLED FROM ' + from], [2, 'base', /^ZOMBIES AT (.+)$/, baseShort('ZOMBIES')],
   [2, 'wall', /^A GATE HAS BEEN BROKEN DOWN$/, 'GATE BROKEN DOWN'], [2, 'wall', /^ZOMBIES HAVE BROKEN THROUGH THE WALL$/, 'WALL BROKEN THROUGH'],
   [2, 'baselost', /^WE LOST BASE\b.*$/, 'BASE LOST'], [2, 'baselost', /^(?:YOUR FORWARD BASE WAS DESTROYED|ZOMBIES OVERRAN YOUR FORWARD BASE.*)$/, 'BASE LOST'], [2, 'objlost', /^.+ IS LOST: TAKE IT BACK$/, 'LOST: RETAKE IT'],
   [2, 'willshoot', /^ALARM! THEY WILL SHOOT THE HOSTAGES IN (\d+) SECONDS$/, 'HOSTAGES SHOT IN $1'], [2, 'shooting', /^THEY ARE SHOOTING THE HOSTAGES!$/, 'SHOOTING THE HOSTAGES!'],
@@ -12207,7 +12225,7 @@ const MSG_CRIT = [
   [4, 'tap', /^PADS FULL$/, 'PADS FULL'], [4, 'tap', /^HELICOPTER AT .*$/, '$&'],      // (a helicopter you buy: no pad free, or only at another base, #1883)
   [4, 'tap', /^NO (?:GROUND CLEAR|CLEAR GROUND) FOR .*$/, 'NO CLEAR GROUND'], [4, 'tap', /^WINGMAN ALREADY WITH YOU.*$/, 'WINGMAN ALREADY HERE'], [4, 'tap', /^.* READY IN (\d+) S$/, 'READY IN $1 S'], [4, 'tap', /^DEFENCE REFUNDED: NO SPOT LEFT$/, 'NO ROOM: REFUNDED'],
   [4, 'tap', /^CARRYING THE INTEL: .*$/, 'NO HEAVY WEAPON'], [4, 'tap', /^TOO CLOSE FOR THE HOWITZER$/, 'TOO CLOSE'], [4, 'tap', /^STAY BY THE PANEL$/, 'ALARM STILL ON'], [4, 'tap', /^CANNOT STORM IT: .*$/, 'NO WAY IN'], [4, 'tap', /^.*: AT MOST (\d+) TRACKED VEHICLES$/, '$1 TANKS MAX'],
-  [4, 'cloud', /^CLOUD (?:KEY REFUSED|SAVE KEY GONE).*$/, 'CLOUD KEY REFUSED'], [4, 'cloud', /^COULD NOT LOAD THE PLACE.*$/, 'PLACE NOT LOADED'],
+  [4, 'cloud', /^CLOUD (?:KEY REFUSED|SAVE KEY GONE).*$/, 'CLOUD KEY REFUSED'], [4, 'store', /^STORAGE FULL$/, 'STORAGE FULL'], [4, 'cloud', /^COULD NOT LOAD THE PLACE.*$/, 'PLACE NOT LOADED'],
 ];
 function msgCrit(text) { for (const [rank, kind, re, to] of MSG_CRIT) if (re.test(text)) return { rank, kind, text: text.replace(re, to) }; return null; }
 /*/CRIT*/
@@ -16246,7 +16264,7 @@ function vbAdd(o, x, y, r, m, fix, wr, p) {
 function vehBodies() {
   VB.length = 0;
   for (const e of enemies) {
-    if (!e.alive || e.gone || e.carried) continue;
+    if (isFoot(e.type) || !e.alive || e.gone || e.carried) continue;      // (men first: they are nine in ten)
     const r = VEH_BODY.r[e.type]; if (!r) continue;
     const hs = e.em && e.em.hs; if (hs && hs.st === 'in') continue;      // (still inside the motor pool; on the hardstand nothing shoves it, base.js hsStep)
     vbAdd(e, e.x, e.y, r, VEH_BODY.m[e.type] || 0, !!hs || !VEH_BODY.m[e.type] || !(ENEMY[e.type] && ENEMY[e.type].speed > 0), false, -1);
@@ -16272,7 +16290,7 @@ function vehBodies() {
 // that are touching may always part)
 function vehBlocked(self, t, x, y) {
   const r = VEH_BODY.r[t]; if (!r || !VB.length) return false;
-  for (const b of VB) {
+  for (let n = 0; n < VB.length; n++) { const b = VB[n];      // (by index: for ... of made 23 KB of garbage a frame in these, garbage)
     if (b.o === self || (!b.wr && (b.fix || b.p < 0) && self.vbEsc > time)) continue;     // (boxed in for VEH_BODY.esc s: it squeezes past parked ones and the AI's own; never past you or a wreck)
     if (b.wr && (realPushOn() ? realPush(t, b.o.kind) > 0 : (VEH_BODY.m[t] || 0) > b.m)) continue;                // (a wreck lighter than it: it drives on and shoves it, VEH_GROUND; ?realphys=1: one it grips hard enough to shove, realPush)
     const rr = (r + b.r) * VEH_BODY.k, dx = x - b.x; if (dx > rr || dx < -rr) continue;
@@ -16288,7 +16306,7 @@ function vehBlocked(self, t, x, y) {
 function vehOnGoal(self, tx, ty) {
   const r = VEH_BODY.r[self.type]; if (!r) return false;
   const gx = Math.round(mapX(tx, ty)), gy = Math.round(mapY(tx, ty));
-  for (const b of VB) {
+  for (let n = 0; n < VB.length; n++) { const b = VB[n];      // (by index: for ... of made 23 KB of garbage a frame in these, garbage)
     if (b.o === self || !b.fix || b.wr || Math.round(mapX(b.x, b.y)) !== gx || Math.round(mapY(b.x, b.y)) !== gy) continue;
     if (gdist(self.x, self.y, b.x, b.y) < (r + b.r) * VEH_BODY.k + VEH_BODY.by) return true;
   }
@@ -16302,7 +16320,7 @@ const TRAF = { jam: 5, look: 1.3, gap: 9, brake: 75, slow: 0.45, wide: 9, keep: 
 function vehTraffic(e, a, sp, who) {
   TR.sp = sp; TR.a = null; TR.near = false; const r = VEH_BODY.r[e.type]; if (!r || !VB.length) return TR;
   const c = Math.cos(a), s = Math.sin(a), L = r + 30 + sp * TRAF.look; let blk = null, bg = 1e9;
-  for (const b of VB) {
+  for (let n = 0; n < VB.length; n++) { const b = VB[n];      // (by index: for ... of made 23 KB of garbage a frame in these, garbage)
     // (what is parked is no traffic: round it as before, unitMove; braked for, it was stood behind for good at a base's gate, 2026-12-23, interact)
     if (b.o === e || (b.fix && !b.wr)) continue; const gx = b.x - e.x, R = L + b.r; if (gx > R || gx < -R) continue; const gy = (b.y - e.y) * 2; if (gy > R || gy < -R) continue;
     const al = gx * c + gy * s, rr = (r + b.r) * VEH_BODY.k; if (!TR.near && !b.wr && gx * gx + gy * gy < (rr + TRAF.about) * (rr + TRAF.about)) TR.near = true; if (al <= 0) continue; const lat = gy * c - gx * s; if (lat > rr + 3 || lat < -rr - 3) continue;
@@ -16360,7 +16378,7 @@ function shotVehHit(s) {
   const ax = s.px === undefined ? s.x0 : s.px, ay = (s.px === undefined ? s.y0 : s.py) * 2, bx = s.x, by = s.y * 2, dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
   if (L2 < 0.01) return null;
   let best = null, bt = 2;
-  for (const b of VB) {
+  for (let n = 0; n < VB.length; n++) { const b = VB[n];      // (by index: for ... of made 23 KB of garbage a frame in these, garbage)
     const r = b.r * 0.8, cx = b.x, cy = b.y * 2;
     if (Math.hypot(s.x0 - cx, s.y0 * 2 - cy) < b.r + 6 || Math.hypot(s.x1 - cx, s.y1 * 2 - cy) < b.r + 4) continue;     // (its own, the one aimed at)
     const t = Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / L2)), px = ax + dx * t, py = ay + dy * t;
@@ -17108,7 +17126,7 @@ function collectDynamics(ox, oy) {
 //    of pictures comes up they are put on a small canvas and the edge of the whole is read off once (hideEdge): runs along the pixels, a few
 //    numbers a picture, kept (HLINE.max of them, the least used goes); no sheet, no texture. One new one in HLINE.gap frames at most, else his last one.
 //  - what hides it: hideRows, each HLINE row of his box's hidden stretch, from bldsOver / treesOver; the runs are cut to it, so nothing is clipped.
-const HLINE = { on: true, px: 1.5, pxMan: 1, col: { foe: '#ff3a2c', own: '#38a8ff', civ: '#ffffff' }, max: 400, gap: 4, keep: 3, fr: 0, crumb: 6, idK: 0, next: 0, buf: new Uint8Array(258 * 202), que: new Int32Array(256 * 200), edges: new Map(), made: 0, n: 0, last: new WeakMap(), w: 256, h: 200, ox: 80, oy: 60, cv: null, ids: new WeakMap(), idN: 0, skip: null };
+const HLINE = { on: true, px: 1.5, pxMan: 1, col: { foe: '#ff3a2c', own: '#38a8ff', civ: '#ffffff' }, max: 2000, gap: 4, keep: 3, fr: 0, crumb: 6, idK: 0, next: 0, buf: new Uint8Array(258 * 202), que: new Int32Array(256 * 200), edges: new Map(), made: 0, total: 0, n: 0, last: new WeakMap(), w: 256, h: 200, ox: 80, oy: 60, ids: new WeakMap(), idN: 0, skip: null };
 function hideRows() { const RW = TREE_OVER.rw, n = TREE_OVER.nr, o = new Float32Array(n * 2 + 2); o[0] = TREE_OVER.y0; o[1] = TREE_OVER.q; let any = false; for (let g = 0; g < n; g++) { const a = RW[g * 2], b = RW[g * 2 + 1]; if (b > a) { o[g * 2 + 2] = a; o[g * 2 + 3] = b; any = true; } } return any ? o : null; }
 const hideRec = (() => {
   const no = () => {}, R = { L: [], n: 0, globalAlpha: 1, st: [], canvas: null, filter: 'none', globalCompositeOperation: 'source-over', fillStyle: '', strokeStyle: '', font: '', lineWidth: 1 };
@@ -17125,16 +17143,48 @@ const hideRec = (() => {
 })();
 // (a shadow is no part of the shape)
 function hideSkip(im) { let S = HLINE.skip; if (!S || HLINE.skipN !== world) { S = HLINE.skip = new Set(); HLINE.skipN = world; for (const k in IMG) if (/shadow|rotor/.test(k) && IMG[k]) S.add(IMG[k]); } return S.has(im); }
+// Where a sheet is solid, a bit a pixel, kept as long as the sheet (2026-12-23, #1682: outlines went on reading pixels back in a scene that hardly changes). Read in
+// tiles of HMASK.t px: all of a sheet between the frames, a strip every HMASK.ms, from when one of its pictures is first asked for; a picture wanted sooner reads its own.
+const HMASK = { by: new WeakMap(), q: [], t: 64, strip: 8, ms: 60, look: 3000, warm: /^(soldier|zombie|civ\d|bike|buggy|jeep|tow|apc|cars_|.*_(hull|turret))/, on: 0, reads: 0, cv: null };
+function maskTiles(m, im, a, b, n) {      // n tiles along from tile (a, b)
+  const T = HMASK.t, x = a * T, y = b * T, w = Math.min(m.w - x, n * T), h = Math.min(m.h - y, T), c = HMASK.cv || (HMASK.cv = Object.assign(document.createElement('canvas'), { width: T * HMASK.strip, height: T })), g = c.getContext('2d', { willReadFrequently: true });
+  for (let k = 0; k < n; k++) m.got[b * m.tw + a + k] = 1; if (w <= 0 || h <= 0 || m.bad) return;
+  HMASK.reads++; g.clearRect(0, 0, c.width, c.height); let d; try { g.drawImage(im, x, y, w, h, 0, 0, w, h); d = g.getImageData(0, 0, w, h).data; } catch (e) { m.bad = true; return; }      // (a page opened from disk)
+  for (let v = 0; v < h; v++) for (let u = 0, i = (y + v) * m.w + x, k = v * w * 4 + 3; u < w; u++, i++, k += 4) if (d[k] >= 128) m.b[i >> 3] |= 1 << (i & 7);
+}
+function maskOf(im) {
+  let m = HMASK.by.get(im); if (m && m.w === im.width && m.h === im.height) return m;
+  const w = im.width, h = im.height, tw = Math.ceil(w / HMASK.t), th = Math.ceil(h / HMASK.t); HMASK.by.set(im, m = { w, h, tw, th, at: 0, bad: false, b: new Uint8Array((w * h + 7) >> 3), got: new Uint8Array(tw * th) });
+  HMASK.q.push(im); if (!HMASK.on) HMASK.on = setTimeout(maskStep, HMASK.ms); return m;
+}
+function maskStep() {
+  HMASK.on = 0; const im = HMASK.q[0], m = im && HMASK.by.get(im); if (!im) return;
+  const N = m ? m.tw * m.th : 0; if (m) while (m.at < N && m.got[m.at]) m.at++;
+  if (!m || m.bad || m.at >= N) HMASK.q.shift();
+  else { const a = m.at % m.tw, b = (m.at / m.tw) | 0; let n = 1; while (n < HMASK.strip && a + n < m.tw && !m.got[m.at + n]) n++; maskTiles(m, im, a, b, n); }
+  HMASK.on = HMASK.q.length ? setTimeout(maskStep, HMASK.ms) : setTimeout(maskWarm, HMASK.look);
+}
+// The men's and ground vehicles' sheets are read before anyone is hidden: asked for as a battle starts, and looked for again every HMASK.look ms (a sharper sheet or another
+// camouflage takes a sheet's place). Helicopters', and the sheets fetched when first drawn, as they are first asked for.
+function maskWarm() {
+  if (HMASK.on) clearTimeout(HMASK.on); HMASK.on = 0;
+  if (HLINE.on) for (const k in IMG) { const im = IMG[k]; if (im && im.width && HMASK.warm.test(k) && !/shadow/.test(k) && !HMASK.by.has(im) && !(PHONE && GLR.on && !GLR.drawn(im))) maskOf(im); }      // (a phone: those drawn already alone; reading one decodes it, 10 MB for kinds never met, phonemem)
+  if (!HMASK.on) HMASK.on = setTimeout(HMASK.q.length ? maskStep : maskWarm, HMASK.q.length ? HMASK.ms : HMASK.look);
+}
 function hideEdge(L, n, X, Y) {
-  const W = HLINE.w, H = HLINE.h, c = HLINE.cv || (HLINE.cv = Object.assign(document.createElement('canvas'), { width: W, height: H })), g = c.getContext('2d', { willReadFrequently: true });
-  g.clearRect(0, 0, W, H); let x0 = W, y0 = H, x1 = 0, y1 = 0;
-  for (let k = 0; k < n; k++) { const q = L[k]; if (hideSkip(q[0])) continue; const x = Math.round(q[5] - X) + HLINE.ox, y = Math.round(q[6] - Y) + HLINE.oy; g.drawImage(q[0], q[1], q[2], q[3], q[4], x, y, q[7], q[8]); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + q[7]); y1 = Math.max(y1, y + q[8]); }
+  const W = HLINE.w, H = HLINE.h, T = HMASK.t; let x0 = W, y0 = H, x1 = 0, y1 = 0;
+  for (let k = 0; k < n; k++) { const q = L[k]; if (hideSkip(q[0])) continue; const x = Math.round(q[5] - X) + HLINE.ox, y = Math.round(q[6] - Y) + HLINE.oy; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + q[7]); y1 = Math.max(y1, y + q[8]); }
   x0 = Math.max(1, x0 | 0) - 1; y0 = Math.max(1, y0 | 0) - 1; x1 = Math.min(W, Math.ceil(x1) + 1); y1 = Math.min(H, Math.ceil(y1) + 1);
   const w = x1 - x0, h = y1 - y0; if (w < 3 || h < 3) return [];
-  let d; try { d = g.getImageData(x0, y0, w, h).data; } catch (e) { return []; }                     // (a page opened from disk)
   // (1: the ground outside it, reached from the rim; a gap within the shape gets no line. A border of 2 all round, so no step asks where the edge is.)
   const W2 = w + 2, B = HLINE.buf, Q = HLINE.que; B.fill(2, 0, W2 * (h + 2)); let n0 = 0, qn = 0;
-  for (let y = 0; y < h; y++) for (let x = 0, i = (y + 1) * W2 + 1, k = (y * w) * 4 + 3; x < w; x++, i++, k += 4) B[i] = d[k] < 128 ? 0 : 3;
+  for (let y = 0; y < h; y++) B.fill(0, (y + 1) * W2 + 1, (y + 1) * W2 + 1 + w);
+  for (let k = 0; k < n; k++) {
+    const q = L[k], im = q[0]; if (hideSkip(im)) continue; const m = maskOf(im), px = Math.round(q[5] - X) + HLINE.ox - x0, py = Math.round(q[6] - Y) + HLINE.oy - y0, kx = q[3] / q[7], ky = q[4] / q[8];
+    for (let b = Math.max(0, Math.floor(q[2] / T)); b <= Math.min(m.th - 1, Math.floor((q[2] + q[4] - 0.01) / T)); b++) for (let a = Math.max(0, Math.floor(q[1] / T)); a <= Math.min(m.tw - 1, Math.floor((q[1] + q[3] - 0.01) / T)); a++) if (!m.got[b * m.tw + a]) maskTiles(m, im, a, b, 1);
+    if (m.bad) return [];
+    for (let v = Math.max(0, -py); v < q[8] && py + v < h; v++) { const sy = Math.floor(q[2] + (v + 0.5) * ky); if (sy < 0 || sy >= m.h) continue; for (let u = Math.max(0, -px), i = (py + v + 1) * W2 + 1 + px + u; u < q[7] && px + u < w; u++, i++) { const sx = Math.floor(q[1] + (u + 0.5) * kx), c = sy * m.w + sx; if (sx >= 0 && sx < m.w && m.b[c >> 3] >> (c & 7) & 1) B[i] = 3; } }
+  }
   const rim = (i) => { if (B[i] === 0) { B[i] = 1; Q[qn++] = i; } };
   for (let x = 1; x <= w; x++) { rim(W2 + x); rim(h * W2 + x); } for (let y = 1; y <= h; y++) { rim(y * W2 + 1); rim(y * W2 + w); }
   while (n0 < qn) { const i = Q[n0++]; if (B[i - 1] === 0) { B[i - 1] = 1; Q[qn++] = i - 1; } if (B[i + 1] === 0) { B[i + 1] = 1; Q[qn++] = i + 1; } if (B[i - W2] === 0) { B[i - W2] = 1; Q[qn++] = i - W2; } if (B[i + W2] === 0) { B[i + W2] = 1; Q[qn++] = i + W2; } }
@@ -17142,7 +17192,7 @@ function hideEdge(L, n, X, Y) {
   const E = [], dx = x0 - HLINE.ox, dy = y0 - HLINE.oy;
   for (let y = 1; y < h; y++) for (let x = 0, a = -1, s = 0; x <= w; x++) { const k = x < w ? o1(x, y - 1) - o1(x, y) : 0; if (k !== s) { if (s) E.push(s > 0 ? 0 : 2, a + dx, x + dx, y + dy); a = x; s = k; } }
   for (let x = 1; x < w; x++) for (let y = 0, a = -1, s = 0; y <= h; y++) { const k = y < h ? o1(x - 1, y) - o1(x, y) : 0; if (k !== s) { if (s) E.push(s > 0 ? 1 : 3, a + dy, y + dy, x + dx); a = y; s = k; } }
-  return hideChain(E);
+  return Int16Array.from(hideChain(E));
 }
 // The runs put in the order they lie round the shape, so that a line cut into pieces by what hides it can be told from a crumb of one (hideDraw):
 // [0 above, 2 below, 1 left, 3 right of the shape; from, to, at; 1 walked from its far end; 1 a loop begins here] a run, from where he stands.
@@ -17193,7 +17243,7 @@ function hideDraw(q, ox, oy0) {
   const it = q.it, o = it.k === 'foot' ? helis[it.pi] : it.e || it.v || it.c, lift = itemLift(it), X = Math.round(o.x - ox), Y = Math.round(o.y - (oy0 + lift)); let was = HLINE.last.get(o);
   if (it.k === 'foot' && it.pi === me && !OWN_RING.off) { const R = ownRingAt(it.pi); if (R) ownRing(X + R[0], Y + R[1], q.b, ox, oy0); }
   const dpr = window.devicePixelRatio || 1, px = Math.max(1, (q.v ? Math.round(HLINE.px * dpr / (VIEW.scale || 1) * RES) : Math.floor(HLINE.pxMan * dpr / (VIEW.scale || 1) * RES))) / RES;      // (so much of the screen, in whole pixels of the picture)
-  if (!(was && HLINE.fr >= was.fr && HLINE.fr - was.fr < HLINE.keep && was.px === px)) {      // (his pose and what hides him are looked at every HLINE.keep frames, his place every frame)
+  if (!(was && HLINE.fr >= was.fr && HLINE.fr - was.fr < (was.ox === o.x && was.oy === o.y ? HLINE.keep * 3 : HLINE.keep) && was.px === px)) {      // (his pose and what hides him are looked at every HLINE.keep frames, three times as seldom while he stands; his place every frame)
     const R = hideRec, c0 = ctx, g0 = DOOR_GHOST.on, w0 = WDRAWN, M = HLINE.edges;
     R.n = 0; R.globalAlpha = 1; R.st.length = 0; DOOR_GHOST.on = true; TREE_SEE.list[0] = it; ctx = R;
     try { drawDynamicRow(TREE_SEE.list, ox, oy0); } catch (e) { R.n = 0; } finally { ctx = c0; DOOR_GHOST.on = g0; TREE_SEE.list[0] = null; WDRAWN = w0; }
@@ -17201,12 +17251,14 @@ function hideDraw(q, ox, oy0) {
     for (let k = 0; k < R.n; k++) { const L = R.L[k]; if (hideSkip(L[0])) continue; if (first) { x0 = Math.round(L[5]); y0 = Math.round(L[6]); first = false; } let id = HLINE.ids.get(L[0]); if (!id) HLINE.ids.set(L[0], id = ++HLINE.idN); key += id + ',' + (L[1] | 0) + ',' + (L[2] | 0) + ',' + Math.round(L[5] - x0) + ',' + Math.round(L[6] - y0) + ';'; }
     if (it.v && VEH[it.v.kind].air) { x0 += 50; y0 += 55; }          // (her picture is 192 px square, most of it empty: all of it onto the small canvas)
     let E = first ? null : M.get(key), dx = x0 - X, dy = y0 - Y;
-    if (!E && !first && (HLINE.made === 0 && HLINE.fr >= HLINE.next || HLINE.fr < HLINE.next - 9)) { HLINE.made++; HLINE.next = HLINE.fr + HLINE.gap; E = hideEdge(R.L, R.n, x0, y0); M.set(key, E); if (M.size > HLINE.max) M.delete(M.keys().next().value); }
+    if (!E && !first && (HLINE.made === 0 && HLINE.fr >= HLINE.next || HLINE.fr < HLINE.next - 9)) { HLINE.made++; HLINE.total++; HLINE.next = HLINE.fr + HLINE.gap; E = hideEdge(R.L, R.n, x0, y0); M.set(key, E); if (M.size > HLINE.max) M.delete(M.keys().next().value); }
     else if (E) { M.delete(key); M.set(key, E); }
     if (!E) { if (!was) return; E = was.E; dx = was.dx; dy = was.dy; }                           // (its turn comes in a frame or two: his last one)
-    HLINE.last.set(o, was = { E, dx, dy, px, fr: HLINE.fr - (was ? 0 : HLINE.idK++ % HLINE.keep), cut: hideCut(E, q.b, X + dx + ox, Y + dy + oy0, px) });
+    HLINE.last.set(o, was = { E, dx, dy, px, ox: o.x, oy: o.y, at: [X + dx + ox, Y + dy + oy0], fr: HLINE.fr - (was ? 0 : HLINE.idK++ % HLINE.keep), cut: hideCut(E, q.b, X + dx + ox, Y + dy + oy0, px) });
   }
-  const C = was.cut, wx = X + was.dx, wy = Y + was.dy; if (!C.length) return;
+  const wx = X + was.dx, wy = Y + was.dy, ax = wx + ox, ay = wy + oy0;
+  if (Math.abs(ax - was.at[0]) + Math.abs(ay - was.at[1]) > 1) { was.cut = hideCut(was.E, q.b, ax, ay, px); was.at = [ax, ay]; }      // (he has moved: cut again, or the pieces went along with him past the wall's edge, #1985)
+  const C = was.cut; if (!C.length) return;
   HLINE.n++; ctx.fillStyle = HLINE.col[hideSide(it)]; 
   if (ctx.rects) ctx.rects(C, wx, wy); else { ctx.beginPath(); for (let k = 0; k < C.length; k += 4) ctx.rect(wx + C[k], wy + C[k + 1], C[k + 2], C[k + 3]); ctx.fill(); }      // (one call a man either way)
 }
@@ -17935,7 +17987,7 @@ function drawArmour(type, sk, dead, x, y, h, th, ridden, o) {
   let tx = 0, ty = 0;                                                  // (the turret's own sway on top of the hull's: vehSway)
   if (o && o.alive !== false && VSWAY.on) {
     const W = vehSway(o, type, h), pk = o.by === undefined ? W.pitch : o.by >= 0 ? o.pitch || 0 : 0;      // (a unit's nose: from its speed; the one you drive: vehFeel's, pulling away it squats back nose up, braking nose down)
-    x += W.x - Math.cos(h) * pk * VPITCH.back; y += W.y - Math.sin(h) * pk * VPITCH.back * 0.5 - pk * VPITCH.up; tx = W.tx; ty = W.ty;
+    x += W.x - Math.cos(h) * pk * VPITCH.back; y += W.y - Math.sin(h) * pk * VPITCH.back * 0.5 - pk * VPITCH.up; tx = W.tx; ty = W.ty; if (ctx === hideRec) tx = ty = 0;      // (its outline: the turret's sway is no new shape, HLINE)
   }
   const RP = realPic(type, sk);
   if (type === 'htank' && !RP) {                              // its own bigger hull
@@ -18394,7 +18446,7 @@ function drawDynamicRow(list, ox, oy0) {
       FLINCH.k = flinchK(h, pl.armor, null, false); FLINCH.a = h.flA;      // (you too: struck and knocked when a round lands, as your men are)
       if (!DOOR_GHOST.on) {
         ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = FOOT_LINE.a * Math.max(0, brdA);
-        const lw = typeof viewIns === 'function' && viewIns() >= 0 ? Math.max(FOOT_LINE.in, 1 / RES) : 1;
+        const lw = typeof viewIns === 'function' && viewIns() >= 0 ? Math.max(FOOT_LINE.in, 1 / RES) : manK() < 1 ? Math.max(FOOT_LINE.in, 1 / (RES * SUP)) : 1;      // (in the open too since he is drawn at the vehicles' scale, 2026-12-24: a line 1 px wide stood behind him like a black copy; footin)
         for (let k = 0; k < 4; k++) drawSoldier(pName, hf, px + FOOT_LINE.dx[k] * lw, py + FOOT_LINE.dy[k] * lw, g, firing, crouch, pl.fT, it.pi * 4, h.kickT, h.throwT, h.throwA);
         ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a0;
       }
@@ -19441,7 +19493,7 @@ function vehList() {
   for (let pi = 0; pi < 2; pi++) { const pl = players[pi]; if (pl.active && !pl.dead && pl.vid >= 0 && vehicles[pl.vid] && pl.kind !== 'foot') { const v = vehicles[pl.vid], air = VEH[pl.kind].air; out.push([v, pl.armor, VEH[pl.kind].armor, helis[pi].x, helis[pi].y, helis[pi].heading, air ? v.alt : VEH[pl.kind].z, air, 'ours']); } }
   const driven = new Set([0, 1].filter((pi) => players[pi].active && players[pi].vid >= 0).map((pi) => vehicles[players[pi].vid]));
   for (const v of vehicles) if (v && v.alive && !v.gone && v.by < 0 && !driven.has(v) && VEH[v.kind] && VEH[v.kind].armor) out.push([v, v.armor, VEH[v.kind].armor, v.x, v.y, v.h, VEH[v.kind].air ? v.alt || 0 : VEH[v.kind].z, VEH[v.kind].air, 'ours']);
-  for (const e of enemies) if (e.alive && (isGroundVeh(e.type) || e.type === 'gunship' || e.type === 'chinook')) { const air = !!ENEMY[e.type].air; out.push([e, e.hp, e.side >= 0 ? maxHpOf(e) : e.maxHp || ENEMY[e.type].hp, e.x, e.y, e.h, air ? (e.type === 'chinook' ? e.th : HELI_Z) : ENEMY[e.type].z, air, e.side >= 0 ? 'ours' : 'enemy']); }
+  for (const e of enemies) if (!isFoot(e.type) && e.alive && (isGroundVeh(e.type) || e.type === 'gunship' || e.type === 'chinook')) { const air = !!ENEMY[e.type].air; out.push([e, e.hp, e.side >= 0 ? maxHpOf(e) : e.maxHp || ENEMY[e.type].hp, e.x, e.y, e.h, air ? (e.type === 'chinook' ? e.th : HELI_Z) : ENEMY[e.type].z, air, e.side >= 0 ? 'ours' : 'enemy']); }
   return out;
 }
 let vdmClock = 0;
@@ -19510,6 +19562,7 @@ function vehFx(ent, x, y, h, z, air, dt) {
 }
 // Scorch and soot on a vehicle under half health.
 function drawScorch(ent, x, y, h) {
+  if (ctx === hideRec) return;                                         // (black marks on it are no new shape for its outline: each was, a new one read off at every hit, #1682)
   if (typeof dmgOver === 'function') { const k = VTURN.hull && vTurn(ctx, x, y, h), r = dmgOver(ent, ent.kind || ent.type, x, y, h); if (k) ctx.restore(); if (r) return; }      // (a kind with damage stages of its own: scars.js DMGV)
   const f = ent.vf === undefined ? 1 : ent.vf;
   if (f >= 0.5) return;
@@ -19938,7 +19991,7 @@ function bldMask(kind, idx, cell) {
   const F = bldFrame(kind, idx), c = document.createElement('canvas'); c.width = F.w; c.height = F.h;
   let m = null;
   try {
-    const g = c.getContext('2d');
+    const g = c.getContext('2d', { willReadFrequently: true });      // (read back at once: a canvas on the chip makes the page wait for the chip, #2086)
     if (kind === 'w') { const ws = iwSprite(cell, 1); if (!ws) throw 0; g.drawImage(ws, 0, 0); }
     else { const [sx, sy] = bldSrc(kind, idx); g.drawImage(bldSheet(kind, idx), sx, sy, F.w, F.h, 0, 0, F.w, F.h); }
     const a = g.getImageData(0, 0, F.w, F.h).data, al = new Uint8Array(F.w * F.h), top = [];
@@ -20925,7 +20978,7 @@ function netHello() {                                 // everything a (re)joinin
   netSend({
     t: 'hello', seed, place: currentPlace, tl: targetsLeft, who: myName(), crew: currentCrew(),
     camp: campaign ? { id: campaign.id, hr: homeRunPack(), ds: defSpotPack(), cg: campaign.cg || 0, elapsed: campaign.elapsed, wave: campaign.waveClock, waves: campaign.waves, won: campaign.won, built: campaign.built, owners: campaign.owners, fo: packForts(), pt: packPits(), ct: packCraters(), sc: typeof packScars === 'function' ? packScars() : null, po: packPosts(), seats: campaign.seats, cr: campaign.credits, mode: campaign.mode, run: campaign.run, rl: campaign.rl || 0, bv: campaign.bv || 0, mi: campaign.mis || null, ev: campaign.evt || null, nests: nests.map(packNest), sw: campaign.survWave || 0, rs: packRescued(), rb: CIV_NO.base, si: packSites(), ix: packInteriors(), mx: typeof packMines === 'function' ? packMines()[0] : [], ms: typeof packMines === 'function' ? packMines()[1] : [], th: campaign.theatre ? loadWorld() : null } : null,
-    ex: zc() ? enemies.slice(zc().nSpawn).map((e) => packExtra(e)) : [], prog: loadProgress(),
+    ex: zc() ? enemies.slice(zc().nSpawn).map((e) => packExtra(e)) : [], prog: progOut(loadProgress()),
     zfree: !campaign && freeZ ? { mode: freeZ.mode, nests: nests.map(packNest), n: freeZ.nSpawn } : null, po: campaign ? null : packPosts(),
     cells: [...changedCells].map((i) => [i, world.small[i], world.large[i]]), cp: parkPack(),
     bh: typeof packBld === 'function' ? packBld() : [], bk: pnlHello(),      // (bk: which walls are broken, panels.js)
@@ -21112,7 +21165,7 @@ function netMessage(m) {
       if (m.sk) m.sk.forEach(([s, k], pi) => { players[pi].score = players[pi].lastScore = s || 0; players[pi].kills = Object.assign({}, k || {}); });   // (each seat's kills: the battle map's panel, Astra round 5 #10)
       targetsLeft = m.tl; world.intel = m.it || 0;
       snapCamera(); reveal(REVEAL_RADIUS);
-      netSend({ t: 'who', name: myName(), crew: NET.teamCrew, prog: lsGet('strike.v2.' + NET.teamCrew + '.progress') });
+      netSend({ t: 'who', name: myName(), crew: NET.teamCrew, prog: progOut(lsGet('strike.v2.' + NET.teamCrew + '.progress')) });
       sayLocal(campaign ? 'LINKED. MAP ' + campaign.id + ': ' + campaign.spec.name : 'LINKED. YOU ARE PLAYER 2', 4);
       if (campaign && !NET.synced) { setupPosts(); unpackPosts(campaign.savedPo); }
       if (campaign && NET.synced) {
@@ -21122,7 +21175,7 @@ function netMessage(m) {
         if (campaign.won) surrender();
         campaign.zoneHeld = world.bases.map((_, bi) => zoneHeld(bi));
         if (m.prog) takeProgress(m.prog);
-        netSend({ t: 'merge', crew: currentCrew(), st: mapSave(lsGet(mapKey(campaign.id))), prog: loadProgress(), cloud: cloudCfg() ? cloudCfg().repo : null, ck: cloudCfg() || undefined });
+        netSend({ t: 'merge', crew: currentCrew(), st: mapGet(campaign.id), prog: progOut(loadProgress()), cloud: cloudCfg() ? cloudCfg().repo : null, ck: cloudCfg() || undefined });
         autosave(false);
       }
       if (m.bk) pnlGot(Object.assign({ all: 1 }, m.bk));      // (last: our bases are up by now)
@@ -21928,7 +21981,12 @@ let campaign = null;          // { id, spec, elapsed, waveClock, waves, won, nSp
 const SAVE_V = 32;          // 2: cities rebuilt with joined-up streets; 3: gated base walls; 4: new tanks and raiders; 5: districts and big buildings; 6: interiors refurnished; 7: floors with loops (interiors.md step 1); 8: floor plans, roofs, glass (step 3); 9: radar stations, demolition pillars (step 5); 10: the commander, holdouts, tunnels (step 6); 11: no stray interior walls; 12: signature interiors, floors of any size (level-variety.md phase 2); 13: interiors laid as real rooms; 14: doors mid-wall with clear space both sides (door rule C1); 15: enemy HQs laid from hand-drawn plans (interior-levels.md L2); 16: no tunnels floors, demolition charges on real walls (rule W, L1); 17: bunkers laid from hand-drawn plans (L3). Battles saved before restart; 18: nothing stands behind a glass pane (furniture taken away, or the pane made wall); 19: radar stations laid from hand-drawn plans (L3); 20: the signature buildings of maps 1-3 laid from hand-drawn plans (L5); 25: the signature buildings of maps 10-12 laid from hand-drawn plans (sheet 9); 26: the signature buildings of maps 13-15 laid from hand-drawn plans (sheet 10); 27: the signature buildings of maps 16-18 (sheet 11); 28: maps 19-21 (sheet 12); 29: maps 22-24 (sheet 13); 30: maps 26-27 (sheet 14); 31: maps 28-30 (sheet 15); 32: map 25, the Prison Block (sheet 14)
 const saveV = (st) => (st && st.v === SAVE_V ? st : null);
 // (2026-12-23, #1884: a battle of a campaign that was started over since, a second device's, the cloud's or a partner's, is none of this one's: `cg`)
-const mapSave = (st, region) => (saveV(st) && (region || (THEATRE.camp && THEATRE.cur === st.id) || (st.cg || 0) >= campGen()) ? st : null);
+const mapSave = (st, region) => {
+  if (!saveV(st)) return null; if (region || (THEATRE.camp && THEATRE.cur === st.id)) return st;
+  const p = lsGet(progKey()) || {}; return campHas(p, st) ? ((st.cg || 0) >= (p.cg || 0) ? st : Object.assign({}, st, { cg: p.cg })) : null;      // (one from before it was brought back counts as the campaign's own: OLD CAMPAIGN)
+};
+// Is this battle one of campaign p's: made in it or later, or under a stamp it had before it was brought back (`fr`)
+const campHas = (p, st) => (st.cg || 0) >= (p.cg || 0) || (p.fr || []).includes(st.cg || 0);
 // --- campaigns belong to a group of names ------------------------------------------------------------------------
 // Every group of players has its own campaign: MIKE on his own, MIKE + JAKE together, JAKE + a friend, each with its
 // own unlocked maps and battles (saved under strike.v2.<crew>.*, and in the cloud under <crew>/). Linking up puts both
@@ -21944,7 +22002,11 @@ function currentCrew() {
 }
 function setCrew(c) { crew = c; lsSet(CREW_LAST, c); const list = lsGet(CREWS_KEY) || []; if (!list.includes(c)) { list.push(c); lsSet(CREWS_KEY, list); } }
 function myCrews() { const me = cleanName(myName()), list = (lsGet(CREWS_KEY) || []).filter((c) => c.split('+').includes(me)); if (!list.includes(crewOf([me]))) list.unshift(crewOf([me])); return list; }
-const mapKey = (id) => (THEATRE.camp && THEATRE.cur === id ? regionKey(THEATRE.camp, id) : 'strike.v2.' + currentCrew() + '.map.' + id);   // (a world region's battle: theatre.js)
+const inRegion = (id) => THEATRE.camp && THEATRE.cur === id;
+const mapKey = (id) => (inRegion(id) ? regionKey(THEATRE.camp, id) : crewKey(((lsGet(progKey()) || {}).sl || '') + 'map.' + id));   // (a world region's battle: theatre.js; sl: which of the two places the campaign in play has, NEW CAMPAIGN)
+// The battle kept for a map: the campaign's own place, or the other one if it is there (an older build left it so when storage was full)
+const mapGet = (id) => (inRegion(id) ? mapSave(lsGet(mapKey(id))) : campMap(id));
+const campMap = (id) => { const sl = (lsGet(progKey()) || {}).sl; return mapSave(lsGet(crewKey((sl || '') + 'map.' + id))) || mapSave(lsGet(crewKey((sl ? '' : 'old.') + 'map.' + id))); };
 const mapCloud = (id) => (THEATRE.camp && THEATRE.cur === id ? regionCloud(THEATRE.camp, id) : cloudName('map-' + id));
 const progKey = () => 'strike.v2.' + currentCrew() + '.progress';
 const cloudName = (n) => currentCrew().replace(/ /g, '_') + '/' + n;
@@ -21973,44 +22035,62 @@ function loadProgress() { return Object.assign({ unlocked: 1, won: [], pct: {}, 
 // NEW CAMPAIGN (2026-12-23, #1884, Jake: "there is no way to start a new campaign"): a campaign is known by when it was started, `cg` in its
 // progress and in each of its battles (none: 0, all from before). Where two saves meet, the later campaign's maps count and the other's do not:
 // they are never joined, or the cloud, a second device or a partner would bring the old one back. What belongs to the player and not to the
-// campaign (career, best waves, radio hints) is joined as ever. The one before is kept once on the device (campStash; back with campaignBack,
-// on the CLOUD screen when DIAGNOSTICS shows). newcamp.js
+// campaign (career, best waves, radio hints) is joined as ever. The one before is kept once on the device (back with campaignBack, on the
+// CLOUD screen when DIAGNOSTICS shows).
+// Nothing is copied or moved for it (Astra rounds 59 and 61: a write refused, or the page gone, half way through a move lost battles). A crew's
+// battles have two places, `map.N` and `old.map.N`, and the progress says which is in play (`sl`) and what the campaign in the other was
+// (`was`). So starting over and going back are one write each, of the progress: it holds or it does not, and either campaign is whole. Only
+// after that is what belongs to neither cleared (campTidy), and that may stop anywhere. `sl` and `was` are this device's: progOut. newcamp.js
 const campGen = () => (lsGet(progKey()) || {}).cg || 0;
 const crewKey = (n) => 'strike.v2.' + currentCrew() + '.' + n;
-const campBegun = (p) => p.won.length > 0 || p.unlocked > 1 || Object.values(p.pct).some((v) => v > 0) || MAPS.some((m) => { const st = mapSave(lsGet(crewKey('map.' + m.id)), true); return st && (st.won || (st.elapsed || 0) > 20); });
+const progOut = (p) => { if (!p) return p; const o = Object.assign({}, p); delete o.sl; delete o.was; return o; };
+const campBegun = (p) => p.won.length > 0 || p.unlocked > 1 || Object.values(p.pct).some((v) => v > 0) || MAPS.some((m) => { const st = campMap(m.id); return st && (st.won || (st.elapsed || 0) > 20); });
 const lsDrop = (k) => { LS_MEM.delete(k); LS_DIRTY.delete(k); try { localStorage.removeItem(k); } catch (err) { /* blocked */ } };
-// The campaign on this device put aside: one key a map, moved one at a time (storage never holds a second copy of more than one). One
-// not begun yet leaves the copy kept before alone. A map that can't be written there stays where it is: its `cg` keeps it out of play.
-function campStash() {
-  const p = loadProgress(), keep = campBegun(p); if (keep) lsSet(crewKey('old'), { t: Date.now(), prog: p });
+// A write that must hold: read back, or refused with what was there untouched (a browser that keeps nothing at all: held in memory like the rest)
+function lsTry(k, v) {
+  if (lsWrite(k, v) !== false) { LS_MEM.set(k, v); LS_DIRTY.delete(k); return true; }
+  let keeps = storageWorks(); try { keeps = keeps || localStorage.length > 0; } catch (err) { /* blocked */ }
+  if (keeps) return false; lsSet(k, v); return true;
+}
+// The campaign put aside: in the progress, or as the first builds with NEW CAMPAIGN kept it (their `old`: its battles are in `old.map.N` too)
+const campWas = (p) => ('was' in p ? p.was : (lsGet(crewKey('old')) || {}).prog || null);
+// From campaign a (the progress in play) to `next`. False: refused, nothing changed. One not begun is not kept: the one put aside before it stays
+function campSwitch(a, next) {
+  const was = campWas(a), home = !!was && (next.fr || []).includes(was.cg || 0), begun = campBegun(a), kept = { t: Date.now() };
+  for (const k of ['unlocked', 'won', 'pct', 'last', 'cg', 'fr']) if (a[k] !== undefined) kept[k] = a[k];
+  const p = Object.assign({}, next, { t: Date.now(), sl: begun || home ? (a.sl ? '' : 'old.') : a.sl || '', was: begun ? kept : home ? null : was });
+  if (!lsTry(progKey(), p)) return false;
+  if (typeof progCache !== 'undefined') progCache = null; campTidy(p); return true;
+}
+function campTidy(p) {
   for (const m of MAPS) {
-    const k = crewKey('map.' + m.id), o = crewKey('old.map.' + m.id), st = lsGet(k); if (keep) lsDrop(o); if (!st) continue;
-    if (keep) { lsSet(o, st); if (LS_DIRTY.has(o)) { lsDrop(o); continue; } }
-    lsDrop(k);
+    const k = crewKey((p.sl || '') + 'map.' + m.id), o = crewKey((p.sl ? '' : 'old.') + 'map.' + m.id), st = lsGet(k); if (st && campHas(p, st)) continue; if (st) lsDrop(k);
+    const q = lsGet(o); if (q && campHas(p, q) && lsTry(k, q)) lsDrop(o);      // (left in the other place by an older build)
   }
-  lsBroken = LS_DIRTY.size > 0;
+  lsDrop(crewKey('old')); lsBroken = LS_DIRTY.size > 0;
 }
 // Progress from elsewhere (the cloud, a partner) taken in. True: it is a later campaign than ours, which is put aside, with a word
 function takeProgress(p) {
-  const a = loadProgress(), later = (p.cg || 0) > (a.cg || 0), told = later && campBegun(a); if (later) campStash();
-  lsSet(progKey(), mergeProgress(a, p)); if (typeof progCache !== 'undefined') progCache = null;
+  const a = loadProgress(), later = (p.cg || 0) > (a.cg || 0), told = later && campBegun(a), m = mergeProgress(a, progOut(p));
+  if (!later) lsSet(progKey(), m); else if (!campSwitch(a, m)) { sayLocal('STORAGE FULL', 6); return false; }      // (no room: ours stays as it is, asked again the next time they meet)
+  if (typeof progCache !== 'undefined') progCache = null;
   if (told) sayLocal('NEW CAMPAIGN STARTED', 6, true);
   return later;
 }
-function campaignPut(p) { for (const n of [...cloudState.pending.keys()]) if (n.startsWith(cloudName('map-'))) cloudState.pending.delete(n); saveProgress(p); }
-function newCampaign() {
-  if (role === 'guest') return;
-  theatreLeave(); const p = loadProgress(); campStash();
-  campaignPut({ unlocked: 1, won: [], pct: {}, last: 1, chest: p.chest, car: p.car, surv: p.surv, hints: p.hints, cg: Math.max(Date.now(), (p.cg || 0) + 1) });
-  startMap(1, { mode: modePref() });
+function campaignPut() { for (const n of [...cloudState.pending.keys()]) if (n.startsWith(cloudName('map-'))) cloudState.pending.delete(n); saveProgress(loadProgress()); }
+const newGenNo = (p) => Math.max(Date.now(), (p.cg || 0) + 1);
+// False: no room, nothing changed (the title's button says so). go: what is done once it is sure
+function newCampaign(go) {
+  if (role === 'guest') return false;
+  const p = loadProgress(); if (!campSwitch(p, { unlocked: 1, won: [], pct: {}, last: 1, chest: p.chest, car: p.car, surv: p.surv, hints: p.hints, cg: newGenNo(p) })) return false;
+  if (go) go(); theatreLeave(); campaignPut(); startMap(1, { mode: modePref() }); return true;
 }
-// The campaign put aside, back in play as the latest one: the one played since is dropped
+// The campaign put aside, back in play as the latest one; the one played since is put aside in its turn. False: none, or no room, nothing changed
 function campaignBack() {
-  const old = lsGet(crewKey('old')); if (!old || !old.prog || role === 'guest') return false;
-  theatreLeave(); const p = loadProgress(), cg = Math.max(Date.now(), (p.cg || 0) + 1);
-  for (const m of MAPS) { const k = crewKey('map.' + m.id), o = crewKey('old.map.' + m.id), st = lsGet(o); if (st) { st.cg = cg; lsSet(k, st); if (!LS_DIRTY.has(k)) lsDrop(o); } else lsDrop(k); }
-  lsDrop(crewKey('old')); campaignPut(Object.assign(mergeProgress(Object.assign({}, p, { cg: 0 }), Object.assign({}, old.prog, { cg: 1 })), { cg }));
-  startMap(loadProgress().last || 1, { noBrief: true }); return true;
+  const p = loadProgress(), old = campWas(p); if (!old || role === 'guest') return false;
+  const m = mergeProgress(Object.assign(progOut(p), { cg: 0 }), Object.assign({}, old, { cg: 1 }));
+  if (!campSwitch(p, Object.assign(m, { cg: newGenNo(p), fr: [...new Set([...(old.fr || []), old.cg || 0])] }))) return false;
+  theatreLeave(); campaignPut(); startMap(loadProgress().last || 1, { noBrief: true }); return true;
 }
 function mergeProgress(a, b) {
   if (!a) return b; if (!b) return a;
@@ -22022,13 +22102,13 @@ function mergeProgress(a, b) {
   const chest = {}, surv = Object.assign({}, a.surv || {});
   for (const src of [a.chest || {}, b.chest || {}]) for (const n in src) { const c = chest[n] || (chest[n] = { e: 0, s: 0 }); c.e = Math.max(c.e, src[n].e || 0); c.s = Math.max(c.s, src[n].s || 0); }
   for (const k in b.surv || {}) surv[k] = Math.max(surv[k] || 0, b.surv[k]);
-  const own = { chest, car: mergeCareer(a.car, b.car), surv, hints: [...new Set([...(a.hints || []), ...(b.hints || [])])] }, ga = a.cg || 0, gb = b.cg || 0;
-  if (ga !== gb) { const c = ga > gb ? a : b; return { unlocked: c.unlocked, won: [...c.won], pct: Object.assign({}, c.pct), last: c.last, t: c.t || 0, ...own, cg: c.cg }; }
-  return { unlocked: Math.max(a.unlocked, b.unlocked), won: [...new Set([...a.won, ...b.won])].sort((x, y) => x - y), pct, last: newer.last, t: Math.max(a.t || 0, b.t || 0), ...own, ...(ga ? { cg: ga } : {}) };
+  const own = { chest, car: mergeCareer(a.car, b.car), surv, hints: [...new Set([...(a.hints || []), ...(b.hints || [])])], ...('sl' in a ? { sl: a.sl } : {}), ...('was' in a ? { was: a.was } : {}) }, ga = a.cg || 0, gb = b.cg || 0;
+  if (ga !== gb) { const c = ga > gb ? a : b; return { unlocked: c.unlocked, won: [...c.won], pct: Object.assign({}, c.pct), last: c.last, t: c.t || 0, ...own, cg: c.cg, ...(c.fr ? { fr: c.fr } : {}) }; }
+  return { unlocked: Math.max(a.unlocked, b.unlocked), won: [...new Set([...a.won, ...b.won])].sort((x, y) => x - y), pct, last: newer.last, t: Math.max(a.t || 0, b.t || 0), ...own, ...(ga ? { cg: ga } : {}), ...(a.fr || b.fr ? { fr: a.fr || b.fr } : {}) };
 }
 // (progCache, missions.js progNow: what was just saved is what the next read gets. Until 2026-12-07 it was emptied here, and
 // the next frame's HUD, career.js careerWatch, read the save back out of storage and parsed it.)
-function saveProgress(p) { p.t = Date.now(); lsSet(progKey(), p); if (typeof progCache !== 'undefined') { progCache = Object.assign({ unlocked: 1, won: [], pct: {}, last: 1, t: 0 }, p); progCacheK = progKey(); } cloudQueue(cloudName('progress'), p); }
+function saveProgress(p) { p.t = Date.now(); lsSet(progKey(), p); if (typeof progCache !== 'undefined') { progCache = Object.assign({ unlocked: 1, won: [], pct: {}, last: 1, t: 0 }, p); progCacheK = progKey(); } cloudQueue(cloudName('progress'), progOut(p)); }
 
 // --- one map's battle state -----------------------------------------------------------------------------------
 function captureState() {
@@ -22349,7 +22429,7 @@ function progressPct() {
 // make ahead (game.js boot). Same reckoning as startMap's: a saved battle keeps its layout seed and base generator.
 function mapWorldArgs(id) {
   const spec = MAPS[id - 1]; if (!spec) return null;
-  const local = mapSave(lsGet(mapKey(id)));
+  const local = mapGet(id);
   return local ? { seed: spec.seed, spec, rl: local.rl || 0, bv: local.bv || 0 } : { seed: spec.seed, spec, rl: 0, bv: newGen(id) };
 }
 function startMap(id, opts) {
@@ -22369,7 +22449,7 @@ function startMap(id, opts) {
   // map as designed: the first run, and battles saved before runs existed).
   // `bv` is the base generator the battle was made with (world.js BASE_GEN): a fresh battle gets the current one, a saved
   // battle keeps its own (none = 0, the stamp, for battles saved before bases.md step 2).
-  let local = mapSave(lsGet(mapKey(id))), mode, run, rl, bv = newGen(id);
+  let local = mapGet(id), mode, run, rl, bv = newGen(id);
   const prevRl = (local && local.rl) || (th ? th.rl : 0);         // (a world region's bases: its own in each campaign)
   if (opts.state) opts.state = mapSave(opts.state);
   if (opts.replace) { local = null; mode = opts.replace.mode || 'army'; run = opts.replace.run || 0; rl = opts.replace.rl || 0; bv = opts.replace.bv || 0; }
@@ -23395,13 +23475,13 @@ function autosave(important) {
   if (!campaign || campaign.mode === 'survival') return;      // survival runs aren't saved (only their best wave)
   if (role === 'guest' && !NET.synced) return;      // not in the pair's campaign yet: nothing of ours to save
   campaign.saveClock = 0;
-  if (!campaign.theatre && (campaign.cg || 0) < campGen()) return;      // (a battle of the campaign before: a partner's, seen for a moment as you link. Saved, its map's progress came into the new one, #1884)
+  if (!campaign.theatre && (campaign.cg || 0) !== campGen()) return;      // (a battle of the campaign before: a partner's, seen for a moment as you link. Saved, its map's progress came into the new one, #1884. Or of a later one there was no room to take up)
   const st = captureState();
   lsSet(mapKey(campaign.id), st); autosave.bytes = lsSet.bytes || 0;
   if (campaign.theatre) { theatreSaved(important); if (role !== 'guest') cloudQueue(mapCloud(campaign.id), st, important); return; }
   const prog = loadProgress();
   if (!campaign.won) { prog.pct[campaign.id] = Math.max(prog.pct[campaign.id] || 0, progressPct()); lsSet(progKey(), Object.assign(prog, { t: Date.now() })); }
-  if (role !== 'guest') { cloudQueue(mapCloud(campaign.id), st, important); if (important) cloudQueue(cloudName('progress'), loadProgress(), true); }
+  if (role !== 'guest') { cloudQueue(mapCloud(campaign.id), st, important); if (important) cloudQueue(cloudName('progress'), progOut(loadProgress()), true); }
 }
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { autosave(true); cloudFlush(true); } });
 addEventListener('pagehide', () => { autosave(true); cloudFlush(true); });
@@ -23584,7 +23664,7 @@ function mapsScreen(why) {
 // The map CONTINUE goes to, and the one lit on the CAMPAIGN screen (2026-12-23, #1629): the last one played, or once that is
 // cleared the first open one that is not; all cleared: 0.
 function nextMap() {
-  const p = loadProgress(), id = p.last || 1, st = mapSave(lsGet(mapKey(id)));
+  const p = loadProgress(), id = p.last || 1, st = mapGet(id);
   if (id <= p.unlocked && !(st ? st.won : p.won.includes(id))) return id;
   const m = MAPS.find((q) => q.id <= p.unlocked && !p.won.includes(q.id)); return m ? m.id : 0;
 }
@@ -23593,7 +23673,7 @@ function nextMap() {
 function continueMap() {
   const id = nextMap(); if (!id) { openMaps(); return; }
   theatreLeave();
-  const st = mapSave(lsGet(mapKey(id))), begun = !!st && !st.won && (st.elapsed || 0) > 20, cur = campaign && campaign.id === id && !campaign.theatre && !campaign.won;
+  const st = mapGet(id), begun = !!st && !st.won && (st.elapsed || 0) > 20, cur = campaign && campaign.id === id && !campaign.theatre && !campaign.won;
   if (cur && (begun || campaign.mode === modePref())) { if (!begun) openBriefing(); return; }
   startMap(id, begun ? { noBrief: true } : { mode: modePref() });
 }
@@ -23613,7 +23693,7 @@ function armButton(b, fn) {
 // Start (or carry on) a map. If it is under way in another mode than the one picked, ask which.
 function pickMap(id, body) {
   theatreLeave();                                  // a classic map: out of the world campaign
-  const st = mapSave(lsGet(mapKey(id))), saved = st ? st.mode || 'army' : null, cur = campaign && campaign.id === id && !campaign.theatre;   // (the same map as a world region isn't this one)
+  const st = mapGet(id), saved = st ? st.mode || 'army' : null, cur = campaign && campaign.id === id && !campaign.theatre;   // (the same map as a world region isn't this one)
   const going = st && !st.won && (st.elapsed || 0) > 20;
   if (going && saved !== modePref()) {
     modeChoice(body, id, saved, (mode) => { closeMaps(); if (mode || !cur) startMap(id, mode ? { mode } : {}); });
@@ -23645,10 +23725,10 @@ function cloudScreen() {
   body.innerHTML = '<p data-v>' + (on ? 'ON · ' + cloudCfg().repo : 'OFF') + '</p>' + (on ? '' : '<p>OPEN THE LINK FROM YOUR OTHER DEVICE</p>') +
     (eng ? '<label>REPOSITORY<br><input id="cloud-repo" type="text" value="' + (c.repo || guess) + '" placeholder="owner/strike-saves"></label>' +
       '<label>ACCESS KEY<br><input id="cloud-token" type="password" value="' + (c.token || '') + '" placeholder="github_pat_..." autocomplete="off"></label>' : '') +
-    '<div class="row">' + (eng ? '<button id="cloud-save">SAVE AND TEST</button>' + (lsGet(crewKey('old')) ? '<button id="cloud-old">OLD CAMPAIGN</button>' : '') : '') + (on ? '<button id="cloud-link">ADD A DEVICE</button><button id="cloud-off">TURN OFF</button>' : '') + '<button id="cloud-back">BACK</button></div><p id="cloud-status" class="err" data-v></p>';
+    '<div class="row">' + (eng ? '<button id="cloud-save">SAVE AND TEST</button>' + (campWas(loadProgress()) ? '<button id="cloud-old">OLD CAMPAIGN</button>' : '') : '') + (on ? '<button id="cloud-link">ADD A DEVICE</button><button id="cloud-off">TURN OFF</button>' : '') + '<button id="cloud-back">BACK</button></div><p id="cloud-status" class="err" data-v></p>';
   if (!storageWorks()) $('cloud-status').textContent = 'NOTHING IS KEPT: PRIVATE BROWSING';
   $('cloud-back').onclick = () => { if (eng) keep(); mapsScreen(); };
-  if ($('cloud-old')) armButton($('cloud-old'), () => { closeMaps(); campaignBack(); });
+  if ($('cloud-old')) armButton($('cloud-old'), () => { if (campaignBack()) closeMaps(); else $('cloud-status').textContent = 'STORAGE FULL'; });
   if (on) {
     $('cloud-off').onclick = () => { if (!confirmOff()) return; LS_MEM.delete(CLOUD_KEY); try { localStorage.removeItem(CLOUD_KEY); localStorage.removeItem('strike.v1.hadcloud'); } catch (err) { /* ignore */ } cloudMirror(null); repAuto(); mapsScreen(); };
     $('cloud-link').onclick = async () => {
@@ -23669,7 +23749,7 @@ function cloudScreen() {
     setCloud({ repo, token }, true);
     try {
       if (!cloudCfg()) throw new Error('the repository or key box is empty');
-      await cloudSync(cloudName('progress'), loadProgress());
+      await cloudSync(cloudName('progress'), progOut(loadProgress()));
       { const q = await cloudGet(cloudName('progress')); if (q) takeProgress(q); }
       $('cloud-status').textContent = lsBroken || !storageWorks() ? 'WORKING, BUT NOT KEPT: PRIVATE BROWSING' : 'WORKING';
       if (campaign) { cloudPull(campaign.id); autosave(true); }
@@ -25769,7 +25849,8 @@ ENEMY.zombie = { name: 'ZOMBIE', hp: 34, range: 0, rate: 0.9, dmg: 11, hit: 0, s
 ENEMY.runner = { name: 'RUNNER', hp: 17, range: 0, rate: 0.6, dmg: 7, hit: 0, speed: 68, shot: 0, score: 20, radius: 9, z: 8, boom: 0, reach: 22, zombie: true, sheet: 'zombie_runner' };
 ENEMY.brute = { name: 'BRUTE', hp: 400, range: 0, rate: 1.6, dmg: 40, hit: 0, speed: 19, shot: 0, score: 250, radius: 18, z: 14, boom: 0, reach: 34, zombie: true, sheet: 'zombie_brute', big: true, siege: 6 };
 ENEMY.spitter = { name: 'SPITTER', hp: 26, range: 250, rate: 3.0, dmg: 14, hit: 36, speed: 22, shot: 230, score: 40, radius: 10, z: 10, boom: 0, reach: 22, zombie: true, sheet: 'zombie_spitter', spit: true };
-const isZed = (t) => !!(ENEMY[t] && ENEMY[t].zombie);
+// (asked a thousand times a frame: the answer for a type is kept, ENEMY is slow to look up by name; isFoot, combat.js, the same. #1682)
+const ZEDT = new Map(), isZed = (t) => { let v = ZEDT.get(t); if (v === undefined) { v = !!(ENEMY[t] && ENEMY[t].zombie); if (ENEMY[t]) ZEDT.set(t, v); } return v; };
 // Each nest breeds in this order, over and over: 25 to a horde, with 4 runners, 2 spitters and a brute in it.
 // Each nest breeds in this 25-long order: 11 zombies, 7 runners, 4 spitters, 3 brutes (about half are specials).
 // (100 long: 4 spitters and 3 brutes in every 100, three-quarters rarer than they were; runners about 30 in 100.)
@@ -29698,7 +29779,7 @@ function sqMiddle(owner, oh, sp) {
 }
 // A vehicle's place on FOLLOW: its own rank behind the men (within FOLVEH.max px of rows; behind you, with none), a hull's length and more from you and from the next
 // one; not a man's place in the wedge, 26 px from yours (#1926: a tank stood on you the whole time). Blocked: further out, or back; nowhere: where it is.
-const FOLVEH = { gap: 78, back: 48, row: 74, max: 120, clear: 46, step: 45, pass: 2 };
+const FOLVEH = { gap: 78, back: 48, row: 74, max: 120, clear: 46, step: 45, pass: 2, tries: [[0, 0], [30, 0], [0, 40], [60, 0], [0, 80], [60, 60], [110, 0], [110, 80]] };
 // In file the first there is the first behind you: by the way each has to go to you, not by its number (2026-12-23, nobounce_places map 4: the first
 // tank out of the gate stood on the road in the fourth place, and the three that belonged before it waited behind it in the gate). Two change places
 // when the one behind is FOLVEH.pass cells nearer.
@@ -29707,16 +29788,35 @@ function sqVehFile(V, owner) {
   if (f) { const w = L.map((o) => f[Math.round(mapY(o.x, o.y)) * SIZE + Math.round(mapX(o.x, o.y))]); for (let k = 1; k < L.length; k++) for (let i = k; i > 0 && w[i] + FOLVEH.pass <= w[i - 1]; i--) { [L[i], L[i - 1]] = [L[i - 1], L[i]]; [w[i], w[i - 1]] = [w[i - 1], w[i]]; } }
   return (owner.sqVF = L);
 }
+// What each man and vehicle of the squad is in it, worked out once a frame and not once a man (e.sqFi: his number among the men; e.sqVi: among the vehicles; v, a:
+// how many vehicles, how many men in squad 1).
+function sqNums(owner, mates) {
+  const N = owner.sqN || (owner.sqN = { t: -9, m: null, f: 0, v: 0, a: 0 }); if (N.t === time && N.m === mates) return N;
+  N.t = time; N.m = mates; N.f = N.v = N.a = 0;
+  for (const o of mates) { const ft = isFoot(o.type); o.sqVi = 0; o.sqFi = 0; if (!ft) o.sqVi = N.v++; if (ft || ENEMY[o.type].air) { o.sqFi = N.f++; if (o.fsg !== 1) N.a++; } }
+  return N;
+}
+// Which way round something in it his place was moved (K.i) is looked at again once the place has gone SQKEEP.d px, he has another number or the squad another form, or
+// SQKEEP.s s on (each at his own moment); between looks the same way is taken (#1682, 2026-12-23: every man looked every frame). folcost.js
+const SQKEEP = { d: /[?&]folcost=0\b/.test(location.search) ? -1 : 8, s: 0.4, n: 0, all: 0 };
+function sqKept(e, x, y, form, num) {
+  const K = e.sqPl || (e.sqPl = { x: 0, y: 0, t: -9, i: 0, form: '', num: -1, ok: false }); SQKEEP.all++;
+  K.ok = K.form === form && K.num === num && time >= K.t && time - K.t < SQKEEP.s && Math.abs(K.x - x) <= SQKEEP.d && Math.abs(K.y - y) * 2 <= SQKEEP.d;
+  if (!K.ok) { K.x = x; K.y = y; K.form = form; K.num = num; K.t = time - ((e.slot || 0) % 4) * 0.03; K.i = 0; SQKEEP.n++; }
+  return K;
+}
 function sqVehSpot(e, mates, c, ux, uy, form, you, owner, oh) {
-  const V = mates.filter((o) => !isFoot(o.type)), j = Math.max(0, (form === 'file' ? sqVehFile(V, owner) : V).indexOf(e)), nm = mates.length - V.length, rx = -uy, ry = ux, kind = moveKind(e.type);
+  const N = sqNums(owner, mates), j = form === 'file' ? Math.max(0, (owner.sqVFT === time ? owner.sqVF : sqVehFile(mates.filter((o) => !isFoot(o.type)), owner)).indexOf(e)) : e.sqVi, nm = mates.length - N.v, rx = -uy, ry = ux, kind = moveKind(e.type);
   const b0 = Math.min(FOLVEH.max, (form === 'file' ? nm * SQF.file : Math.ceil(nm / 2) * SQF.back)) + FOLVEH.back + you, file = form === 'file';
   const back = b0 + (file ? j : j >> 1) * FOLVEH.row, side = file ? 0 : (j % 2 ? 1 : -1) * FOLVEH.gap / 2;
   // (on your side of a wall or a river: no more than FOLSET.route cells from you on the way there)
   const f = owner.flow, near = f && Math.abs(owner.flowCx - mapX(c.x, c.y)) + Math.abs(owner.flowCy - mapY(c.x, c.y)) < 5, here = (x, y) => { if (!near) return true; const r = f[Math.round(mapY(x, y)) * SIZE + Math.round(mapX(x, y))]; return r <= FOLSET.route; };
-  for (const [db, ds] of [[0, 0], [30, 0], [0, 40], [60, 0], [0, 80], [60, 60], [110, 0], [110, 80]]) {
-    const b = back + db, sd = side + (side < 0 || (!side && j % 2) ? -ds : ds), x = c.x - ux * b + rx * sd, y = c.y + (-uy * b + ry * sd) * 0.5;
-    if (!posBlocks(kind, x, y, 'p') && here(x, y)) return { x, y };
+  const K = sqKept(e, c.x - ux * back + rx * side, c.y + (-uy * back + ry * side) * 0.5, form, j);
+  for (let n = K.ok ? K.i : 0; n < FOLVEH.tries.length; n++) {
+    const [db, ds] = FOLVEH.tries[n], b = back + db, sd = side + (side < 0 || (!side && j % 2) ? -ds : ds), x = c.x - ux * b + rx * sd, y = c.y + (-uy * b + ry * sd) * 0.5;
+    if (K.ok || (!posBlocks(kind, x, y, 'p') && here(x, y))) { K.i = n; return { x, y }; }
   }
+  K.t = -9;
   return gdist(e.x, e.y, c.x, c.y) < 230 && gdist(e.x, e.y, oh.x, oh.y) < 230 && gdist(e.x, e.y, c.x, c.y) > 60 && here(e.x, e.y) ? { x: e.x, y: e.y } : { x: c.x - ux * back, y: c.y - uy * back * 0.5 };
 }
 // On its way there it goes round you, not over you: with you FOLVEH.clear px or nearer to its straight way, by a point beside you.
@@ -29739,6 +29839,7 @@ function sqMenClear(e, mates) {
     const k = (w >= 0 ? 1 : -1) * Math.min(hw - Math.abs(w) + 0.1, FOLVEH.step * dt), x = o.x - s * k, y = o.y + c * k * 0.5; if (!posBlocks('foot', x, y, 'p')) { o.x = x; o.y = y; }
   }
 }
+const SQTRY = [1, 0.6, 1.4, 0.3, 1.8];
 function sqFollowSpot(e, opi, oh) {
   const owner = players[opi] || players[0];
   const sp = Math.hypot(oh.vx || 0, oh.vy || 0);
@@ -29751,23 +29852,21 @@ function sqFollowSpot(e, opi, oh) {
   const ux = Math.cos(a), uy = Math.sin(a), rx = -uy, ry = ux, you = owner.kind === 'foot' || !owner.kind || (VEH[owner.kind] && VEH[owner.kind].air) ? 0 : VEH_BODY.r[owner.kind] || 20;
   if (!isFoot(e.type) && !ENEMY[e.type].air) { e.sqForm = form; const q = sqVehRound(e, sqVehSpot(e, mates, mid, ux, uy, form, you, owner, oh), oh, you); sqMenClear(e, mates); return { x: q.x, y: q.y, form }; }
   const k = Math.max(0, mates.indexOf(e));      // (his number in the squad: his team)
-  const foot = mates.filter((o) => isFoot(o.type) || ENEMY[o.type].air), fk = Math.max(0, foot.indexOf(e));      // (among the men: his place)
+  const N = sqNums(owner, mates), fk = e.sqFi;      // (among the men: his place)
   let back, side;
   if (form === 'file') { back = (fk + 1) * SQF.file; side = (fk % 2 ? 1 : -1) * 4; }
   else {
     // (k even: the first fireteam, left; odd: the second, right. Squad 2 (e.fsg 1): its own wedge, starting a row behind squad 1's last)
-    const nA = e.fsg === 1 ? foot.filter((o) => o.fsg !== 1).length : 0, kk = e.fsg === 1 ? fk - nA : fk, s = fk % 2 ? 1 : -1, w = (kk >> 1) + 1;
+    const nA = e.fsg === 1 ? N.a : 0, kk = e.fsg === 1 ? fk - nA : fk, s = fk % 2 ? 1 : -1, w = (kk >> 1) + 1;
     back = (w + (e.fsg === 1 ? Math.ceil(nA / 2) + 1 : 0)) * SQF.back; side = s * w * SQF.side;
   }
   back += you;      // (you in a vehicle: behind its hull)
   { const m = sqMan(e); back += m.jb; side += form === 'file' ? m.js * 0.3 : m.js * 0.7; }      // (never a perfect grid: SQN.jit)
   const gx = -ux * back + rx * side, gy = -uy * back + ry * side;      // (on the ground; screen y half of it)
   let x = mid.x + gx, y = mid.y + gy * 0.5;
-  if (posBlocks(moveKind(e.type), x, y, 'p')) {
-    let ok = false;
-    for (const f of [0.6, 1.4, 0.3, 1.8]) { const x2 = mid.x - ux * back + rx * side * f, y2 = mid.y + (-uy * back + ry * side * f) * 0.5; if (!posBlocks(moveKind(e.type), x2, y2, 'p')) { x = x2; y = y2; ok = true; break; } }
-    if (!ok) { x = mid.x - ux * back * 0.5; y = mid.y - uy * back * 0.25; if (posBlocks(moveKind(e.type), x, y, 'p')) { x = mid.x; y = mid.y; } }
-  }
+  // (blocked: nearer the middle or further out, else half as far back, else by you; K.i which: sqKept)
+  const K = sqKept(e, x, y, form, fk), mk = moveKind(e.type), at = (i) => { if (!i) return; if (i < 5) { const f = SQTRY[i]; x = mid.x - ux * back + rx * side * f; y = mid.y + (-uy * back + ry * side * f) * 0.5; } else if (i === 5) { x = mid.x - ux * back * 0.5; y = mid.y - uy * back * 0.25; } else { x = mid.x; y = mid.y; } };
+  if (K.ok) at(K.i); else { let i = 0; while (i < 6 && posBlocks(mk, x, y, 'p')) at(++i); K.i = i; }
   e.sqForm = form;
   // bounding overwatch (squad tactics step 3): under threat, while you move, one fireteam moves to its places while the
   // other holds where it stood (and covers: it fights what it sees, as any man halted); they swap when the movers are
@@ -34114,7 +34213,7 @@ function editProgress(fn) {                            // change the progress, s
   const p = loadProgress();
   fn(p);
   saveProgress(p);
-  if (role === 'host') netSend({ t: 'prog', p });
+  if (role === 'host') netSend({ t: 'prog', p: progOut(p) });
 }
 
 // ===== briefings ==================================================================================================
@@ -37226,7 +37325,8 @@ function damageHostages(x, y, blast, dmg, pi, seen) {     // a player's round or
 }
 const packHostages = () => hostages.map((q) => [Math.round(q.x), Math.round(q.y), q.st, q.alive ? 1 : 0, q.by, q.out ? 1 : 0].concat(q.pow ? [q.k, q.pow] : []));   // (a prisoner: his building and 1, or 2 an officer)
 function unpackHostages(a) { (a || []).forEach((r, n) => { if (!hostages[n] && r.length > 6) hostages[n] = { k: r[6], j: -1, x: r[0], y: r[1], h: 0, st: 8, alive: true, look: 4, phase: 0, id: 9000 + n, by: -1, pow: r[7] }; const q = hostages[n]; if (!q) return; [q.x, q.y, q.st, , q.by] = r; const was = q.alive; q.alive = !!r[3]; if (was && !q.alive && q.pow) q.fallT = time; q.out = !!r[5]; }); }   // (a prisoner shot on the host: he falls here too)
-const packInteriors = () => ({ d: intState.map((s) => (s.done ? 1 : 0)).join(''), a: intState.map((s) => (s.alarm ? 1 : 0)).join(''), m: typeof packMissions === 'function' ? packMissions() : [], h: packHostages(), z: packLairs(), dr: typeof packDoors === 'function' ? packDoors() : [], gl: world.glass ? [...world.glass.keys()].filter((i) => world.glass[i] === 2) : [], fb: typeof packBroken === 'function' ? packBroken()[0] : [], wb: typeof packBroken === 'function' ? packBroken()[1] : [] });
+function glassOut() { const G = world.glass, out = []; if (G) for (let i = 0; i < G.length; i++) if (G[i] === 2) out.push(i); return out; }      // (the panes shot out; a list of every cell of the map was made for it at each save, garbage)
+const packInteriors = () => ({ d: intState.map((s) => (s.done ? 1 : 0)).join(''), a: intState.map((s) => (s.alarm ? 1 : 0)).join(''), m: typeof packMissions === 'function' ? packMissions() : [], h: packHostages(), z: packLairs(), dr: typeof packDoors === 'function' ? packDoors() : [], gl: glassOut(), fb: typeof packBroken === 'function' ? packBroken()[0] : [], wb: typeof packBroken === 'function' ? packBroken()[1] : [] });
 function unpackInteriors(o) {
   if (!world.interiors) return;
   if (o && o.z) { initInteriors(); unpackLairs(o.z); }
@@ -40599,9 +40699,25 @@ function markDelivered(rs) {
 const markCarried = (ri) => { let n = 0; for (let pi = 0; pi < 2; pi++) if (players[pi].active && !players[pi].dead) n += (players[pi].paxR || []).filter((k) => k === ri).length; for (const v of vehicles) if (v && v.alive && !v.gone && v.paxR) n += v.paxR.filter((k) => k === ri).length; return n; };
 const markWaiting = (ri) => (rescues[ri] ? rescues[ri].ids.filter((id) => civs[id] && civs[id].alive && !civs[id].gone).length : 0);
 // Shells from a gun onto one of your bases (the battery): the siege shot moveWave's besiegers use.
-function markShell(e, b) {
-  const x = b.x + 1 + Math.random() * (baseW(b) - 2), y = b.y + 1 + Math.random() * (baseH(b) - 2), px = cellX(x, y), py = cellY(x, y), def = ENEMY[e.type];
-  addShot({ enemy: true, kind: e.type, pi: -1, x0: e.x, y0: e.y, z0: def.z, x1: px, y1: py, z1: 4, t: 0, T: Math.max(0.1, gdist(e.x, e.y, px, py) / def.shot), dmg: 0, hit: 0, x: e.x, y: e.y, z: def.z, siege: { blast: 34, dmg: def.dmg * 2 } });
+function markShell(e, b, at) {
+  const x = at ? at.x : b.x + 1 + Math.random() * (baseW(b) - 2), y = at ? at.y : b.y + 1 + Math.random() * (baseH(b) - 2), px = cellX(x, y), py = cellY(x, y), def = ENEMY[e.type];
+  addShot({ enemy: true, kind: e.type, pi: -1, x0: e.x, y0: e.y, z0: def.z, x1: px, y1: py, z1: 4, t: 0, T: Math.max(0.1, gdist(e.x, e.y, px, py) / def.shot), dmg: 0, hit: 0, x: e.x, y: e.y, z: def.z, siege: { blast: 34, dmg: def.dmg * (at ? GUNFIRE.dmg : 2) } });
+}
+// How the battery shells (#2031, 2026-12-23, the AI checker: on RED MESA it fired two rounds a gun all over the home every 75 s from the start; the first building fell at 1.5
+// minutes, an idle home by 15 to 24). As a battery does: quiet for GUNFIRE.first s; then a fire mission, GUNFIRE.rounds a gun, a gun after the other GUNFIRE.gap s apart, all at
+// one part of the base or GUNFIRE.wide cells round it, each off that by up to GUNFIRE.off cells; then it rests GUNFIRE.rest s. A round does GUNFIRE.dmg of a gun's own damage, not twice it. The first mission is its ranging: it falls short of the fence, on the battery's side,
+// which says where it stands before it hurts. The quest's mark on the MAP is the battery. ?gunfire=0: as it was. mesaguns.js
+const GUNFIRE = { on: !/[?&]gunfire=0\b/.test(location.search), first: 200, rest: [180, 280], rounds: 2, gap: [1.2, 2.4], off: 5, wide: 3, short: 5, dmg: 1.2, Q: [], w: null };
+function gunFire(guns, b, M, n) {
+  const m = baseMid(b), hw = baseW(b) / 2, hh = baseH(b) / 2, dx = M.cx - m.x, dy = M.cy - m.y, l = Math.hypot(dx, dy) || 1; let c;
+  if (n === 1) { const k = Math.min(hw / Math.max(0.01, Math.abs(dx / l)), hh / Math.max(0.01, Math.abs(dy / l))) + GUNFIRE.short; c = { x: m.x + dx / l * k, y: m.y + dy / l * k }; }
+  else { const v = GUNFIRE.wide; c = { x: b.x - v + Math.random() * (baseW(b) + 2 * v), y: b.y - v + Math.random() * (baseH(b) + 2 * v) }; }
+  if (GUNFIRE.w !== world) { GUNFIRE.w = world; GUNFIRE.Q.length = 0; } let t = time; const off = n === 1 ? 2.5 : GUNFIRE.off;
+  for (let r = 0; r < GUNFIRE.rounds; r++) for (const e of guns) { const a = Math.random() * 6.283, d = Math.sqrt(Math.random()) * off; GUNFIRE.Q.push({ t, e, b, at: { x: Math.max(1, Math.min(SIZE - 2, c.x + Math.cos(a) * d)), y: Math.max(1, Math.min(SIZE - 2, c.y + Math.sin(a) * d)) } }); t += rand(...GUNFIRE.gap); }
+}
+function gunFireTick() {
+  if (GUNFIRE.w !== world) { GUNFIRE.Q.length = 0; return; }
+  while (GUNFIRE.Q.length && (time >= GUNFIRE.Q[0].t || GUNFIRE.Q[0].t - time > 60)) { const s = GUNFIRE.Q.shift(); if (s.e.alive) markShell(s.e, s.b, s.at); }
 }
 // TAKE THE HQ ALIVE wants the commander in their main base's HQ (world.js buildInteriors).
 function markHqMission(sp, drawn) { const m = sp.mission; return m && (m.type === 'capture' || (m.type === 'op' && (m.parts || []).some((p) => p.type === 'capture'))) ? 'commander' : drawn; }
@@ -40695,22 +40811,24 @@ Object.assign(MISSION_RULES, {
   guns: {
     mark: true, wake: 'start', effect: 'THE SHELLING HAS STOPPED',
     title: () => world.landmark.name,
-    setup(mis, spec) { Object.assign(mis, { every: spec.every || 75, next: spec.every || 75, salvos: 0 }); },
+    setup(mis, spec) { Object.assign(mis, GUNFIRE.on ? { every: 0, next: GUNFIRE.first, salvos: 0 } : { every: spec.every || 75, next: spec.every || 75, salvos: 0 }); },
+    load(mis) { if (GUNFIRE.on && mis.every) { mis.every = 0; mis.next = Math.max(mis.next, GUNFIRE.rest[0]); } },      // (saved while it fired every 75 s)
     tick(mis, dt) {                                     // (it cannot be lost: a levelled home ends nothing, you rebuild)
       const guns = markGunsUp();
-      if (!guns.length) return;
+      if (!guns.length) { GUNFIRE.Q.length = 0; return; }
+      gunFireTick();
       mis.next -= dt;
       if (mis.next > 0) return;
-      mis.next = mis.every; mis.salvos++;
+      mis.next = GUNFIRE.on ? rand(...GUNFIRE.rest) : mis.every; mis.salvos++;
       const M = world.landmark, mine = [world.homeBase, ...campaign.built.map((bi) => world.bases[bi])].filter((q) => q && friendlyUp(world, q));
       if (!mine.length) return;                         // (nothing of yours standing to shell)
       const b = mine.sort((p, q) => Math.hypot(baseMid(p).x - M.cx, baseMid(p).y - M.cy) - Math.hypot(baseMid(q).x - M.cx, baseMid(q).y - M.cy))[0];
-      for (const e of guns) for (let k = 0; k < 2; k++) markShell(e, b);
+      if (GUNFIRE.on) gunFire(guns, b, M, mis.salvos); else for (const e of guns) for (let k = 0; k < 2; k++) markShell(e, b);
       say('INCOMING: ' + M.name + ' IS SHELLING ' + (b === world.homeBase ? 'YOUR HOME BASE' : 'A FORWARD BASE'), 4, true);
     },
     won() { return markGunsUp().length === 0; },
     hud(mis) { const n = markGunsUp().length; return n ? 'GUNS · ' + n + ' LEFT · SALVO IN ' + mmss(mis.next) : 'GUNS SILENCED'; },
-    rows(row, mis) { markRow(row, 'SILENCE ' + world.landmark.name, world.landmark.guns.length + ' GUNS'); row('!', '#f09a7a', 'IT SHELLS YOUR NEAREST BASE', 'EVERY ' + mis.every + ' S'); },
+    rows(row, mis) { markRow(row, 'SILENCE ' + world.landmark.name, world.landmark.guns.length + ' GUNS'); row('!', '#f09a7a', 'IT SHELLS YOUR NEAREST BASE', mis.every ? 'EVERY ' + mis.every + ' S' : 'NOW AND THEN'); },
     obj() { return world.landmark; },
   },
   rescue: {
@@ -46765,7 +46883,7 @@ function warRadio(e, queued) {
   // waits in the queue however full, and the cap does not apply to it.
   if (strat && m.pri !== 2) m = Object.assign({}, m, { pri: 2 });
   const text = warRadioText(e, c);
-  if (!queued && /ON YOUR POSITION$/.test(text || '')) msgShow(text);      // (shells or bombs on you: the top line at once, not when the net is free: MSG_CRIT)
+  if (!queued && text && msgCrit(text)) msgShow(text);      // (what is on the critical list goes on the top line at once, not when the net is free: shells on you, and since 2026-12-23 your base hit, held up by a call nobody is shown, #2035)
   const dup = radioSaid(e, text); if (dup) { dup.n = (dup.n || 1) + 1; WAR.stats.radioMerged = (WAR.stats.radioMerged || 0) + 1; return false; }
   const away = !strat && !c.unit && !(c.d <= RADIO.near || c.dTo <= RADIO.near);
   if (away && time - (r.awayT === undefined ? -1e9 : r.awayT) < RADIO.awayGap) { WAR.stats.radioDrop = (WAR.stats.radioDrop || 0) + 1; return false; }
@@ -47044,16 +47162,16 @@ function warThink(dt) {
     let best = u.tgt, bd = best && best.alive ? gdist(u.x, u.y, best.x, best.y) : range;
     if (near || !(best && best.alive && bd < range) || (W0.nThink + u.ph) & 1) {
       best = null; bd = range;
-      if (side === 1) { let bs = -1e9; const byRole = WAR_SET.ai.roles[1]; for (const o of live[0]) { const d = gdist(u.x, u.y, o.x, o.y); if (d >= range) continue; const sc = (byRole ? warTier(u, o, d) * 1e5 : 0) - d; if (sc > bs) { bs = sc; bd = d; best = o; } } }   // (theirs: by role too, WAR_ROLE; they took the nearest)
+      if (side === 1) { let bs = -1e9; const byRole = WAR_SET.ai.roles[1]; for (let i = 0, L = live[0]; i < L.length; i++) { const o = L[i], d = gdist(u.x, u.y, o.x, o.y); if (d >= range) continue; const sc = (byRole ? warTier(u, o, d) * 1e5 : 0) - d; if (sc > bs) { bs = sc; bd = d; best = o; } } }   // (theirs: by role too, WAR_ROLE; they took the nearest)
       else {
         // ours: the highest threat in range, then the nearest of it (base.js troopTier: a zombie on top of him, armour
         // for the rocket men and the armour, then soldiers and zombies alike, ...), zombies by the front included
         let bs = -1e9;
         const take = (o) => { const d = gdist(u.x, u.y, o.x, o.y); if (d >= range) return; const s = (WAR_SET.ai.roles[0] ? warTier(u, o, d) : troopTier(u, o, d)) * 1e5 - d; if (s > bs) { bs = s; bd = d; best = o; } };
-        for (const o of live[1]) take(o);
-        if (W0.promo) for (const o of W0.promo) if (o.alive) take(o);                // the real ones too
+        for (let i = 0, L = live[1]; i < L.length; i++) take(L[i]);      // (by index: for ... of makes garbage, garbage)
+        if (W0.promo) for (let i = 0, L = W0.promo; i < L.length; i++) if (L[i].alive) take(L[i]);                // the real ones too
         if (atkOn) for (const o of W0.atkG) if (o.alive && (foot ? isFoot(o.type) : true)) take(o);   // and the guards of the base you are attacking (riflemen: its men; the armour: its guns and vehicles too)
-        for (const o of (hunt ? W0.huntG : W0.zedG) || []) if (o.alive) take(o);    // the zombies round them (warZedNear)
+        { const L = hunt ? W0.huntG : W0.zedG; if (L) for (let i = 0; i < L.length; i++) if (L[i].alive) take(L[i]); }    // the zombies round them (warZedNear)
         if (!best && typeof posts !== 'undefined') for (const o of posts) if (o.alive && o.side === 'army') { const d = gdist(u.x, u.y, o.x, o.y); if (d < bd) { bd = d; best = o; } }    // nothing else in reach: the gunners in their towers and bunkers (2026-12-13, Michael: bunkers are fought by the front too; last, so a line keeps its formation past a tower)
       }
       if (side === 0 && hunt) {                                          // the hunt: the nest (the armour and the rocket men at the nest unless something is on top of them)
@@ -54442,19 +54560,10 @@ function xlFrame(lg) {
   f = q ? { sheet: q.sheet, x: q.pic[0], y: q.pic[1], w: q.pic[2], h: q.pic[3], ax: q.pic[4], ay: q.pic[5] } : { sheet: 'props_xl', x: (k % XLS.cols) * XLS.w, y: ((k / XLS.cols) | 0) * XLS.h, w: XLS.w, h: XLS.h, ax: XLS.ax, ay: XLS.ay };
   XLF.set(lg, f); return f;
 }
-const xlTops = [];                                         // first non-empty pixel row of each big-building cell (skip the empty sky)
-function xlTop(k) {
-  if (LOT[k + 100]) return 0;                              // (its picture is cut to its own box)
-  if (xlTops[k] !== undefined) return xlTops[k];
-  let top = 0; const F = xlFrame(k + 100); if (!IMG[F.sheet]) return 0;      // (its sheet still on its way: asked again)
-  try {
-    const c = document.createElement('canvas'); c.width = XLS.w; c.height = XLS.h;
-    const g = c.getContext('2d'); g.drawImage(IMG[F.sheet], F.x, F.y, XLS.w, XLS.h, 0, 0, XLS.w, XLS.h);
-    const a = g.getImageData(0, 0, XLS.w, XLS.h).data;
-    outer: for (let y = 0; y < XLS.h; y++) for (let x = 0; x < XLS.w; x++) if (a[(y * XLS.w + x) * 4 + 3]) { top = Math.max(0, y - 1); break outer; }
-  } catch (e) { top = 0; }
-  return (xlTops[k] = top);
-}
+// The first row with a pixel of each cell of props_xl, less one (skip the empty sky). A table since 2026-12-24: it was read off the sheet as a
+// building was first drawn, a decode and a readback each in a battle's first frame (Astra round 80). After a bake of props_xl: `xltops.js`.
+const XL_TOPS = [227, 277, 227, 234, 263, 235, 255, 251, 281, 264, 278, 293, 211, 85, 98, 245, 245, 275, 266, 251, 248, 248, 264, 214, 252, 214, 252, 243];
+const xlTop = (k) => (LOT[k + 100] ? 0 : XL_TOPS[k] || 0);      // (LOT: a true-size one's picture is cut to its own box)
 const HELI = { size: 192, ax: 96, ay: 139, cols: 16, hub: 45 };      // hub = px from ground point up to the rotor hub
 const HELI_SH = { w: 256, h: 112, ax: 100, ay: 50, cols: 8 };
 // The main rotor (idle queue j, 2026-12-09: "rotor blur"): two frames of it seen from straight above, 192 px square:
@@ -54508,7 +54617,7 @@ if (GLR.on && lsGet(GLOK_KEY) === BUILD) GLR.checkFrames = 0;      // (this buil
 // WebGL watchdog. If WebGL was the automatic choice and it goes wrong (an error while drawing in the first seconds, a GL
 // error, a picture that is one flat colour, a lost context that doesn't come back), the device is marked 2D for this
 // build and the page reloads (saved first): the player gets the 2D game instead of a blank or frozen screen.
-const GLW = { n: 0, lostN: 0, done: false, said: false, refN: 0, blank: false, view: '', calm: 0, first: 0, checked: false, reads: 0 }, GLW_AFTER = 300;
+const GLW = { n: 0, lostN: 0, done: false, said: false, refN: 0, blank: false, view: '', calm: 0, first: 0, checked: false, pend: false, reads: 0 }, GLW_AFTER = 300;
 function glFail(why, at) {
   if (GLW.done) return true;
   if (GLW.said) return false;                             // (WebGL kept by name and the failure already written down: once, not every frame. 2026-12-08: x3558 in one burst on the iPad)
@@ -54538,14 +54647,23 @@ function glWatch() {
   if (GLW.n === 600 && !GLR.fault && lsGet(GLOK_KEY) !== BUILD) lsSet(GLOK_KEY, BUILD);      // (clean so far: the next load of this build skips the call-by-call watch)
   if (GLR.fault) { glFail('gl error ' + GLR.fault.err, GLR.fault.at + ', frame ' + GLR.fault.frame); return; }      // (the call that was refused: gl2d.js glChk)
   if (GLW.n === 3 || GLW.n === 40 || GLW.n === 240) { const e = GLR.error(); if (e) { glFail('gl error ' + e, GLR.fault ? GLR.fault.at : ''); return; } }
-  // one flat colour, twice half a second apart: nothing is being drawn. Reading the screen back waits for the graphics
-  // chip to finish (iPad: a long frame), so it's done once, ~5 s in (and again after a context comes back), and only
-  // when the view has been calm for 1.5 s: never on a zoom or detail change, a new map or while pieces are streaming.
+  // one flat colour, twice half a second apart: nothing is being drawn. Reading the screen back made the page wait until the
+  // graphics chip had finished everything queued (one frame of 0.8 s on a slow one, 2026-12-24, #2086), so it's asked for and
+  // the answer taken some frames later, when the chip has it (GLR.ask, GLR.answer; an old WebGL 1 still waits). Done once, ~5 s
+  // in (and again after a context comes back), and only when the view has been calm for 1.5 s: never on a zoom or detail
+  // change, a new map or while pieces are streaming.
   const view = GC.key + ':' + CONFIG.viewHeight;
   if (view !== GLW.view || (GLR.streaming && GLW.n < 1800)) { GLW.view = view; GLW.calm = 0; } else GLW.calm++;   // (after ~30 s streaming no longer holds it off)
-  if (GLW.checked || GLW.n < GLW_AFTER || GLW.calm < (GLW.first ? 30 : 90)) return;
-  if (!GLW.first) { GLW.first = GLW.n; GLW.blank = GLR.sample() === 1; GLW.reads++; if (!GLW.blank) GLW.checked = true; }
-  else if (GLW.n - GLW.first >= 30) { GLW.checked = true; GLW.reads++; if (GLR.sample() === 1) glFail('blank picture'); }
+  if (GLW.checked) return;
+  if (GLW.pend) {
+    const v = GLR.answer(); if (v === null) return;         // (not yet)
+    GLW.pend = false; GLW.reads++;
+    if (v !== 1) GLW.checked = true; else if (GLW.blank) { GLW.checked = true; glFail('blank picture'); } else GLW.blank = true;
+    return;
+  }
+  if (GLW.n < GLW_AFTER || GLW.calm < (GLW.first ? 30 : 90) || (GLW.first && GLW.n - GLW.first < 30)) return;
+  if (!GLW.first) { GLW.first = GLW.n; GLW.blank = false; }
+  GLW.pend = true; GLR.ask();
 }
 if (!ctx) {                                               // WebGL took the canvas and then failed to start: only a reload gets 2D back
   let tried = '1'; try { tried = sessionStorage.getItem('strike.glinit'); sessionStorage.setItem('strike.glinit', '1'); } catch (e) { /* no session storage */ }
@@ -54553,7 +54671,7 @@ if (!ctx) {                                               // WebGL took the canv
   if (!tried) location.reload();
   throw new Error('no drawing context');
 }
-GLR.onRestore = () => { GLW.n = 0; GLW.first = 0; GLW.checked = false; try { GC.ox = null; GC.easeBands = ZE.bands; BACK.glLost++; } catch (e) { /* not yet made */ } };
+GLR.onRestore = () => { GLW.n = 0; GLW.first = 0; GLW.checked = false; GLW.pend = false; try { GC.ox = null; GC.easeBands = ZE.bands; BACK.glLost++; } catch (e) { /* not yet made */ } };
 const mkCanvas = () => (GLR.active ? GLR.canvas() : document.createElement('canvas'));      // canvases the world drawing keeps between frames
 // (a kept canvas to w x h in one go: a render target makes its texture once, not once for each side, gl2d RT.resize)
 const sizeCanvas = (c, w, h) => { if (c.width === w && c.height === h) return false; if (c.resize) c.resize(w, h); else { c.width = w; c.height = h; } return true; };
@@ -55000,7 +55118,7 @@ function imgFresh(k) {
   return true;
 }
 function airqGet(name) {
-  if (TRIM.late.has(name) && !AIRQ.got[name] && trimGet(name)) return;      // (packed at full detail, TRIM; the half-size sheet only where that can't be had)
+  if (TRIM.late.has(name) && trimHas(name) && (trimGet(name) || TRIM.got[name].tries < TRIM.tries)) return;      // (packed at full detail, TRIM; the half-size sheet stands in while that can't be had)
   if (AIRQ.got[name] || !HD_FILES[name + '_q']) return;
   const R = AIRQ.got[name] = { ok: false, bad: false }, q = new Image();
   q.onerror = () => { q.onload = q.onerror = null; R.bad = true; };
@@ -55028,7 +55146,7 @@ function airqGet(name) {
 // TRIM.t (written by the script, never by hand): for each cell its box in the cell, x y w h, and its place in the packed sheet, x y, at 1x; 0: an
 // empty cell. The enemy's three (`late`) come when one of that type is on the map (airqTick) in place of their half-size sheets (AIRQ, which stand by if the
 // files can't be had): at full detail, and close up not a piece of 0.6 to 4 MB a heading. Tablets, the 2D canvas, file: and offline: nothing changes. `?trim=0` turns it off. Test: `helipack`.
-const TRIM = { t: /*TRIM*/{"heli":[[34,89,92,29,403,224],[35,83,91,36,103,391],[36,77,88,42,1,304],[40,72,82,47,257,175],[46,67,73,53,339,62],[54,63,61,59,257,1],[63,60,49,63,205,78],[74,59,38,65,125,78],[80,58,32,66,217,1],[80,59,38,65,165,78],[80,60,49,63,147,149],[77,63,61,59,320,1],[73,67,73,53,414,62],[70,72,82,47,341,175],[68,77,88,42,91,304],[66,83,91,36,1,430],[66,89,92,29,257,291],[66,92,91,26,346,352],[68,92,88,28,351,291],[70,92,82,33,1,468],[73,92,73,38,64,348],[77,92,61,41,181,304],[80,91,49,45,425,175],[80,90,38,48,198,149],[80,90,32,48,435,122],[74,90,38,48,465,1],[63,91,49,45,1,257],[54,92,61,41,1,348],[46,92,73,38,139,348],[40,92,82,33,85,468],[36,92,88,28,257,322],[35,92,91,26,257,381],[35,80,90,39,1,215],[36,75,89,44,52,257],[37,69,87,51,257,122],[41,64,80,58,383,1],[47,60,71,64,1,149],[54,56,60,69,1,78],[63,54,49,72,115,1],[74,52,38,75,1,1],[80,52,32,75,81,1],[80,52,38,75,41,1],[80,54,49,72,166,1],[78,56,60,69,63,78],[74,60,71,64,74,149],[71,64,80,58,257,62],[68,69,87,51,346,122],[67,75,89,44,143,257],[67,80,90,39,93,215],[67,86,89,32,257,257],[68,91,87,27,347,322],[71,92,80,25,169,468],[74,92,71,30,257,224],[78,91,60,34,94,430],[80,91,49,37,1,391],[80,91,38,39,185,215],[80,91,32,39,476,175],[74,91,38,39,469,122],[63,91,49,37,52,391],[54,91,60,34,156,430],[47,92,71,30,330,224],[41,92,80,25,350,381],[37,91,87,27,257,352],[36,86,89,32,348,257]],"scout":[[52,89,65,25,373,155],[52,89,64,26,351,70],[55,85,60,31,257,37],[59,81,55,36,1,187],[64,78,47,39,151,102],[71,75,38,43,177,55],[78,73,30,44,114,55],[85,72,21,45,48,55],[87,72,18,45,94,55],[86,72,21,45,71,55],[85,73,29,44,146,55],[83,75,38,43,1,102],[81,78,47,39,200,102],[78,81,55,36,58,187],[77,85,60,31,319,37],[76,89,64,26,417,70],[75,89,65,25,440,155],[76,89,64,26,257,99],[77,89,60,26,321,127],[78,89,55,29,131,225],[81,89,47,32,195,187],[83,89,38,35,115,187],[84,89,30,37,167,147],[86,89,21,38,1,147],[87,89,18,39,217,55],[85,89,21,38,24,147],[78,89,29,37,199,147],[71,89,38,35,155,187],[64,89,47,32,385,1],[59,89,55,29,188,225],[55,89,60,26,383,127],[52,89,64,26,323,99],[53,87,63,29,1,225],[54,83,62,34,257,1],[57,80,58,37,47,147],[60,76,53,42,41,102],[66,73,45,45,206,1],[72,70,37,49,128,1],[79,68,29,51,67,1],[85,67,21,52,1,1],[87,67,18,52,47,1],[86,67,21,52,24,1],[85,68,28,51,98,1],[83,70,37,49,167,1],[81,73,45,45,1,55],[79,76,53,42,96,102],[77,80,58,37,107,147],[76,83,62,34,321,1],[76,87,63,29,66,225],[76,89,62,26,389,99],[77,89,59,26,445,127],[79,89,53,26,453,99],[81,89,45,27,257,70],[83,89,37,29,411,37],[84,89,29,31,480,1],[86,89,21,32,434,1],[87,89,18,33,230,147],[85,89,21,32,457,1],[79,89,28,31,381,37],[72,89,37,29,450,37],[66,89,45,27,304,70],[60,89,53,26,318,155],[56,89,59,26,257,155],[54,89,62,26,257,127]],"chinook":[[46,83,98,37,1,553],[46,79,98,42,257,350],[47,75,94,46,1,412],[50,72,87,51,1,257],[56,68,76,58,431,68],[62,66,64,62,310,1],[70,64,51,65,153,156],[78,62,37,68,129,82],[83,62,26,69,209,1],[77,62,37,68,168,82],[71,64,51,65,257,1],[66,66,64,62,376,1],[60,68,76,58,257,131],[55,72,87,51,90,257],[51,75,94,46,97,412],[48,79,98,42,357,350],[48,83,98,37,101,553],[48,86,98,35,1,630],[51,83,94,41,257,394],[55,80,87,46,1,460],[60,77,76,50,1,310],[66,75,64,54,351,191],[71,73,51,56,442,1],[77,72,37,57,207,82],[83,72,26,56,388,131],[78,72,37,57,206,156],[70,73,51,56,335,131],[62,75,64,54,417,191],[56,77,76,50,79,310],[50,80,87,46,90,460],[47,83,94,41,353,394],[46,86,98,35,101,630],[47,78,96,43,321,257],[47,74,96,48,1,362],[48,70,92,55,416,131],[52,67,85,61,257,68],[57,64,74,67,1,156],[63,61,62,72,1,82],[71,59,49,76,107,1],[78,58,37,78,29,1],[83,57,26,79,1,1],[77,58,37,78,68,1],[72,59,49,76,158,1],[67,61,62,72,65,82],[61,64,74,67,77,156],[55,67,85,61,344,68],[52,70,92,55,257,191],[49,74,96,48,99,362],[49,78,96,43,257,305],[49,81,96,39,257,437],[51,84,93,36,1,592],[55,84,85,38,1,513],[61,81,74,43,419,257],[67,79,62,46,179,460],[71,78,50,47,196,310],[77,76,37,49,179,257],[83,76,26,48,483,191],[78,76,37,49,157,310],[71,78,50,47,197,362],[63,79,62,46,257,257],[57,81,74,43,355,305],[52,84,85,38,88,513],[48,84,93,36,96,592],[47,81,96,39,355,437]],"heavy":[[31,91,102,27,361,431],[32,84,100,34,257,295],[35,78,93,41,101,351],[40,73,84,48,354,181],[45,68,74,56,420,66],[52,64,65,61,398,1],[61,61,54,66,85,158],[71,59,43,68,211,83],[78,59,36,68,1,158],[77,59,44,67,39,158],[76,61,55,63,257,1],[70,64,70,58,257,66],[65,68,82,53,349,126],[61,73,91,46,1,257],[59,78,98,41,1,351],[58,84,102,34,369,257],[59,90,102,28,257,431],[60,92,100,25,361,461],[64,92,92,30,356,367],[68,92,84,34,257,331],[73,92,74,38,173,394],[76,90,64,42,158,305],[77,89,54,45,94,257],[78,88,43,47,465,1],[78,88,36,47,433,126],[71,89,44,46,440,181],[61,90,55,44,1,305],[52,91,70,41,1,394],[45,92,82,38,1,437],[40,92,91,34,359,295],[36,92,97,30,257,367],[32,92,102,25,257,461],[34,82,98,37,85,437],[35,76,96,44,150,257],[37,70,90,53,257,126],[41,65,82,61,314,1],[46,60,72,68,137,83],[53,57,63,73,1,83],[61,54,53,77,129,1],[71,52,43,80,1,1],[78,51,36,80,46,1],[78,52,43,78,84,1],[76,54,55,75,184,1],[70,57,69,70,66,83],[66,60,80,64,141,158],[62,65,89,57,329,66],[60,70,95,50,257,181],[59,76,98,43,58,305],[60,81,98,38,73,394],[61,87,96,31,137,477],[65,92,90,25,1,513],[69,92,82,26,92,228],[74,92,72,30,339,399],[76,92,63,33,72,477],[78,91,53,36,314,257],[78,91,43,37,196,351],[78,91,36,38,471,126],[71,91,43,37,185,437],[61,91,55,36,257,257],[53,92,69,33,1,477],[46,92,80,30,257,399],[41,92,89,26,1,228],[37,92,95,25,413,399],[35,88,98,30,343,331]],"z10":[[42,90,91,28,78,464],[43,86,89,32,159,331],[45,81,85,38,402,150],[50,77,77,44,341,58],[56,73,66,50,1,204],[63,70,54,55,154,142],[69,68,42,59,66,142],[77,67,35,61,90,74],[80,66,32,62,56,74],[80,67,35,61,127,74],[81,68,42,59,110,142],[75,70,54,55,257,1],[70,73,66,50,69,204],[65,77,77,44,420,58],[62,81,85,38,257,191],[60,86,89,32,1,367],[59,90,91,28,257,257],[60,90,89,28,350,257],[62,90,85,30,1,401],[65,90,77,34,1,331],[70,90,66,36,1,257],[75,90,54,39,434,107],[81,89,42,41,257,107],[80,88,35,44,210,142],[80,88,32,44,222,204],[77,88,35,44,467,1],[69,89,42,41,301,107],[63,90,54,39,346,150],[56,90,66,36,69,257],[50,90,77,34,80,331],[45,90,85,30,88,401],[43,90,89,28,257,287],[42,84,89,34,1,295],[44,79,87,40,345,107],[46,75,83,47,137,204],[51,71,75,54,313,1],[58,67,63,60,164,74],[63,64,53,66,195,1],[70,62,41,69,109,1],[77,61,35,71,1,1],[80,61,32,71,75,1],[80,61,35,71,38,1],[81,62,41,69,152,1],[76,64,53,66,1,74],[71,67,63,60,1,142],[66,71,75,54,390,1],[63,75,82,47,257,58],[61,80,87,39,257,150],[61,84,89,34,92,295],[61,89,88,29,1,433],[63,90,83,28,171,464],[66,90,75,29,175,401],[71,90,63,32,92,367],[76,90,53,34,180,257],[81,90,41,36,452,191],[80,90,35,37,344,191],[80,90,32,37,418,191],[77,90,35,37,381,191],[70,90,41,36,137,257],[63,90,53,34,183,295],[58,90,63,32,157,367],[51,90,75,29,1,464],[46,90,83,28,348,287],[43,89,88,29,91,433]],"mi17":[[29,88,113,34,1,476],[31,82,111,41,257,346],[34,76,106,47,55,373],[40,71,97,54,1,317],[48,66,83,61,343,141],[58,62,67,67,436,1],[68,59,52,71,312,1],[77,57,41,74,137,90],[78,57,36,74,1,170],[74,57,41,74,180,90],[72,59,53,71,257,1],[67,62,68,67,366,1],[61,66,84,61,257,141],[55,71,97,54,100,317],[52,77,106,46,70,427],[50,83,111,40,370,346],[50,89,113,33,83,549],[50,88,111,33,1,585],[52,86,106,34,116,476],[55,84,97,36,257,430],[61,82,83,42,343,302],[67,80,67,47,1,427],[72,78,52,52,1,373],[74,78,41,54,448,74],[78,77,36,55,205,170],[77,78,41,54,428,141],[67,78,53,52,199,317],[57,80,68,47,163,373],[47,82,84,42,257,302],[40,84,97,36,356,430],[34,86,106,34,1,513],[31,88,111,33,114,585],[33,80,109,43,257,257],[34,74,108,49,257,204],[37,68,103,58,1,257],[43,63,93,65,353,74],[51,59,80,72,123,170],[60,55,65,78,70,90],[69,52,51,83,121,1],[78,50,39,86,39,1],[78,49,36,87,1,1],[75,50,39,86,80,1],[72,52,51,83,174,1],[67,55,67,78,1,90],[61,59,82,72,39,170],[56,63,94,65,257,74],[52,69,103,57,106,257],[50,74,108,49,367,204],[50,80,109,43,368,257],[50,87,108,35,324,468],[52,88,103,33,1,620],[56,87,93,33,97,655],[61,85,80,34,1,549],[67,84,65,36,257,468],[72,83,51,39,428,302],[75,82,39,42,471,141],[78,82,36,42,178,427],[78,82,39,42,211,257],[69,83,51,39,257,389],[58,84,67,36,420,389],[49,85,82,34,109,513],[42,87,94,33,1,655],[37,88,103,33,106,620],[34,86,108,36,310,389]],"mi24":[[26,90,111,31,257,404],[27,84,109,36,257,297],[31,78,103,45,107,424],[38,72,92,54,97,317],[46,67,79,62,340,146],[57,62,62,69,374,1],[66,59,48,74,257,1],[73,57,42,77,128,92],[76,57,40,77,1,174],[77,57,42,77,172,92],[77,59,49,74,202,174],[70,62,65,69,307,1],[65,67,81,62,257,146],[60,72,94,54,1,317],[57,78,104,45,1,424],[55,84,110,36,338,257],[55,91,111,30,370,404],[56,93,108,29,112,513],[58,93,102,30,362,437],[62,92,92,32,417,297],[67,90,79,38,257,257],[73,89,62,43,257,210],[78,88,48,47,203,257],[77,87,42,49,441,77],[76,87,40,50,438,1],[73,87,42,49,421,146],[66,89,49,46,191,317],[57,90,65,42,321,210],[46,90,81,38,110,471],[38,92,94,32,257,370],[32,93,103,30,257,437],[28,93,109,29,1,513],[29,82,107,38,388,210],[31,75,104,49,108,373],[34,69,98,58,103,257],[40,63,89,67,350,77],[48,59,76,74,124,174],[58,55,60,80,66,92],[66,51,47,86,182,1],[73,50,42,88,43,1],[76,49,40,89,1,1],[77,50,42,88,87,1],[77,51,49,86,131,1],[71,55,63,80,1,92],[65,59,79,74,43,174],[61,63,91,67,257,77],[58,69,100,58,1,257],[56,75,105,49,1,373],[56,82,107,38,1,471],[57,88,104,33,364,335],[60,93,98,29,103,544],[63,93,89,29,1,575],[68,93,75,30,337,469],[74,92,60,32,418,370],[79,91,47,36,368,297],[77,91,42,37,212,424],[76,91,40,38,465,146],[73,91,42,37,193,471],[66,91,49,36,450,257],[58,92,63,32,353,370],[49,93,78,30,257,469],[40,93,91,29,414,469],[34,93,100,29,1,544],[31,88,105,33,257,335]]}/*TRIM*/, file: /^(heli|scout|chinook|heavy|z10|mi17|mi24)_t2?$/, late: new Set(['z10', 'mi17', 'mi24']), got: {}, n: 0, tries: 3, r: [0, 0, 0, 0, 0, 0, 0, 0], off: /[?&]trim=0\b/.test(location.search) };
+const TRIM = { t: /*TRIM*/{"heli":[[34,89,92,29,403,224],[35,83,91,36,103,391],[36,77,88,42,1,304],[40,72,82,47,257,175],[46,67,73,53,339,62],[54,63,61,59,257,1],[63,60,49,63,205,78],[74,59,38,65,125,78],[80,58,32,66,217,1],[80,59,38,65,165,78],[80,60,49,63,147,149],[77,63,61,59,320,1],[73,67,73,53,414,62],[70,72,82,47,341,175],[68,77,88,42,91,304],[66,83,91,36,1,430],[66,89,92,29,257,291],[66,92,91,26,346,352],[68,92,88,28,351,291],[70,92,82,33,1,468],[73,92,73,38,64,348],[77,92,61,41,181,304],[80,91,49,45,425,175],[80,90,38,48,198,149],[80,90,32,48,435,122],[74,90,38,48,465,1],[63,91,49,45,1,257],[54,92,61,41,1,348],[46,92,73,38,139,348],[40,92,82,33,85,468],[36,92,88,28,257,322],[35,92,91,26,257,381],[35,80,90,39,1,215],[36,75,89,44,52,257],[37,69,87,51,257,122],[41,64,80,58,383,1],[47,60,71,64,1,149],[54,56,60,69,1,78],[63,54,49,72,115,1],[74,52,38,75,1,1],[80,52,32,75,81,1],[80,52,38,75,41,1],[80,54,49,72,166,1],[78,56,60,69,63,78],[74,60,71,64,74,149],[71,64,80,58,257,62],[68,69,87,51,346,122],[67,75,89,44,143,257],[67,80,90,39,93,215],[67,86,89,32,257,257],[68,91,87,27,347,322],[71,92,80,25,169,468],[74,92,71,30,257,224],[78,91,60,34,94,430],[80,91,49,37,1,391],[80,91,38,39,185,215],[80,91,32,39,476,175],[74,91,38,39,469,122],[63,91,49,37,52,391],[54,91,60,34,156,430],[47,92,71,30,330,224],[41,92,80,25,350,381],[37,91,87,27,257,352],[36,86,89,32,348,257]],"scout":[[52,89,65,25,373,155],[52,89,64,26,351,70],[55,85,60,31,257,37],[59,81,55,36,1,187],[64,78,47,39,151,102],[71,75,38,43,177,55],[78,73,30,44,114,55],[85,72,21,45,48,55],[87,72,18,45,94,55],[86,72,21,45,71,55],[85,73,29,44,146,55],[83,75,38,43,1,102],[81,78,47,39,200,102],[78,81,55,36,58,187],[77,85,60,31,319,37],[76,89,64,26,417,70],[75,89,65,25,440,155],[76,89,64,26,257,99],[77,89,60,26,321,127],[78,89,55,29,131,225],[81,89,47,32,195,187],[83,89,38,35,115,187],[84,89,30,37,167,147],[86,89,21,38,1,147],[87,89,18,39,217,55],[85,89,21,38,24,147],[78,89,29,37,199,147],[71,89,38,35,155,187],[64,89,47,32,385,1],[59,89,55,29,188,225],[55,89,60,26,383,127],[52,89,64,26,323,99],[53,87,63,29,1,225],[54,83,62,34,257,1],[57,80,58,37,47,147],[60,76,53,42,41,102],[66,73,45,45,206,1],[72,70,37,49,128,1],[79,68,29,51,67,1],[85,67,21,52,1,1],[87,67,18,52,47,1],[86,67,21,52,24,1],[85,68,28,51,98,1],[83,70,37,49,167,1],[81,73,45,45,1,55],[79,76,53,42,96,102],[77,80,58,37,107,147],[76,83,62,34,321,1],[76,87,63,29,66,225],[76,89,62,26,389,99],[77,89,59,26,445,127],[79,89,53,26,453,99],[81,89,45,27,257,70],[83,89,37,29,411,37],[84,89,29,31,480,1],[86,89,21,32,434,1],[87,89,18,33,230,147],[85,89,21,32,457,1],[79,89,28,31,381,37],[72,89,37,29,450,37],[66,89,45,27,304,70],[60,89,53,26,318,155],[56,89,59,26,257,155],[54,89,62,26,257,127]],"chinook":[[46,83,98,37,1,553],[46,79,98,42,257,350],[47,75,94,46,1,412],[50,72,87,51,1,257],[56,68,76,58,431,68],[62,66,64,62,310,1],[70,64,51,65,153,156],[78,62,37,68,129,82],[83,62,26,69,209,1],[77,62,37,68,168,82],[71,64,51,65,257,1],[66,66,64,62,376,1],[60,68,76,58,257,131],[55,72,87,51,90,257],[51,75,94,46,97,412],[48,79,98,42,357,350],[48,83,98,37,101,553],[48,86,98,35,1,630],[51,83,94,41,257,394],[55,80,87,46,1,460],[60,77,76,50,1,310],[66,75,64,54,351,191],[71,73,51,56,442,1],[77,72,37,57,207,82],[83,72,26,56,388,131],[78,72,37,57,206,156],[70,73,51,56,335,131],[62,75,64,54,417,191],[56,77,76,50,79,310],[50,80,87,46,90,460],[47,83,94,41,353,394],[46,86,98,35,101,630],[47,78,96,43,321,257],[47,74,96,48,1,362],[48,70,92,55,416,131],[52,67,85,61,257,68],[57,64,74,67,1,156],[63,61,62,72,1,82],[71,59,49,76,107,1],[78,58,37,78,29,1],[83,57,26,79,1,1],[77,58,37,78,68,1],[72,59,49,76,158,1],[67,61,62,72,65,82],[61,64,74,67,77,156],[55,67,85,61,344,68],[52,70,92,55,257,191],[49,74,96,48,99,362],[49,78,96,43,257,305],[49,81,96,39,257,437],[51,84,93,36,1,592],[55,84,85,38,1,513],[61,81,74,43,419,257],[67,79,62,46,179,460],[71,78,50,47,196,310],[77,76,37,49,179,257],[83,76,26,48,483,191],[78,76,37,49,157,310],[71,78,50,47,197,362],[63,79,62,46,257,257],[57,81,74,43,355,305],[52,84,85,38,88,513],[48,84,93,36,96,592],[47,81,96,39,355,437]],"heavy":[[31,91,102,27,361,431],[32,84,100,34,257,295],[35,78,93,41,101,351],[40,73,84,48,354,181],[45,68,74,56,420,66],[52,64,65,61,398,1],[61,61,54,66,85,158],[71,59,43,68,211,83],[78,59,36,68,1,158],[77,59,44,67,39,158],[76,61,55,63,257,1],[70,64,70,58,257,66],[65,68,82,53,349,126],[61,73,91,46,1,257],[59,78,98,41,1,351],[58,84,102,34,369,257],[59,90,102,28,257,431],[60,92,100,25,361,461],[64,92,92,30,356,367],[68,92,84,34,257,331],[73,92,74,38,173,394],[76,90,64,42,158,305],[77,89,54,45,94,257],[78,88,43,47,465,1],[78,88,36,47,433,126],[71,89,44,46,440,181],[61,90,55,44,1,305],[52,91,70,41,1,394],[45,92,82,38,1,437],[40,92,91,34,359,295],[36,92,97,30,257,367],[32,92,102,25,257,461],[34,82,98,37,85,437],[35,76,96,44,150,257],[37,70,90,53,257,126],[41,65,82,61,314,1],[46,60,72,68,137,83],[53,57,63,73,1,83],[61,54,53,77,129,1],[71,52,43,80,1,1],[78,51,36,80,46,1],[78,52,43,78,84,1],[76,54,55,75,184,1],[70,57,69,70,66,83],[66,60,80,64,141,158],[62,65,89,57,329,66],[60,70,95,50,257,181],[59,76,98,43,58,305],[60,81,98,38,73,394],[61,87,96,31,137,477],[65,92,90,25,1,513],[69,92,82,26,92,228],[74,92,72,30,339,399],[76,92,63,33,72,477],[78,91,53,36,314,257],[78,91,43,37,196,351],[78,91,36,38,471,126],[71,91,43,37,185,437],[61,91,55,36,257,257],[53,92,69,33,1,477],[46,92,80,30,257,399],[41,92,89,26,1,228],[37,92,95,25,413,399],[35,88,98,30,343,331]],"z10":[[42,90,91,28,78,464],[43,86,89,32,159,331],[45,81,85,38,402,150],[50,77,77,44,341,58],[56,73,66,50,1,204],[63,70,54,55,154,142],[69,68,42,59,66,142],[77,67,35,61,90,74],[80,66,32,62,56,74],[80,67,35,61,127,74],[81,68,42,59,110,142],[75,70,54,55,257,1],[70,73,66,50,69,204],[65,77,77,44,420,58],[62,81,85,38,257,191],[60,86,89,32,1,367],[59,90,91,28,257,257],[60,90,89,28,350,257],[62,90,85,30,1,401],[65,90,77,34,1,331],[70,90,66,36,1,257],[75,90,54,39,434,107],[81,89,42,41,257,107],[80,88,35,44,210,142],[80,88,32,44,222,204],[77,88,35,44,467,1],[69,89,42,41,301,107],[63,90,54,39,346,150],[56,90,66,36,69,257],[50,90,77,34,80,331],[45,90,85,30,88,401],[43,90,89,28,257,287],[42,84,89,34,1,295],[44,79,87,40,345,107],[46,75,83,47,137,204],[51,71,75,54,313,1],[58,67,63,60,164,74],[63,64,53,66,195,1],[70,62,41,69,109,1],[77,61,35,71,1,1],[80,61,32,71,75,1],[80,61,35,71,38,1],[81,62,41,69,152,1],[76,64,53,66,1,74],[71,67,63,60,1,142],[66,71,75,54,390,1],[63,75,82,47,257,58],[61,80,87,39,257,150],[61,84,89,34,92,295],[61,89,88,29,1,433],[63,90,83,28,171,464],[66,90,75,29,175,401],[71,90,63,32,92,367],[76,90,53,34,180,257],[81,90,41,36,452,191],[80,90,35,37,344,191],[80,90,32,37,418,191],[77,90,35,37,381,191],[70,90,41,36,137,257],[63,90,53,34,183,295],[58,90,63,32,157,367],[51,90,75,29,1,464],[46,90,83,28,348,287],[43,89,88,29,91,433]],"mi17":[[29,88,113,34,1,476],[31,82,111,41,257,346],[34,76,106,47,55,373],[40,71,97,54,1,317],[48,66,83,61,343,141],[58,62,67,67,436,1],[68,59,52,71,312,1],[77,57,41,74,137,90],[78,57,36,74,1,170],[74,57,41,74,180,90],[72,59,53,71,257,1],[67,62,68,67,366,1],[61,66,84,61,257,141],[55,71,97,54,100,317],[52,77,106,46,70,427],[50,83,111,40,370,346],[50,89,113,33,83,549],[50,88,111,33,1,585],[52,86,106,34,116,476],[55,84,97,36,257,430],[61,82,83,42,343,302],[67,80,67,47,1,427],[72,78,52,52,1,373],[74,78,41,54,448,74],[78,77,36,55,205,170],[77,78,41,54,428,141],[67,78,53,52,199,317],[57,80,68,47,163,373],[47,82,84,42,257,302],[40,84,97,36,356,430],[34,86,106,34,1,513],[31,88,111,33,114,585],[33,80,109,43,257,257],[34,74,108,49,257,204],[37,68,103,58,1,257],[43,63,93,65,353,74],[51,59,80,72,123,170],[60,55,65,78,70,90],[69,52,51,83,121,1],[78,50,39,86,39,1],[78,49,36,87,1,1],[75,50,39,86,80,1],[72,52,51,83,174,1],[67,55,67,78,1,90],[61,59,82,72,39,170],[56,63,94,65,257,74],[52,69,103,57,106,257],[50,74,108,49,367,204],[50,80,109,43,368,257],[50,87,108,35,324,468],[52,88,103,33,1,620],[56,87,93,33,97,655],[61,85,80,34,1,549],[67,84,65,36,257,468],[72,83,51,39,428,302],[75,82,39,42,471,141],[78,82,36,42,178,427],[78,82,39,42,211,257],[69,83,51,39,257,389],[58,84,67,36,420,389],[49,85,82,34,109,513],[42,87,94,33,1,655],[37,88,103,33,106,620],[34,86,108,36,310,389]],"mi24":[[26,90,111,31,257,404],[27,84,109,36,257,297],[31,78,103,45,107,424],[38,72,92,54,97,317],[46,67,79,62,340,146],[57,62,62,69,374,1],[66,59,48,74,257,1],[73,57,42,77,128,92],[76,57,40,77,1,174],[77,57,42,77,172,92],[77,59,49,74,202,174],[70,62,65,69,307,1],[65,67,81,62,257,146],[60,72,94,54,1,317],[57,78,104,45,1,424],[55,84,110,36,338,257],[55,91,111,30,370,404],[56,93,108,29,112,513],[58,93,102,30,362,437],[62,92,92,32,417,297],[67,90,79,38,257,257],[73,89,62,43,257,210],[78,88,48,47,203,257],[77,87,42,49,441,77],[76,87,40,50,438,1],[73,87,42,49,421,146],[66,89,49,46,191,317],[57,90,65,42,321,210],[46,90,81,38,110,471],[38,92,94,32,257,370],[32,93,103,30,257,437],[28,93,109,29,1,513],[29,82,107,38,388,210],[31,75,104,49,108,373],[34,69,98,58,103,257],[40,63,89,67,350,77],[48,59,76,74,124,174],[58,55,60,80,66,92],[66,51,47,86,182,1],[73,50,42,88,43,1],[76,49,40,89,1,1],[77,50,42,88,87,1],[77,51,49,86,131,1],[71,55,63,80,1,92],[65,59,79,74,43,174],[61,63,91,67,257,77],[58,69,100,58,1,257],[56,75,105,49,1,373],[56,82,107,38,1,471],[57,88,104,33,364,335],[60,93,98,29,103,544],[63,93,89,29,1,575],[68,93,75,30,337,469],[74,92,60,32,418,370],[79,91,47,36,368,297],[77,91,42,37,212,424],[76,91,40,38,465,146],[73,91,42,37,193,471],[66,91,49,36,450,257],[58,92,63,32,353,370],[49,93,78,30,257,469],[40,93,91,29,414,469],[34,93,100,29,1,544],[31,88,105,33,257,335]]}/*TRIM*/, file: /^(heli|scout|chinook|heavy|z10|mi17|mi24)_t2?$/, late: new Set(['z10', 'mi17', 'mi24']), got: {}, n: 0, tries: 3, wait: [1, 2, 4, 8, 15, 30, 60], r: [0, 0, 0, 0, 0, 0, 0, 0], off: /[?&]trim=0\b/.test(location.search) };
 const trimOn = () => PHONE && !TRIM.off && GLR.on && typeof HD_FILES !== 'undefined' && /^https?:/.test(location.protocol);
 const trimHas = (n) => trimOn() && !!TRIM.t[n] && !!HD_FILES[n + '_t'] && !!HD_FILES[n + '_t2'];      // (its packed files stand for the 2x sheet, which is not fetched then)
 // A draw from a sheet as one from its packed picture `tr`: [sx, sy, sw, sh, dx, dy, dw, dh]; null: nothing there; false: not within one cell
@@ -55044,16 +55162,19 @@ function trimCut(tr, a, b, w, h, dx, dy, dw, dh) {
 function trimDraw(g, img, a, b, w, h, dx, dy, dw, dh) {
   const q = trimCut(img.__tr, a, b, w, h, dx, dy, dw, dh); if (q) g.drawImage(img.__tr, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7]);
 }
+function trimBack() { for (const n in TRIM.got) { const R = TRIM.got[n]; R.next = 0; R.fails = 0; } PKS.next = 0; PKS.fails = 0; }
+for (const ev of ['online', 'pageshow']) addEventListener(ev, trimBack); document.addEventListener('visibilitychange', () => { if (!document.hidden) trimBack(); });
 function trimTick() {                                      // with the HD pack, and once a second for one that failed
   if (!trimOn()) return;
   for (const name in TRIM.t) if (!TRIM.late.has(name) && IMG[name]) trimGet(name);
 }
-// One of them asked for. False: it can't be had (tried TRIM.tries times)
+// One of them asked for. False: it can't be had now. One that failed is asked for again after a pause, longer each time (TRIM.wait, seconds), for as long as the
+// page lives, and at once when the line or the page is back (2026-12-23, Astra round 72: after three failures a phone kept its small helicopter all session)
 function trimGet(name) {
-  const R = TRIM.got[name] || (TRIM.got[name] = { state: '', tries: 0 }); if (!trimHas(name) || (!R.state && R.tries >= TRIM.tries)) return false; if (R.state) return true;
+  const R = TRIM.got[name] || (TRIM.got[name] = { state: '', tries: 0, next: 0, fails: 0 }); if (!trimHas(name)) return false; if (R.state) return true; if (performance.now() < R.next) return false;
   R.state = 'loading'; R.tries++;
   const lo = new Image(), hd = new Image(), url = (n) => new URL('hd/' + HD_FILES[n] + '?v=' + BUILD, location.href).href;
-  const bad = () => { lo.onload = lo.onerror = hd.onload = hd.onerror = null; R.state = ''; };
+  const bad = () => { lo.onload = lo.onerror = hd.onload = hd.onerror = null; R.state = ''; R.next = performance.now() + TRIM.wait[Math.min(R.fails++, TRIM.wait.length - 1)] * 1000; };
   let left = 2;
   const got = () => {
     if (--left) return;
@@ -55062,7 +55183,8 @@ function trimGet(name) {
     if (TRIM.got[name] !== R) return;
     hd.__ts = 512; lo.__ts = 256; lo.__hd = hd; lo.__trn = name;      // (both in pieces, in the budget: the small one went whole and stood beside the sharp one, 7 MB for six machines at the peak of a fight, 2026-12-23)
     R.state = 'on'; hdCount++; if (TRIM.late.has(name)) { AIRQ.got[name] = { ok: true, bad: false }; AIRQ.n++; }
-    if (name === 'mi24') { const at = new Image(); at.__tr = lo; IMG.mi24 = at; ADPIC.got.mi24 = { ok: true, bad: false }; ADPIC.n++; return; }      // (no sheet of hers in the page: a holder, as heli2)
+    if (name === 'mi24') { const was = IMG.mi24, at = new Image(); for (const q of was ? [was.__q, was.__hd] : []) if (q) { if (GLR.forget) GLR.forget(q); q.__drop = true; q.removeAttribute('src'); } at.__tr = lo; IMG.mi24 = at; ADPIC.got.mi24 = { ok: true, bad: false }; ADPIC.n++; return; }      // (no sheet of hers in the page: a holder, as heli2)
+    { const q = IMG[name].__q; if (q) { IMG[name].__q = null; if (GLR.forget) GLR.forget(q); q.__drop = true; q.removeAttribute('src'); } }      // (its half-size stand-in, while the files could not be had)
     IMG[name].__tr = lo; imgFresh(name);
     if (name === 'heli' && IMG.heli2 && !IMG.heli2.__tr) { const c = IMG.heli2; delete IMG.heli2; if (c instanceof HTMLCanvasElement) freeCanvas(c); else if (GLR.forget) GLR.forget(c); heli2Want(); }
   };
@@ -55084,10 +55206,10 @@ const isSagWire = (sp) => sp >= P.WIRE_X_SAG && sp <= P.WIRE_Y_FLAT;
 const smallCell = (sp) => (isSagWire(sp) ? P.WIRE_X + ((sp - P.WIRE_X_SAG) & 1) : sp);      // (x or y: the taut wire of that axis; sp - 34 drew flat wire as a hedgehog and teeth)
 const PKS = { slot: /*PKS*/[93,94,95,96,97,98,99,100,101,102,103,104,105,106,22,57,20,19,115,27,23,24,33,34,35,56,116,21,9,10,8,11,107,83,89,90,77,82,3,80,108,2,12,6,7,109,110,111,15,25,112,113,114,38,28,117,17,18,32,31,118,119,62,87,65,64,61,58,68,71,120,121,39,1,0,37,13,78,67,123,74,124,125,4,5,84,85,86,88,73,126,14,16,26,36,127,128,129,44,49,54,53,51,48,42,40,81,41,130,131,43,50,46,132,55,133,134,135,136,137,138,139,140,141,122,142,143,144,145,146,147,29,30,148,149,150,151,152,69,70,75,66,72,59,47,45,52,76,153,154,155,79,156,157,158,159,160,91,161,162,63,60,163,164,92,165,166,167,168,169,170,171,172,173,174,175]/*PKS*/, n: 0, state: '', off: /[?&]pks=0\b/.test(location.search) };
 function pksTick() {
-  if (PKS.state || PKS.off || !PHONE || !GLR.on || hdState !== 'ready' || typeof HD_FILES === 'undefined' || !HD_FILES.props_small_p || !HD_FILES.props_small_p2 || !/^https?:/.test(location.protocol) || !IMG.props_small || PKS.slot.length !== (IMG.props_small.height / SMALL.h) * SMALL.cols) return;
+  if (PKS.state || performance.now() < (PKS.next || 0) || PKS.off || !PHONE || !GLR.on || hdState !== 'ready' || typeof HD_FILES === 'undefined' || !HD_FILES.props_small_p || !HD_FILES.props_small_p2 || !/^https?:/.test(location.protocol) || !IMG.props_small || PKS.slot.length !== (IMG.props_small.height / SMALL.h) * SMALL.cols) return;
   PKS.state = 'loading';
   const lo = new Image(), hd = new Image(), url = (n) => new URL('hd/' + HD_FILES[n] + '?v=' + BUILD, location.href).href;
-  const bad = () => { lo.onload = lo.onerror = hd.onload = hd.onerror = null; PKS.state = 'bad'; };
+  const bad = () => { lo.onload = lo.onerror = hd.onload = hd.onerror = null; PKS.state = ''; PKS.fails |= 0; PKS.next = performance.now() + TRIM.wait[Math.min(PKS.fails++, TRIM.wait.length - 1)] * 1000; };      // (the line: asked for again, as TRIM's; until 2026-12-23 never)
   let left = 2;
   const got = () => {
     if (--left) return;
@@ -55780,8 +55902,8 @@ function fontTint(img, color) {
   const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
   const s = document.createElement('canvas'); s.width = w; s.height = h;
   try {
-    const sg = s.getContext('2d'); sg.drawImage(img, 0, 0);
-    const id = sg.getImageData(0, 0, w, h), d = id.data, m = /rgba?\(([^)]+)\)/.exec(color);
+    const q = document.createElement('canvas'); q.width = w; q.height = h; const qg = q.getContext('2d', { willReadFrequently: true }); qg.drawImage(img, 0, 0);      // (read from a canvas the chip has no part in, #2086)
+    const sg = s.getContext('2d'), id = qg.getImageData(0, 0, w, h), d = id.data, m = /rgba?\(([^)]+)\)/.exec(color);
     let r, gg, b, a = 1;
     if (m) { const p = m[1].split(',').map(Number); [r, gg, b] = p; if (p.length > 3) a = p[3]; }
     else { const hx = color.replace('#', ''); r = parseInt(hx.substr(0, 2), 16); gg = parseInt(hx.substr(2, 2), 16); b = parseInt(hx.substr(4, 2), 16); }
@@ -56319,6 +56441,7 @@ function newWorldFrom(w, s) { seed = s; currentPlace = null; if (typeof nests !=
 function worldIn(spec, tour) {
   if (typeof minesOff === 'function') minesOff(world);        // (no minefields for now: mines.js MINES)
   camoUse(camoFor(spec));                                  // the infantry's camouflage for this map
+  if (typeof maskWarm === 'function') maskWarm();          // (what is solid in the units' sheets, for the outlines: combat.js HMASK)
   skyStart(seed, spec);                                    // the hour the battle starts at, its weather's kind (fx.js)
   if (typeof navCache !== 'undefined') navCache.clear();   // (indoor routes are cached by cell and stamped with `time`, which starts again at 0: a new map's floors on the same cells kept the last map's routes)
   slopeCache.clear(); SLOPE.px = 0; slopeAltDrop(); SLOPE.src = null; SLOPE.srcs = {}; SLOPE.S = 0;
@@ -57906,7 +58029,7 @@ function seaDepth() {
   if (!SEA.read && IMG.terrain) {                              // the two waters' own colours
     SEA.read = true;
     try {
-      const c = document.createElement('canvas'); c.width = TW * 4; c.height = TH * 2; const g = c.getContext('2d');
+      const c = document.createElement('canvas'); c.width = TW * 4; c.height = TH * 2; const g = c.getContext('2d', { willReadFrequently: true });
       g.drawImage(IMG.terrain, 0, 0, TW * 4, TH * 2, 0, 0, TW * 4, TH * 2);
       const a = g.getImageData(0, 0, TW * 4, TH * 2).data, m = [0, 0, 0, 0, 0, 0, 0, 0];
       for (let y = 0; y < TH * 2; y++) for (let x = 0; x < TW * 4; x++) { const p = (y * TW * 4 + x) * 4, r = y < TH ? 0 : 4; if (a[p + 3] > 250) { m[r] += a[p]; m[r + 1] += a[p + 1]; m[r + 2] += a[p + 2]; m[r + 3]++; } }
@@ -60132,17 +60255,17 @@ function openTitle() {
   const k = Math.max(0.5, Math.min(2.5, Math.floor(Math.min(innerWidth * 0.85 / 450, innerHeight * (innerHeight < 500 ? 0.3 : 0.48) / 228) * 4) / 4));
   logo.style.width = Math.round(450 * k) + 'px'; el.style.setProperty('--lw', Math.round(450 * k) + 'px');
   const prog = loadProgress(), id = nextMap() || prog.last || 1, m = MAPS[id - 1], pct = prog.won.includes(id) ? 'CLEARED' : (prog.pct[id] || 0) + '%';
-  const fresh = !mapSave(lsGet(mapKey(id))) && id === 1, tws = theatreContinue();     // (the world campaign, when it was played last)
+  const fresh = !mapGet(id) && id === 1, tws = theatreContinue();     // (the world campaign, when it was played last)
   if (tws) { const tp = planOf(tws); $('t-continue').innerHTML = 'CONTINUE<small data-v>WORLD · ' + MAPS[tws.last - 1].name + ' · HELD ' + Object.keys(tws.owner).length + ' OF ' + tp.regions.length + '</small>'; }
   else $('t-continue').innerHTML = (fresh ? 'START CAMPAIGN' : 'CONTINUE') + '<small data-v>MAP ' + id + ' · ' + m.name + (fresh ? '' : ' · ' + pct) + '</small>';
-  const st = mapSave(lsGet(mapKey(id))), saved = st ? st.mode || 'army' : null;
+  const st = mapGet(id), saved = st ? st.mode || 'army' : null;
   if (!tws && saved && saved !== 'army') $('t-continue').querySelector('small').textContent += ' · ' + MODES[saved];
   // (2026-12-14, simplification pick 2: four buttons. The enemy, the other games and the cloud are on the CAMPAIGN screen,
   // the player's name and the cloud in OPTIONS, the controls in the FAQ)
   el.hidden = false; titleArt(true);
   const go = (fn) => () => { closeTitle(); fn(); };
   $('t-continue').onclick = go(() => { if (tws) { if (regionPlayable(tws, tws.last)) theatrePick(tws.last, true); else openMaps('world'); return; } continueMap(); snapCamera(); });
-  const nw = $('t-new'); nw.hidden = !campBegun(prog); nw.innerHTML = 'NEW CAMPAIGN'; nw.classList.remove('armed'); armButton(nw, go(() => { newCampaign(); snapCamera(); }));      // (a second tap, as RESTART: campaign.js newCampaign, #1884)
+  const nw = $('t-new'); nw.hidden = !campBegun(prog); nw.innerHTML = 'NEW CAMPAIGN'; nw.classList.remove('armed'); armButton(nw, () => { if (newCampaign(closeTitle)) snapCamera(); else { nw.classList.remove('armed'); nw.innerHTML = 'STORAGE FULL'; } });      // (a second tap, as RESTART: campaign.js newCampaign, #1884)
   $('t-multi').onclick = go(() => openMulti());
   $('t-opts').onclick = () => openOptions(null);
   $('t-faq').onclick = () => openFaq(null);
