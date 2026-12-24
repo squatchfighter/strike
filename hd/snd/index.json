@@ -783,6 +783,30 @@
   "lf": 0.245,
   "lv": 0.216
  },
+ "imp_stone_2": {
+  "d": 0.349,
+  "f": "imp_stone_2.m4a",
+  "lf": 0.344,
+  "lv": 0.329
+ },
+ "imp_stone_3": {
+  "d": 0.347,
+  "f": "imp_stone_3.m4a",
+  "lf": 0.321,
+  "lv": 0.309
+ },
+ "imp_stone_4": {
+  "d": 0.227,
+  "f": "imp_stone_4.m4a",
+  "lf": 0.272,
+  "lv": 0.241
+ },
+ "imp_stone_5": {
+  "d": 0.344,
+  "f": "imp_stone_5.m4a",
+  "lf": 0.228,
+  "lv": 0.205
+ },
  "imp_water": {
   "d": 0.3,
   "f": "imp_water.m4a",
@@ -1347,6 +1371,34 @@
   ],
   "lv": 1
  },
+ "step_carpet": {
+  "d": 0.32,
+  "f": "step_carpet.m4a",
+  "half": 1,
+  "lf": 0.046,
+  "lv": 0.046
+ },
+ "step_carpet_2": {
+  "d": 0.315,
+  "f": "step_carpet_2.m4a",
+  "half": 1,
+  "lf": 0.053,
+  "lv": 0.053
+ },
+ "step_carpet_3": {
+  "d": 0.315,
+  "f": "step_carpet_3.m4a",
+  "half": 1,
+  "lf": 0.051,
+  "lv": 0.051
+ },
+ "step_carpet_4": {
+  "d": 0.312,
+  "f": "step_carpet_4.m4a",
+  "half": 1,
+  "lf": 0.081,
+  "lv": 0.081
+ },
  "step_dirt": {
   "d": 0.285,
   "f": "step_dirt.m4a",
@@ -1360,20 +1412,6 @@
   "half": 1,
   "lf": 0.139,
   "lv": 0.127
- },
- "step_floor": {
-  "d": 0.338,
-  "f": "step_floor.m4a",
-  "half": 1,
-  "lf": 0.229,
-  "lv": 0.211
- },
- "step_floor_2": {
-  "d": 0.34,
-  "f": "step_floor_2.m4a",
-  "half": 1,
-  "lf": 0.061,
-  "lv": 0.053
  },
  "step_glass": {
   "d": 0.378,
@@ -1389,6 +1427,34 @@
   "lf": 0.287,
   "lv": 0.206
  },
+ "step_slab": {
+  "d": 0.334,
+  "f": "step_slab.m4a",
+  "half": 1,
+  "lf": 0.185,
+  "lv": 0.193
+ },
+ "step_slab_2": {
+  "d": 0.328,
+  "f": "step_slab_2.m4a",
+  "half": 1,
+  "lf": 0.175,
+  "lv": 0.186
+ },
+ "step_slab_3": {
+  "d": 0.325,
+  "f": "step_slab_3.m4a",
+  "half": 1,
+  "lf": 0.133,
+  "lv": 0.137
+ },
+ "step_slab_4": {
+  "d": 0.326,
+  "f": "step_slab_4.m4a",
+  "half": 1,
+  "lf": 0.185,
+  "lv": 0.198
+ },
  "step_snow": {
   "d": 0.34,
   "f": "step_snow.m4a",
@@ -1402,6 +1468,34 @@
   "half": 1,
   "lf": 0.065,
   "lv": 0.058
+ },
+ "step_steel": {
+  "d": 0.447,
+  "f": "step_steel.m4a",
+  "half": 1,
+  "lf": 0.061,
+  "lv": 0.062
+ },
+ "step_steel_2": {
+  "d": 0.444,
+  "f": "step_steel_2.m4a",
+  "half": 1,
+  "lf": 0.069,
+  "lv": 0.07
+ },
+ "step_steel_3": {
+  "d": 0.443,
+  "f": "step_steel_3.m4a",
+  "half": 1,
+  "lf": 0.072,
+  "lv": 0.073
+ },
+ "step_steel_4": {
+  "d": 0.449,
+  "f": "step_steel_4.m4a",
+  "half": 1,
+  "lf": 0.068,
+  "lv": 0.069
  },
  "step_stone": {
   "d": 0.202,
@@ -1417,6 +1511,34 @@
   "lf": 0.095,
   "lv": 0.083
  },
+ "step_tile": {
+  "d": 0.332,
+  "f": "step_tile.m4a",
+  "half": 1,
+  "lf": 0.1,
+  "lv": 0.1
+ },
+ "step_tile_2": {
+  "d": 0.335,
+  "f": "step_tile_2.m4a",
+  "half": 1,
+  "lf": 0.058,
+  "lv": 0.058
+ },
+ "step_tile_3": {
+  "d": 0.323,
+  "f": "step_tile_3.m4a",
+  "half": 1,
+  "lf": 0.082,
+  "lv": 0.083
+ },
+ "step_tile_4": {
+  "d": 0.33,
+  "f": "step_tile_4.m4a",
+  "half": 1,
+  "lf": 0.09,
+  "lv": 0.09
+ },
  "step_water": {
   "d": 0.419,
   "f": "step_water.m4a",
@@ -1430,6 +1552,34 @@
   "half": 1,
   "lf": 0.221,
   "lv": 0.19
+ },
+ "step_wood": {
+  "d": 0.324,
+  "f": "step_wood.m4a",
+  "half": 1,
+  "lf": 0.12,
+  "lv": 0.12
+ },
+ "step_wood_2": {
+  "d": 0.327,
+  "f": "step_wood_2.m4a",
+  "half": 1,
+  "lf": 0.119,
+  "lv": 0.119
+ },
+ "step_wood_3": {
+  "d": 0.327,
+  "f": "step_wood_3.m4a",
+  "half": 1,
+  "lf": 0.12,
+  "lv": 0.12
+ },
+ "step_wood_4": {
+  "d": 0.327,
+  "f": "step_wood_4.m4a",
+  "half": 1,
+  "lf": 0.113,
+  "lv": 0.113
  },
  "sting": {
   "d": 4.0,

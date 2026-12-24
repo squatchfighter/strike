@@ -46,6 +46,16 @@ function navPage(ev, req, url) {
   keep(ev, net.catch(() => {}));
   return Promise.race([net, timeout(url.searchParams.has('v') ? 30000 : 3000)]).catch(() => caches.open(PAGE).then((c) => c.match('./')).then((hit) => hit || net));
 }
+// A part of a kept file (2026-12-24, #2213): an <audio> element (a phone's streamed music) asks for ranges, and Safari plays
+// nothing answered with the whole file and 200. A kept copy is cut to the part asked for; the network's own part (206) goes
+// through as it is and is never kept. Guard: swrange.
+async function part(req, res) {
+  const r = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (!r || !res || res.status !== 200 || (!r[1] && !r[2])) return res;
+  const b = await res.blob(), n = b.size, a = r[1] ? +r[1] : Math.max(0, n - r[2]), z = r[1] && r[2] ? Math.min(+r[2], n - 1) : n - 1;
+  if (a > z) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + n } });
+  return new Response(b.slice(a, z + 1), { status: 206, statusText: 'Partial Content', headers: { 'Content-Type': res.headers.get('content-type') || 'audio/mp4', 'Content-Range': 'bytes ' + a + '-' + z + '/' + n, 'Content-Length': String(z - a + 1), 'Accept-Ranges': 'bytes' } });
+}
 self.addEventListener('fetch', (ev) => {
   const req = ev.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
@@ -65,7 +75,7 @@ self.addEventListener('fetch', (ev) => {
   }
   if (url.pathname.includes('/hd/')) {
     ev.respondWith(caches.open(HD).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res.ok) {
+      if (res.status === 200) {
         c.put(req, res.clone());
         const v = url.searchParams.get('v');
         if (v) c.keys().then((ks) => ks.forEach((k) => { const u = new URL(k.url); if (u.pathname === url.pathname && u.searchParams.get('v') !== v) c.delete(k); }));
@@ -73,6 +83,6 @@ self.addEventListener('fetch', (ev) => {
       return res;
     }).catch((e) => (/\/hd\/(snd|mus)\//.test(url.pathname)
       ? c.match(req, { ignoreSearch: true }).then((old) => old || new Promise((ok) => setTimeout(ok, 800)).then(() => fetch(req)))     // (no copy kept: once more from the network, 2026-12-15: jungle_calm.m4a "Load failed" here on an iPad)
-      : Promise.reject(e))))));
+      : Promise.reject(e)))).then((res) => part(req, res))));
   }
 });
