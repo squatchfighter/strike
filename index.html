@@ -202,6 +202,7 @@
   #menu .tmap svg { position: absolute; left: 0; top: 0; }
   #menu button.tdot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0 !important; border-radius: 50%; border: 2px solid; background: rgba(10,12,10,0.9); font: bold 12px B612 Mono, monospace; line-height: 22px; text-align: center; display: block; }
   #menu button.tdot:not(.empty) { font-size: 0; line-height: 0; } #menu button.tdot svg.gicon { position: static; display: block; margin: 3px auto 0; }      /* (a guard is a picture; its letter stays for the keys, unseen) */
+  #menu .tmap button.tall { position: absolute; left: 0; top: 0; width: auto; min-width: 74px; height: 58px; margin: 0; padding: 2px 8px !important; font-size: 15px; display: flex; align-items: center; gap: 4px; } #menu .tmap button.tall img { height: 48px; width: auto; } #menu .tmap button.tall.sel { box-shadow: 0 0 0 3px var(--yellow); }      /* (every tower at once: posts.js towerAll) */
   #menu .tpanel svg.gicon { vertical-align: -3px; margin-right: 5px; }
   #menu button.tdot.sel { box-shadow: 0 0 0 3px var(--yellow); } #menu button.tdot.empty { border-style: dashed; animation: tblink 1s steps(2) infinite; }
   @keyframes tblink { 50% { opacity: 0.55; } }
@@ -305,14 +306,14 @@
   #title button { background: linear-gradient(180deg, rgba(34,42,50,0.9), rgba(14,18,23,0.94)); color: var(--text); border: 1px solid var(--btn-line); border-radius: 4px; padding: 9px 10px; font: 13px B612 Mono, ui-monospace, Menlo, Consolas, monospace;
                   letter-spacing: 1px; cursor: pointer; transition: background 0.08s; box-shadow: 0 3px 10px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08); }
   #title button:hover { background: rgba(49,64,47,0.95); border-color: #8aa07a; }
-  #title button.main { background: linear-gradient(180deg, #c8752a, #8a4516); border-color: #ffc66e; color: #fff4d0; font-size: 16px; letter-spacing: 3px; padding: 12px 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  #title button.main { background: linear-gradient(180deg, #c8752a, #8a4516); border-color: #ffc66e; color: #fff4d0; font-size: 21px; letter-spacing: 3px; padding: 12px 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
                        box-shadow: 0 4px 16px rgba(0,0,0,0.6), 0 0 22px rgba(255,150,50,0.28), inset 0 1px 0 rgba(255,235,190,0.35); }
   #title button.main:hover { filter: brightness(1.12); }
   #title button:active { filter: brightness(1.3); }
   #title button small { display: block; font-size: 10px; color: #e8d0a0; letter-spacing: 1px; margin-top: 3px; opacity: 0.85; }
   /* a readout under a button's name (data-v: a value, not part of the option's name; the GUI rule in DESIGN.md) */
   #menu-body button small, #camp-body button small { display: block; font-size: 10px; color: var(--dim); letter-spacing: 0; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #title .go { display: flex; gap: 6px; } #title #t-continue { flex: 1 1 auto; min-width: 0; } #title #t-new { flex: 0 0 34%; padding: 9px 4px; } #title #t-new[hidden] { display: none; }
+  #title .go { display: flex; gap: 6px; } #title #t-continue { flex: 1 1 auto; min-width: 0; } #title #t-new { flex: 0 0 34%; padding: 6px 4px; white-space: normal; font-size: 18px; line-height: 1.15; } #title #t-new[hidden] { display: none; }
   #title .row2 { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; } #title .row2 button { padding: 9px 4px; min-height: 40px; }
   #menu .optver { color: var(--dim); font-size: 11px; letter-spacing: 1px; text-align: center; margin-top: 2px; }
   #title #t-ver { position: absolute; right: calc(var(--sar, env(safe-area-inset-right, 0px)) + 10px); bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); z-index: 1; color: var(--dim); font-size: 11px; letter-spacing: 1px; text-shadow: 0 1px 3px #000; pointer-events: none; }
@@ -320,6 +321,10 @@
   body.keys #title button[data-hk] { padding-right: 18px !important; white-space: nowrap; }
   body.keys #title button.main[data-hk] { padding-left: 18px; }
   @media (max-height: 430px) { #title .tag { margin: 0 0 6px; font-size: 10px; } #title .menu { gap: 4px; } #title button.main { padding: 7px; font-size: 14px; } #title button { padding: 6px 8px; font-size: 12px; } #title .row2 button { min-height: 32px; } #title .foot { display: none; } #title .row2 button small { display: none; } }
+  /* (2026-12-24, #2184, Jake: "font on the title screen for 'new campaign' is too tiny": NEW CAMPAIGN on two lines, half as large again; on an iPhone the whole
+     menu is wider and its letters larger: it took half the screen's width at 12 px. CONTINUE stays the biggest. `titlelook` holds the sizes) */
+  @media (max-height: 430px) { #title .menu { width: min(92vw, 620px); } #title button.main { font-size: 23px; } #title button.main small { font-size: 13px; } #title #t-new { font-size: 19px; } #title .row2 button { font-size: 16px; min-height: 44px; } }
+  @media (orientation: portrait) and (max-width: 600px) { #title .menu { width: 94vw; } #title #t-new { flex-basis: 36%; } #title button.main { letter-spacing: 1px; } #title .row2 button { white-space: normal; font-size: 15px; line-height: 1.15; min-height: 50px; } }
   /* ===== tablets (2026-12-07, GUI pass): the menus at a size to read and tap. An iPad drew them as a phone does (11 to
      13 px letters on a 1194 x 834 screen, half the height of the HUD's letters beside them). On a touch screen that big
      every menu box is drawn bigger from its middle (--ms), its height limit allowing for it, and the title's column the
@@ -336,6 +341,9 @@
   @media (pointer: coarse) and (min-width: 1000px) and (min-height: 800px) { :root { --ms: 1.18; } }
   @media (pointer: coarse) and (min-width: 1000px) and (min-height: 830px) { :root { --ms: 1.22; } }
   @media (pointer: coarse) and (min-width: 1300px) and (min-height: 950px) { :root { --ms: 1.45; } }
+  /* the title's block a third larger on a tablet, held either way (2026-12-24, the Coordinator on #2184: "the smallest buttons of all with half the screen empty") */
+  @media (pointer: coarse) and (min-width: 700px) and (min-height: 700px) { #title .menu { width: min(88vw, 590px); gap: 8px; } #title .go, #title .row2 { gap: 8px; } #title .tag { font-size: 15px; margin-bottom: 18px; }
+    #title button.main { font-size: 28px; padding: 16px 18px; } #title button.main small { font-size: 14px; margin-top: 5px; } #title #t-new { font-size: 24px; } #title .row2 button { font-size: 17px; min-height: 54px; } }
   /* a short phone: every menu's header and the won-map line take less room (the fit rule) */
   @media (max-height: 430px) { .hd { padding-top: 6px; padding-bottom: 5px; margin-bottom: 6px; } }
   /* ===== PHONES: every menu fills the screen (#1638, 2026-12-22; fitPhone, game.js) ==========================
@@ -432,8 +440,8 @@ const ICON_JPG = [];      // (the hero cards among them: .jpg, the rest .png)
 const CAMO_DEF = {"ramp":{"w":{"friendly":[[0.0,"0d140d"],[0.2,"2d3922"],[0.36,"5d5d34"],[0.52,"879253"],[0.72,"afba75"],[1.0,"f5fbc9"]],"enemy":[[0.0,"130f0b"],[0.12,"413325"],[0.22,"6a563e"],[0.38,"c29c6f"],[0.6,"e4bf91"],[1.0,"fffbd8"]]},"d":{"friendly":[[0.0,"1b150e"],[0.2,"5c4e39"],[0.36,"9a865e"],[0.52,"d6c090"],[0.72,"f6e3b2"],[1.0,"ffffee"]],"enemy":[[0.0,"130e0a"],[0.12,"4e3b29"],[0.22,"7c5b3f"],[0.38,"d49f6d"],[0.6,"ffd094"],[1.0,"ebc9a4"]]},"u":{"friendly":[[0.0,"111415"],[0.2,"394045"],[0.36,"606a6e"],[0.52,"909ca6"],[0.72,"b9c5cc"],[1.0,"fcffff"]],"enemy":[[0.0,"130f0b"],[0.12,"3f3023"],[0.22,"664f38"],[0.38,"b38d65"],[0.6,"d6af83"],[1.0,"fff1d0"]]}},"helmet":{"w":"614c36","d":"6c503a","u":"584532"}};
 const SND_FILES = {"ak": {"d": 0.7, "f": "ak.m4a", "lf": 0.092, "lv": 0.118}, "ak_2": {"d": 0.7, "f": "ak_2.m4a", "lf": 0.092, "lv": 0.118}, "ak_3": {"d": 0.75, "f": "ak_3.m4a", "lf": 0.09, "lv": 0.115}, "akr": {"d": 0.532, "f": "akr.m4a", "lf": 0.153, "lv": 0.201, "new": 1}, "akr_2": {"d": 0.55, "f": "akr_2.m4a", "lf": 0.158, "lv": 0.208, "new": 1}, "akr_3": {"d": 0.5, "f": "akr_3.m4a", "lf": 0.162, "lv": 0.214, "new": 1}, "alarm": {"d": 0.7, "f": "alarm.m4a", "lf": 0.023, "lv": 0.023}, "alarmhorn": {"d": 2.601, "f": "alarmhorn.m4a", "half": 1, "loop": [0.15, 2.4513], "lv": 1}, "arrive": {"d": 0.68, "f": "arrive.m4a", "half": 1, "lf": 0.096, "lv": 0.097}, "battle": {"d": 12.3, "f": "battle.m4a", "half": 1, "loop": [0.15, 12.15], "lv": 1.59}, "bike": {"d": 3.625, "f": "bike.m4a", "loop": [0.15, 3.4748], "lv": 0.834}, "birds": {"d": 10.24, "f": "birds.m4a", "half": 1, "loop": [0.15, 10.0898], "lv": 1}, "bodyfall": {"d": 0.512, "f": "bodyfall.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_2": {"d": 0.5, "f": "bodyfall_2.m4a", "lf": 0.11, "lv": 0.096}, "bodyfall_3": {"d": 0.35, "f": "bodyfall_3.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_in": {"d": 0.565, "f": "bodyfall_in.m4a", "lf": 0.097, "lv": 0.084}, "boom_far": {"d": 2.6, "f": "boom_far.m4a", "half": 1, "lf": 2.303, "lv": 2.303}, "boom_far_2": {"d": 2.6, "f": "boom_far_2.m4a", "half": 1, "lf": 1.974, "lv": 1.974}, "boom_l": {"d": 3.2, "f": "boom_l.m4a", "lf": 2.364, "lv": 2.418}, "boom_l_2": {"d": 2.199, "f": "boom_l_2.m4a", "lf": 1.592, "lv": 1.61}, "boom_m": {"d": 1.6, "f": "boom_m.m4a", "lf": 1.816, "lv": 1.847}, "boom_m_2": {"d": 1.8, "f": "boom_m_2.m4a", "lf": 1.903, "lv": 1.909}, "boom_s": {"d": 0.712, "f": "boom_s.m4a", "lf": 2.195, "lv": 2.249}, "boom_s_2": {"d": 0.603, "f": "boom_s_2.m4a", "lf": 3.304, "lv": 3.264}, "boom_xl": {"d": 4.43, "f": "boom_xl.m4a", "lf": 2.899, "lv": 2.97}, "brass": {"d": 0.45, "f": "brass.m4a", "lf": 0.236, "lv": 0.111, "new": 1}, "brass_2": {"d": 0.441, "f": "brass_2.m4a", "lf": 0.191, "lv": 0.165, "new": 1}, "breach": {"d": 0.95, "f": "breach.m4a", "lf": 1.052, "lv": 1.09}, "buy": {"d": 0.8, "f": "buy.m4a", "lf": 0.083, "lv": 0.084}, "buzz": {"d": 0.16, "f": "buzz.m4a", "lf": 0.165, "lv": 0.167}, "cannon": {"d": 1.786, "f": "cannon.m4a", "lf": 0.642, "lv": 0.656}, "cannon_2": {"d": 1.8, "f": "cannon_2.m4a", "lf": 1.186, "lv": 1.225}, "cannon_3": {"d": 1.795, "f": "cannon_3.m4a", "lf": 1.036, "lv": 1.101}, "cannon_far": {"d": 1.8, "f": "cannon_far.m4a", "half": 1, "lf": 1.084, "lv": 1.084}, "capture": {"d": 3.193, "f": "capture.m4a", "half": 1, "lf": 0.344, "lv": 0.354}, "cardoor": {"d": 0.36, "f": "cardoor.m4a", "lf": 0.083, "lv": 0.072}, "carpass": {"d": 4.0, "f": "carpass.m4a", "half": 1, "lf": 0.097, "lv": 0.085}, "carpass_2": {"d": 4.0, "f": "carpass_2.m4a", "half": 1, "lf": 0.052, "lv": 0.046}, "cash": {"d": 0.7, "f": "cash.m4a", "lf": 0.166, "lv": 0.175}, "cg": {"d": 0.27, "f": "cg.m4a", "lf": 0.511, "lv": 0.516, "new": 1}, "cg_2": {"d": 0.27, "f": "cg_2.m4a", "lf": 0.524, "lv": 0.531, "new": 1}, "cg_3": {"d": 0.27, "f": "cg_3.m4a", "lf": 0.489, "lv": 0.494, "new": 1}, "cg_pop": {"d": 0.319, "f": "cg_pop.m4a", "lf": 0.171, "lv": 0.152, "new": 1}, "cg_tail": {"d": 1.3, "f": "cg_tail.m4a", "lf": 0.307, "lv": 0.313, "new": 1}, "city": {"d": 10.312, "f": "city.m4a", "half": 1, "loop": [0.15, 10.1619], "lv": 1.314}, "click": {"d": 0.117, "f": "click.m4a", "lf": 0.027, "lv": 0.028}, "climb": {"d": 0.268, "f": "climb.m4a", "half": 1, "lf": 0.087, "lv": 0.077}, "climb_2": {"d": 0.35, "f": "climb_2.m4a", "half": 1, "lf": 0.065, "lv": 0.057}, "climb_3": {"d": 0.29, "f": "climb_3.m4a", "half": 1, "lf": 0.057, "lv": 0.05}, "clunk": {"d": 0.354, "f": "clunk.m4a", "lf": 0.131, "lv": 0.113}, "collapse": {"d": 2.991, "f": "collapse.m4a", "half": 1, "lf": 1.202, "lv": 1.235}, "collapse_2": {"d": 2.976, "f": "collapse_2.m4a", "half": 1, "lf": 0.821, "lv": 0.827}, "cookoff": {"d": 1.447, "f": "cookoff.m4a", "half": 1, "lf": 0.333, "lv": 0.294}, "cookoff_2": {"d": 1.532, "f": "cookoff_2.m4a", "half": 1, "lf": 0.312, "lv": 0.276}, "crack": {"d": 0.39, "f": "crack.m4a", "lf": 0.137, "lv": 0.123}, "creak": {"d": 0.929, "f": "creak.m4a", "half": 1, "lf": 0.182, "lv": 0.163}, "creak_2": {"d": 1.032, "f": "creak_2.m4a", "half": 1, "lf": 0.129, "lv": 0.115}, "crickets": {"d": 8.153, "f": "crickets.m4a", "half": 1, "loop": [0.15, 8.0029], "lv": 1}, "debris_dirt": {"d": 2.49, "f": "debris_dirt.m4a", "half": 1, "lf": 3.555, "lv": 3.384}, "debris_dirt_2": {"d": 2.0, "f": "debris_dirt_2.m4a", "half": 1, "lf": 4.369, "lv": 2.112}, "debris_stone": {"d": 2.191, "f": "debris_stone.m4a", "half": 1, "lf": 0.905, "lv": 0.918}, "debris_stone_2": {"d": 2.0, "f": "debris_stone_2.m4a", "half": 1, "lf": 0.732, "lv": 0.742}, "deck": {"d": 0.473, "f": "deck.m4a", "lf": 0.121, "lv": 0.106}, "diesel": {"d": 3.309, "f": "diesel.m4a", "loop": [0.15, 3.1586], "lv": 0.86}, "ding": {"d": 1.0, "f": "ding.m4a", "lf": 0.253, "lv": 0.257}, "door": {"d": 0.8, "f": "door.m4a", "lf": 0.215, "lv": 0.217}, "dooropen": {"d": 1.002, "f": "dooropen.m4a", "lf": 0.297, "lv": 0.301}, "dry": {"d": 0.284, "f": "dry.m4a", "lf": 0.049, "lv": 0.044}, "dry_2": {"d": 0.137, "f": "dry_2.m4a", "lf": 0.142, "lv": 0.096}, "engine": {"d": 3.499, "f": "engine.m4a", "loop": [0.15, 3.3488], "lv": 0.876}, "farburst": {"d": 1.478, "f": "farburst.m4a", "half": 1, "lf": 0.163, "lv": 0.166}, "farburst_2": {"d": 1.351, "f": "farburst_2.m4a", "half": 1, "lf": 0.18, "lv": 0.18}, "farpop": {"d": 0.95, "f": "farpop.m4a", "half": 1, "lf": 0.225, "lv": 0.237}, "farpop_2": {"d": 0.95, "f": "farpop_2.m4a", "half": 1, "lf": 0.247, "lv": 0.25}, "farpop_3": {"d": 0.95, "f": "farpop_3.m4a", "half": 1, "lf": 0.302, "lv": 0.314}, "fire": {"d": 6.152, "f": "fire.m4a", "half": 1, "loop": [0.15, 6.0019], "lv": 1}, "flak": {"d": 0.591, "f": "flak.m4a", "lf": 0.227, "lv": 0.241}, "flame": {"d": 0.4, "f": "flame.m4a", "lf": 0.101, "lv": 0.101}, "flesh": {"d": 0.152, "f": "flesh.m4a", "lf": 0.261, "lv": 0.235}, "flesh_2": {"d": 0.16, "f": "flesh_2.m4a", "lf": 0.121, "lv": 0.102}, "flesh_3": {"d": 0.16, "f": "flesh_3.m4a", "lf": 0.141, "lv": 0.118}, "flesh_4": {"d": 0.17, "f": "flesh_4.m4a", "lf": 0.141, "lv": 0.111}, "glass": {"d": 0.964, "f": "glass.m4a", "lf": 0.478, "lv": 0.362}, "groan": {"d": 2.5, "f": "groan.m4a", "half": 1, "lf": 0.097, "lv": 0.1}, "groan_2": {"d": 1.597, "f": "groan_2.m4a", "half": 1, "lf": 0.184, "lv": 0.187}, "groan_3": {"d": 3.226, "f": "groan_3.m4a", "half": 1, "lf": 0.136, "lv": 0.135}, "groan_4": {"d": 1.367, "f": "groan_4.m4a", "half": 1, "lf": 0.223, "lv": 0.223}, "growl": {"d": 2.242, "f": "growl.m4a", "half": 1, "lf": 0.171, "lv": 0.171}, "growl_2": {"d": 2.17, "f": "growl_2.m4a", "half": 1, "lf": 0.133, "lv": 0.136}, "growl_3": {"d": 2.4, "f": "growl_3.m4a", "half": 1, "lf": 0.08, "lv": 0.079}, "gsh": {"d": 0.22, "f": "gsh.m4a", "lf": 0.587, "lv": 0.59, "new": 1}, "gsh_2": {"d": 0.22, "f": "gsh_2.m4a", "lf": 0.582, "lv": 0.585, "new": 1}, "gun": {"d": 0.448, "f": "gun.m4a", "lf": 0.442, "lv": 0.449}, "gun_2": {"d": 0.27, "f": "gun_2.m4a", "lf": 0.446, "lv": 0.454}, "gun_3": {"d": 0.265, "f": "gun_3.m4a", "lf": 0.464, "lv": 0.473}, "gundrop": {"d": 0.484, "f": "gundrop.m4a", "lf": 0.34, "lv": 0.215}, "gundrop_2": {"d": 0.368, "f": "gundrop_2.m4a", "lf": 0.022, "lv": 0.019}, "hatch": {"d": 0.338, "f": "hatch.m4a", "lf": 0.299, "lv": 0.273}, "hit": {"d": 0.372, "f": "hit.m4a", "lf": 0.277, "lv": 0.284}, "hmg": {"d": 0.6, "f": "hmg.m4a", "lf": 0.267, "lv": 0.275}, "hmg_2": {"d": 0.6, "f": "hmg_2.m4a", "lf": 0.223, "lv": 0.229}, "hmg_3": {"d": 0.45, "f": "hmg_3.m4a", "lf": 0.223, "lv": 0.23}, "horde_rec": {"d": 6.393, "f": "horde_rec.m4a", "half": 1, "loop": [0.15, 6.2429], "lv": 1.022, "new": 1}, "horn": {"d": 0.548, "f": "horn.m4a", "lf": 0.067, "lv": 0.076}, "howitzer": {"d": 1.795, "f": "howitzer.m4a", "lf": 0.826, "lv": 0.846}, "howitzer_2": {"d": 1.75, "f": "howitzer_2.m4a", "lf": 0.755, "lv": 0.77}, "hx_l": {"d": 1.9, "f": "hx_l.m4a", "lf": 1.095, "lv": 1.106, "new": 1}, "hx_l_2": {"d": 1.9, "f": "hx_l_2.m4a", "lf": 1.055, "lv": 1.068, "new": 1}, "hx_m": {"d": 1.0, "f": "hx_m.m4a", "lf": 2.028, "lv": 2.06, "new": 1}, "hx_m_2": {"d": 1.778, "f": "hx_m_2.m4a", "lf": 1.232, "lv": 1.243, "new": 1}, "hx_s": {"d": 0.541, "f": "hx_s.m4a", "lf": 2.052, "lv": 2.084, "new": 1}, "hx_s_2": {"d": 0.79, "f": "hx_s_2.m4a", "lf": 2.099, "lv": 2.121, "new": 1}, "imp_dirt": {"d": 0.268, "f": "imp_dirt.m4a", "lf": 0.193, "lv": 0.167}, "imp_dirt_2": {"d": 0.28, "f": "imp_dirt_2.m4a", "lf": 0.096, "lv": 0.091}, "imp_metal": {"d": 0.33, "f": "imp_metal.m4a", "lf": 0.261, "lv": 0.205}, "imp_stone": {"d": 0.4, "f": "imp_stone.m4a", "lf": 0.245, "lv": 0.216}, "imp_water": {"d": 0.3, "f": "imp_water.m4a", "lf": 0.329, "lv": 0.299}, "insects": {"d": 8.228, "f": "insects.m4a", "half": 1, "loop": [0.15, 8.0779], "lv": 1}, "jet": {"d": 3.8, "f": "jet.m4a", "lf": 0.331, "lv": 0.338}, "klaxon": {"d": 1.578, "f": "klaxon.m4a", "lf": 0.767, "lv": 0.816}, "lmg": {"d": 0.095, "f": "lmg.m4a", "lf": 0.623, "lv": 0.612}, "lmg_2": {"d": 0.095, "f": "lmg_2.m4a", "lf": 0.604, "lv": 0.589}, "lmg_3": {"d": 0.086, "f": "lmg_3.m4a", "lf": 0.648, "lv": 0.608}, "lob": {"d": 0.35, "f": "lob.m4a", "lf": 0.302, "lv": 0.308}, "lock": {"d": 0.148, "f": "lock.m4a", "lf": 0.037, "lv": 0.037}, "lowammo": {"d": 0.098, "f": "lowammo.m4a", "lf": 0.071, "lv": 0.075}, "m2": {"d": 0.085, "f": "m2.m4a", "lf": 0.416, "lv": 0.433, "new": 1}, "m2_2": {"d": 0.085, "f": "m2_2.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "m2_3": {"d": 0.085, "f": "m2_3.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "maverick": {"d": 2.392, "f": "maverick.m4a", "lf": 0.666, "lv": 0.691}, "mg": {"d": 0.298, "f": "mg.m4a", "lf": 0.219, "lv": 0.22}, "mg_2": {"d": 0.35, "f": "mg_2.m4a", "lf": 0.244, "lv": 0.248}, "mg_3": {"d": 0.1, "f": "mg_3.m4a", "lf": 0.24, "lv": 0.242}, "mg_far": {"d": 0.5, "f": "mg_far.m4a", "half": 1, "lf": 0.554, "lv": 0.554}, "mg_far_2": {"d": 0.491, "f": "mg_far_2.m4a", "half": 1, "lf": 0.531, "lv": 0.531}, "minigun": {"d": 0.26, "f": "minigun.m4a", "lf": 0.496, "lv": 0.505}, "minigun_2": {"d": 0.26, "f": "minigun_2.m4a", "lf": 0.519, "lv": 0.529}, "missile": {"d": 1.6, "f": "missile.m4a", "lf": 0.527, "lv": 0.568}, "missile_2": {"d": 1.6, "f": "missile_2.m4a", "lf": 0.682, "lv": 0.676}, "objective": {"d": 1.1, "f": "objective.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "pickup": {"d": 0.149, "f": "pickup.m4a", "lf": 0.118, "lv": 0.119}, "pistol": {"d": 0.42, "f": "pistol.m4a", "lf": 0.077, "lv": 0.101}, "pistol_2": {"d": 0.62, "f": "pistol_2.m4a", "lf": 0.094, "lv": 0.12}, "plop": {"d": 0.3, "f": "plop.m4a", "lf": 0.156, "lv": 0.131}, "plop_2": {"d": 0.481, "f": "plop_2.m4a", "lf": 0.234, "lv": 0.203}, "plunge": {"d": 1.273, "f": "plunge.m4a", "lf": 0.207, "lv": 0.151}, "radio": {"d": 0.189, "f": "radio.m4a", "lf": 0.056, "lv": 0.059}, "rain": {"d": 8.241, "f": "rain.m4a", "half": 1, "loop": [0.15, 8.0911], "lv": 1}, "rearm": {"d": 0.85, "f": "rearm.m4a", "lf": 0.176, "lv": 0.157}, "reload": {"d": 0.586, "f": "reload.m4a", "lf": 0.155, "lv": 0.119}, "reload_2": {"d": 0.82, "f": "reload_2.m4a", "lf": 0.18, "lv": 0.158}, "ric": {"d": 0.42, "f": "ric.m4a", "lf": 0.329, "lv": 0.254}, "ric_2": {"d": 0.403, "f": "ric_2.m4a", "lf": 0.366, "lv": 0.303}, "ric_3": {"d": 0.497, "f": "ric_3.m4a", "lf": 0.402, "lv": 0.316}, "ric_4": {"d": 0.533, "f": "ric_4.m4a", "half": 1, "lf": 0.18, "lv": 0.165, "new": 1}, "ric_5": {"d": 0.5, "f": "ric_5.m4a", "half": 1, "lf": 0.347, "lv": 0.305, "new": 1}, "ric_6": {"d": 0.45, "f": "ric_6.m4a", "half": 1, "lf": 0.497, "lv": 0.4, "new": 1}, "ric_7": {"d": 0.45, "f": "ric_7.m4a", "half": 1, "lf": 0.449, "lv": 0.39, "new": 1}, "rifle": {"d": 0.699, "f": "rifle.m4a", "lf": 0.129, "lv": 0.171}, "rifle_2": {"d": 0.689, "f": "rifle_2.m4a", "lf": 0.152, "lv": 0.202}, "rifle_3": {"d": 0.694, "f": "rifle_3.m4a", "lf": 0.137, "lv": 0.18}, "rifle_far": {"d": 1.6, "f": "rifle_far.m4a", "half": 1, "lf": 0.125, "lv": 0.125}, "rifle_far_2": {"d": 1.594, "f": "rifle_far_2.m4a", "half": 1, "lf": 0.23, "lv": 0.23}, "rk": {"d": 0.868, "f": "rk.m4a", "lf": 0.319, "lv": 0.322, "new": 1}, "rk_2": {"d": 0.877, "f": "rk_2.m4a", "lf": 0.304, "lv": 0.308, "new": 1}, "rk_3": {"d": 0.87, "f": "rk_3.m4a", "lf": 0.285, "lv": 0.288, "new": 1}, "rk_hiss": {"d": 2.4, "f": "rk_hiss.m4a", "lf": 0.259, "lv": 0.267, "new": 1}, "rocket": {"d": 0.5, "f": "rocket.m4a", "lf": 0.354, "lv": 0.325}, "rocket_2": {"d": 0.55, "f": "rocket_2.m4a", "lf": 0.322, "lv": 0.318}, "ropedrop": {"d": 0.95, "f": "ropedrop.m4a", "half": 1, "lf": 0.099, "lv": 0.087}, "rotor": {"d": 2.411, "f": "rotor.m4a", "loop": [0.15, 2.261], "lv": 0.6}, "rotor_heavy": {"d": 2.985, "f": "rotor_heavy.m4a", "loop": [0.15, 2.8346], "lv": 0.598}, "rotor_light": {"d": 2.891, "f": "rotor_light.m4a", "loop": [0.15, 2.7407], "lv": 0.603}, "rpg": {"d": 1.6, "f": "rpg.m4a", "lf": 0.472, "lv": 0.48}, "rt_ch47": {"d": 3.088, "f": "rt_ch47.m4a", "loop": [0.15, 2.9378], "lv": 0.602, "new": 1}, "rumble": {"d": 2.495, "f": "rumble.m4a", "half": 1, "lf": 0.563, "lv": 0.563}, "salvo": {"d": 1.599, "f": "salvo.m4a", "lf": 0.419, "lv": 0.429}, "scream": {"d": 1.8, "f": "scream.m4a", "half": 1, "lf": 0.076, "lv": 0.071}, "scream_2": {"d": 1.8, "f": "scream_2.m4a", "half": 1, "lf": 0.084, "lv": 0.077}, "sh_ru": {"d": 1.534, "f": "sh_ru.m4a", "half": 1, "lf": 0.142, "lv": 0.128}, "sh_ru_2": {"d": 1.34, "f": "sh_ru_2.m4a", "half": 1, "lf": 0.117, "lv": 0.105}, "sh_ru_3": {"d": 1.527, "f": "sh_ru_3.m4a", "half": 1, "lf": 0.135, "lv": 0.121}, "sh_ru_4": {"d": 0.995, "f": "sh_ru_4.m4a", "half": 1, "lf": 0.123, "lv": 0.109}, "sh_ru_5": {"d": 0.947, "f": "sh_ru_5.m4a", "half": 1, "lf": 0.152, "lv": 0.135}, "sh_ru_6": {"d": 1.113, "f": "sh_ru_6.m4a", "half": 1, "lf": 0.12, "lv": 0.107}, "sh_zh": {"d": 1.458, "f": "sh_zh.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_2": {"d": 1.036, "f": "sh_zh_2.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_3": {"d": 1.768, "f": "sh_zh_3.m4a", "half": 1, "lf": 0.101, "lv": 0.089}, "sh_zh_4": {"d": 1.255, "f": "sh_zh_4.m4a", "half": 1, "lf": 0.107, "lv": 0.095}, "sh_zh_5": {"d": 0.839, "f": "sh_zh_5.m4a", "half": 1, "lf": 0.094, "lv": 0.084}, "sh_zh_6": {"d": 1.285, "f": "sh_zh_6.m4a", "half": 1, "lf": 0.095, "lv": 0.085}, "shotgun": {"d": 0.9, "f": "shotgun.m4a", "lf": 0.224, "lv": 0.229}, "sink": {"d": 3.163, "f": "sink.m4a", "half": 1, "lf": 0.923, "lv": 0.939}, "siren": {"d": 5.634, "f": "siren.m4a", "half": 1, "loop": [0.15, 5.4843], "lv": 1}, "sitelost": {"d": 1.462, "f": "sitelost.m4a", "lf": 0.151, "lv": 0.15}, "sn_boom": {"d": 2.0, "f": "sn_boom.m4a", "lf": 0.389, "lv": 0.415, "new": 1}, "sniper": {"d": 0.897, "f": "sniper.m4a", "lf": 0.481, "lv": 0.481}, "splash": {"d": 1.6, "f": "splash.m4a", "lf": 1.151, "lv": 1.131}, "spray": {"d": 6.294, "f": "spray.m4a", "loop": [0.15, 6.1442], "lv": 1}, "step_dirt": {"d": 0.285, "f": "step_dirt.m4a", "half": 1, "lf": 0.135, "lv": 0.126}, "step_dirt_2": {"d": 0.293, "f": "step_dirt_2.m4a", "half": 1, "lf": 0.139, "lv": 0.127}, "step_floor": {"d": 0.338, "f": "step_floor.m4a", "half": 1, "lf": 0.229, "lv": 0.211}, "step_floor_2": {"d": 0.34, "f": "step_floor_2.m4a", "half": 1, "lf": 0.061, "lv": 0.053}, "step_glass": {"d": 0.378, "f": "step_glass.m4a", "half": 1, "lf": 0.198, "lv": 0.177}, "step_glass_2": {"d": 0.374, "f": "step_glass_2.m4a", "half": 1, "lf": 0.287, "lv": 0.206}, "step_snow": {"d": 0.34, "f": "step_snow.m4a", "half": 1, "lf": 0.103, "lv": 0.09}, "step_snow_2": {"d": 0.291, "f": "step_snow_2.m4a", "half": 1, "lf": 0.065, "lv": 0.058}, "step_stone": {"d": 0.202, "f": "step_stone.m4a", "half": 1, "lf": 0.087, "lv": 0.076}, "step_stone_2": {"d": 0.294, "f": "step_stone_2.m4a", "half": 1, "lf": 0.095, "lv": 0.083}, "step_water": {"d": 0.419, "f": "step_water.m4a", "half": 1, "lf": 0.154, "lv": 0.141}, "step_water_2": {"d": 0.399, "f": "step_water_2.m4a", "half": 1, "lf": 0.221, "lv": 0.19}, "sting": {"d": 4.0, "f": "sting.m4a", "lf": 0.31, "lv": 0.31}, "surf": {"d": 10.153, "f": "surf.m4a", "half": 1, "loop": [0.15, 10.0025], "lv": 1}, "tank": {"d": 4.08, "f": "tank.m4a", "loop": [0.15, 3.9305], "lv": 0.807}, "tap": {"d": 0.043, "f": "tap.m4a", "lf": 0.242, "lv": 0.23}, "tg_breech": {"d": 0.7, "f": "tg_breech.m4a", "half": 1, "lf": 0.161, "lv": 0.14, "new": 1}, "tg_clank": {"d": 0.74, "f": "tg_clank.m4a", "half": 1, "lf": 0.128, "lv": 0.099, "new": 1}, "tg_load": {"d": 0.891, "f": "tg_load.m4a", "half": 1, "lf": 0.121, "lv": 0.11, "new": 1}, "tgun": {"d": 3.586, "f": "tgun.m4a", "lf": 0.613, "lv": 0.625, "new": 1}, "tgun_2": {"d": 3.56, "f": "tgun_2.m4a", "lf": 1.052, "lv": 1.111, "new": 1}, "tgun_3": {"d": 3.552, "f": "tgun_3.m4a", "lf": 1.119, "lv": 1.181, "new": 1}, "thud": {"d": 0.35, "f": "thud.m4a", "lf": 0.162, "lv": 0.162}, "tk_m1": {"d": 3.629, "f": "tk_m1.m4a", "loop": [0.15, 3.479], "lv": 0.838, "new": 1}, "tk_ru": {"d": 3.754, "f": "tk_ru.m4a", "loop": [0.15, 3.6041], "lv": 0.776, "new": 1}, "toggle": {"d": 0.067, "f": "toggle.m4a", "lf": 0.278, "lv": 0.208}, "toggle_2": {"d": 0.101, "f": "toggle_2.m4a", "lf": 0.231, "lv": 0.204}, "tree": {"d": 4.0, "f": "tree.m4a", "half": 1, "lf": 0.523, "lv": 0.556}, "tree_2": {"d": 3.6, "f": "tree_2.m4a", "half": 1, "lf": 0.789, "lv": 0.796}, "treehit": {"d": 0.863, "f": "treehit.m4a", "half": 1, "lf": 0.648, "lv": 0.652}, "trk": {"d": 3.241, "f": "trk.m4a", "loop": [0.15, 3.091], "lv": 0.804, "new": 1}, "ui_close": {"d": 0.317, "f": "ui_close.m4a", "lf": 0.033, "lv": 0.033}, "ui_open": {"d": 0.328, "f": "ui_open.m4a", "lf": 0.248, "lv": 0.248}, "vo_ack_attack": {"d": 1.665, "f": "vo_ack_attack.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_follow": {"d": 1.956, "f": "vo_ack_follow.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_hold": {"d": 2.015, "f": "vo_ack_hold.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_airraid": {"d": 1.18, "f": "vo_airraid.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_arty": {"d": 1.256, "f": "vo_arty.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_base": {"d": 1.191, "f": "vo_base.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_basedown": {"d": 1.392, "f": "vo_basedown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_baselost": {"d": 1.372, "f": "vo_baselost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_captured": {"d": 1.16, "f": "vo_captured.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_charges": {"d": 1.899, "f": "vo_charges.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_cleared": {"d": 2.103, "f": "vo_cleared.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_counter": {"d": 1.479, "f": "vo_counter.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_general": {"d": 1.253, "f": "vo_general.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hostages": {"d": 1.372, "f": "vo_hostages.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hq": {"d": 1.741, "f": "vo_hq.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_retake": {"d": 2.161, "f": "vo_retake.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sitelost": {"d": 0.924, "f": "vo_sitelost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact": {"d": 0.752, "f": "vo_sq_contact.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact_2": {"d": 1.132, "f": "vo_sq_contact_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover": {"d": 0.834, "f": "vo_sq_cover.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover_2": {"d": 0.733, "f": "vo_sq_cover_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering": {"d": 0.637, "f": "vo_sq_covering.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering_2": {"d": 1.036, "f": "vo_sq_covering_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank": {"d": 0.759, "f": "vo_sq_flank.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank_2": {"d": 1.131, "f": "vo_sq_flank_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown": {"d": 0.818, "f": "vo_sq_mandown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown_2": {"d": 1.71, "f": "vo_sq_mandown_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving": {"d": 0.619, "f": "vo_sq_moving.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving_2": {"d": 0.767, "f": "vo_sq_moving_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload": {"d": 0.676, "f": "vo_sq_reload.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload_2": {"d": 1.015, "f": "vo_sq_reload_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sqr_contact": {"d": 0.617, "f": "vo_sqr_contact.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_contact_2": {"d": 0.785, "f": "vo_sqr_contact_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover": {"d": 0.909, "f": "vo_sqr_cover.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover_2": {"d": 1.419, "f": "vo_sqr_cover_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_covering": {"d": 1.128, "f": "vo_sqr_covering.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_incoming": {"d": 1.154, "f": "vo_sqr_incoming.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown": {"d": 1.177, "f": "vo_sqr_mandown.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown_2": {"d": 0.815, "f": "vo_sqr_mandown_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_pinned": {"d": 1.133, "f": "vo_sqr_pinned.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_pinned_2": {"d": 1.347, "f": "vo_sqr_pinned_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload": {"d": 0.649, "f": "vo_sqr_reload.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload_2": {"d": 0.888, "f": "vo_sqr_reload_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_taken": {"d": 2.319, "f": "vo_taken.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_twomin": {"d": 1.246, "f": "vo_twomin.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_won": {"d": 1.179, "f": "vo_won.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_zombies": {"d": 1.397, "f": "vo_zombies.m4a", "half": 1, "lv": 1, "voice": 1}, "warn": {"d": 0.5, "f": "warn.m4a", "lf": 0.033, "lv": 0.034}, "whizz": {"d": 0.47, "f": "whizz.m4a", "lf": 0.203, "lv": 0.193}, "win": {"d": 3.0, "f": "win.m4a", "half": 1, "lf": 0.193, "lv": 0.199}, "wind": {"d": 10.406, "f": "wind.m4a", "half": 1, "loop": [0.15, 10.2565], "lv": 1}, "wreck": {"d": 0.85, "f": "wreck.m4a", "lf": 0.984, "lv": 0.961}};
 const MUS_FILES = {"city_calm": {"by": "Tsorthan Grove", "d": 77.07, "dpeak": 0.433, "f": "city_calm.m4a", "fam": "city", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 76.9195], "lufs": -23.3, "lv": 2.917, "name": "ELECTRIC CITY I", "peak": 0.423, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "city_fight": {"by": "Tsorthan Grove", "d": 76.1, "dpeak": 0.925, "f": "city_fight.m4a", "fam": "city", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 75.95], "lufs": -11.8, "lv": 0.777, "name": "ELECTRIC CITY II", "peak": 0.89, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "desert_calm": {"by": "Alexandr Zhelanov", "d": 72.27, "dpeak": 0.784, "f": "desert_calm.m4a", "fam": "desert", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 72.1197], "lufs": -17.3, "lv": 1.462, "name": "IRON WASTELAND", "peak": 0.78, "src": "https://opengameart.org/content/iron-wasteland", "title": "Iron wasteland"}, "desert_fight": {"by": "vitalezzz", "d": 93.3, "dpeak": 0.934, "f": "desert_fight.m4a", "fam": "desert", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 93.15], "lufs": -11.3, "lv": 0.729, "name": "CURSE OF THE MOON", "peak": 0.866, "src": "https://opengameart.org/content/curse-of-the-moon", "title": "Curse of the Moon"}, "farm_calm": {"by": "yd", "d": 68.3, "dpeak": 0.362, "f": "farm_calm.m4a", "fam": "farm", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -23.6, "lv": 3.02, "name": "FACTORY", "peak": 0.365, "src": "https://opengameart.org/content/factory-ambiance", "title": "Factory ambiance"}, "farm_fight": {"by": "tricksntraps", "d": 87.6, "dpeak": 0.567, "f": "farm_fight.m4a", "fam": "farm", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -16.3, "lv": 1.298, "name": "NEW FACTORY", "peak": 0.411, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "island_calm": {"by": "vitalezzz", "d": 72.72, "dpeak": 0.515, "f": "island_calm.m4a", "fam": "island", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 72.57], "lufs": -17.3, "lv": 1.462, "name": "GRAVITY TURN (CALM)", "peak": 0.519, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "island_fight": {"by": "vitalezzz", "d": 87.6, "dpeak": 0.899, "f": "island_fight.m4a", "fam": "island", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -13.5, "lv": 0.946, "name": "GRAVITY TURN (ACTION)", "peak": 0.819, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "jungle_calm": {"by": "symphony", "d": 68.3, "dpeak": 0.878, "f": "jungle_calm.m4a", "fam": "jungle", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -15.2, "lv": 1.145, "name": "INVADERLOOP", "peak": 0.89, "src": "https://opengameart.org/content/invaderloop", "title": "Invaderloop"}, "jungle_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.791, "f": "jungle_fight.m4a", "fam": "jungle", "layer": "fight", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 93.15], "lufs": -12.7, "lv": 0.862, "name": "BLACK ROCK", "peak": 0.747, "src": "https://opengameart.org/content/black-rock", "title": "Black Rock"}, "rock_calm": {"by": "Ruskerdax", "d": 68.3, "dpeak": 0.889, "f": "rock_calm.m4a", "fam": "rock", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -13.8, "lv": 0.818, "name": "MENACING OTHERWORLD", "peak": 0.89, "src": "https://opengameart.org/content/menacing-otherworld", "title": "Menacing Otherworld"}, "rock_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.911, "f": "rock_fight.m4a", "fam": "rock", "layer": "fight", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 93.15], "lufs": -10.9, "lv": 0.701, "name": "METAL AGES", "peak": 0.82, "src": "https://opengameart.org/content/metal-ages", "title": "Metal Ages"}, "snow_calm": {"by": "bluszcz", "d": 68.3, "dpeak": 0.367, "f": "snow_calm.m4a", "fam": "snow", "layer": "calm", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 68.15], "lufs": -21.3, "lv": 2.317, "name": "DIGITAL EVENING", "peak": 0.371, "src": "https://opengameart.org/content/digital-evening", "title": "digital evening"}, "snow_fight": {"by": "tricksntraps", "d": 94.3, "dpeak": 0.767, "f": "snow_fight.m4a", "fam": "snow", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 94.15], "lufs": -12.6, "lv": 0.849, "name": "AI FIGHT", "peak": 0.681, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "title": {"by": "congusbongus", "d": 92.3, "dpeak": 0.873, "f": "title.m4a", "fam": "title", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 92.15], "lufs": -12.7, "lv": 0.859, "name": "MAMMOTH", "peak": 0.89, "src": "https://opengameart.org/content/mammoth", "title": "Mammoth"}};
-const BUILD = 'b8c3f4ba58';
-const VNUM = 'v1.38';      // (the readable number, v1.00 then +0.01 a deploy: deploy.sh's counter in the site repo; '' in a local build)
+const BUILD = '00b836fb2b';
+const VNUM = 'v1.39.00';      // (the readable number, v1.39.00: deploy.sh counts it in the site repo; '' in a local build)
 
 
 
@@ -12329,7 +12337,7 @@ const MSG_CRIT = [
   [4, 'tap', /^PADS FULL$/, 'PADS FULL'], [4, 'tap', /^HELICOPTER AT .*$/, '$&'],      // (a helicopter you buy: no pad free, or only at another base, #1883)
   [4, 'tap', /^NO (?:GROUND CLEAR|CLEAR GROUND) FOR .*$/, 'NO CLEAR GROUND'], [4, 'tap', /^WINGMAN ALREADY WITH YOU.*$/, 'WINGMAN ALREADY HERE'], [4, 'tap', /^.* READY IN (\d+) S$/, 'READY IN $1 S'], [4, 'tap', /^DEFENCE REFUNDED: NO SPOT LEFT$/, 'NO ROOM: REFUNDED'],
   [4, 'tap', /^CARRYING THE INTEL: .*$/, 'NO HEAVY WEAPON'], [4, 'tap', /^TOO CLOSE FOR THE HOWITZER$/, 'TOO CLOSE'], [4, 'tap', /^STAY BY THE PANEL$/, 'ALARM STILL ON'], [4, 'tap', /^CANNOT STORM IT: .*$/, 'NO WAY IN'], [4, 'tap', /^.*: AT MOST (\d+) TRACKED VEHICLES$/, '$1 TANKS MAX'],
-  [4, 'cloud', /^CLOUD (?:KEY REFUSED|SAVE KEY GONE).*$/, 'CLOUD KEY REFUSED'], [4, 'store', /^STORAGE FULL$/, 'STORAGE FULL'], [4, 'cloud', /^COULD NOT LOAD THE PLACE.*$/, 'PLACE NOT LOADED'],
+  [4, 'cloud', /^CLOUD (?:KEY REFUSED|SAVE KEY GONE).*$/, 'CLOUD KEY REFUSED'], [4, 'store', /^(STORAGE FULL|NEWER SAVE LOADED)$/, '$1'], [4, 'cloud', /^COULD NOT LOAD THE PLACE.*$/, 'PLACE NOT LOADED'],
 ];
 function msgCrit(text) { for (const [rank, kind, re, to] of MSG_CRIT) if (re.test(text)) return { rank, kind, text: text.replace(re, to) }; return null; }
 /*/CRIT*/
@@ -17317,7 +17325,7 @@ function collectDynamics(ox, oy) {
     if (bs) faint(item, gv, br, bs, true);      // (behind a building: bldsOver)
   };
   const VP = typeof viewPlace === 'function' ? viewPlace() : -1;
-  const vis = (x, y) => x > ox - 120 && x < ox + W + 120 && y > oy - 120 && y < oy + H + 160 && (!world.inside || spotAt(x, y) === VP);
+  const vis = (x, y) => x > ox - 120 && x < ox + W + 120 && y > oy - 120 && y < oy + H + 160 && (!world.inside || (spotAt(x, y) === VP && (VP < 0 || finKnown(x, y))));      // (finKnown: nothing shown in a room not seen yet, fog.js FIN)
 
 
 
@@ -21410,10 +21418,11 @@ function slotStale(m) {
   const o = SLOT_E.has(m.t) ? enemies[m.k] : SLOT_V.has(m.t) ? vehicles[m.id] : null;
   return !!(o && o.g !== undefined && o.g !== m.g);
 }
-function netSend(o) {
+function netSend(o) {      // false when it did not go: what is remembered as told (paxs, trp, fogx, wring) is not, then
   if (role === 'host') { const s = SLOT_E.has(o.t) || o.t === 'enew' ? (o.k >= 0 ? enemies[o.k] : null) : SLOT_V.has(o.t) ? vehicles[o.id] : null; if (s) o.g = s.g | 0; }
   const ch = NET.ch;
-  if (ch && ch.readyState === 'open') { try { ch.send(JSON.stringify(o)); } catch (err) { /* channel closing */ } }
+  if (ch && ch.readyState === 'open') { try { ch.send(JSON.stringify(o)); return true; } catch (err) { /* channel closing */ } }
+  return false;
 }
 
 
@@ -21544,6 +21553,7 @@ function netLost() {
     for (const w of homeRun.splice(0)) if (w.pi === 1) { w.pi = 0; homeRun.push(w); }      // (ours still running in are ours to be paid for)
     players[0].troops = players[1].troopsG || []; players[1].troopsG = null;     // (the soldiers you had aboard: still aboard, Astra round 5 #11)
     players[1].active = false; players[1].paxR = []; setMe(0);
+    if (typeof hostages !== 'undefined') { const mine = new Set((players[0].paxH || []).concat(...vehicles.map((v) => (v && v.alive && !v.gone && v.paxH) || []))); hostages.forEach((q, k) => { if (q.alive && q.st === 10 && !mine.has(k)) { q.st = 0; q.out = true; } }); }      // (aboard player 1's ride, which is not here any more: on foot, as a save has them)
     for (const v of vehicles) { if (!v) continue; if (v.by === 0) { v.by = -1; if (VEH[v.kind].air) { v.alive = false; v.gone = true; } } else if (v.by === 1) v.by = 0; if (v.us) { v.unit = { side: v.us[0], order: v.us[1], drv: null }; v.us = 0; } }     // (a unit being driven is one here too: ours alone now)
     for (const e of enemies) e.tx = undefined;
     sayLocal(NET.quick ? 'LINK LOST: RECONNECTING...' : 'LINK LOST. FLYING SOLO', 4);
@@ -21681,6 +21691,7 @@ function netMessage(m) {
     if (m.t === 'upost') { upgradePost(1, m.type, m.idx); return; }
     if (m.t === 'tmount') { mountTurret(1, m.i, m.kind); return; }
     if (m.t === 'treinf') { reinforceTower(1, m.i); return; }
+    if (m.t === 'tall') { towerAll(1, m.what); return; }
     if (m.t === 'order') { if (!['FOLLOW', 'HOLD', 'ATTACK'].includes(m.o)) return; if (m.f) setForce(1, m.o); else setOrders(1, m.o); return; }
     if (m.t === 'board') return;      // (an old guest's BOARD: there is none since issue #1496, soldiers get in by themselves)
     if (m.t === 'atkm') { setAtkMark(Array.isArray(m.m) && m.m.length === 2 && m.m.every((v) => typeof v === 'number' && isFinite(v)) ? m.m : null, 1); return; }      // (the guest's ATTACK HERE marker, base.js)
@@ -21768,7 +21779,7 @@ function netMessage(m) {
         campaign.nSpawn = enemies.length;
         for (const a of m.ex) enemies.push(unpackExtra(a));
         nests = (m.camp.nests || []).map(unpackNest); unpackRescued(m.camp.rs, m.camp.rb);
-        unpackForts(m.camp.fo); unpackPits(m.camp.pt); unpackCraters(m.camp.ct); unpackSites(m.camp.si); if (typeof unpackMines === 'function') unpackMines(m.camp.mx, m.camp.ms); unpackInteriors(m.camp.ix); if (typeof unpackScars === 'function') unpackScars(m.camp.sc);
+        unpackForts(m.camp.fo); unpackPits(m.camp.pt); unpackCraters(m.camp.ct); unpackSites(m.camp.si); if (typeof unpackMines === 'function') unpackMines(m.camp.mx, m.camp.ms); unpackInteriors(m.camp.ix, true); if (typeof unpackScars === 'function') unpackScars(m.camp.sc);
         if (m.camp.seats) campaign.seats = m.camp.seats.slice();
         defSpotLoad(m.camp.ds);
         if (m.camp.hr) homeRunRecv(m.camp.hr);      // (rescued people still on their way in, and what they will bring: #1825)
@@ -21989,7 +22000,7 @@ function netMessage(m) {
 function fogGot(m) { if (typeof fogUnpack !== 'function' || !Array.isArray(m.fg)) return; fogUnpack([m.fg[0]]); const q = fogPack(); if (q && q[0] === m.fg[0]) NET.fogLast = q[0]; }      // (the same as theirs now: nothing to send back)
 function fogShare() {
   if (!FOGW.on || !(time >= (NET.fogT || 0) || (NET.fogT || 0) - time > FOGW.share + 1)) return;
-  NET.fogT = time + FOGW.share; const fg = fogPack(); if (fg && fg[0] !== NET.fogLast) { NET.fogLast = fg[0]; netSend({ t: 'fogx', fg: [fg[0], ''] }); }
+  NET.fogT = time + FOGW.share; const fg = fogPack(); if (fg && fg[0] !== NET.fogLast) { if (netSend({ t: 'fogx', fg: [fg[0], ''] }) !== false) NET.fogLast = fg[0]; }
 }
 
 function netWeaponsStale(pl, h) {
@@ -22012,8 +22023,8 @@ function netTick(dt) {
     if (NET.clock >= 1 / SNAP_HZ) {
       NET.clock = 0; netSend(buildSnapshot());
       const tr = JSON.stringify(players[1].troops || []);   // (player 2's soldiers aboard, the roster itself when it changes: the guest keeps them if the link drops, Astra round 5 #11)
-      if (tr !== NET.trp) { NET.trp = tr; netSend({ t: 'trp', a: players[1].troops || [] }); }
-      if (campaign) { const px = paxPack(), s = JSON.stringify(px); if (s !== NET.paxs) { NET.paxs = s; netSend({ t: 'paxs', a: px }); } }      // (who is aboard what, and who is home: #1750)
+      if (tr !== NET.trp) { if (netSend({ t: 'trp', a: players[1].troops || [] }) !== false) NET.trp = tr; }
+      if (campaign) { const px = paxPack(), s = JSON.stringify(px); if (s !== NET.paxs) { if (netSend({ t: 'paxs', a: px }) !== false) NET.paxs = s; } }      // (who is aboard what, and who is home: #1750)
       fogShare();
     }
   } else if (role === 'guest' && NET.clock >= 1 / INPUT_HZ) {
@@ -22855,7 +22866,7 @@ function unpackExtra(a) {
     if (opt.so) e.solo = 1;
     if (opt.cn !== undefined) e.crewN = opt.cn;
     if (opt.ci) { e.crewIn = opt.ci.slice(); if (opt.sk) e.skin = opt.sk; e.maxHp = unitMaxHp(type); }
-    if (opt.bw && BUILD_T[opt.bw[0]]) { const T = BUILD_T[opt.bw[0]]; e.bw = { k: opt.bw[0], T, d: opt.bw[2] * T / opt.bw[1], c: opt.bw[3], n: 1, nw: 0, t: -9, w: time, i: opt.bw[4] }; e.maxHp = bwHp(type, opt.bw[0]); }
+    if (opt.bw && BUILD_T[opt.bw[0]]) { const T = BUILD_T[opt.bw[0]]; e.bw = { k: opt.bw[0], T, d: opt.bw[2] * T / opt.bw[1], c: opt.bw[3], i: opt.bw[4] }; e.maxHp = bwHp(type, opt.bw[0]); }
     if (opt.rd) { e.rx = opt.rd[0]; e.ry = opt.rd[1]; }
     if (opt.bb !== undefined) { e.bb = 1; e.bz = opt.bb; }
     if (opt.hdp >= 0) e.hdp = opt.hdp;
@@ -23119,6 +23130,7 @@ function startMap(id, opts) {
   }
   if (opts.bv !== undefined) bv = opts.bv;                       // (tests: a scenario laid out on the old bases)
   campaign = { id, spec, cg: th ? 0 : Math.max(campGen(), ((opts.replace || opts.state || {}).cg) || 0), theatre: !!th, elapsed: 0, waveClock: 0, waves: 0, won: false, nSpawn: 0, saveClock: 0, zoneHeld: [], announced: false, built: [], mode, run, rl, bv, t0: Date.now(), credits: [START_CREDITS, START_CREDITS], owners: {}, seats: ['', ''] };
+  campaign.svAt = saveStamp(mapKey(id));      // (the save this goes on from: saveStale)
   newWorld(spec.seed, null, spec, rl, bv);
   if (typeof initMines === 'function') initMines();
   setupZombies(mode);
@@ -24240,13 +24252,26 @@ function autosaveSoon() {
   const go = () => { if (!saveSoonAt) return; saveSoonAt = 0; const t0 = performance.now(); autosave(false); if (typeof diagNote === 'function') diagNote('ui', 'save ' + Math.round(performance.now() - t0) + ' ms, ' + Math.round((autosave.bytes || 0) / 1024) + ' KB'); };
   requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 1000);      // (after the paint; at most a second late with no frames)
 }
+
+
+
+const SAVE_PAGE = Math.random().toString(36).slice(2, 8); let saveNo = 0;
+function saveStamp(k) { if (LS_DIRTY.has(k)) return (LS_MEM.get(k) || {}).sv || 'old'; try { const v = localStorage.getItem(k); return v === null ? 'none' : (/^\{"sv":"([^"]+)"/.exec(v.slice(0, 60)) || [0, 'old' + v.length])[1]; } catch (err) { return 'none'; } }
+function saveStale() { if (!campaign || role !== 'solo' || campaign.svAt === undefined) return false; const at = saveStamp(mapKey(campaign.id)); return at !== 'none' && at !== campaign.svAt && !at.startsWith(SAVE_PAGE); }
+function saveTakeUp() {
+  if (!campaign || role !== 'solo' || document.visibilityState !== 'visible' || campaign.mode === 'survival' || (typeof TOUR !== 'undefined' && TOUR.on)) return;
+  if (typeof progCache !== 'undefined') progCache = null; const gone = !campaign.theatre && (campaign.cg || 0) !== campGen(); if (!gone && !saveStale()) return;      // (gone: started over, or gone back, in the other page)
+  startMap(gone ? loadProgress().last || 1 : campaign.id, campaign.theatre ? { theatre: true, noBrief: true } : { noBrief: true }); if (titleOpen) openTitle(); sayLocal('NEWER SAVE LOADED', 6);
+}
+for (const ev of ['focus', 'pageshow']) addEventListener(ev, () => saveTakeUp()); document.addEventListener('visibilitychange', () => saveTakeUp());
 function autosave(important) {
   saveSoonAt = 0;
   if (!campaign || campaign.mode === 'survival') return;      // survival runs aren't saved (only their best wave)
   if (role === 'guest' && !NET.synced) return;      // not in the pair's campaign yet: nothing of ours to save
   campaign.saveClock = 0;
   if (!campaign.theatre && (campaign.cg || 0) !== campGen()) return;      // (a battle of the campaign before: a partner's, seen for a moment as you link. Saved, its map's progress came into the new one, #1884. Or of a later one there was no room to take up)
-  const st = captureState();
+  if (saveStale() && (document.visibilityState === 'hidden' || !document.hasFocus())) return;
+  const st = Object.assign({ sv: SAVE_PAGE + '-' + ++saveNo }, captureState()); campaign.svAt = st.sv;
   lsSet(mapKey(campaign.id), st); autosave.bytes = lsSet.bytes || 0;
   if (campaign.theatre) { theatreSaved(important); if (role !== 'guest') cloudQueue(mapCloud(campaign.id), st, important); return; }
   const prog = loadProgress();
@@ -30056,7 +30081,7 @@ function allyDrive(dt) {
   if (time < D.t) { D.awT = 0; D.rev = 0; D.bT = time; }
   if (D.vid !== pl.vid || time < D.t || time - D.t > D.look) {
     if (D.vid !== pl.vid) { D.vid = pl.vid; D.rev = 0; D.bT = time; }
-    D.t = time; let b = null, bd = D.r; const take = (x, y) => { const d = gdist(h.x, h.y, x, y); if (d < bd && !fogHid(x, y)) { bd = d; b = { x, y }; } };
+    D.t = time; let b = null, bd = D.r; const take = (x, y) => { const d = gdist(h.x, h.y, x, y); if (d < bd && fogKnown(x, y)) { bd = d; b = { x, y }; } };      // (in sight or on our radar)
     for (const e of enemies) if (e.alive && !e.gone && !(e.side >= 0) && !ENEMY[e.type].air && !(e.gar >= 0) && !(world.inside && spotAt(e.x, e.y) >= 0)) take(e.x, e.y);
     if (typeof WAR !== 'undefined' && WAR && WAR.key && WAR.units) for (const u of WAR.units) if (u.alive && u.ws === 1) take(u.x, u.y);
     const mk = atkMark(), hurt = pl.armor < VEH[pl.kind].armor * D.hurt;
@@ -31070,7 +31095,7 @@ function updateFriends(dt) {
     if (e.kd > time || e.kb) { e.moving = false; e.engaged = false; e.dv = null; continue; }   // knocked down by a blast (combat.js BLAST_PUSH)
     if (e.dv && diveStep(e, dt)) continue;      // clear of a grenade or a rocket (DIVE)
     if (e.em && comeOutStep(e, dt)) continue;                               // coming out of its building
-    if (e.bb) { builderGo(e, dt); continue; }                               // a free builder (frames.js)
+    if (e.bb) { builderGo(e, dt); continue; }                               // a free builder from an old save (frames.js)
     if (e.pg >= 0 && postGo(e, dt)) continue;                               // a tower's guard, to his post or home from it (posts.js POSTWALK)
     if (e.fin && followInStep(e, dt)) continue;                             // coming into a building after you, through the door (interiors.js)
     if (e.drv) { e.moving = false; e.engaged = false; continue; }   // you are climbing in: it waits, engine idle (crewOut, combat.js)
@@ -31473,15 +31498,15 @@ function buyMany(pi, id, n) {
   return got;
 }
 function repairs() {
-  const all = wrecked(me), list = all.filter((w) => w.kind !== 'radar');
+  const all = wrecked(me).filter((w) => !bwCellAt(w.i)), list = all.filter((w) => w.kind !== 'radar');
 
-  const radar = all.filter((w) => w.kind === 'radar').map((w) => '<div class="row"><button class="repair pict" data-zone="' + w.pad.zone + '" data-kind="radar" data-k="' + w.k + '"' + (bwCellAt(w.i) || credits(me) < repairCost(me, 'radar') ? ' disabled' : '') + '>' + defPic('def_radar') + 'RADAR<i data-v>' + (bwCellAt(w.i) ? 'BUILDING' : repairCost(me, 'radar')) + '</i></button></div>').join('');
+  const radar = all.filter((w) => w.kind === 'radar').map((w) => '<div class="row"><button class="repair pict" data-zone="' + w.pad.zone + '" data-kind="radar" data-k="' + w.k + '"' + (credits(me) < repairCost(me, 'radar') ? ' disabled' : '') + '>' + defPic('def_radar') + 'RADAR<i data-v>' + repairCost(me, 'radar') + '</i></button></div>').join('');
   if (!list.length) return radar;
   return radar + repairRow(list);
 }
 function repairRow(list) {
   return '<p class="sec">REPAIR</p><div class="row">' + list.map((w) =>
-    '<button class="repair" data-zone="' + w.pad.zone + '" data-kind="' + w.kind + '" data-k="' + w.k + '"' + (bwCellAt(w.i) || credits(me) < repairCost(me, w.kind) ? ' disabled' : '') + '>' + FACTORY[w.kind].name + ' ' + (bwCellAt(w.i) ? '<i data-v>BUILDING</i>' : repairCost(me, w.kind)) + '</button>').join('') + '</div>';
+    '<button class="repair" data-zone="' + w.pad.zone + '" data-kind="' + w.kind + '" data-k="' + w.k + '"' + (credits(me) < repairCost(me, w.kind) ? ' disabled' : '') + '>' + FACTORY[w.kind].name + ' ' + repairCost(me, w.kind) + '</button>').join('') + '</div>';
 }
 
 const CWALL_COST = 600;
@@ -31564,6 +31589,7 @@ function moveTower(i, dx, dy, owner) {
   const guards = (n, nx, ny) => {
     towerMoved(i, n); if (role === 'host') netSend({ t: 'twmv', i, n });      // (player 2 has the corner as concrete before `cring` comes, and left the guard where he was)
     if (owner !== undefined && world.wallOwner) world.wallOwner[n] = owner;
+    enemies.forEach((e, k) => { if (frameAt(e) && e.bw.k === 'tower2' && e.bw.i === i) { e.bw.i = n; e.x = cellX(nx, ny); e.y = cellY(nx, ny) + 3; if (role === 'host') netSend({ t: 'enew', a: packExtra(e), k }); } });      // (and its REINFORCE going up: done on the corner it left, it put a second tower in the wall, #2183)
     enemies.forEach((e, k) => { if (e.alive && e.tower === i) { e.tower = n; e.x = cellX(nx, ny); e.y = cellY(nx, ny); if (role === 'host') netSend({ t: 'enew', a: packExtra(e), k }); } });      // (its turret goes with it: TOWER_MOUNT)
   };
   for (let k = 1; k <= 3; k++) {
@@ -31687,11 +31713,11 @@ function ringTick() {                                        // host: the pieces
   if (role !== 'host' || !players[1].active) return;
   const k = siteHere(1), p = baseHere(1), zone = p ? p.zone : k >= 0 ? -10 - k : null; if (zone === null) return;
   const n = ringPrice(zone, p ? ringBox(p) : null), was = world.ringSaid;
-  if (!was || was.zone !== zone || was.n !== n) { world.ringSaid = { zone, n }; netSend({ t: 'wring', zone, n }); }
+  if (!was || was.zone !== zone || was.n !== n) { if (netSend({ t: 'wring', zone, n }) !== false) world.ringSaid = { zone, n }; }
 }
 function wallTile(zone, box, fenced) {                       // the one wall tile: CONCRETE WALLS while it is a fence, REPAIR WALLS while concrete is damaged, else none
-  const busy = bwJob(zone, 'cwall'), n = busy ? 1 : fenced ? cwallCost(zone, box) : ringPrice(zone, box); if (!n) return '';
-  return '<button class="cwall pict" data-zone="' + zone + '"' + (busy || credits(me) < n ? ' disabled' : '') + '>' + defPic('def_wall') + (fenced || busy ? 'CONCRETE WALLS' : 'REPAIR WALLS') + ' <i data-v>' + (busy ? 'BUILDING' : n) + '</i></button>';
+  const n = bwJob(zone, 'cwall') ? 0 : fenced ? cwallCost(zone, box) : ringPrice(zone, box); if (!n) return '';
+  return '<button class="cwall pict" data-zone="' + zone + '"' + (credits(me) < n ? ' disabled' : '') + '>' + defPic('def_wall') + (fenced ? 'CONCRETE WALLS' : 'REPAIR WALLS') + ' <i data-v>' + n + '</i></button>';
 }
 function layerRing(r) {
   const o = LAYER_O, x0 = r.x - o, y0 = r.y - o, x1 = r.x + baseW(r) - 1 + o, y1 = r.y + baseH(r) - 1 + o, gx = gateKX(r).map((k) => k + o), gy = gateK(y1 - y0 + 1), out = [];
@@ -31726,7 +31752,8 @@ function homeLayer(pi, zone, what) {
   const p = adHome(pi), r = p && padRect(p);      // (a home base, or a site of yours you stand on: sitePad, 2026-12-19)
   if (!p) { sayAway(pi, 3); return; }
   if (p.zone !== zone || zone >= 0 || p.fob || !LAYER_COST[what]) return;
-  if (bwJob(zone, 'wire', 'bunker') || (what === 'wire' ? hasWire(r) : !hasWire(r) || hasBunkers(r))) return;
+  const wire = hasWire(r) || bwJob(zone, 'wire');      // (bunkers can be bought while the wire is still going up: the corners are the same cells, #2183)
+  if (what === 'wire' ? wire : !wire || bwJob(zone, 'bunker') || hasBunkers(r)) return;
   const cost = layerCost(r, what);
   if (credits(pi) < cost) { sayTo(pi, 'NOT ENOUGH CREDITS', 2); return; }
   addCredits(pi, -cost);
@@ -31747,9 +31774,9 @@ function homeLayer(pi, zone, what) {
 function layerButtons() {
   const p0 = adHome(me), homes = p0 && p0.zone < 0 && !p0.fob ? [p0] : [];        // (a home base: the one you're at; or a site of yours, its zone -10 - k: sitePad)
   return homes.map((p) => {
-    const r = padRect(p), w = hasWire(r), b = hasBunkers(r), busy = bwJob(p.zone, 'wire') ? 'wire' : bwJob(p.zone, 'bunker') ? 'bunkers' : '', what = busy || (!w ? 'wire' : !b ? 'bunkers' : 'done');
-    const label = busy ? defPic(busy === 'wire' ? 'def_wire' : 'def_bunker') + (busy === 'wire' ? 'OUTER WIRE' : 'BUNKERS') + ' <i data-v>BUILDING</i>' : defPic(what === 'wire' ? 'def_wire' : 'def_bunker') + (what === 'wire' ? 'OUTER WIRE <i data-v>' + LAYER_COST.wire + '</i>' : what === 'bunkers' ? 'BUNKERS <i data-v>' + layerCost(r, 'bunkers') + '</i>' : 'WIRE + BUNKERS UP');
-    return '<button class="mobl pict" data-zone="' + p.zone + '" data-what="' + what + '"' + (busy || what === 'done' || credits(me) < layerCost(r, what) ? ' disabled' : '') + '>' + label + '</button>';
+    const r = padRect(p), w = hasWire(r) || bwJob(p.zone, 'wire'), what = !w ? 'wire' : hasBunkers(r) || bwJob(p.zone, 'bunker') ? 'done' : 'bunkers';      // (what is going up counts as up: #2183)
+    const label = defPic(what === 'wire' ? 'def_wire' : 'def_bunker') + (what === 'wire' ? 'OUTER WIRE <i data-v>' + LAYER_COST.wire + '</i>' : what === 'bunkers' ? 'BUNKERS <i data-v>' + layerCost(r, 'bunkers') + '</i>' : 'WIRE + BUNKERS UP');
+    return '<button class="mobl pict" data-zone="' + p.zone + '" data-what="' + what + '"' + (what === 'done' || credits(me) < layerCost(r, what) ? ' disabled' : '') + '>' + label + '</button>';
   }).join('');
 }
 
@@ -31917,7 +31944,7 @@ function defSpotPick(p, want) {                             // the spot wanted, 
 function adBuyHere(zone, kind) {
   const p = adHome(me), A = OURAD[kind];
 
-  const why = !A ? 'none' : !p ? 'no base' : p.zone !== zone ? 'other base' : ourAdAt(p, kind) || bwKindAt(p, kind) ? 'full' : !adRoom(p, kind) ? 'no spot' : '';
+  const why = !A ? 'none' : !p ? 'no base' : p.zone !== zone ? 'other base' : ourAdAt(p, kind) ? 'full' : !adRoom(p, kind) ? 'no spot' : '';
   if (typeof diagNote === 'function' && DIAG.on) diagNote('base', 'place ' + kind + (why ? ': ' + why : ''));
   if (why) { if (A) sayLocal(why === 'full' || why === 'no spot' ? 'NO MORE ROOM FOR IT' : 'PICK THE BASE AGAIN', 2); return; }
   if (credits(me) < A.cost) { sayLocal('NOT ENOUGH CREDITS', 2); return; }
@@ -31952,7 +31979,7 @@ function ourAdBuy(pi, zone, kind, spot = -1) {
   if (!authority()) { netSend({ t: 'oad', zone, kind, spot }); return; }
   const p = adHome(pi), A = OURAD[kind];
   if (!p) { sayAway(pi, 3); return; }
-  if (!A || p.zone !== zone || ourAdAt(p, kind) || bwKindAt(p, kind)) return;
+  if (!A || p.zone !== zone || ourAdAt(p, kind)) return;
   if (credits(pi) < A.cost) { sayTo(pi, 'NOT ENOUGH CREDITS', 2); return; }
   const want = Number.isInteger(spot) ? spot : -1, pt = kind === 'patriot' ? patriotPlace(p, want) : null, k = kind === 'patriot' ? (pt ? pt.k : -1) : defSpotPick(p, want), S = defSpots(p), at = k >= 0 ? [S[k].x, S[k].y] : null;
   if (!at) { sayTo(pi, 'NO ROOM AT ' + baseName(p), 2); return; }
@@ -31960,7 +31987,7 @@ function ourAdBuy(pi, zone, kind, spot = -1) {
   const e = makeEnemy(kind, at[0], at[1], -5);
   e.side = seatOf(pi); e.order = 'SITE'; e.h = gangle(p.x, p.y, at[0], at[1]); e.maxHp = e.hp; e.fresh = time + 8;      // (facing out from the base)
   if (pt) { e.rx = pt.r.x; e.ry = pt.r.y; e.h = adStand(e); }
-  if (BUILDT.on) { bwStart(e, kind, A.cost); putUnit(e); if (campaign) autosave(false); return; }      // (its engineers build it first: frames.js)
+  if (BUILDT.on) { bwStart(e, kind, A.cost); putUnit(e); if (campaign) autosave(false); return; }      // (it goes up first: frames.js)
   putUnit(e);      // (a retired slot again, if any: enemyPut; its number sent with it)
   sayTo(pi, ENEMY[kind].name + ' UP AT ' + baseName(p) + '. ' + credits(pi) + ' CREDITS LEFT', 4);
   if (campaign) autosave(false);
@@ -32268,8 +32295,8 @@ function cramGauge(e, x, y) {                               // over the C-RAM: i
 function ourAdTiles(p, on) {
   const none0 = defSpotPick(p, -1) < 0, noneP = !adRoom(p, 'patriot');      // (every spot taken, C-RAMs having no limit: the tile says FULL, issue #1569)
   return Object.keys(OURAD).map((k) => {
-    const none = k === 'patriot' ? noneP : none0, bld = bwKindAt(p, k), up = ourAdAt(p, k), c = OURAD[k].cost, mx = ourAdMax(k), n = mx > 1 && Number.isFinite(mx) ? ourAdCount(p, k) : 0;      // (a kind there may be more of shows how many once there is one: 2/4, a readout)
-    return '<button class="oad pict' + (k === on ? ' on' : '') + '" data-zone="' + p.zone + '" data-kind="' + k + '"' + (up || bld || none || credits(me) < c ? ' disabled' : '') + '>' + defPic('def_' + k) + (OURAD[k].label || ENEMY[k].name) + (n && !bld ? ' <i data-v>' + n + '/' + mx + '</i>' : '') + (bld ? ' <i data-v>BUILDING</i>' : up ? (mx > 1 ? '' : ' UP') : ' <i data-v>' + (none ? 'FULL' : c) + '</i>') + '</button>';
+    const none = k === 'patriot' ? noneP : none0, up = ourAdAt(p, k), c = OURAD[k].cost, mx = ourAdMax(k), n = mx > 1 && Number.isFinite(mx) ? ourAdCount(p, k) : 0;      // (a kind there may be more of shows how many once there is one: 2/4, a readout)
+    return '<button class="oad pict' + (k === on ? ' on' : '') + '" data-zone="' + p.zone + '" data-kind="' + k + '"' + (up || none || credits(me) < c ? ' disabled' : '') + '>' + defPic('def_' + k) + (OURAD[k].label || ENEMY[k].name) + (n ? ' <i data-v>' + n + '/' + mx + '</i>' : '') + (up ? (mx > 1 ? '' : ' UP') : ' <i data-v>' + (none ? 'FULL' : c) + '</i>') + '</button>';
   }).join('');
 }
 function wallsHtml() {
@@ -32613,7 +32640,6 @@ function supportJob(e) {
     if (e.side >= 0) for (let pi = 0; pi < 2; pi++) if (players[pi].active && !players[pi].dead && seatOf(pi) === e.side && players[pi].kind === 'foot' && players[pi].armor < VEH.foot.armor && pIns(pi) === insideAt(e.x, e.y)) consider(gdist(e.x, e.y, helis[pi].x, helis[pi].y) - 40, { k: 'healp', pi });
     return best;
   }
-  if (e.side >= 0) { const f = bwNear(e, e.order === 'HOLD' ? BUILDT.far : 280); if (f) return { k: 'bld', o: f }; }      // (something being built comes first: frames.js)
   for (const o of enemies) if (o !== e && o.alive && isGroundVeh(o.type) && ofSide(e, o) && o.hp < maxHpOf(o) - 1) consider(gdist(e.x, e.y, o.x, o.y), { k: 'fixv', o });
   if (world.wallOrig) {                                       // a broken fence or gate of ours close by
     const who = e.side >= 0 ? 'p' : 'a', mx = Math.round(mapX(e.x, e.y)), my = Math.round(mapY(e.x, e.y));
@@ -32649,7 +32675,6 @@ function supportThink(e, def, dt, think) {
     e.job = keep ? e.job : nj; e.jobT = time + 2;
   }
   const j = e.job; if (!j) return false;
-  if (j.k === 'bld') { if (frameAt(j.o) && bwWork(e, def, j.o, dt)) return true; e.job = null; return false; }
   let x, y, reach = 34;
   if (j.k === 'heal' || j.k === 'fixv') { if (!j.o.alive || j.o.hp >= maxHpOf(j.o)) { e.job = null; return false; } x = j.o.x; y = j.o.y; reach = j.k === 'fixv' ? 50 : 44; }
   else if (j.k === 'healp') { const pl = players[j.pi]; if (pl.dead || pl.kind !== 'foot' || pl.armor >= VEH.foot.armor) { e.job = null; return false; } x = helis[j.pi].x; y = helis[j.pi].y; reach = 50; }
@@ -32788,11 +32813,11 @@ function reinforceTower(pi, i) {
   if (world.small[i] === P.TOWER2) { towerNo(pi, 'reinforce', 'done already', 'ALREADY REINFORCED'); return; }
   if (world.small[i] !== P.TOWER) { towerNo(pi, 'reinforce', 'tower hit (' + world.small[i] + ')', 'REPAIR THE TOWER FIRST'); return; }
   if (!herePosts(pi).includes(p)) { towerNo(pi, 'reinforce', 'other base', 'NOT AT THIS BASE'); return; }
-  if (bwWorksAt(i)) { towerNo(pi, 'reinforce', 'building', 'BUILDING IT ALREADY'); return; }
+  if (bwWorksAt(i)) { towerNote('reinforce', 'going up'); return; }
   if (credits(pi) < TOWER2.cost) { towerNo(pi, 'reinforce', 'credits ' + credits(pi), 'NOT ENOUGH CREDITS'); return; }
   towerNote('reinforce', 'ok');
   addCredits(pi, -TOWER2.cost);
-  if (BUILDT.on) {                                     // built over time (frames.js): the tower stands and is manned as it was meanwhile
+  if (BUILDT.on) {                                     // it goes up in 3 s (frames.js): the tower stands and is manned as it was meanwhile
     const e = makeEnemy('works', p.x, p.y + 3, -5); e.side = seatOf(pi); e.order = 'SITE'; bwStart(e, 'tower2', TOWER2.cost, i); putUnit(e);
     if (campaign) autosave(false);
     return;
@@ -32823,7 +32848,7 @@ function mountTurret(pi, i, kind) {
   addCredits(pi, -A.cost);
   const e = makeEnemy(kind, p.x, p.y, -5);
   e.side = seatOf(pi); e.order = 'SITE'; e.h = gangle(b.x, b.y, p.x, p.y); e.maxHp = e.hp; e.fresh = time + 8; e.tower = i;
-  if (BUILDT.on) { bwStart(e, kind, A.cost); putUnit(e); if (campaign) autosave(false); return; }      // (built up there first: frames.js)
+  if (BUILDT.on) { bwStart(e, kind, A.cost); putUnit(e); if (campaign) autosave(false); return; }      // (it goes up first: frames.js)
   putUnit(e);
   sayTo(pi, (A.label || ENEMY[kind].name) + ' UP ON THE TOWER', 3);
 }
@@ -32965,10 +32990,10 @@ function herePosts(pi) {
 function upgradePost(pi, type, idx) {
   if (!authority()) { netSend({ t: 'upost', type, idx }); return; }
   const h = helis[pi], cost = POST_COST[type];
-  const ok = (p) => !postGoer(p.i) && (type === 'inf' ? !p.alive : p.alive && p.type === 'inf');
+  const ok = (p) => !postGoer(p.i) && (type === 'inf' ? !p.alive : p.alive && p.type === 'inf'), swap = (p) => type !== 'inf' && !postGoer(p.i) && p.alive && p.type !== type;      // (swap: a sniper's tower picked can become a rocket man's and back: #2188, Jake: "then you can change individual towers")
   if (!baseHere(pi) && siteHere(pi) < 0) { sayAway(pi, 3); return; }
   const mine = herePosts(pi);                                                      // (the base you're at: base.js baseHere)
-  const pick = idx !== undefined && posts[idx] && mine.includes(posts[idx]) && ok(posts[idx]) ? [posts[idx]] : null;   // the tower you picked on the list
+  const pick = idx !== undefined && posts[idx] && mine.includes(posts[idx]) && (ok(posts[idx]) || swap(posts[idx])) ? [posts[idx]] : null;   // the tower you picked on the list
   const cand = pick || mine.filter(ok).sort((a, b) => gdist(h.x, h.y, a.x, a.y) - gdist(h.x, h.y, b.x, b.y));
   if (!cand.length) { sayTo(pi, type === 'inf' ? 'EVERY TOWER IS MANNED' : 'NO RIFLEMAN TOWER LEFT TO UPGRADE', 2); return; }
   if (credits(pi) < cost) { sayTo(pi, 'NOT ENOUGH CREDITS', 2); return; }
@@ -32977,6 +33002,42 @@ function upgradePost(pi, type, idx) {
   if (POSTWALK.on) postSend(pi, p, type);
   else { postTake(p, type); sayTo(pi, postName(p) + ': ' + (type === 'inf' ? 'NEW RIFLEMAN ON GUARD' : 'NOW A ' + (type === 'rocket' ? 'ROCKET SOLDIER' : 'SNIPER')) + '. ' + credits(pi) + ' CREDITS LEFT', 4); }
   if (campaign) autosaveSoon();
+}
+
+
+
+
+const TOWER_ALL = [['refill', 'REFILL', 'inf'], ['reinf', 'REINFORCE', 'def_tower2'], ['sniper', 'SNIPERS', 'sniper'], ['rocket', 'ROCKETS', 'rocket'], ['gun', 'GUNS', 'def_sentry1']];
+function towerAllList(pi, what) {
+  const h = helis[pi], b = towerHome(pi), mine = b ? herePosts(pi).slice().sort((p, q) => gdist(h.x, h.y, p.x, p.y) - gdist(h.x, h.y, q.x, q.y)) : [];
+  if (what === 'refill') return mine.filter((p) => !p.alive && !postGoer(p.i)).map((p) => ({ p, c: POST_COST.inf }));
+  if (what === 'sniper' || what === 'rocket') return mine.filter((p) => !postGoer(p.i) && !(p.alive && p.type === what)).map((p) => ({ p, c: POST_COST[what] + (p.alive ? 0 : POST_COST.inf) }));
+  if (what === 'reinf') return mine.filter((p) => world.small[p.i] === P.TOWER && !bwWorksAt(p.i)).map((p) => ({ p, c: TOWER2.cost }));
+  if (what === 'gun') { const lot = b && b.site >= 0 ? sitePad(b.site) : b; return lot ? mine.filter((p) => towerStands(p.i) && !mountedOn(p.i)).map((p) => ({ p, c: OURAD.sentry1.cost })).slice(0, Math.max(0, ourAdMax('sentry1') - ourAdCount(lot, 'sentry1'))) : []; }
+  return [];
+}
+function towerAll(pi, what) {
+  if (!TOWER_ALL.some((q) => q[0] === what)) return 0;
+  if (!authority()) { netSend({ t: 'tall', what }); towerNote('all ' + what, 'sent to host'); return 0; }
+  if (!towerHome(pi)) { towerNo(pi, 'all ' + what, 'away'); sayAway(pi, 2); return 0; }
+  const L = towerAllList(pi, what); let n = 0;
+  if (L.length && credits(pi) < Math.min(...L.map((q) => q.c))) { towerNo(pi, 'all ' + what, 'credits ' + credits(pi), 'NOT ENOUGH CREDITS'); return 0; }
+  for (const { p, c } of L) {
+    if (credits(pi) < c) continue;
+    n++;
+    if (what === 'reinf') reinforceTower(pi, p.i); else if (what === 'gun') mountTurret(pi, p.i, 'sentry1');
+    else { addCredits(pi, -c); const type = what === 'refill' ? 'inf' : what; if (POSTWALK.on) postSend(pi, p, type, true); else postTake(p, type); }
+  }
+  towerNote('all ' + what, n + ' of ' + L.length); if (n && campaign) autosaveSoon();
+  return n;
+}
+function towerAllPanel(cr) {
+  const mine = herePosts(me), going = mine.some((p) => postGoer(p.i));
+  return '<div class="tpanel" data-ts><b>ALL TOWERS</b><span data-v>' + mine.filter((p) => p.alive).length + '/' + mine.length + '</span>' + TOWER_ALL.map(([k, name, pic]) => {
+    const L = towerAllList(me, k), sum = L.reduce((n, q) => n + q.c, 0), min = Math.min(...L.map((q) => q.c)), guard = k === 'refill' || k === 'sniper' || k === 'rocket';
+    const read = L.length ? sum : guard && going ? 'ON THE WAY' : k === 'gun' && mine.some((p) => !mountedOn(p.i)) ? 'AT LIMIT' : 'DONE';
+    return '<button class="tbtn pict" data-all="' + k + '"' + (L.length && cr >= min ? '' : ' disabled') + '>' + defPic(pic) + name + ' <i data-v>' + read + '</i></button>';
+  }).join('') + '</div>';
 }
 
 
@@ -33018,12 +33079,12 @@ function pgMan(pi, p, type, x, y, s) {
   e.side = typeof p.side === 'number' ? p.side : seatOf(pi); e.order = 'POST'; e.maxHp = e.hp; e.pg = p.i; e.pgs = s; e.pgT = time;
   return e;
 }
-function postSend(pi, p, type) {
+function postSend(pi, p, type, quiet) {
   const h = pgHome(p), e = pgMan(pi, p, type, h.x, h.y, 0);
   comeOutAny(e, type, pgCells(pgLot(p)), null, true);
   e.fresh = time + 8;
   putUnit(e);
-  sayTo(pi, postName(p) + ': ' + GUARD[type][1] + ' ON THE WAY', 3);
+  if (!quiet) sayTo(pi, postName(p) + ': ' + GUARD[type][1] + ' ON THE WAY', 3);
 }
 
 function pgBeside(e, p) {
@@ -33139,9 +33200,9 @@ function mountBtn(p, cr, b) {
 
   const one = (k) => { const A = OURAD[k], on = !!m && m.type === k, full = !on && homeAdAt(b, k), off = on || full || cr < A.cost;
     if (m && !on) return '';
-    return '<button class="tbtn pict tmount' + (on ? ' on' : '') + '" data-mount="' + k + '" data-cell="' + p.i + '"' + (off ? ' disabled' : '') + '>' + defPic('def_' + k) + (k === 'sentry1' ? 'TOWER GUN' : A.label || ENEMY[k].name) + ' <i data-v>' + (on ? (m.bw ? 'BUILDING' : 'ARMED') : full ? 'AT LIMIT' : A.cost) + '</i></button>'; };      // (the sentry gun up a tower is the TOWER GUN: the ground's keeps SENTRY, 2026-12-19)
+    return '<button class="tbtn pict tmount' + (on ? ' on' : '') + '" data-mount="' + k + '" data-cell="' + p.i + '"' + (off ? ' disabled' : '') + '>' + defPic('def_' + k) + (k === 'sentry1' ? 'TOWER GUN' : A.label || ENEMY[k].name) + ' <i data-v>' + (on ? 'ARMED' : full ? 'AT LIMIT' : A.cost) + '</i></button>'; };      // (the sentry gun up a tower is the TOWER GUN: the ground's keeps SENTRY, 2026-12-19)
   return TOWER_MOUNT.kinds[world.small[p.i]].map(one).join('') +
-    (plain ? '<button class="tbtn pict tmount" data-reinf="' + p.i + '"' + (cr < TOWER2.cost || bwWorksAt(p.i) ? ' disabled' : '') + '>' + defPic('def_tower2') + 'REINFORCE <i data-v>' + (bwWorksAt(p.i) ? 'BUILDING' : TOWER2.cost) + '</i></button>' : '');
+    (plain && !bwWorksAt(p.i) ? '<button class="tbtn pict tmount" data-reinf="' + p.i + '"' + (cr < TOWER2.cost ? ' disabled' : '') + '>' + defPic('def_tower2') + 'REINFORCE <i data-v>' + TOWER2.cost + '</i></button>' : '');
 }
 function postShop() {
 
@@ -33204,7 +33265,8 @@ function postShop() {
   const sel = posts[towerView.idx] && here.includes(posts[towerView.idx]) ? posts[towerView.idx] : null;
 
   const gs = gh ? defSpots(gh) : null, gp = gs ? defSpotKinds(gh) : null;
-  const gsel = !gp || sel ? -1 : towerView.g >= 0 && towerView.g < gp.length ? towerView.g : Math.max(0, gp.findIndex((k) => !k));
+  const all = towerView.idx === -2 && here.length > 0;      // (ALL picked: every tower of this base at once, towerAll)
+  const gsel = !gp || sel || all ? -1 : towerView.g >= 0 && towerView.g < gp.length ? towerView.g : Math.max(0, gp.findIndex((k) => !k));
 
 
   const gxy = !gp ? null : gs.map((q) => P(q.cx - r.x + 0.5, q.cy - r.y + 0.5));
@@ -33215,13 +33277,12 @@ function postShop() {
     return '<button class="gdot' + (k === gsel ? ' sel' : '') + (gp[k] ? ' on' : '') + '" data-gidx="' + k + '" style="left:' + px + 'px;top:' + py + 'px">' + (gp[k] ? defPic('def_' + gp[k]) : '+') + '</button>'; }).join('');
   const goer = sel ? postGoer(sel.i) : null, relief = goer && goer.type !== 'inf';      // (a man on his way up there: POSTWALK)
   const btn = (p, type, label) => '<button class="tbtn pict" data-post="' + type + '" data-idx="' + posts.indexOf(p) + '"' + (cr >= POST_COST[type] && !goer ? '' : ' disabled') + '>' + (defPic(p.alive ? type : 'def_tower') || guardIcon(type)) + label + ' <i data-v>' + (goer && goer.type === type ? 'ON THE WAY' : POST_COST[type]) + '</i></button>';      // (the picture: the guard he becomes; an empty tower, the tower)
-  const panel = sel ? '<div class="tpanel" data-ts><b>' + postName(sel) + '</b><span data-v>' + (!sel.alive ? 'UNMANNED' : sel.type === 'inf' ? 'RIFLEMAN' : 'TOP RANK') + '</span>' +
-    (!sel.alive && !relief ? btn(sel, 'inf', 'RE-MAN') : relief || sel.type === 'inf' ? btn(sel, 'sniper', 'SNIPER') + btn(sel, 'rocket', 'ROCKETS')
-      : '<button class="tbtn pict on" disabled>' + (defPic(sel.type) || guardIcon(sel.type)) + GUARD[sel.type][1] + '</button>') + mountBtn(sel, cr, towerHome(me)) + '</div>'      // (a sniper or a rocket man: his own tile, lit)
-    : gp ? gPanel(gp[gsel])
+  const panel = sel ? '<div class="tpanel" data-ts><b>' + postName(sel) + '</b><span data-v>' + (!sel.alive ? 'UNMANNED' : GUARD[sel.type][1]) + '</span>' +
+    (!sel.alive && !relief ? btn(sel, 'inf', 'RE-MAN') : ['sniper', 'rocket'].map((t) => (sel.alive && sel.type === t && !relief ? '<button class="tbtn pict on" disabled>' + (defPic(t) || guardIcon(t)) + GUARD[t][1] + '</button>' : btn(sel, t, GUARD[t][1]))).join('')) + mountBtn(sel, cr, towerHome(me)) + '</div>'      // (a sniper or a rocket man: his own tile, lit)
+    : all ? towerAllPanel(cr) : gp ? gPanel(gp[gsel])
     : '<div class="tpanel" data-ts><span>TAP A TOWER</span></div>';
   return '<p class="sec" data-ts>TOWERS <span class="fine" data-v>' + mine.filter((p) => p.alive).length + '/' + mine.length + '</span>' + (gp ? ' GROUND <span class="fine" data-v>' + gp.filter(Boolean).length + '/' + gp.length + '</span>' : '') + '</p>' + tabs +
-    '<div class="tmap" data-ts style="width:' + W0 + 'px;height:' + H0 + 'px"><svg width="' + W0 + '" height="' + H0 + '">' + svg + '</svg>' + dots + gdots + '</div>' + panel;
+    '<div class="tmap" data-ts style="width:' + W0 + 'px;height:' + H0 + 'px"><svg width="' + W0 + '" height="' + H0 + '">' + svg + '</svg>' + (here.length > 1 ? '<button class="tall' + (all ? ' sel' : '') + '" data-tall="1">' + defPic('def_tower') + 'ALL</button>' : '') + dots + gdots + '</div>' + panel;
 }
 
 
@@ -33246,8 +33307,9 @@ function postRefresh() {
 
 function towerDenied(e) {
   const t = e.target && e.target.closest ? e.target.closest('#menu-body button[disabled]') : null;
-  if (!t || !(t.dataset.reinf || t.dataset.mount || t.dataset.post)) return;
+  if (!t || !(t.dataset.reinf || t.dataset.mount || t.dataset.post || t.dataset.all)) return;
   if (t.classList.contains('on')) { if (t.dataset.mount) towerNo(me, 'mount ' + t.dataset.mount, 'already there', 'TOWER ALREADY ARMED'); else return; }      // (a lit one tapped again: say so, buy nothing. Astra round 14)
+  else if (t.dataset.all) { if (!towerAllList(me, t.dataset.all).length) return; towerNo(me, 'all ' + t.dataset.all, 'credits ' + credits(me), 'NOT ENOUGH CREDITS'); }
   else if (t.dataset.reinf) reinforceTower(me, +t.dataset.reinf);
   else if (t.dataset.mount) mountTurret(me, +t.dataset.cell, t.dataset.mount);
   else if (posts[+t.dataset.idx] && postGoer(posts[+t.dataset.idx].i)) towerNo(me, 'upgrade ' + t.dataset.post, 'on the way');
@@ -33264,6 +33326,8 @@ function postShopWire(body) {
   };
   for (const b of body.querySelectorAll('button[data-reinf]')) b.onclick = () => { shopAt = time; reinforceTower(me, +b.dataset.reinf); if (role === 'guest') setTimeout(postRefresh, 250); else postRefresh(); };
   for (const b of body.querySelectorAll('button[data-mount]')) b.onclick = () => { shopAt = time; mountTurret(me, +b.dataset.cell, b.dataset.mount); if (role === 'guest') setTimeout(postRefresh, 250); else postRefresh(); };
+  for (const b of body.querySelectorAll('button.tall')) b.onclick = () => { towerView.idx = -2; postRefresh(); };
+  for (const b of body.querySelectorAll('button[data-all]')) b.onclick = () => { shopAt = time; towerAll(me, b.dataset.all); if (role === 'guest') setTimeout(postRefresh, 250); else postRefresh(); };
   for (const b of body.querySelectorAll('button.tdot')) b.onclick = () => { towerView.idx = +b.dataset.tidx; postRefresh(); };
   for (const b of body.querySelectorAll('button.gdot')) b.onclick = () => { towerView.idx = -1; towerView.g = +b.dataset.gidx; postRefresh(); };
   for (const b of body.querySelectorAll('button.oad')) b.onclick = () => { shopAt = time; adBuyHere(+b.dataset.zone, b.dataset.kind); if (role === 'guest') setTimeout(postRefresh, 250); else postRefresh(); };      // (the ground spot's tiles: onto the spot picked, base.js adBuyHere)
@@ -33327,28 +33391,21 @@ function drawPost(p, x, y) {
 
 
 
-
-
-
-const BUILDT = { on: !(typeof location !== 'undefined' && /[?&]buildt=0/.test(location.search)), start: 0.1, max: 3, back: 0.5, idle: 3, stuck: 40, far: 900, crews: 4, door: [70, 160], lay: 0.25, tick: 0, n: 0, done: 0, lost: 0, sent: 0 };
-const BUILD_T = { sentry1: 5, avenger: 5, cram: 5, nasams: 5, tower2: 5, patriot: 5, wire: 5, bunker: 5, cwall: 15, barracks: 20, fuel: 20, hangar: 20, hq: 20, radar: 20 };
+const BUILDT = { on: !(typeof location !== 'undefined' && /[?&]buildt=0/.test(location.search)), T: 3, start: 0.1, back: 0.5, lay: 0.25, tick: 0, n: 0, done: 0, lost: 0 };
+const BUILD_T = {}; for (const k of ['sentry1', 'avenger', 'cram', 'nasams', 'patriot', 'tower2', 'wire', 'bunker', 'cwall', 'barracks', 'fuel', 'hangar', 'hq', 'radar']) BUILD_T[k] = BUILDT.T;
 const BUILD_HP = { barracks: 500, fuel: 500, hangar: 500, hq: 700, radar: 500 };      // (a works' health when finished; the rest ENEMY.works', a defence its own)
 const bwHp = (type, kind) => BUILD_HP[kind] || ENEMY[type].hp;
 ENEMY.works = { name: 'WORKS', hp: 160, range: 0, rate: 9, dmg: 0, hit: 0, speed: 0, shot: 1000, score: 0, radius: 14, z: 12, boom: 10, site: true };
-const offForce = (e) => e.pg >= 0 || e.hdp >= 0 || !!e.bb || !!e.lent;      // on an errand of his own (a tower's guard on his way, posts.js; a free builder; the front's, fetching hostages, war.js warLend): not one of your units
+const offForce = (e) => e.pg >= 0 || e.hdp >= 0 || !!e.bb || !!e.lent;      // on an errand of his own (a tower's guard on his way, posts.js; a builder from an old save; the front's, fetching hostages, war.js warLend): not one of your units
 const frameAt = (e) => !!(e && e.alive && e.bw);
 const bwFrames = () => enemies.filter(frameAt);
 
-function bwKindAt(p, kind) {
-  const r = p && padRect(p); if (!r) return false;
-  return enemies.some((e) => frameAt(e) && e.type === kind && e.tower === undefined && inBaseRect(r, Math.floor(mapX(e.x, e.y)), Math.floor(mapY(e.x, e.y)), 3));
-}
 const bwWorksAt = (i) => enemies.some((e) => frameAt(e) && e.type === 'works' && e.bw.i === i);
 
 function bwStart(e, kind, cost, i) {
   if (!BUILDT.on || !(BUILD_T[kind] > 0)) return e;
-  e.bw = { k: kind, T: BUILD_T[kind], d: 0, c: cost, n: 1, nw: 0, t: -9, w: time, i: i === undefined ? -1 : i };
-  e.maxHp = bwHp(e.type, kind); e.hp = e.maxHp * BUILDT.start; BUILDT.n++; BUILDT.tick = 0;
+  e.bw = { k: kind, T: BUILD_T[kind], d: 0, c: cost, i: i === undefined ? -1 : i };
+  e.maxHp = bwHp(e.type, kind); e.hp = e.maxHp * BUILDT.start; BUILDT.n++; bwDust(e);
   return e;
 }
 
@@ -33386,14 +33443,6 @@ const BW_RING = new Set(['cwall', 'wire']), BW_READY = { tower2: 'TOWER REINFORC
 function bwWorksDone(f, b) {
   if (b.k === 'tower2') tower2Up(b.i); else if (b.k === 'bunker') bunkerUp(b.i, f.side); else if (FACTORY[b.k]) bldUp(b.i, b.k);
 }
-const bwLeft = (b) => Math.max(0, Math.ceil((b.T - b.d) / Math.max(1, b.n)));
-
-function bwAdd(f, own) {
-  const b = f.bw; if (!b) return false;
-  if (b.t !== time) { b.t = b.w = time; b.nw = b.no = 0; }
-  if (b.nw >= BUILDT.max) return false;
-  b.nw++; if (own) b.no++; return true;
-}
 
 
 function lotLay(f) {
@@ -33410,11 +33459,16 @@ function lotLay(f) {
 }
 
 function bwRun(f, dt) {
-  const b = f.bw, at = time - b.t < 0.3; b.m = at ? b.nw : 0; b.n = 1 + (at ? Math.min(BUILDT.max - 1, b.no) : 0);
-  const s = Math.min(dt * b.n, b.T - b.d); b.d += s; f.hp = Math.min(f.maxHp, f.hp + f.maxHp * (1 - BUILDT.start) * s / b.T);
+  const b = f.bw, was = bwHalf(f), s = Math.min(dt, b.T - b.d); b.d += s; f.hp = Math.min(f.maxHp, f.hp + f.maxHp * (1 - BUILDT.start) * s / b.T);
+  if (bwHalf(f) !== was) bwDust(f);
   if (BW_RING.has(b.k)) ringLay(f);
   if (FACTORY[b.k] && !(world.large[b.i] >= 0) && !lotLay(f)) { b.d = Math.min(b.d, b.T - 0.05); return; }
   if (b.d >= b.T - 1e-6) bwDone(f);
+}
+
+function bwDust(f) {
+  const big = FACTORY[f.bw.k] ? 46 : 14, n = PHONE ? 3 : big > 14 ? 8 : 4; if (!onScreen(f.x, f.y, 200) || f.tower >= 0) return;
+  for (let k = 0; k < n; k++) puff('dust', f.x + rand(-big, big), f.y + rand(-big / 2, big / 2), rand(2, 12), { r: 5, life: 0.9, grow: 9, a: 0.4 });
 }
 function bwDone(f) {
   const b = f.bw, pi = playerAt(f.side), k = enemies.indexOf(f); if (BW_RING.has(b.k)) ringLay(f, true); f.bw = null; BUILDT.done++;
@@ -33440,116 +33494,36 @@ function bwPad(x, y) {
 }
 const bwKey = (q) => (q ? q.r.x + ',' + q.r.y : '');
 
-function bwNear(e, far) {
-  let best = null, bd = far;
-  for (const f of enemies) {
-    if (!frameAt(f) || f.side !== e.side) continue;
-    if (f.bw.m >= BUILDT.max && time - f.bw.t < 0.6 && e.bf !== f) continue;
-    const d = gdist(e.x, e.y, f.x, f.y); if (d >= bd) continue;
-    bd = d; best = f;
-  }
-  return best;
-}
-
-const bwRank = (f) => (f.type !== 'works' || f.bw.k === 'tower2' ? 0 : FACTORY[f.bw.k] ? 2 : 1);
-const bwKeyOf = (f) => { bwZone(f); return bwKey(f.bw.q); };
-
-function bwPick(e) {
-  let best = null, bs = 1e12; const M = enemies.filter((q) => q !== e && q.alive && q.bb && q.bz === e.bz && frameAt(q.bt));
-  for (const f of enemies) {
-    if (!frameAt(f) || f.side !== e.side || bwKeyOf(f) !== e.bz) continue;
-    const at = time - f.bw.t < 0.6 ? f.bw.m - (e.bf === f ? 1 : 0) : 0, n = Math.max(at, M.filter((q) => q.bt === f).length); if (n >= BUILDT.max) continue;
-    const s = (bwRank(f) + n) * 3000 + gdist(e.x, e.y, f.x, f.y) - (e.bt === f ? 400 : 0); if (s < bs) { bs = s; best = f; }
-  }
-  return best;
-}
-
-function bwWork(e, def, f, dt) {
-  const d = gdist(e.x, e.y, f.x, f.y), reach = bwReach(f);
-  if (e.bf !== f) { e.bf = f; e.bBest = 1e9; e.bBestT = time; }
-  if (d < e.bBest - 2) { e.bBest = d; e.bBestT = time; }
-
-
-  const gx = Math.round(mapX(f.x, f.y)), gy = Math.round(mapY(f.x, f.y)), by = d > reach && d < 210 && flowTo(gx, gy, 'p', true)[Math.round(mapY(e.x, e.y)) * SIZE + Math.round(mapX(e.x, e.y))] === 0;
-  const close = d <= reach || (d < reach + (by ? 148 : 90) && time - e.bBestT > 1.5);      // (as near as he can get)
-  if (!close) {
-    if (d > 130 && !by) pgWalk(e, def, { cx: gx, cy: gy, x: f.x, y: f.y }, dt); else unitMove(e, def, f.x, f.y, dt, true);
-    return true;
-  }
-  e.moving = false; e.engaged = false; e.h = rotateToward(e.h, gangle(e.x, e.y, f.x, f.y), 6 * dt); e.phase = (e.phase || 0) + dt * 3;
-  if (!bwAdd(f, !e.bb)) return false;
-  if (Math.random() < dt * 6) puff('spark', f.x + rand(-12, 12), f.y + rand(-5, 5), rand(4, 22), { vx: rand(-20, 20), vy: rand(-10, 10), vz: rand(10, 40), life: rand(0.2, 0.4) });
-  return true;
-}
-
 function builderGo(e, dt) {
   const def = ENEMY[e.type]; e.moving = false; e.engaged = false;
-  if (!(time < e.bs)) { e.bs = time + 0.5; e.bt = bwPick(e); }
-  if (e.bt && !frameAt(e.bt)) { e.bt = bwPick(e); }
-  if (e.bt) { e.bi = time; e.bh = null; bwWork(e, def, e.bt, dt); return; }
-  if (time - (e.bi === undefined ? (e.bi = time) : e.bi) < 3) return;      // (a breath: another may be bought)
   if (!e.bh) { const c = bwDoor(e.x, e.y), h = c >= 0 ? doorPoint(c, DOOR_OF[doorKind(world.large[c])].out) : bwHome(e.x, e.y); e.bh = { x: h.x, y: h.y, cx: Math.round(mapX(h.x, h.y)), cy: Math.round(mapY(h.x, h.y)), c, t: time }; }
   if (gdist(e.x, e.y, e.bh.x, e.bh.y) > 26 && time - e.bh.t < POSTWALK.late) { pgWalk(e, def, e.bh, dt); return; }
   if (e.bh.c >= 0 && standing(e.bh.c)) doorUse(e.bh.c, false);
   bwOff(e);
 }
 function bwOff(e) { e.alive = false; e.gone = true; if (role === 'host') netSend({ t: 'egone', k: enemies.indexOf(e) }); }
-function bwDoor(x, y) {                          // the barracks he comes from and goes home to; -1: the base has an HQ, or no barracks up
+function bwDoor(x, y) {                          // the barracks at a base; -1: the base has an HQ, or no barracks up
   const q = bwPad(x, y); if (!q || (q.k < 0 && friendlyBig(q.r).some((b) => b.role === 'hq' && standing(b.cell)))) return -1;
   const c = pgCells(q.r).find((i) => doorKind(world.large[i])); return c === undefined ? -1 : c;
 }
 function bwHome(x, y) { const q = bwPad(x, y); return pgHomeAt(q && q.r, q ? q.k : -1, Math.round(mapX(x, y)), Math.round(mapY(x, y)), x, y); }
-const bwReach = (f) => (BUILD_HP[f.bw.k] ? 84 : f.type === 'works' || f.tower >= 0 ? 62 : 46);      // (from its middle: as near as a man works at it)
-
-function bwBeside(f, q) {
-  const gx = Math.round(mapX(f.x, f.y)), gy = Math.round(mapY(f.x, f.y)), want = bwReach(f) * 0.7, M = enemies.filter((e) => e.alive && e.bb && gdist(e.x, e.y, f.x, f.y) < 260); let b = null, bs = 1e9;
-  for (let y = gy - 6; y <= gy + 6; y++) for (let x = gx - 6; x <= gx + 6; x++) {
-    if (x < 1 || y < 1 || x >= SIZE - 1 || y >= SIZE - 1 || cellBlocks('foot', x, y, 'p') || (q && !inBaseRect(q.r, x, y, 3))) continue;
-    const X = cellX(x, y), Y = cellY(x, y), d = gdist(X, Y, f.x, f.y), s = (d < want ? 3 * (want - d) : d - want) + (Y < f.y ? 12 : 0) + (M.some((e) => gdist(e.x, e.y, X, Y) < 16) ? 60 : 0); if (s < bs) { bs = s; b = { x: X, y: Y }; }
-  }
-  return b;
-}
-
-function builderSend(f, q, again) {
-  let c = again ? -1 : bwDoor(f.x, f.y), h = c >= 0 ? doorPoint(c, 1) : bwHome(f.x, f.y);
-  const edge = (again || gdist(h.x, h.y, f.x, f.y) > BUILDT.door[f.bw.T >= 15 ? 1 : 0]) && bwBeside(f, q); if (edge) { h = edge; c = -1; }
-  const e = makeEnemy('eng', h.x, h.y, -5);
-  e.side = f.side; e.order = 'BUILD'; e.maxHp = e.hp; e.bb = 1; e.bz = bwKey(q); BUILDT.sent++;
-  if (c >= 0) comeOutAny(e, 'eng', [c], null, true); else if (edge) { e.bt = e.bf = f; e.bs = time + 0.5; e.bBest = gdist(h.x, h.y, f.x, f.y); e.bBestT = time - 2; e.h = gangle(h.x, h.y, f.x, f.y); }      // (at work at once: bwWork's "as near as he can get")
-  putUnit(e);
-}
-
 
 function bwTick(dt) {
   for (let k = 0; k < enemies.length; k++) { const f = enemies[k]; if (f.bw && f.alive) bwRun(f, dt); }
   BUILDT.tick -= dt; if (BUILDT.tick > 0) return; BUILDT.tick = 0.5;
-  const F = bwFrames(); if (!F.length) return;
-  const jobs = new Map();
-  for (const f of F) {
-    const q = bwPad(f.x, f.y);
-    if (f.type === 'works' && (f.bw.k === 'tower2' ? world.small[f.bw.i] !== P.TOWER : !q)) { killEnemy(f, -1); continue; }
-    if (FACTORY[f.bw.k] && standing(f.bw.i)) { bwOff(f); continue; }
-    const key = bwKey(q), late = time - Math.max(f.bw.w, 0), id = f.side + ' ' + key;
-    const M = enemies.filter((e) => e.alive && e.bb && e.side === f.side && e.bz === key);
-    const lost = late > BUILDT.stuck && M.find((e) => e.bt === f && e.bf === f && time - e.bBestT > BUILDT.stuck && !(gdist(e.x, e.y, f.x, f.y) < 120));      // (he has got no nearer for that long: one from beside it)
-    if (lost) { bwOff(lost); f.bw.w = time; builderSend(f, q, true); continue; }
-    const own = enemies.some((e) => e.alive && e.type === 'eng' && !e.bb && e.side === f.side && !(e.gar >= 0) && gdist(e.x, e.y, f.x, f.y) < 280);
-    if (own && late < BUILDT.idle) continue;
-    const n = (jobs.get(id) || 0) + 1; jobs.set(id, n);
-    if (M.length >= Math.min(n, BUILDT.crews)) continue;
-    builderSend(f, q);
+  for (const f of bwFrames()) {
+    if (f.type === 'works' && (f.bw.k === 'tower2' ? world.small[f.bw.i] !== P.TOWER : !bwPad(f.x, f.y))) { killEnemy(f, -1); continue; }
+    if (FACTORY[f.bw.k] && standing(f.bw.i)) bwOff(f);
   }
 }
 
-function bwGuest(dt) { for (let k = 0; k < enemies.length; k++) { const b = enemies[k].bw; if (b && enemies[k].alive) b.d = Math.max(b.d, Math.min(b.T - 0.05, b.d + dt * Math.max(1, b.n))); } }
-
+function bwGuest(dt) { for (let k = 0; k < enemies.length; k++) { const b = enemies[k].bw; if (b && enemies[k].alive) b.d = Math.max(b.d, Math.min(b.T - 0.05, b.d + dt)); } }
 
 function bwPack(g) {
-  const out = [];
-  enemies.forEach((e, k) => { if (frameAt(e) && gdist(e.x, e.y, g.x, g.y) < SNAP_R.other) out.push(k, Math.round(e.bw.d * 10), time - e.bw.t < 0.6 ? Math.max(1, e.bw.n) : -(e.bw.n | 0)); });
+  const out = []; enemies.forEach((e, k) => { if (frameAt(e) && gdist(e.x, e.y, g.x, g.y) < SNAP_R.other) out.push(k, Math.round(e.bw.d * 10)); });
   return out.length ? out : undefined;
 }
-function bwLoad(a) { for (let i = 0; i + 2 < a.length; i += 3) { const e = enemies[a[i]]; if (!e || !e.bw) continue; e.bw.d = a[i + 1] / 10; e.bw.n = Math.abs(a[i + 2]); if (a[i + 2] > 0) e.bw.t = time; } }
+function bwLoad(a) { for (let i = 0; i + 1 < a.length; i += 2) { const e = enemies[a[i]]; if (e && e.bw) e.bw.d = a[i + 1] / 10; } }
 
 
 
@@ -33588,11 +33562,17 @@ function bwPics() {
   const now = performance.now(); if (BPIC.w === world && now >= BPIC.t && now - BPIC.t < 250) return; BPIC.t = now; BPIC.w = world;
   BPIC.at.clear(); BPIC.L.length = 0;
   for (const e of enemies) if (e.bw && e.alive) { const n = bpicOf(e); if (!n) continue; BPIC.L.push(e); if (LOT[world.large[e.bw.i]]) BPIC.at.set(e.bw.i, e); if (gdist(e.x, e.y, cam.x, cam.y) < 1500) { bpicImg(n); bpicImg('shadow'); } }
+  if (!$('menu').hidden && $('menu').classList.contains('base') && baseTab === 'def') bwWarm();
   for (const k in BPIC.got) {
     const G = BPIC.got[k]; if (now - G.t < BPIC.keep * 1000) continue;
     G.off = true; delete BPIC.got[k]; BPIC.gone++;
     for (const im of new Set([G.im, G.hd, G.im.__hd])) if (im) { if (GLR.forget) GLR.forget(im); im.onload = im.onerror = null; if (/^blob:/.test(im.src)) URL.revokeObjectURL(im.src); im.__drop = true; im.removeAttribute('src'); }
   }
+}
+
+function bwWarm() {
+  if (!adHome(me)) return; for (const n of ['shadow', 'gunpad', 'tower']) bpicImg(n);
+  for (const w of wrecked(me)) if (BPIC_OF[w.kind] && (world.large[w.i] < 0 || LOT[world.large[w.i]])) bpicImg(BPIC_OF[w.kind]);
 }
 const bwHalf = (e) => (e.bw.d * 2 >= e.bw.T ? 'b' : 'a');
 function bwPicOf(e) {
@@ -33634,11 +33614,6 @@ function drawFrame(e, x, y) {
   const roof = e.tower >= 0 && towerStands(e.tower), s = roof ? [30, 16] : FRAME_SZ[b.k] || [44, 30], lot = e.type === 'works' && bwPicAt(b.i), own = lot || bwPicOf(e), q = own ? null : frameCan(s[0], s[1], b.d * 2 >= b.T ? 1 : 0), y1 = roof ? y - mountDy(e.tower, e.type) : y;
   if (own && !lot) ctx.drawImage(own.im, own.x, own.y, own.w, own.h, Math.round(x - own.ax), Math.round(y - own.ay), own.w, own.h);      // (one cell; a building's is drawn with the big buildings' columns, game.js)
   if (q) ctx.drawImage(q.c, 0, 0, q.c.width, q.c.height, x - q.ax, y1 - q.ay, q.w, q.h);
-
-  const yr = y1 - (b.k === 'tower2' ? s[1] : lot ? lot.ay - 12 : s[1]) - 16, sec = String(bwLeft(b));
-  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.beginPath(); ctx.arc(x, yr, 10, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = '#ffd040'; ctx.beginPath(); ctx.arc(x, yr, 10, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, b.d / b.T)); ctx.stroke();
-  text(sec, x - sec.length * 3, yr - 4, 'white');
 }
 
 
@@ -36358,6 +36333,7 @@ const FAQ = [
     ['How do I build a base?', { k: 'Destroy an enemy base, land on its site and press B: the BASE menu builds yours there.', t: 'Destroy an enemy base, land on its site and tap the BASE button: it builds yours there.' }],
     ['How do I send the army somewhere?', { k: 'On the MAP press X, then click the place. The army goes for the enemy nearest it. DELETE clears it.', t: 'On the MAP tap ATTACK HERE, then the place. The army goes for the enemy nearest it. CLEAR removes it.' }],
     ['What do I spend credits on?', 'Vehicles, units, buildings and repairs in the BASE menu. Score earns credits; bases, rescues and side quests pay more.'],
+    ['Can I upgrade all my towers at once?', 'Yes. On DEFENSES, ALL refills, reinforces or re-arms every tower that needs it, as far as your credits go. Pick one tower to change only that one.'],
     ['What are the support bases and sites?', 'Forward bases help their main base; a site you hold gives you something. The MAP lists what. At a site you hold, BASE upgrades its towers and walls.'],
     ['How do I command my units?', { k: 'R switches all your units between ATTACK and DEFEND. Y calls the nearest 12 to FOLLOW you; Y again sends them back.', t: 'Tap ORDERS (top left) to switch all your units between ATTACK and DEFEND. Tap FOLLOW beside it: the nearest 12 follow you; tap again to send them back.' }],
     ['What are rank and doctrines?', { k: 'Merit raises your rank; ranks open doctrines. Pick one under CAREER (MAPS screen or MENU). G uses its ability. Badges just count your deeds.', t: 'Merit raises your rank; ranks open doctrines. Pick one under CAREER (MAPS screen or MENU). Its ability is the button under ORDERS. Badges just count your deeds.' }],
@@ -38364,7 +38340,7 @@ const packHostages = () => hostages.map((q) => [Math.round(q.x), Math.round(q.y)
 function unpackHostages(a) { (a || []).forEach((r, n) => { if (!hostages[n] && r.length > 6) hostages[n] = { k: r[6], j: -1, x: r[0], y: r[1], h: 0, st: 8, alive: true, look: 4, phase: 0, id: 9000 + n, by: -1, pow: r[7] }; const q = hostages[n]; if (!q) return; [q.x, q.y, q.st, , q.by] = r; const was = q.alive; q.alive = !!r[3]; if (was && !q.alive && q.pow) q.fallT = time; q.out = !!r[5]; }); }   // (a prisoner shot on the host: he falls here too)
 function glassOut() { const G = world.glass, out = []; if (G) for (let i = 0; i < G.length; i++) if (G[i] === 2) out.push(i); return out; }      // (the panes shot out; a list of every cell of the map was made for it at each save, garbage)
 const packInteriors = () => ({ d: intState.map((s) => (s.done ? 1 : 0)).join(''), a: intState.map((s) => (s.alarm ? 1 : 0)).join(''), m: typeof packMissions === 'function' ? packMissions() : [], h: packHostages(), z: packLairs(), dr: typeof packDoors === 'function' ? packDoors() : [], gl: glassOut(), fb: typeof packBroken === 'function' ? packBroken()[0] : [], wb: typeof packBroken === 'function' ? packBroken()[1] : [] });
-function unpackInteriors(o) {
+function unpackInteriors(o, live) {      // (live: a battle going on, told over the link, not a save: nobody is put back on foot. Player 2, linked again, saw those aboard walk: Astra round 55, #1750)
   if (!world.interiors) return;
   if (o && o.z) { initInteriors(); unpackLairs(o.z); }
   initInteriors();
@@ -38377,6 +38353,7 @@ function unpackInteriors(o) {
   if (typeof unpackBroken === 'function') unpackBroken(o.fb, o.wb);
   unpackHostages(o.h);
   if (o.z) unpackLairs(o.z);
+  if (live) return;
   for (const q of hostages) if (q.st === 0 && !q.out) q.st = 8;       // anyone following inside when it was saved waits where they were
   for (const q of hostages) if (q.st === 10) { q.st = 0; q.out = true; }   // aboard when it was saved: back on foot beside where they were
 }
@@ -38388,14 +38365,14 @@ function drawFloorPlan(mx0, my0, mw, mh) {
   const FW = fl.W || FLOOR, FH = fl.H || FLOOR, s = Math.max(1, Math.floor(Math.min(mw / (FW + 1), mh / (FH + 1)))), ox = Math.round(mx0 + (mw - s * FW) / 2), oy = Math.round(my0 + (mh - s * FH) / 2);   // (a signature floor is bigger: level-variety.md phase 2)
   ctx.fillStyle = 'rgba(10,12,14,0.85)'; ctx.fillRect(ox - 2, oy - 2, s * FW + 4, s * FH + 4);
   for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
-    const i = (fl.y0 + y) * SIZE + fl.x0 + x, sp = world.small[i];
+    const i = (fl.y0 + y) * SIZE + fl.x0 + x, sp = world.small[i]; if (!finCell(i)) continue;      // (not seen yet, fog.js FIN)
     ctx.fillStyle = SIGHT_BLOCK.has(sp) && sp <= P.WALL_BRICK ? '#7a7468' : sp === P.STAIRS_DOWN || sp === P.STAIRS_UP ? '#e8c040' : sp === P.SERVER || sp === P.AMMO || sp === P.FUELTANKS || sp === P.REACTOR ? '#f04838' : sp >= 0 ? '#3c3a36' : '#24262a';
     ctx.fillRect(ox + x * s, oy + y * s, s, s);
   }
   if (f === 0) { ctx.fillStyle = '#60e070'; ctx.fillRect(ox + (fl.ex - fl.x0) * s, oy + (FH - 1) * s, s, s); }
   const dot = (x, y, c) => { const cx = mapX(x, y) - fl.x0, cy = mapY(x, y) - fl.y0; if (cx < 0 || cy < 0 || cx >= FW || cy >= FH) return; ctx.fillStyle = c; ctx.fillRect(Math.round(ox + cx * s + s / 2) - 1, Math.round(oy + cy * s + s / 2) - 1, 3, 3); };
-  for (const q of hostages) if (q.alive && q.k === k && q.st !== 9) dot(q.x, q.y, Math.floor(time * 3) % 2 ? '#fff0a0' : '#ffffff');
-  for (const e of enemies) if (e.alive && insideAt(e.x, e.y) === k && canSee(h.x, h.y, e.x, e.y)) dot(e.x, e.y, e.side >= 0 ? '#70a8e8' : isZed(e.type) ? '#a8d040' : '#f04838');
+  for (const q of hostages) if (q.alive && q.k === k && q.st !== 9 && finKnown(q.x, q.y)) dot(q.x, q.y, Math.floor(time * 3) % 2 ? '#fff0a0' : '#ffffff');
+  for (const e of enemies) if (e.alive && insideAt(e.x, e.y) === k && (e.side >= 0 || !fogHid(e.x, e.y)) && canSee(h.x, h.y, e.x, e.y)) dot(e.x, e.y, e.side >= 0 ? '#70a8e8' : isZed(e.type) ? '#a8d040' : '#f04838');
   dot(h.x, h.y, '#ffffff');
   text(d.name + ' ' + (f + 1) + '/' + d.floors.length, ox, oy + s * FH + 4, 'yellow');
   return true;
@@ -38580,7 +38557,7 @@ function makeLairInterior(a, s, kind) {
   for (let f = 0; f < nF; f++) { floors.push(layFloor(world, g, id, kind, slots[s + f], f, nF, size)); usedSlots.add(s + f); }
   const def = { id, kind, name: kind === 'hold' ? 'HELD BUILDING' : 'INFESTED BUILDING', bld: a, door: lairDoor(a), floors, hostages: [], target: null, slot: s };
   if (typeof clearPanes === 'function') clearPanes(world, [def]);       // (a floor laid during the battle: the same rule, levels.js)
-  world.interiors.push(def); world.inDoor.set(a, id);
+  world.interiors.push(def); world.inDoor.set(a, id); if (typeof fogFloorsNew === 'function') fogFloorsNew(def);
   intState[id] = { done: false, charge: -1, by: 0 };
   return def;
 }
@@ -40215,7 +40192,7 @@ function drawWorn(ox, oy) {
   for (const [i, hp] of furnHp) {
     const sp = world.small[i]; if (!BREAKABLE.has(sp)) continue;
     const x0 = cellX(i % SIZE, (i / SIZE) | 0), y0 = cellY(i % SIZE, (i / SIZE) | 0);
-    if (spotAt(x0, y0) !== VP) continue;
+    if (spotAt(x0, y0) !== VP || !finCell(i)) continue;
     const x = Math.round(x0 - ox), y = Math.round(y0 - oy - liftAt(x0, y0)); if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
     const wear = 1 - hp / furnMax(sp), n = Math.ceil(wear * 10), r = mulberry32(i * 7 + 3);
     for (let k = 0; k < n; k++) {
@@ -40962,7 +40939,7 @@ function drawIntMissions(ox, oy) {
 
   if (d.mission === 'intel') {
     const at = intelAt(d);
-    if (at && at.sp === VP) {
+    if (at && at.sp === VP && finKnown(at.x, at.y)) {
       const x = Math.round(at.x - ox), y = Math.round(at.y - oy - liftAt(at.x, at.y) - (at.desk ? 13 : 2)), p = 0.5 + 0.5 * Math.sin(time * 5);
       ctx.fillStyle = '#2a2e34'; ctx.fillRect(x - 6, y - 1, 12, 4);                       // the base
       ctx.fillStyle = '#1c1f24'; ctx.fillRect(x - 5, y - 9, 10, 8);                       // the lid
@@ -41144,7 +41121,7 @@ function drawObjMarks(d, VP, ox, oy) {
 
   const marks = P[0].marks.length ? P[0].marks : (P[1] ? P[1].marks : []);
   let up = false, dn = false;
-  for (const mk of marks) { if (mk.sp === VP) put('mark', mk.x, mk.y, mk.up); else if (mk.sp >= 0 && Math.floor(mk.sp / 8) === d.id) { if ((mk.sp % 8) - 1 > f) dn = true; else up = true; } }
+  for (const mk0 of marks) { const mk = mk0.sp === VP ? finMark(fl, mk0, P[0].key === 'host') : mk0; if (!mk) continue; if (mk.sp === VP) put('mark', mk.x, mk.y, mk.up); else if (mk.sp >= 0 && Math.floor(mk.sp / 8) === d.id) { if ((mk.sp % 8) - 1 > f) dn = true; else up = true; } }
 
   if (dn) for (const c of [fl.next, fl.next2]) if (c) put('stairs', cellX(c[0], c[1]), cellY(c[0], c[1]), 22);
   if (up && f > 0) { put('stairs', cellX(fl.ex, fl.ey), cellY(fl.ex, fl.ey), 22); if (fl.ex2 !== undefined) put('stairs', cellX(fl.ex2, fl.ey2), cellY(fl.ex2, fl.ey2), 22); }
@@ -52382,6 +52359,7 @@ function sndScene() {
   }
   if (typeof WAR !== 'undefined' && WAR && WAR.units) for (const u of WAR.units) if (u.alive && !isFoot(u.type)) { const d = gdist(u.x, u.y, cam.x, cam.y); if (d < ad) { ad = d; armor = u; armSide = u.side === 0 ? 0 : 1; } }
   if (typeof airlifts === 'function') for (const a of airlifts()) if (a.alive && (a.ph < AIR_PH.parked || a.t < AIRLIFT.park)) { const d = gdist(a.x, a.y, cam.x, cam.y); if (d < rd) { rd = d; air = a; airOurs = true; } }     // (the front's airlift: its rotors)
+  if (SND.hw && SND.hw.come && SND.hw.come.e.alive && (!air || hwarnOut(air.x, air.y) > 0)) { air = SND.hw.come.e; airOurs = false; }      // (the one on its way in has the rotor loop, but for a ship you can see: heliWarnTick)
   let front = 0;
   if (typeof WAR !== 'undefined' && WAR && WAR.key && typeof warFrontCells === 'function' && typeof warPx === 'function') { const F = warFrontCells(), P = warPx(F.x, F.y); front = Math.max(0, 1 - gdist(P.x, P.y, cam.x, cam.y) / 2600); }
   let city = 0;
@@ -52859,7 +52837,7 @@ function soundStep(dt) {
   const surf = loopNode('surf', AMB_MK.surf), bugs = loopNode('insects', AMB_MK.insects), rain = loopNode('rain', AMB_MK.rain), fire = loopNode('fire', AMB_MK.fire), fl = S.fire || { w: 0, pan: 0 }, gk = gustK(t, AMB_GUST[mf] || 1.8), sea = S.sea || { w: 0, pan: 0 };
   const pa = !quiet && S.air && S.air.alive ? placeAt(S.air.x, S.air.y, true) : null, pt = !quiet && S.armor && S.armor.alive ? placeAt(S.armor.x, S.armor.y) : null;
   W.rotor2 = pa ? 0.4 * pa.g : 0; W.armor = pt ? 0.3 * pt.g : 0;
-  heliSndTick(t, dt, S, pa, quiet, W);
+  heliSndTick(t, dt, S, pa, quiet, W); comeBed(S, pa, W);
   W.battle = quiet ? 0 : 0.12 * S.battle * (ins ? 0.6 : 1); W.city = quiet ? 0 : 0.07 * S.city * (1 - 0.7 * S.battle) * (ins ? 0.5 : 1);
   const hushed = S.battle > AMB.hush || t - (SND.hushAt || -99) < AMB.quiet, inVeh = air ? 0 : ground ? 0.5 : 1;
   W.wind = quiet || !wind.smp ? 0 : AMB.wind * fam[0] * (1 - 0.6 * S.battle) * (1 - 0.5 * S.city) * (ins ? 0.2 : 1) * (air ? 0.6 : inVeh);
@@ -52983,7 +52961,16 @@ function soundKill() {
 
 
 
-const HWARN = { every: 0.2, near: 1000, far: 1500, gap: 4, pair: 450, lift: 1.8 };      // (lift: as much louder than a sound there, sfxScaled)
+
+
+
+
+const HWARN = { every: 0.2, near: 1000, far: 1000, back: 400, gap: 4, pair: 450, lift: 1.8, lead: 7, spare: 1.3, slow: 25, miss: 300, ear: 0.42, bed: [0.05, 0.15], thump: [0.04, 0.1] };      // (lift: as much louder than a sound there, sfxScaled)
+const hwarnOut = (x, y) => Math.hypot(Math.max(0, Math.abs(x - cam.x) - W / 2 - 40), Math.max(0, Math.abs(y - HELI_Z - cam.y) - H / 2 - 25));      // (px outside the screen; 40, 25: the ship's own size)
+function comeBed(S, pa, V) {                              // the coming ship's rotor, not yet seen: how loud, by how near the screen it is
+  const C = SND.hw && SND.hw.come; if (!C || !pa || S.air !== C.e) return;
+  const k = Math.max(0, Math.min(1, 1 - C.out / C.from)); V.rotor2 = Math.max(V.rotor2, HWARN.bed[0] + (HWARN.bed[1] - HWARN.bed[0]) * k); if (mixOn()) V.hthump = SND.hthumpW = Math.max(V.hthump, HWARN.thump[0] + (HWARN.thump[1] - HWARN.thump[0]) * k);
+}
 const hwarnKind = (e) => (e.type === 'chinook' ? 'mi17' : e.type === 'gunship' ? (e.hv === 'hind' ? 'hind' : 'z10') : null);
 
 
@@ -53026,22 +53013,33 @@ function heliSndPlace(t, pa, W) {                         // after bedMix: the t
   if (pa && W.hthump > 0) placeLoop(L, t, pa, W.hthump); else aim(L.out.gain, 0, t, 0.4);
 }
 function heliWarnTick(t) {
-  const W = SND.hw || (SND.hw = { at: -1, last: -99, seen: new WeakMap() });
-  if (t - W.at < HWARN.every || typeof enemies === 'undefined' || typeof heli === 'undefined') return;
-  W.at = t;
-  let pick = null, pd = 1e9;
+  const Q = SND.hw || (SND.hw = { at: -1, last: -99, seen: new WeakMap(), come: null });
+  const dt = t - Q.at; if (dt < HWARN.every || typeof enemies === 'undefined' || typeof heli === 'undefined') return;
+  Q.at = t;
+  let pick = null, pe = 1e9;
   for (const e of enemies) {
     const k = e.alive && !(e.side >= 0) ? hwarnKind(e) : null; if (!k) continue;
-    const d = gdist(e.x, e.y, heli.x, heli.y), s = W.seen.get(e) || { d, armed: d > HWARN.near };
-    if (d > HWARN.far) s.armed = true;
-    if (s.armed && d <= HWARN.near && d < s.d && d < pd) { pick = { e, k, s }; pd = d; }
-    s.d = d; W.seen.set(e, s);
+    const d = gdist(e.x, e.y, heli.x, heli.y), out = hwarnOut(e.x, e.y), rx = e.x - cam.x, ry = e.y - cam.y;
+    let s = Q.seen.get(e); if (!s || dt > 1) { s = { d, out, rx, ry, c: 0, vx: 0, vy: 0, armed: s ? s.armed : out > 0 && d > HWARN.near || out > HWARN.miss, was: s ? s.was : 0 }; Q.seen.set(e, s); }
+    else { const q = Math.min(1, dt / 0.4); s.c += ((s.out - out) / dt - s.c) * q; s.vx += ((rx - s.rx) / dt - s.vx) * q; s.vy += ((ry - s.ry) / dt - s.vy) * q; }
+    if (!out) s.was = 0; else if (out > HWARN.far && out > s.was + HWARN.back) s.armed = true;
+    if (e.low && s.ph !== e.low.ph) { s.ph = e.low.ph; if (out && (s.ph === 'in' || s.ph === 'home')) s.armed = true; }      // (a low raider's next pass, Troop & enemy AI's e.low: a new approach)
+    const eta = s.eta = !out ? 0 : s.c > HWARN.slow ? out / (s.c * HWARN.spare) : 99;
+    if (s.armed && d < s.d && eta < pe && (d <= HWARN.near || eta <= HWARN.lead && (!out || e.via || heliNearing(s, out, rx, ry)))) { pick = { e, k, s, d, out }; pe = eta; }
+    s.d = d; s.out = out; s.rx = rx; s.ry = ry;
   }
-  if (!pick || t - W.last < HWARN.gap) return;
-  W.last = t;
-  for (const e of enemies) { const s = W.seen.get(e); if (s && s.armed && s.d <= HWARN.near + HWARN.pair) s.armed = false; }      // (all near now, or HWARN.pair px behind it: one warning)
-  sfxScaled('hwarn_' + pick.k, pick.e.x, pick.e.y, HWARN.lift);
-  (SND.hwarn = SND.hwarn || []).push({ k: pick.k, t: +t.toFixed(2), d: Math.round(pd) }); if (SND.hwarn.length > 20) SND.hwarn.shift();
+  const C = Q.come; if (C) { const s = Q.seen.get(C.e); if (!C.e.alive || !enemies.includes(C.e) || !s || !s.out || s.armed) Q.come = null; else C.out = s.out; }
+  if (!pick || t - Q.last < HWARN.gap) return;
+  Q.last = t;
+  for (const e of enemies) { const s = Q.seen.get(e); if (s && s.armed && (e === pick.e || s.d <= HWARN.near + HWARN.pair || gdist(e.x, e.y, pick.e.x, pick.e.y) < HWARN.pair)) { s.armed = false; s.was = s.out; } }      // (all near now, or HWARN.pair px from it: one warning)
+  Q.come = pick.out > 0 ? { e: pick.e, from: pick.out, out: pick.out } : null;
+  const g = placeAt(pick.e.x, pick.e.y, true).g;
+  sfxScaled('hwarn_' + pick.k, pick.e.x, pick.e.y, Math.max(HWARN.lift, g > 0.001 ? HWARN.ear / g : 0));
+  (SND.hwarn = SND.hwarn || []).push({ k: pick.k, t: +t.toFixed(2), d: Math.round(pick.d), out: Math.round(pick.out), eta: +pe.toFixed(1) }); if (SND.hwarn.length > 20) SND.hwarn.shift();
+}
+function heliNearing(s, out, rx, ry) {                    // flying on as it does now, does it come within HWARN.miss px of the screen?
+  const v = s.vx * s.vx + s.vy * s.vy; if (v < 1) return false;
+  const k = Math.max(0, -(rx * s.vx + ry * s.vy) / v); return Math.min(out, hwarnOut(cam.x + rx + s.vx * k, cam.y + ry + s.vy * k)) <= HWARN.miss;
 }
 
 
@@ -54142,11 +54140,13 @@ const radarHit = (x, y) => !!RADAR.rect && Math.hypot(x - RADAR.rect[0] - RADAR.
 
 
 
+
 const FOG_ON = true;                                              // what players get without ?fog= (?fog=0 is off). An automated browser has clear sight, as it has noon and a clear sky, unless it asks (?fog=1, or suite.js's `fog` rows: fogon.js)
 const FOGW = { on: typeof location !== 'undefined' && !/[?&]fog=0(&|$)/.test(location.search) && (/[?&]fog=1(&|$)/.test(location.search) || (typeof window !== 'undefined' && !!window.__fogOn) || (FOG_ON && !(typeof navigator !== 'undefined' && navigator.webdriver))), ex: [null, null], see: [null, null, null], nb: [null, null, null], t: 0, every: 0.25,
-  sight: { foot: 800, veh: 900, raised: 1100, heli: 1400, base: 900 }, discs: {}, reach: {}, stamps: 0, ms: 0,
+  sight: { foot: 540, veh: 600, raised: 660, heli: 750, base: 900 }, sight0: { foot: 800, veh: 900, raised: 1100, heli: 1400 }, byGun: true, band: 0.05, soft: 70, ownEvery: 1 / 32, discs: {}, reach: {}, stamps: 0, ms: 0,
   vis: new Map(), visMax: 800, blk: null, sky: false, win: null, winN: 0, wx: 0, wy: 0, winOld: true, mapOld: true, chg: [], cc: 0, looks: 0, miss: 16, cap: 96,
-  black: 1, dim: 0.5, col: [8, 11, 15], fresh: [], mask: null, job: null, frames: 8, slice: 0, discsN: 0, last: [null, null], keep: 20, search: 20, hunts: 0, team: 5, near: 700, leash: 900, radarR: 2600, rad: [[], []], stale: null, brief: [1500, 350, 700], share: 3, mimg: null, px: null, ps: null, full: true, paints: 0, pms: 0 };
+  black: 1, dim: 0.5, col: [8, 11, 15], fresh: [], mask: null, job: null, frames: 8, slice: 0, discsN: 0, last: [null, null], keep: 20, search: 20, hunts: 0, team: 5, near: 700, leash: 900, radarR: 2600, rad: [[], []], stale: null, brief: [1500, 350, 700], share: 3, mimg: null, my0: SIZE, my1: -1, px: null, ps: null, full: true, paints: 0, pms: 0 };
+if (typeof location !== 'undefined' && /[?&]fogband=0(&|$)/.test(location.search)) { Object.assign(FOGW.sight, FOGW.sight0); FOGW.band = 0; }      // (the sizes before 2026-12-23, #1852)
 FOGW.own = FOGW.on;                                              // this device's own setting (fogReset)
 const FOGWW = SIZE >> 5;                                          // words a row
 
@@ -54173,14 +54173,15 @@ function fogReset() {
   for (let s = 0; s < 2; s++) FOGW.ex[s] = new Uint8Array(SIZE * SIZE);
   for (let g = 0; g < 3; g++) { FOGW.see[g] = new Int32Array(SIZE * FOGWW); FOGW.nb[g] = new Int32Array(SIZE * FOGWW); }
   FOGW.blk = new Uint8Array(SIZE * SIZE); FOGW.vis.clear(); FOGW.chg.length = 0; FOGW.cc = typeof changedCells !== 'undefined' ? changedCells.size : 0;
-  FOGW.job = null; FOGW.full = true;
-  FOGW.t = 0; FOGW.stamps = 0; FOGW.fresh.length = 0; FOGW.last = [null, null]; FOGW.rad = [[], []]; FOGW.stale = null; fogStamp(); fogBrief();
+  FOGW.job = null; FOGW.full = true; FOWN.on = false; FOWN.box = null; FOWN.t = 0;
+  FOGW.t = 0; FOGW.stamps = 0; FOGW.fresh.length = 0; FOGW.last = [null, null]; FOGW.rad = [[], []]; FOGW.stale = null; FIN.vp = -1; FIN.fl = null; FIN.eyes.clear(); fogStamp(); fogBrief();
 }
 function fogCell(x, y) { const mx = Math.round(mapX(x, y)), my = Math.round(mapY(x, y)); return mx < 0 || my < 0 || mx >= SIZE || my >= SIZE ? -1 : my * SIZE + mx; }
 
 function seenBy(side, x, y, up) {
   if (!FOGW.on || !FOGW.see[0]) return true;
-  const i = fogCell(x, y); return i >= 0 && ((FOGW.see[side ? (up && FOGW.sky ? 2 : 1) : 0][i >> 5] >>> (i & 31)) & 1) === 1;
+  const i = fogCell(x, y); if (!side && i >= 0 && world.inside && world.inside[i]) return finSees(x, y);      // (in a building: FIN)
+  return (i >= 0 && ((FOGW.see[side ? (up && FOGW.sky ? 2 : 1) : 0][i >> 5] >>> (i & 31)) & 1) === 1) || (!side && fownSees(x, y));
 }
 const fogUp = (pi) => { const V = VEH[players[pi].kind]; return !!(V && V.air && helis[pi].alt > 30); };      // (a player in the air)
 function fogExplored(side, x, y) { if (!FOGW.on || !FOGW.ex[0]) return true; const i = fogCell(x, y); return i >= 0 && FOGW.ex[side ? 1 : 0][i] === 1; }
@@ -54236,7 +54237,67 @@ function fogReach(e) {
   if (e.tower >= 0) return FOGW.sight.raised;
   let k = FOGW.reach[e.type];
   if (!k) { const def = ENEMY[e.type] || {}; k = FOGW.reach[e.type] = def.air ? 'heli' : e.type === 'aa' || e.type === 'sam' || /^(sentry|cram)/.test(e.type) ? 'raised' : isFoot(e.type) ? 'foot' : 'veh'; }
-  return FOGW.sight[k];
+  return fogGun(k, (ENEMY[e.type] || {}).range);
+}
+
+const fogGun = (k, range) => Math.round(FOGW.byGun ? Math.max(FOGW.sight[k], Math.min(FOGW.sight0[k], range || 0)) : FOGW.sight[k]);
+function fogMine(pi) {
+  if (fogUp(pi)) return FOGW.sight.heli;
+  let g = 0; for (const w of veh(pi).weapons) if (w >= 0 && WEAPONS[w].range > g) g = WEAPONS[w].range; if (players[pi].gunner) g = Math.max(g, WEAPONS[20].range);      // (up on the jeep's .50)
+  return fogGun(players[pi].kind === 'foot' ? 'foot' : 'veh', g);
+}
+
+
+
+
+
+
+const FOWN = { on: false, x: 0, y: 0, a: 1, b: 1, r: 1, air: 0, t: 0, box: null, key: '', va: 0, vb: 0, vr: 0, n: 0 };
+function fownView() {      // (half the FARTHEST view of this screen, less the band, in ground px)
+  const k = W + ':' + H + ':' + VIEW.scale + ':' + QUAL + ':' + FOGW.band; if (FOWN.key === k) return; FOWN.key = k;
+  if (!FOGW.band) { FOWN.va = FOWN.vb = FOWN.vr = FOGW.sight.heli; return; }
+  const dpr = window.devicePixelRatio || 1, dw = Math.max(1, Math.floor(window.innerWidth * dpr)), dh = Math.max(1, Math.floor(window.innerHeight * dpr)), sc = viewDims(810, dw, dh).scale;
+  FOWN.va = Math.min(2800, dw / sc) * (0.5 - FOGW.band); FOWN.vb = Math.min(1800, dh / sc) * (0.5 - FOGW.band) * 2; FOWN.vr = Math.min(FOWN.va, FOWN.vb) * 0.45;
+}
+const fownDist = (o, x, y) => { const r = o.r, qx = Math.abs(x - o.x) - o.a + r, qy = Math.abs(y - o.y) * 2 - o.b + r; return (qx > 0 && qy > 0 ? Math.hypot(qx, qy) : Math.max(qx, qy)) - r; };      // (under 0 inside)
+const fownSees = (x, y) => FOWN.on && fownDist(FOWN, x, y - (world.vh ? liftAt(x, y) : 0)) <= 0;      // (as it is drawn: over a hill it stands higher on the screen)
+
+function fownAim(o, pi, k) {
+  const h = helis[pi], up = fogUp(pi), lift = world.vh ? liftAt(h.x, h.y) : 0; fownView();
+  const R = up ? 0 : fogMine(pi), a = up ? FOWN.va : R, b = up ? FOWN.vb : R, r = up ? FOWN.vr : R; if (k >= 1 || !o.on) k = 1;
+  o.on = true; o.a += (a - o.a) * k; o.b += (b - o.b) * k; o.r = Math.min(o.a, o.b, o.r + (r - o.r) * k); o.air += ((up && FOGW.band ? 1 : 0) - o.air) * k;
+  let cx = h.x + (h.vx || 0) * (CONFIG.lookAhead - 1 / CONFIG.followSpeed), cy = h.y - 32 - lift + (h.vy || 0) * 0.5 * (CONFIG.lookAhead - 1 / CONFIG.followSpeed);
+  if (pi === me && Math.abs(cam.x - cx) < 200 && Math.abs(cam.y - cy) < 200) { cx = cam.x; cy = cam.y; }      // (the view's own middle; not where it has yet to come to you)
+  o.x = h.x + (cx - h.x) * o.air; o.y = h.y - lift + (cy - h.y + lift) * o.air;
+}
+const fownHas = (pi) => { const P = players[pi]; if (!P || !P.active || P.dead) return false; const c = fogCell(helis[pi].x, helis[pi].y); return c >= 0 && !(world.inside && world.inside[c]); };      // (in a building you see its floor, FIN, not the ground)
+
+function fownEach(o, f) {
+  const m = FOGW.soft / 2 + 2, hx = (o.a + m) / TW, hy = (o.b + m) / 2 / TH, cx = mapX(o.x, o.y), cy = mapY(o.x, o.y), n = hx + hy;
+  const x0 = Math.max(0, Math.floor(cx - n)), x1 = Math.min(SIZE - 1, Math.ceil(cx + n)), y0 = Math.max(0, Math.floor(cy - n)), y1 = Math.min(SIZE - 1, Math.ceil(cy + n));
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) f(y * SIZE + x, fownDist(o, cellX(x, y), cellY(x, y)));
+  return [x0, y0, x1, y1];
+}
+
+const fogBase = (i) => (!FOGW.ex[0][i] ? FOGW.black : (FOGW.see[0][i >> 5] >>> (i & 31)) & 1 ? 0 : FOGW.dim) * 255;
+
+function fownLay() {
+  const o = FOWN, D = FOGW.px, E = FOGW.ex[0], F = FOGW.bf, [r, gg, b] = FOGW.col, rgb = (b << 16) | (gg << 8) | r, s = FOGW.soft, was = o.box; if (!E) return;
+  const put = (x0, y0, x1, y1) => { if (D && x1 >= FOGW.wx && x0 < FOGW.wx + FOGW.winN && y1 >= FOGW.wy && y0 < FOGW.wy + FOGW.winN) FOGW.winOld = true; if (D) { FOGW.my0 = Math.min(FOGW.my0, y0); FOGW.my1 = Math.max(FOGW.my1, y1); FOGW.mapOld = true; } };
+  if (was && D) { for (let y = was[1]; y <= was[3]; y++) for (let x = was[0]; x <= was[2]; x++) { const i = y * SIZE + x; D[i] = (rgb | (Math.round(fogBase(i)) << 24)) >>> 0; } put(...was); }
+  o.box = null; o.n++; if (!o.on) return;
+  o.box = fownEach(o, (i, d) => {
+    if (d >= s / 2) return; const c = d <= -s / 2 ? 1 : 0.5 - d / s;
+    if (c === 1) { if (F) F[i] = 0; if (!E[i] && !(world.inside && world.inside[i])) { E[i] = 1; FOGW.fresh.push(i); } }
+    if (D) D[i] = (rgb | (Math.round(fogBase(i) * (1 - c * c * (3 - 2 * c))) << 24)) >>> 0;
+  });
+  put(...o.box);
+}
+function fownStep(dt, all) {
+  const o = FOWN; if (!fownHas(me)) { if (o.on) { o.on = false; fownLay(); } return; }
+  o.t += dt; if (!all && o.t < FOGW.ownEvery) return;
+  const k = all ? 1 : 1 - Math.exp(-7 * o.t), x = o.x, y = o.y, a = o.a, b = o.b, on = o.on; o.t = 0; fownAim(o, me, k);
+  if (all || !on || Math.abs(o.x - x) + Math.abs(o.y - y) > 0.5 || Math.abs(o.a - a) + Math.abs(o.b - b) > 0.5) fownLay();
 }
 
 
@@ -54252,7 +54313,7 @@ function fogBegin() {
   const add = (side, x, y, r, over) => {
     const cx = Math.round(mapX(x, y)), cy = Math.round(mapY(x, y)); if (cx < 0 || cy < 0 || cx >= SIZE || cy >= SIZE) return;
     const c = cy * SIZE + cx, k = ((side ? (over ? 2 : 1) : 0) * SIZE * SIZE + c) * 2048 + r; if (seenK.has(k)) return; seenK.add(k);
-    if (!side) { L.push(0, cx, cy, r); cost++; return; }
+    if (!side) { if (world.inside && world.inside[c]) return; L.push(0, cx, cy, r); cost++; return; }      // (one of ours in a building sees its floor, FIN, not the ground)
     if (!sees(cx, cy, r)) return;                                 // (nothing of ours within its sight: nothing it could see)
     const low = !over && !(world.inside && world.inside[c]);
     L.push(low ? 1 : 2, cx, cy, r); cost += low && !FOGW.vis.has(c * 2048 + r) ? FOGW.miss : 2;
@@ -54260,7 +54321,7 @@ function fogBegin() {
   for (let pi = 0; pi < 2; pi++) {
     const P = players[pi]; if (!P || !P.active || P.dead) continue;
     const h = helis[pi]; ours(h.x, h.y); if (fogUp(pi)) sky = true;
-    add(0, h.x, h.y, fogUp(pi) ? FOGW.sight.heli : P.kind === 'foot' ? FOGW.sight.foot : FOGW.sight.veh);
+    if (pi !== me && fownHas(pi)) { const o = { on: false, x: 0, y: 0, a: 0, b: 0, r: 1e9, air: 0 }; fownAim(o, pi, 1); fownEach(o, (i, d) => { if (d <= 0) FOGW.nb[0][i >> 5] |= 1 << (i & 31); }); }      // (the other player: the same shape; your own: FOWN)
   }
   const W0 = typeof WAR !== 'undefined' && WAR && WAR.key && WAR.world === world && CONFIG.war !== false ? WAR.units : null;
   for (const e of enemies) if (e.side >= 0 && e.alive && !e.gone) { ours(e.x, e.y); if ((ENEMY[e.type] || {}).air) sky = true; }
@@ -54294,13 +54355,13 @@ function fogWork(n) {
 
 function fogKeep(side) {
   const g = side, S = FOGW.see[g], P = FOGW.nb[g], E = FOGW.ex[side], B = FOGW.bf;
-  for (let w = 0; w < S.length; w++) { let b = S[w] & ~P[w]; while (b) { const k = 31 - Math.clz32(b & -b), i = w * 32 + k; b &= b - 1; if (!side && B) B[i] = 0; if (!E[i]) { E[i] = 1; if (!side) FOGW.fresh.push(i); } } }
+  for (let w = 0; w < S.length; w++) { let b = S[w] & ~P[w]; while (b) { const k = 31 - Math.clz32(b & -b), i = w * 32 + k; b &= b - 1; if (!side && B) B[i] = 0; if (!E[i] && (side || !world.inside || !world.inside[i])) { E[i] = 1; if (!side) FOGW.fresh.push(i); } } }
 }
 
-function fogStamp() { if (!FOGW.see[0]) return; fogBegin(); fogWork(Infinity); }
+function fogStamp() { if (!FOGW.see[0]) return; fogBegin(); fogWork(Infinity); fownStep(0, true); }
 function fogStep(dt) {
   if (!FOGW.on || !FOGW.see[0]) return;
-  FOGW.t += dt;
+  FOGW.t += dt; finStep(dt); fownStep(dt);
   if (!FOGW.job && FOGW.t >= FOGW.every) { FOGW.t = 0; fogBegin(); return; }      // (its list this frame, the stamping from the next)
   if (FOGW.job && fogWork(FOGW.job.per)) FOGW.due = true;
   else if (FOGW.due) { FOGW.due = false; fogPaint(); }                            // (and the mask on a frame of its own)
@@ -54334,9 +54395,10 @@ function fogPaint() {
   }
   FOGW.full = false;
   if (y1 >= y0) {
-    M.getContext('2d').putImageData(FOGW.mimg, 0, 0, 0, y0, SIZE, y1 - y0 + 1);
+    FOGW.my0 = Math.min(FOGW.my0, y0); FOGW.my1 = Math.max(FOGW.my1, y1);
     FOGW.mapOld = true; if (all) FOGW.winOld = true;              // (WebGL: each picture is sent again when next drawn; the screen's piece only when something in it changed)
   }
+  fownLay();
   FOGW.paints++; FOGW.pms = performance.now() - t0;
 }
 
@@ -54350,7 +54412,7 @@ function fogWin(x0, y0, x1, y1) {
   if (FOGW.winOld) { V.getContext('2d').putImageData(FOGW.mimg, -FOGW.wx, -FOGW.wy, FOGW.wx, FOGW.wy, n, n); FOGW.winOld = false; if (typeof GLR !== 'undefined' && GLR.touch) GLR.touch(V); }
   return true;
 }
-const fogMapSend = () => { if (FOGW.mapOld) { FOGW.mapOld = false; if (typeof GLR !== 'undefined' && GLR.touch) GLR.touch(FOGW.mask); } };
+const fogMapSend = () => { if (FOGW.my1 >= FOGW.my0) { FOGW.mask.getContext('2d').putImageData(FOGW.mimg, 0, 0, 0, FOGW.my0, SIZE, FOGW.my1 - FOGW.my0 + 1); FOGW.my0 = SIZE; FOGW.my1 = -1; } if (FOGW.mapOld) { FOGW.mapOld = false; if (typeof GLR !== 'undefined' && GLR.touch) GLR.touch(FOGW.mask); } };
 
 
 
@@ -54383,32 +54445,33 @@ function fogMapDraw(x0, y0, scale) {
   fogMapSend(); ctx.drawImage(M, -0.5, -0.5); ctx.restore(); ctx.imageSmoothingEnabled = false;
 }
 
-const fogSeesCell = (mx, my) => { if (!FOGW.on || !FOGW.see[0]) return true; mx = Math.round(mx); my = Math.round(my); return mx >= 0 && my >= 0 && mx < SIZE && my < SIZE && ((FOGW.see[0][my * FOGWW + (mx >> 5)] >>> (mx & 31)) & 1) === 1; };
+const fogSeesCell = (mx, my) => { if (!FOGW.on || !FOGW.see[0]) return true; mx = Math.round(mx); my = Math.round(my); return mx >= 0 && my >= 0 && mx < SIZE && my < SIZE && (((FOGW.see[0][my * FOGWW + (mx >> 5)] >>> (mx & 31)) & 1) === 1 || fownSees(cellX(mx, my), cellY(mx, my))); };
 
 function fogPack() {
   if (!FOGW.on || !FOGW.ex[0]) return null;
-  return FOGW.ex.map((E) => {
+  const A = FOGW.ex.map((E) => {
     const b = []; let cur = 0, run = 0;
     const put = (n) => { while (n >= 128) { b.push((n & 127) | 128); n >>>= 7; } b.push(n); };
     for (let i = 0; i < E.length; i++) { if (E[i] !== cur) { put(run); cur = E[i]; run = 0; } run++; }
     put(run);
     let s = ''; for (const c of b) s += String.fromCharCode(c); return btoa(s);
   });
+  A.push('in'); return A;                                      // (its floors are told room by room, FIN; a save without this had whole buildings explored through the walls)
 }
 
 function fogMergeSaves(a, b) {
   if (!a || !b) return a || b || null;
   const dec = (str) => { const E = new Uint8Array(SIZE * SIZE); let raw = ''; try { raw = atob(str || ''); } catch (x) { return E; } let p = 0, i = 0, cur = 0; while (p < raw.length && i < E.length) { let n = 0, sh = 0, c; do { c = raw.charCodeAt(p++); n |= (c & 127) << sh; sh += 7; } while (c & 128 && p < raw.length); if (cur) E.fill(1, i, Math.min(E.length, i + n)); i += n; cur ^= 1; } return E; };
   const enc = (E) => { const o = []; let cur = 0, run = 0; const put = (n) => { while (n >= 128) { o.push((n & 127) | 128); n >>>= 7; } o.push(n); }; for (let i = 0; i < E.length; i++) { if (E[i] !== cur) { put(run); cur = E[i]; run = 0; } run++; } put(run); let s = ''; for (const c of o) s += String.fromCharCode(c); return btoa(s); };
-  return [0, 1].map((k) => { const A = dec(a[k]), B = dec(b[k]); for (let i = 0; i < A.length; i++) A[i] |= B[i]; return enc(A); });
+  return [0, 1].map((k) => { const A = dec(a[k]), B = dec(b[k]); for (let i = 0; i < A.length; i++) A[i] |= B[i]; return enc(A); }).concat(a[2] === 'in' && b[2] === 'in' ? ['in'] : []);
 }
 function fogUnpack(fg) {
-  if (!FOGW.on || !fg || !FOGW.ex[0]) return; let N = 0;
+  if (!FOGW.on || !fg || !FOGW.ex[0]) return; let N = 0; const IN = fg.length !== 1 && fg[2] !== 'in' ? world.inside : null;      // (one side alone: the other player's, told now)
   fg.forEach((str, side) => {
     if (side > 1 || typeof str !== 'string') return;
     let raw; try { raw = atob(str); } catch (x) { return; }
     const E = FOGW.ex[side]; let p = 0, i = 0, cur = 0;
-    while (p < raw.length && i < E.length) { let n = 0, sh = 0, c; do { c = raw.charCodeAt(p++); n |= (c & 127) << sh; sh += 7; } while (c & 128 && p < raw.length); if (cur) { const e = Math.min(E.length, i + n); for (let j = i; j < e; j++) if (!E[j]) { E[j] = 1; if (!side) { FOGW.fresh.push(j); N++; if (FOGW.ps) FOGW.ps[j >> 5] = ~FOGW.see[0][j >> 5]; } } } i += n; cur ^= 1; }      // (ps: that word of the mask is painted again, no other)
+    while (p < raw.length && i < E.length) { let n = 0, sh = 0, c; do { c = raw.charCodeAt(p++); n |= (c & 127) << sh; sh += 7; } while (c & 128 && p < raw.length); if (cur) { const e = Math.min(E.length, i + n); for (let j = i; j < e; j++) if (!E[j] && !(IN && IN[j])) { E[j] = 1; if (!side && world.inside && world.inside[j]) FIN.merge = true; else if (!side) { FOGW.fresh.push(j); N++; if (FOGW.ps) FOGW.ps[j >> 5] = ~FOGW.see[0][j >> 5]; } } } i += n; cur ^= 1; }      // (ps: that word of the mask is painted again, no other)
   });
   if (N || !FOGW.mask) fogPaint();                                                   // (only cells new to us go onto the maps and the mask)
 }
@@ -54484,9 +54547,9 @@ function fogBrief() {
 
 const fogBriefed = (mx, my) => FOGW.on && !!FOGW.bf && FOGW.bf[my * SIZE + mx] === 1;
 
-function fogTake(G) { const E = FOGW.ex[0]; for (let i = 0; i < E.length; i++) if (((G[i >> 5] >>> (i & 31)) & 1) && !E[i]) { E[i] = 1; FOGW.fresh.push(i); } FOGW.full = true; }
+function fogTake(G) { const E = FOGW.ex[0]; for (let i = 0; i < E.length; i++) if (((G[i >> 5] >>> (i & 31)) & 1) && !E[i] && !(world.inside && world.inside[i])) { E[i] = 1; FOGW.fresh.push(i); } FOGW.full = true; }      // (never a building's floor: those lie along the map's edge and are told room by room; map 28's home is near enough for the briefing to reach them)
 
-function fogOldSave(st) { if (!FOGW.on || !FOGW.ex[0] || !st || st.fg || !((st.elapsed || 0) >= 60)) return; const E = FOGW.ex[0]; for (let i = 0; i < E.length; i++) if (!E[i]) { E[i] = 1; FOGW.fresh.push(i); } FOGW.full = true; }
+function fogOldSave(st) { if (!FOGW.on || !FOGW.ex[0] || !st || st.fg || !((st.elapsed || 0) >= 60)) return; const E = FOGW.ex[0]; for (let i = 0; i < E.length; i++) if (!E[i] && !(world.inside && world.inside[i])) { E[i] = 1; FOGW.fresh.push(i); } FOGW.full = true; }
 
 
 
@@ -54532,6 +54595,159 @@ function fogRadar(side, x, y) {
 }
 
 const fogKnown = (x, y) => !FOGW.on || seenBy(0, x, y) || fogRadar(0, x, y);
+
+
+
+
+
+
+
+
+const FIN = { F: 7, reach: 800, pad: 1, vp: -1, w: 0, h: 0, x0: 0, y0: 0, fl: null, roof: false, sig: 0, blk: null, tall: null, ex: null, see: null, lv: null, wall: null, stir: false, nU: 0, tg: null, a: null, eyes: new Map(), every: 0.1, t: 0, fade: 0.16, gap: 12, pt: 0, moving: false, merge: false, c: null, img: null, px: null, all: true, cell: null, n: 0, rays: 0, ms: 0, col: [6, 7, 8], per: 3 };
+const finSpot = () => (FOGW.on && FOGW.ex[0] && typeof viewPlace === 'function' ? viewPlace() : -1);
+
+function finAt(x, y) { const u = Math.floor((mapX(x, y) - FIN.x0 + 0.5) * FIN.F), v = Math.floor((mapY(x, y) - FIN.y0 + 0.5) * FIN.F); return u < 0 || v < 0 || u >= FIN.w || v >= FIN.h ? -1 : v * FIN.w + u; }
+
+function finSig() {
+  const f = FIN, W0 = f.w / f.F, H0 = f.h / f.F; let s = 7;
+  for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) { const i = (f.y0 + y) * SIZE + f.x0 + x; s = (Math.imul(s, 31) + world.small[i] * 64 + (world.doorSt ? world.doorSt[i] * 8 + (world.doorSw ? world.doorSw[i] : 0) : 0) + (world.glass ? world.glass[i] * 4096 : 0)) | 0; }
+  return s;
+}
+function finBuild() {
+  const f = FIN, F = f.F, B = f.blk, T = f.tall, CW = f.w / F, id = Math.floor(f.vp / 8) + 1, no = f.vp % 8; B.fill(0); T.fill(0);
+  const up = (px) => Math.floor(px * F / TH), wallUp = up(f.roof ? IW.z * 0.32 : IW.z);
+  const box = (cx, cy, x0, y0, x1, y1, stop, tall) => {      // (the squares whose middle is in it; the nearest one where it is thinner than a square)
+    const lo = (a) => Math.ceil((a + 0.5) * F - 0.5 - 1e-6), hi = (a) => Math.floor((a + 0.5) * F - 0.5 + 1e-6), mid = (a, b) => Math.max(0, Math.min(F - 1, Math.floor(((a + b) / 2 + 0.5) * F)));
+    let u0 = Math.max(0, lo(x0)), u1 = Math.min(F - 1, hi(x1)), v0 = Math.max(0, lo(y0)), v1 = Math.min(F - 1, hi(y1)); if (u0 > u1) u0 = u1 = mid(x0, x1); if (v0 > v1) v0 = v1 = mid(y0, y1);
+    for (let v = v0; v <= v1; v++) for (let u = u0; u <= u1; u++) { const q = (cy * F + v) * f.w + cx * F + u; if (stop) B[q] = 1; if (tall > T[q]) T[q] = tall; }
+  };
+  for (let y = 0; y < f.h / F; y++) for (let x = 0; x < f.w / F; x++) {
+    const i = (f.y0 + y) * SIZE + f.x0 + x; if (world.inside[i] !== id || world.inFloor[i] !== no) { box(x, y, -0.5, -0.5, 0.5, 0.5, true, 0); continue; }
+    const bx = iwBoxes(i); f.wall[y * CW + x] = !bx ? 0 : bx.every((b) => b[4] || (b[1] === bx[0][1] && b[3] === bx[0][3])) || bx.every((b) => b[4] || (b[0] === bx[0][0] && b[2] === bx[0][2])) ? 1 : 2;      // (2: a corner, an end)
+    if (bx) { const see = glassOf(i) >= 0; for (const b of bx) box(x, y, b[0], b[1], b[2], b[3], b[4] ? true : !see, wallUp); continue; }
+    const sp = world.small[i]; if (sp < 0) continue;
+    const o = [[-1, -1, 0], [-SIZE, 0, -1], [1, 1, 0], [SIZE, 0, 1]].find(([st]) => iwWall(i + st, id, no)), du = o ? o[1] * 0.36 : 0, dv = o ? o[2] * 0.36 : 0, big = SIGHT_BLOCK.has(sp);
+    box(x, y, Math.max(-0.5, du - 0.4), Math.max(-0.5, dv - 0.4), Math.min(0.5, du + 0.4), Math.min(0.5, dv + 0.4), big, up(big ? 30 : 14));
+  }
+}
+
+function finMerge() {
+  const f = FIN, F = f.F, E = FOGW.ex[0]; f.merge = false;
+  for (let y = 0; y < f.h / F; y++) for (let x = 0; x < f.w / F; x++) { const i = (f.y0 + y) * SIZE + f.x0 + x; if (!E[i]) continue; const w = f.wall[y * f.w / F + x]; for (let v = 0; v < F; v++) for (let u = 0; u < F; u++) { const q = (y * F + v) * f.w + x * F + u; if (!w || f.tall[q]) f.ex[q] = 1; } }
+}
+const finSquares = (n) => { const a = new Uint8Array(new ArrayBuffer((n + 3) & ~3), 0, n); a.w = new Uint32Array(a.buffer); return a; };      // (w: four squares at a time, to lay one over another)
+function finEnter(vp) {
+  const f = FIN; f.vp = vp; f.eyes.clear(); f.fl = null; if (vp < 0) return;
+  const d = world.interiors[Math.floor(vp / 8)], fl = d && d.floors[(vp % 8) - 1]; if (!fl) return;
+  const n = f.F * f.F * (fl.W || fl.S || FLOOR) * (fl.H || fl.S || FLOOR); f.fl = fl; f.roof = !!fl.roof; f.x0 = fl.x0; f.y0 = fl.y0; f.w = (fl.W || fl.S || FLOOR) * f.F; f.h = (fl.H || fl.S || FLOOR) * f.F;
+  if (!f.ex || f.ex.length !== n) { for (const k of ['blk', 'tall', 'ex', 'see', 'lv']) f[k] = finSquares(n); f.wall = new Uint8Array(n / f.F / f.F); f.cell = new Uint8Array(n / f.F / f.F); }
+  f.ex.fill(0); f.see.fill(0); f.cell.fill(0); f.sig = finSig(); finBuild(); finMerge(); finPass(true); f.t = 0;
+}
+
+function finLook(q0, out) {
+  const f = FIN, w = f.w, h = f.h, B = f.blk, x0 = q0 % w, y0 = (q0 / w) | 0, R = f.reach / 45.25 * f.F, R2 = R * R; out.fill(0); out[q0] = 1;
+  const ray = (x1, y1) => {      // (whole numbers, 1/65536 of a square: 500 lines a look)
+    const dx = x1 - x0, dy = y1 - y0, ax = Math.abs(dx), ay = Math.abs(dy); let n = ax > ay ? ax : ay; if (!n) return;
+    const sx = (dx * 65536 / n) | 0, sy = (dy * 65536 / n) | 0, L2 = dx * dx + dy * dy; if (L2 > R2) n = (n * Math.sqrt(R2 / L2)) | 0;
+    for (let k = 1, x = (x0 << 16) + 32768 + sx, y = (y0 << 16) + 32768 + sy; k <= n; k++, x += sx, y += sy) { const q = (y >> 16) * w + (x >> 16); out[q] = 1; if (B[q] && k > 1) return; }
+  };
+  for (let x = 0; x < w; x++) { ray(x, 0); ray(x, h - 1); } for (let y = 1; y < h - 1; y++) { ray(0, y); ray(w - 1, y); }
+  f.rays++;
+}
+
+function finPass(all) {
+  const f = FIN, t0 = performance.now(), S = f.see, w = f.w, h = f.h, B = f.blk, L = []; let left = all ? 1e9 : f.per;
+  const eye = (id, x, y, first) => { if (spotAt(x, y) !== f.vp) return; const q = finAt(x, y); if (q < 0) return; let e = f.eyes.get(id); if (!e || e.s.length !== S.length) { e = { q: -1, s: finSquares(S.length) }; f.eyes.set(id, e); } e.on = f.n; e.at = q; if (e.q !== q && (first || left-- > 0)) { e.q = q; finLook(q, e.s); f.stir = true; } if (e.q >= 0) L.push(e); };
+  f.n++;
+  for (const pi of [me, 1 - me]) if (players[pi].active && !players[pi].dead) eye(pi, helis[pi].x, helis[pi].y, pi === me);
+  for (const e of enemies) if (e.side >= 0 && e.alive && !e.gone && isFoot(e.type)) eye(e, e.x, e.y, false);
+  for (const [k, e] of f.eyes) if (e.on !== f.n) { f.eyes.delete(k); f.stir = true; }
+  const U = []; if (typeof hostages !== 'undefined') for (const q of hostages) if (q.alive && q.untie && spotAt(q.x, q.y) === f.vp) { const a = finAt(q.x, q.y); if (a >= 0) U.push(a); }      // (being untied: the ring over him stands higher than a wall)
+  if (U.length !== f.nU) { f.nU = U.length; f.stir = true; }
+  if (!f.stir && !all) return; f.stir = false;                  // (nobody of ours moved, nothing on the floor changed)
+  if (f.roof) S.fill(1); else { S.fill(0); const A = S.w; for (const e of L) { const s = e.s.w; for (let q = 0; q < A.length; q++) A[q] |= s[q]; } }
+
+  const lv = f.lv; lv.set(S);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const q = y * w + x; if (S[q]) continue; const l = x > 0 && S[q - 1] && !B[q - 1], r = x < w - 1 && S[q + 1] && !B[q + 1], u = y > 0 && S[q - w] && !B[q - w], d = y < h - 1 && S[q + w] && !B[q + w];
+    if (B[q] ? l || r || u || d : (l && r) || (u && d)) lv[q] = 1;
+  }
+
+  const WL = f.wall, F0 = f.F, CW = w / F0, isW = (x, y) => B[y * w + x] && WL[((y / F0) | 0) * CW + ((x / F0) | 0)];
+  for (let ax = 0; ax < 2; ax++) for (let a = 0; a < (ax ? w : h); a++) { let last = -99; for (let b = 0; b < (ax ? h : w); b++) { const x = ax ? a : b, y = ax ? b : a; if (!isW(x, y)) { last = -99; continue; } const q = y * w + x; if (!lv[q]) continue; if (b - last > 1 && b - last <= f.gap) for (let c = last + 1; c < b; c++) lv[ax ? c * w + a : a * w + c] = 1; last = b; } }
+  S.set(lv);
+  const E = f.ex, F = f.F, X = FOGW.ex[0]; { const A = S.w, B4 = E.w; for (let q = 0; q < A.length; q++) B4[q] |= A[q]; }
+  for (let cy = 0; cy < h / F; cy++) for (let cx = 0; cx < w / F; cx++) {      // by cells: a floor's once half of it was seen, a wall's with any of the wall
+    const i = (f.y0 + cy) * SIZE + f.x0 + cx, c = cy * w / F + cx; if (X[i]) { f.cell[c] = 1; continue; } const wall = f.wall[cy * w / F + cx]; let n = 0;
+    for (let v = 0; v < F; v++) for (let u = 0; u < F; u++) { const q = (cy * F + v) * w + cx * F + u; if (E[q] && (!wall || f.tall[q])) n++; }
+    f.cell[c] = n > 0 ? 1 : 0; if (wall ? n > 0 : n * 2 > F * F) X[i] = 1;
+  }
+  finTarget(L, U); f.ms = Math.max(f.ms * 0.98, performance.now() - t0);
+}
+
+function finTarget(L, U) {
+  const f = FIN, w = f.w, h = f.h, P = f.pad * f.F, mw = w + 2 * P, mh = h + 2 * P, lv = f.lv, T = f.tall, n = mw * mh;
+  if (!f.tg || f.tg.length !== n) { f.tg = new Uint8Array(n); f.a = null; f.up = new Uint8Array(n); f.row = new Uint16Array(n); f.hard = new Uint8Array(n); }
+  const D = [255, Math.round(FOGW.dim * 255), 0], G = f.up, H = f.hard, WL = f.wall, CW = w / f.F; G.fill(255); H.fill(0);      // (G: the darkness; hard: as it is, not softened: a wall to its top, one of ours)
+  for (let q = 0; q < lv.length; q++) lv[q] = f.see[q] ? 2 : f.ex[q];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const q = y * w + x, l = lv[q]; if (!l) continue; let p = (y + P) * mw + x + P, d = D[l]; const t = Math.min(T[q], P); if (!t) { if (G[p] > d) G[p] = d; continue; }
+    if (f.blk[q]) for (let n = 1; n <= 3; n++) {      // (a wall running on into the dark: darker over its last three squares, whole columns of it, so it ends soft and upright)
+      let m = 9; if (x >= n && T[q - n] && f.blk[q - n]) m = Math.min(m, lv[q - n]); if (x + n < w && T[q + n] && f.blk[q + n]) m = Math.min(m, lv[q + n]); if (y >= n && T[q - n * w] && f.blk[q - n * w]) m = Math.min(m, lv[q - n * w]); if (y + n < h && T[q + n * w] && f.blk[q + n * w]) m = Math.min(m, lv[q + n * w]);
+      if (m < l) { d += (D[m] - D[l]) * (4 - n) / 4 | 0; break; }
+    }
+    const side = WL[((y / f.F) | 0) * CW + ((x / f.F) | 0)] === 2;      // (a corner's picture is as wide as the wall is thick)
+    for (let k = 0; k <= t; k++, p -= mw + 1) {
+      if (G[p] > d) G[p] = d; H[p] = 1; if (k < t) { const a = p - 1, b = p - mw; if (G[a] > d) G[a] = d; if (G[b] > d) G[b] = d; H[a] = H[b] = 1; }      // (and the two between it and the next: an upright edge, no teeth)
+      if (side) { const a = p + 1 - mw, b = p - 1 + mw; if (G[a] > d) G[a] = d; if (G[b] > d) G[b] = d; H[a] = H[b] = 1; }
+    }
+  }
+  for (let n = 0; n < L.length + U.length; n++) { const at = n < L.length ? L[n].at : U[n - L.length], top = n < L.length ? 6 : 10, x = at % w + P, y = ((at / w) | 0) + P; for (let k = 0; k <= top; k++) for (let v = -2; v <= 2; v++) for (let u = -2; u <= 2; u++) if (u * u + v * v < 7) { const a = x - k + u, b = y - k + v; if (a >= 0 && b >= 0 && a < mw && b < mh) { G[b * mw + a] = 0; H[b * mw + a] = 1; } } }
+
+  const tg = f.tg, R = f.row; let moved = false;
+  for (let y = 0; y < mh; y++) { const o = y * mw; let a = 255, b = G[o]; for (let x = 0; x < mw; x++) { const c = x + 1 < mw ? G[o + x + 1] : 255; R[o + x] = a + b + c; a = b; b = c; } }
+  for (let y = 0, q = 0; y < mh; y++) for (let x = 0; x < mw; x++, q++) { const m = ((y ? R[q - mw] : 765) + R[q] + (y + 1 < mh ? R[q + mw] : 765)) / 9 | 0, d = G[q], v = m > d && !H[q] ? m : d; if (tg[q] !== v) { tg[q] = v; moved = true; } }
+  if (!f.a) { f.a = new Uint8Array(tg); f.all = true; } if (moved) f.moving = true;
+}
+function finStep(dt) {
+  const f = FIN, vp = finSpot(); if (vp !== f.vp) { finEnter(vp); f.a = null; if (f.fl) finPass(true); return; }
+  if (vp < 0 || !f.fl || (f.t += dt) < f.every) return; f.t = 0;
+  const s = finSig(); if (s !== f.sig) { f.sig = s; finBuild(); f.stir = true; for (const e of f.eyes.values()) e.q = -1; }
+  if (f.merge) { finMerge(); f.stir = true; }
+  finPass(false);
+}
+
+const finNear = (G, x, y) => { const q = finAt(x, y); if (q < 0) return false; const w = FIN.w, u = q % w; return !!(G[q] || (u > 0 && G[q - 1]) || (u < w - 1 && G[q + 1]) || (q >= w && G[q - w]) || (q + w < G.length && G[q + w])); };
+const finSees = (x, y) => FIN.vp < 0 || !FIN.fl || spotAt(x, y) !== FIN.vp || finNear(FIN.see, x, y);
+const finKnown = (x, y) => !FOGW.on || FIN.vp < 0 || !FIN.fl || spotAt(x, y) !== FIN.vp || finNear(FIN.ex, x, y);
+
+function finCell(i) {
+  const f = FIN; if (!FOGW.on || f.vp < 0 || !f.fl) return true; const cx = i % SIZE - f.x0, cy = ((i / SIZE) | 0) - f.y0, F = f.F; if (cx < 0 || cy < 0 || cx * F >= f.w || cy * F >= f.h) return true;
+  return f.cell[cy * f.w / F + cx] === 1;
+}
+
+function fogRoomSeen(fl, r) { if (!FOGW.on || !FOGW.ex[0] || !fl || !fl.room) return true; const W0 = fl.S, H0 = fl.H || fl.S; for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) if (fl.room[y * W0 + x] === r && FOGW.ex[0][(fl.y0 + y) * SIZE + fl.x0 + x]) return true; return false; }
+
+function finMark(fl, mk, hide) { if (finKnown(mk.x, mk.y)) return mk; if (hide) return null; const rm = fl.rooms && fl.rooms[roomOf(fl, mk.x, mk.y)]; return rm && rm.c ? { x: cellX(rm.c[0], rm.c[1]), y: cellY(rm.c[0], rm.c[1]), sp: mk.sp, up: 20 } : mk; }
+
+function fogFloorsNew(d) { if (!FOGW.on || !FOGW.ex[0]) return; for (const fl of d.floors) for (let y = 0; y < (fl.H || FLOOR); y++) FOGW.ex[0].fill(0, (fl.y0 + y) * SIZE + fl.x0, (fl.y0 + y) * SIZE + fl.x0 + (fl.W || FLOOR)); }
+
+function drawFogIn(ox, oy) {
+  if (!FOGW.on) return; const f = FIN; if (finSpot() !== f.vp) finStep(0); if (f.vp < 0 || !f.fl || !f.tg) return;
+  const P = f.pad * f.F, mw = f.w + 2 * P, mh = f.h + 2 * P; let C = f.c;
+  if (!C || C.width !== mw || C.height !== mh) { if (!C) C = f.c = document.createElement('canvas'); C.width = mw; C.height = mh; f.img = C.getContext('2d', { willReadFrequently: true }).createImageData(mw, mh); f.px = new Uint32Array(f.img.data.buffer); f.all = true; }
+  const el = time - f.pt;
+  if (f.all || (f.moving && (el < 0 || el >= 0.05))) {      // (at most 20 times a second, and only while it changes; only the squares and the rows that do)
+    f.pt = time; const st = el < 0 || el > 1 ? 255 : Math.ceil(255 * el / f.fade), A = f.a, G = f.tg, D = f.px, [r, g, b] = f.col, rgb = (b << 16) | (g << 8) | r, all = f.all; let on = false, q0 = -1, q1 = 0;
+    for (let q = 0; q < A.length; q++) { const t = G[q]; let a = A[q]; if (a === t && !all) continue; a = a < t ? (a + st < t ? a + st : t) : a - st > t ? a - st : t; if (a !== t) on = true; A[q] = a; D[q] = (rgb | (a << 24)) >>> 0; if (q0 < 0) q0 = q; q1 = q; }
+    f.moving = on; f.all = false;
+    if (q0 >= 0) { const y0 = (q0 / mw) | 0, y1 = (q1 / mw) | 0; C.getContext('2d').putImageData(f.img, 0, 0, 0, y0, mw, y1 - y0 + 1); f.paints = (f.paints | 0) + 1; if (typeof GLR !== 'undefined' && GLR.touch) GLR.touch(C); }
+  }
+  if (typeof GLR !== 'undefined' && GLR.on) GLR.tag = 'fogw';
+  const hw = TW / 2, hh = TH / 2; ctx.save(); ctx.transform(hw, hh, -hw, hh, -ox, -oy); ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(C, 0, 0, mw, mh, f.x0 - 0.5 - f.pad, f.y0 - 0.5 - f.pad, mw / f.F, mh / f.F);
+  ctx.restore(); ctx.imageSmoothingEnabled = false; if (typeof GLR !== 'undefined' && GLR.on) GLR.tag = '';
+}
 
 
 
@@ -54774,7 +54990,7 @@ function diagHooks() {                                      // listeners stay on
   addEventListener('orientationchange', diagOrient); addEventListener('resize', diagOrient);
   if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', diagOrient);
   try { matchMedia('(orientation: portrait)').addEventListener('change', diagOrient); } catch (e) { /* old Safari */ }
-  document.addEventListener('visibilitychange', () => { diagNote('page', document.hidden ? 'hidden' : 'shown'); DIAG.skip = true; if (DIAG.win && !document.hidden) diagNewWindow(); });
+  document.addEventListener('visibilitychange', () => { diagNote('page', document.hidden ? 'hidden' : 'shown'); DIAG.skip = true; if (DIAG.win && !document.hidden) diagNewWindow(); if (DIAG.on && DIAG.log) diagSave(); });      // (written down now: a phone stops the clock of a page put away, and the next row that would have saved it never came)
 
   addEventListener('pageshow', (e) => { if (e.persisted && DIAG.log && DIAG.log.closed) { DIAG.log.closed = false; diagNote('page', 'back'); diagSave(); } });
   addEventListener('pagehide', () => { if (DIAG.log) { DIAG.log.closed = true; diagNote('page', 'closed'); diagSave(); } });
@@ -54805,6 +55021,15 @@ function diagArm() {                                       // each frame: is the
   else if (DIAG.arm && !['camp', 'mp', 'place'].some((k) => { const e = document.getElementById(k); return e && !e.hidden; })) diagGame();
   if (L === DIAG.log && L.game !== !DIAG.arm) { L.game = !DIAG.arm; diagSave(); }      // (a page that dies on the title is not the last game)
 }
+
+
+
+
+function diagTab(make) {
+  try { let t = sessionStorage.getItem('strike.tab'); if (!t && make) { t = Math.random().toString(36).slice(2, 10); sessionStorage.setItem('strike.tab', t); } return t || ''; } catch (e) { return ''; }
+}
+const diagEndWhy = (c) => (c.hid ? (c.same === 1 ? 'while away: THROWN OUT BY THE PHONE, the same tab came back' : c.same === 0 ? 'while away: closed by hand, or let go by the phone' : 'while hidden: the system may have closed it')
+  : c.same === 1 ? 'IN VIEW: CRASHED, the same tab came back' : c.same === 0 ? 'in view: a crash, or the app stopped' : 'killed or crashed?') + (c.gap >= 0 ? '; opened again ' + diagDur(c.gap) + ' later' : '');
 function diagStart(fresh) {
   diagHooks(); irqHooks();
   let old = null;
@@ -54813,11 +55038,11 @@ function diagStart(fresh) {
     DIAG.log = old; DIAG.on = true;
     const ended = old.closed ? 'closed normally' : 'ENDED WITHOUT CLOSING (killed or crashed?)';
     old.closed = false; old.loads = (old.loads || 1) + 1; old.builds = old.builds || [];
-    const was = old.build || old.builds[old.builds.length - 1] || '?'; old.build = BUILD;      // (the build of the page before)
+    const same = old.tab ? (diagTab() === old.tab ? 1 : 0) : undefined, was = old.build || old.builds[old.builds.length - 1] || '?'; old.build = BUILD;      // (the build of the page before)
     if (!old.builds.includes(BUILD)) old.builds.push(BUILD);
     if (ended !== 'closed normally') {                     // the page that died: its last rows, kept apart for the report
       const from = old.pageStart || 0, rows = old.rows.filter((r) => r.t >= from).slice(-DIAG_CRASH_ROWS);
-      old.crashes = (old.crashes || []).concat([{ load: old.loads - 1, from: Math.round(from), end: Math.round((old.end - old.t0) / 1000), rows, game: old.game !== false, hid: ((old.events.filter((e) => e.k === 'page' && /^(hidden|shown)$/.test(e.d)).slice(-1)[0]) || {}).d === 'hidden', build: was, at: old.end, ev: old.events.filter((e) => e.t >= from).slice(-DIAG_CRASH_EV) }]).slice(-DIAG_CRASH_KEEP);
+      old.crashes = (old.crashes || []).concat([{ load: old.loads - 1, from: Math.round(from), end: Math.round((old.end - old.t0) / 1000), rows, game: old.game !== false, hid: ((old.events.filter((e) => e.k === 'page' && /^(hidden|shown)$/.test(e.d)).slice(-1)[0]) || {}).d === 'hidden', build: was, same, gap: Math.round((Date.now() - old.end) / 1000), at: old.end, ev: old.events.filter((e) => e.t >= from).slice(-DIAG_CRASH_EV) }]).slice(-DIAG_CRASH_KEEP);
     }
     if (old.rep && old.game && ended !== 'closed normally') old.rep.died = true;      // (its report goes now: report.js)
     diagNote('page', 'reload #' + old.loads + ', previous page ' + ended + ' at ' + Math.round((old.end - old.t0) / 1000) + ' s');
@@ -54827,6 +55052,7 @@ function diagStart(fresh) {
     DIAG.on = true;
     diagNote('page', 'recording started');
   }
+  DIAG.log.tab = diagTab(true);
   DIAG.log.pageStart = diagT();                            // (this page's rows start here: a crash keeps them, above)
   DIAG.orient = ''; diagOrient(); DIAG.audio = ''; diagAudio(); DIAG.last = {};
   DIAG.prev = null; diagNewWindow(); clearInterval(DIAG.timer); DIAG.timer = setInterval(diagTick, DIAG_EVERY); diagSave();
@@ -54893,10 +55119,10 @@ function diagReport() {
   const evText = diagEvLine;
   if (L.last) part('THE LAST GAME', () => {                // the game before this one, when its page ended without closing (diagGame). Any field may be
     const c = L.last, R = c.rows || [], E = c.ev || [];     // missing: a record an older build left (#1644: no `at`, and the report threw)
-    return [(c.game === undefined ? 'THE PAGE BEFORE ENDED WITHOUT CLOSING, IN A GAME OR ON THE TITLE: UNKNOWN (' : c.game ? 'LAST GAME ENDED WITHOUT CLOSING (' : 'THE PAGE BEFORE ENDED WITHOUT CLOSING, ON THE TITLE (') + (c.hid ? 'while hidden: the system may have closed it' : 'killed or crashed?') + '): build ' + (c.build || '?') + ' · ' + (c.end >= c.from ? diagDur(c.end - c.from) : '?') + ' long, to ' + day(c.at) + ' · its last ' + R.length + ' rows and ' + E.length + ' events:',
+    return [(c.game === undefined ? 'THE PAGE BEFORE ENDED WITHOUT CLOSING, IN A GAME OR ON THE TITLE: UNKNOWN (' : c.game ? 'LAST GAME ENDED WITHOUT CLOSING (' : 'THE PAGE BEFORE ENDED WITHOUT CLOSING, ON THE TITLE (') + diagEndWhy(c) + '): build ' + (c.build || '?') + ' · ' + (c.end >= c.from ? diagDur(c.end - c.from) : '?') + ' long, to ' + day(c.at) + ' · its last ' + R.length + ' rows and ' + E.length + ' events:',
       ...R.map(rowText), ...E.map((e) => '  ' + evText(e))];
   });
-  for (const c of L.crashes || []) part('A PAGE THAT ENDED', () => ['PAGE ' + c.load + ' ENDED WITHOUT CLOSING at ' + c.end + ' (its rows from ' + c.from + '), last ' + (c.rows || []).length + ':', ...(c.rows || []).map(rowText)]);      // pages that ended without closing: their last rows, always
+  for (const c of L.crashes || []) part('A PAGE THAT ENDED', () => ['PAGE ' + c.load + ' ENDED WITHOUT CLOSING at ' + c.end + ' (' + diagEndWhy(c) + '; its rows from ' + c.from + '), last ' + (c.rows || []).length + ':', ...(c.rows || []).map(rowText)]);      // pages that ended without closing: their last rows, always
   part('FIRST DRAW', () => { const F = L.fd; return F && ('FIRST DRAW (a texture drawn the first time after its upload; out = the gap outside the script after the frame): frames with one ' + F.a + ' (' + F.n + ' textures, ' + Math.round(F.mb) + ' MB), mean out ' + (F.a ? diagR(F.aOut / F.a) : 0) + ' ms; frames with only warm-ups ' + F.w + ', mean out ' + (F.w ? diagR(F.wOut / F.w) : 0) + ' ms; others ' + F.b + ', mean out ' + (F.b ? diagR(F.bOut / F.b) : 0) + ' ms; slow frames after a first draw ' + F.slowA + ', after warm-ups ' + F.slowW + ', of ' + F.slow + '; warmed ' + F.warm + (typeof GLR !== 'undefined' && /[?&]warm=0/.test(location.search) ? ' (warm=0)' : '')); });
   part('ZOOMS', diagZoomLines);
   part('UPLOAD TIMES', diagUp);
@@ -57684,6 +57910,49 @@ function steerSmooth(want, dt) {
   player.steerAt = time;
   return player.steerA;
 }
+
+
+
+
+
+const ROADK = { on: !/[?&]lane=0(&|$)/.test(typeof location !== 'undefined' ? location.search : ''), near: 12 * Math.PI / 180, gone: 18 * Math.PI / 180, along: 0.9, need: 3, turn: 4, look: 46, ahead: 0.32, R: 60, see: 200, brake: 0.8, D: [[1, 0], [0, 1], [-1, 0], [0, -1]] };
+function roadCell(x, y, mk) { return x > 0 && y > 0 && x < SIZE - 1 && y < SIZE - 1 && world.at(x, y) === T.ROAD && !cellBlocks(mk, x, y, 'p'); }
+function roadRun(x, y, d, n, mk) { const [dx, dy] = ROADK.D[d]; for (let k = 1; k <= n; k++) if (!roadCell(x + dx * k, y + dy * k, mk)) return false; return true; }
+
+function roadNext(x, y, d, k, mk) {
+  const go = (e, X = x, Y = y) => [X + ROADK.D[e][0], Y + ROADK.D[e][1], e];
+  if (k !== d && k !== (d + 2) % 4 && roadRun(x, y, k, ROADK.turn, mk)) return go(k);
+  if (roadRun(x, y, d, 1, mk)) return go(d);
+  let side = null; for (const e of [(d + 1) % 4, (d + 3) % 4]) {
+    if (!roadRun(x, y, e, 1, mk)) continue; const [X, Y] = go(e); if (roadRun(X, Y, d, 2, mk)) return [X, Y, d];      // (a jog of a cell: over, and on)
+    if (roadRun(x, y, e, ROADK.turn, mk)) { if (side !== null) return null; side = e; }
+  }
+  return side === null ? null : go(side);
+}
+function roadSteer(want, dt) {
+  const pl = player, H = heli; if (!ROADK.on || !world || want === null) { pl.road = null; return null; }
+  const q = (want - Math.PI / 4) / (Math.PI / 2), k = ((Math.round(q) % 4) + 4) % 4, off = Math.abs(q - Math.round(q)) * Math.PI / 2, mk = moveKind(pl.kind);
+  let F = pl.road; if (F && (F.k !== k || off > ROADK.gone || time - F.t > 0.3 || time < F.t)) F = pl.road = null;
+  const mx = mapX(H.x, H.y), my = mapY(H.x, H.y), cx = Math.round(mx), cy = Math.round(my);
+  if (!F) {
+    if (off > ROADK.near || Math.abs(angDiff(H.heading, Math.PI / 4 + k * Math.PI / 2)) > ROADK.along || !roadCell(cx, cy, mk) || !roadRun(cx, cy, k, ROADK.need, mk)) return null;
+    F = pl.road = { k, d: k, x: cx, y: cy, t: time };
+  }
+  F.t = time;
+
+  if (Math.hypot(mx - F.x, my - F.y) > 2.5) { pl.road = null; return null; }
+  for (let n = 0; n < 4; n++) { const N = roadNext(F.x, F.y, F.d, k, mk); if (!N || Math.hypot(mx - N[0], my - N[1]) >= Math.hypot(mx - F.x, my - F.y)) break; [F.x, F.y, F.d] = N; }
+  if (F.d === k) { const a = k % 2 ? cx : cy, b = k % 2 ? F.x : F.y; if (a !== b && roadCell(cx, cy, mk) && roadRun(cx, cy, k, ROADK.need, mk)) { F.x = cx; F.y = cy; } }      // (pushed over into the next lane: that one)
+
+  const [dx, dy] = ROADK.D[F.d]; let left = (ROADK.look + Math.hypot(H.vx, H.vy) * ROADK.ahead) / 45.25, px = F.x, py = F.y, d = F.d, u = Math.max(-0.5, (mx - F.x) * dx + (my - F.y) * dy);
+  left += u; let X = px, Y = py, end = false;
+  while (left > 0) { const N = roadNext(px, py, d, k, mk); if (!N) { end = true; break; } const l = Math.hypot(N[0] - px, N[1] - py), s = Math.min(1, left / l); X = px + (N[0] - px) * s; Y = py + (N[1] - py) * s; left -= l; [px, py, d] = N; }
+  if (end && Math.hypot(X - mx, Y - my) < 0.8) { pl.road = null; return null; }
+
+  F.bend = null; for (let n = 0, x = F.x, y = F.y, e = F.d, l = -u; n < 5 && l * 45.25 < ROADK.see; n++) { const N = roadNext(x, y, e, k, mk); if (!N) break; if (N[2] !== e) { F.bend = Math.max(0, l * 45.25 - ROADK.R); break; } l++; [x, y, e] = N; }
+  return Math.atan2((Y - my) + (X - mx), (X - mx) - (Y - my));
+}
+function bendPace(top, w, F) { return Math.sqrt(w * w + 2 * ROADK.brake * top * F.bend); }      // (w: the pace it can turn at; as far off as it still can brake to it)
 function steerBack(want, dt) {
   const d = Math.abs(angDiff(heli.heading, want));
 
@@ -58462,7 +58731,7 @@ function toggleMode() { controlMode = controlMode === 'DIRECT' ? 'CLASSIC' : 'DI
 
 
 
-const KEY_GRACE = 0.1, KEY_SWING = 5, KEY_SNAP = 1.75;
+const KEY_GRACE = 0.1, KEY_SWING = 5, KEY_SNAP = 1.75, KEY_SNAP_V = 1.4;      // (_V: a ground vehicle's pairs of keys lie 90 degrees apart, not 127 and 53: from one to the next at once)
 
 
 
@@ -58523,8 +58792,10 @@ function keyMove(dt) {
   if (KM.hold > 0) { KM.hold -= dt; if (KM.hold > 0) b = KM.held; else KM.held = b; }
   const x = (b & 2 ? 1 : 0) - (b & 1 ? 1 : 0), y = (b & 8 ? 1 : 0) - (b & 4 ? 1 : 0);
   if (!x && !y) { KM.a = null; return [0, 0]; }                                       // opposite keys cancel
-  const want = Math.atan2(y * 2, x);                                                  // the ground angle the keys point
-  KM.a = KM.a === null || Math.abs(angDiff(KM.a, want)) > KEY_SNAP ? want : rotateToward(KM.a, want, KEY_SWING * dt);
+
+
+  const want = Math.atan2(x && ROADK.on && isGroundVeh(player.kind) ? y : y * 2, x);
+  KM.a = KM.a === null || Math.abs(angDiff(KM.a, want)) > (ROADK.on && isGroundVeh(player.kind) ? KEY_SNAP_V : KEY_SNAP) ? want : rotateToward(KM.a, want, KEY_SWING * dt);
   const sx = Math.cos(KM.a), sy = Math.sin(KM.a) * 0.5, len = Math.hypot(sx, sy);    // back to the screen (the stick is screen-space)
   return [sx / len, sy / len];
 }
@@ -58614,8 +58885,8 @@ function step(dt) {
     } else if (mag > CONFIG.deadZone) {
 
       const gx = sx, gy = sy * 2, gl = Math.hypot(gx, gy);
-      const want = aimNudge(me, Math.atan2(gy, gx)), speed = top * (wheeled ? stickPush(mag) : Math.min(mag, 1));     // (vehicles: stickPush; aim help: facing pulled toward a target)
-      const thumb = wheeled && !mTurn && stick.id !== -1 && Math.abs(heli.vx * Math.cos(heli.heading) + heli.vy * Math.sin(heli.heading)) > STEER.moving * top;      // (the touch stick, under way: keys do not wobble, and stopped you aim)
+      const lane = wheeled && !mTurn ? roadSteer(Math.atan2(gy, gx), dt) : null, want = lane !== null ? lane : aimNudge(me, Math.atan2(gy, gx)); let speed = top * (wheeled ? stickPush(mag) : Math.min(mag, 1));     // (vehicles: stickPush; aim help: facing pulled toward a target)
+      const thumb = wheeled && !mTurn && lane === null && stick.id !== -1 && Math.abs(heli.vx * Math.cos(heli.heading) + heli.vy * Math.sin(heli.heading)) > STEER.moving * top;      // (the touch stick, under way: keys do not wobble, and stopped you aim)
       const bk = (wheeled || (kind.air && HELI_BACK.on)) && !mTurn, back = bk && steerBack(want, dt), ask = bk && !back && player.revAsk, wantS = thumb ? steerSmooth(want, dt) : (player.steerMt = 0, player.steerA = player.steerM = want), aimH = back ? wantS + Math.PI : wantS;      // (the thumb's angle smoothed: STEER.tau; the stick pulled the opposite way: brake and back up, the tail going where it points)
       const sk = wheeled ? steerRamp(aimH, dt, thumb) : 1, trim = thumb && !player.steerOn;
 
@@ -58624,6 +58895,7 @@ function step(dt) {
       const aimT = trim ? (player.steerM + (back ? Math.PI : 0)) + angDiff(player.steerM + (back ? Math.PI : 0), aimH) * tw : aimH;      // (holding the line: trimmed slowly toward the thumb's longer average, STEER.trim)
       const TF = wheeled && vfeelOf(player.kind).pv ? vfeelOf(player.kind) : null;      // (tracks: no faster than their tracks turn them, trackTurnMax)
       const WF = wheeled && !TF && vfeelOf(player.kind).R ? vfeelOf(player.kind) : null, grip = typeof vehGrip === 'function' ? vehGrip(heli.x, heli.y, player.kind) : 1;      // (wheels: round their radius, held to their grip, wheelTurnMax)
+      if (lane !== null && player.road && player.road.bend !== null) speed = Math.min(speed, bendPace(top, TF ? ROADK.R * Math.min(kind.turn, trackTurnMax(TF, VEH[player.kind].speed, grip)) * 0.9 : WF ? 0.8 * Math.sqrt(WF.gG * PX_G * Math.max(0.2, grip) * ROADK.R) : speed, player.road));      // (down the road by itself: it slows for the bend)
       if (!mTurn && !ask && !(back && !wheeled)) heli.heading = rotateToward(heli.heading, aimT, dt * (TF ? Math.min(kind.turn * (trim ? tk : sk), trackTurnMax(TF, VEH[player.kind].speed, grip) * (vm.turn || 1)) : WF ? Math.min(kind.turn * (trim ? tk : sk), wheelTurnMax(WF, grip) * (vm.turn || 1)) : kind.turn * (wheeled ? vehTurnK(player.kind, kind) * (trim ? tk : sk) : 1)));     // (wheels turn with the speed they have; tracks pivot: VFEEL; the rate ramps up while a turn is held)
       if (ask) { tx = 0; ty = 0; }                             // (deciding on reverse: it holds its heading and rolls on, steerBack)
       else if (wheeled && back) {
@@ -60072,7 +60344,7 @@ function draw(dt) {
       const x = (s + d) >> 1, y = (s - d) >> 1;
       if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) continue;
       const i = y * SIZE + x, cx = d * hw - ox, cy = s * hh - oy - world.lift[i];
-      if (hidden(i)) continue;
+      if (hidden(i) || (VI >= 0 && !finCell(i))) continue;      // (finCell: nothing of this cell seen yet, fog.js FIN)
       if (DOORS.m.size) { const dj = i + SIZE + 1, dd = DOORS.m.get(dj); if (dd && dd.a > 0 && world.large[dj] >= 0) doorBack(world.large[dj], cx - LARGE.ax, (s + 2) * hh - oy - world.lift[dj] - LARGE.ay); }   // an open door two rows down: the inside seen through it, before whoever stands in it
       if (VI >= 0 && INS[i] && cy - 130 > H) continue;          // indoors nothing stands 130 px tall: rows that far below the screen draw nothing on it (a signature floor has many, level-variety.md phase 2)
       const sp0 = world.small[i], gd = isGate(sp0) || isRuinGate(sp0) || isTwr2(sp0) ? gateDraw(i, sp0) : null, sp = gd ? gd[0] : sp0, gc = gd ? gd[1] : -1;   // (a gate: open, hurt or ruined, GATE)
@@ -60146,7 +60418,9 @@ function draw(dt) {
     for (const it of DOOR_GHOST.list) if (!(it.k === 'enemy' && (!it.e.alive || isGroundVeh(it.e.type)))) drawDynamicRow([it], ox, oy);
     ctx.globalAlpha = a0; DOOR_GHOST.on = false;
   }
-  if (VI < 0) drawEdgeFog(ox, oy);
+  const inFog = VI >= 0 && FOGW.on;      // (rounds, blasts and smoke in a building go under the dark: a flash in a room not seen lights nothing up, you hear it)
+  if (inFog) { drawShots(ox, oy); drawParticles(ox, oy); if (typeof drawFx === 'function') drawFx(ox, oy); }
+  if (VI < 0) drawEdgeFog(ox, oy); else drawFogIn(ox, oy);      // (indoors: the rooms not seen yet black, those out of sight now dim, fog.js FIN)
   if (VI < 0 && FOGW.on) drawFogW(ox, oy);   // (?fog=1: unexplored ground black, explored ground out of sight dim, fog.js)          // the map's edge goes into dark fog: over the ground and what stands on it, under what flies
 
   if (dP) diagPh('rows', dP, uP3);
@@ -60173,9 +60447,7 @@ function draw(dt) {
     ctx.fillStyle = '#0c1014'; ctx.fillRect(hx - 5, hy + 3, 2, 4); ctx.fillRect(hx - 3, hy + 3, 2, 2);
     ctx.fillRect(hx + 1, hy + 3, other === 0 ? 2 : 4, 1); ctx.fillRect(hx + (other === 0 ? 1 : 3), hy + 4, 2, other === 0 ? 3 : 1); if (other === 1) { ctx.fillRect(hx + 1, hy + 5, 2, 2); ctx.fillRect(hx + 1, hy + 6, 4, 1); }
   }
-  drawShots(ox, oy);
-  drawParticles(ox, oy);
-  if (typeof drawFx === 'function') drawFx(ox, oy);
+  if (!inFog) { drawShots(ox, oy); drawParticles(ox, oy); if (typeof drawFx === 'function') drawFx(ox, oy); }
   if (typeof drawWar === 'function') drawWar(ox, oy);         // tracers, flares, distant flashes and smoke, jets (war.js)
   if (VI < 0) skyDraw(ox, oy);                                // the night's and the weather's veil, the lights over it, rain (fx.js)
 
@@ -61958,13 +62230,13 @@ loadImages().then(() => {
 
 
 
-const vnumLabel = (n) => 'v' + Math.floor(n / 100) + '.' + String(n % 100).padStart(2, '0');
+const vnumLabel = (t) => (/^\d+\.\d\d+\.\d\d+$/.test(t) ? 'v' + t : '');      // (vnum.txt's text; anything else: no number)
 function verText() { return VNUM || BUILD.slice(0, 7); }
 { const e = document.getElementById('t-ver'); if (e) e.textContent = verText(); }      // (the title's corner)
 function vnumOf(v, then) {           // the number of the newer build v, from the site's counter (only while it still names v)
   if (!/^https?:/.test(location.protocol)) return;
   Promise.all(['vnum.txt', 'version.txt'].map((f) => fetch(new URL(f + '?t=' + Date.now(), location.href).href, { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')))).then(([n, h]) => {
-    n = (n || '').trim(); if (/^\d+$/.test(n) && (h || '').trim() === v) then(vnumLabel(+n));
+    n = vnumLabel((n || '').trim()); if (n && (h || '').trim() === v) then(n);
   }).catch(() => {});
 }
 let updateSeen = null;
