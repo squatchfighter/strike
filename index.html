@@ -116,7 +116,7 @@
   #camp button.map b { display: block; font-weight: normal; margin-top: 2px; }
   #camp button.map.won .tag { color: #7cc85a; }
   #camp .row.more > button { min-width: 0; padding-left: 4px; padding-right: 4px; letter-spacing: 0; }
-  @media (max-width: 620px) { #camp .row.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; } #camp .row.more > button { margin: 0; } }
+  @media (max-width: 620px) and (orientation: portrait) { #camp .row.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; } #camp .row.more > button { margin: 0; } }
   #camp button.map.cur { border-color: var(--yellow); }
   #camp button.map.next { background: #4a4210; border-color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); } #camp button.map.next .n, #camp button.map.next .tag { color: var(--yellow); }      /* (the one to play next: the only filled tile) */
   button.armed { background: #7a1c14 !important; border-color: #ff8a70 !important; color: #fff !important; }
@@ -162,7 +162,7 @@
   /* base screen */
   /* base screen: a tile is its picture (the most detailed there is: unitThumb), its name and its price; the badges sit on the picture */
   #menu .kits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-  @media (max-width: 620px) { #menu .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) and (orientation: portrait) { #menu .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   #menu .shop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   #menu button.kit, #menu button.buy { position: relative; min-width: 0; margin: 0; padding: 3px 5px 5px !important; text-align: center; background: var(--panel2); border-color: var(--line); font-size: 12px; letter-spacing: 0;
         display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 6px; }
@@ -209,7 +209,7 @@
   #menu .sdef { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; }          /* a site's DEFENSES (sites.js openSite): the map of the lot left, the rest right */
   #menu .sdef > p.sec:first-child { grid-column: 1 / -1; } #menu .sdef > .tmap { grid-column: 1; } #menu .sdef > .wallr { grid-column: 1; }      /* (2026-12-19: laid out as a base's DEFENSES page: the map and the walls' tiles left, the picked spot's tiles right) */
   #menu .sdef > .tpanel { grid-column: 2; grid-row: 2 / span 2; } #menu .sdef > :not(.tmap):not(p.sec:first-child):not(.tpanel):not(.wallr) { grid-column: 2; }
-  @media (max-width: 620px) { #menu .sdef { display: block; } }
+  @media (max-width: 620px) and (orientation: portrait) { #menu .sdef { display: block; } }
   @media (max-height: 430px) { #menu .sdef .tmap { zoom: 0.6; margin: 0 auto; } #menu .sdef .tpanel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     #menu .sdef .tpanel { gap: 3px 6px; padding: 2px 6px; font-size: 10px; } #menu .sdef .tpanel button { padding: 3px 6px; font-size: 10px; } #menu .sdef p.sec { margin: 2px 0 !important; } #menu .sdef p.note { margin: 0 0 2px !important; padding: 3px 8px; } }      /* (a phone: the HUD's wider letters wrap the tower's line onto two rows, which pushed the panel 24 px past the screen; the lines above it give the room back, 2026-12-07) */
   #menu p.note { margin: 2px 0 2px !important; padding: 6px 10px; background: rgba(143,216,236,0.1); border-left: 3px solid var(--cyan); color: #e8f6ff; font-size: 12px; }
@@ -252,13 +252,13 @@
   #camp .carfoot #car-tip { min-height: 2.9em; margin: 6px 0 0; color: var(--text); border-top: 1px solid var(--line); padding-top: 4px; }
   /* a small screen: one part of the career at a time */
   #camp .cartabs { display: none; }
-  @media (max-width: 620px), (max-height: 500px) {
+  @media (max-width: 620px) and (orientation: portrait), (max-height: 500px) {
     #camp .cartabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 6px 0 8px; }
     #camp .cartabs button { margin: 0; padding: 7px 2px; min-width: 0; font-size: 11px; letter-spacing: 1px; } #camp .cartabs button.on { border-color: var(--yellow); color: var(--yellow); }
     #camp .career .cpane { display: none; }
     #camp .career[data-tab=rank] .cpane[data-p=rank], #camp .career[data-tab=doc] .cpane[data-p=doc], #camp .career[data-tab=badge] .cpane[data-p=badge] { display: block; }
   }
-  @media (max-width: 620px) { #camp .career .docs { grid-template-columns: minmax(0, 1fr); } #camp .career .badges { grid-template-columns: 1fr 1fr; } #camp .career .ladder { grid-template-columns: minmax(0, 1fr); } #camp button.doc { padding: 4px 8px; } }
+  @media (max-width: 620px) and (orientation: portrait) { #camp .career .docs { grid-template-columns: minmax(0, 1fr); } #camp .career .badges { grid-template-columns: 1fr 1fr; } #camp .career .ladder { grid-template-columns: minmax(0, 1fr); } #camp button.doc { padding: 4px 8px; } }
   /* upgrades */
   #camp .upgs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   #camp button.buy { margin: 0; padding: 8px 10px; text-align: left; background: var(--panel2); border-color: var(--line); }
@@ -281,14 +281,14 @@
   #menu .tpanel button.pict:has(> img) { position: relative; } #menu .tpanel button.pict:has(> img) i { position: absolute; top: 2px; right: 5px; text-shadow: 0 1px 2px #000, 0 0 4px #000; } body.keys #menu .tpanel button.pict[data-hk]:has(> img) i { right: 16px; }
   body.keys #menu button.tdot[data-hk]::after { right: -9px; bottom: -9px; background: #000; } body.keys #menu .tmap button:not(.tdot)[data-hk]::after { right: 0; bottom: -9px; background: #000; }
   body.keys #camp button.map[data-hk]::after { bottom: 50%; transform: translateY(50%); }
-  @media (max-width: 620px), (max-height: 430px) {
+  @media (max-width: 620px) and (orientation: portrait), (max-height: 430px) {
     #mp .box, #place .box, #camp .box, #menu .box { padding: 0 12px 12px; max-height: 96vh; max-height: 96dvh; } .hd { margin: 0 -12px 8px; padding: 8px 12px; }
     #menu button.kit, #menu button.buy { font-size: 10px; padding: 2px 3px 3px !important; column-gap: 3px; } #menu button.buy .own { font-size: 9px !important; }
     #menu button.ctab { min-height: 32px; font-size: 11px; letter-spacing: 0; } #menu .ctabs { margin: 4px 0; }
     #menu .tmap { zoom: 0.72; } #menu-body > button { padding: 8px 6px; font-size: 12px; }
     #menu .box { width: min(94vw, 560px); } #menu.base .box { width: min(98vw, 760px); } }
   /* a phone upright: the base's map above, its buttons under it */
-  @media (max-width: 620px) { #menu .cpanel[data-tab=def]:not([hidden]) { display: block; } }
+  @media (max-width: 620px) and (orientation: portrait) { #menu .cpanel[data-tab=def]:not([hidden]) { display: block; } }
   /* a phone on its side: all eight tiles of a tab in one row, the base's map small beside its buttons */
   @media (max-height: 430px) { #menu.base .box { width: min(98vw, 900px); } #menu .shop { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
     #menu { --tile: 48px; } #menu .cpanel[data-tab=def] .tmap { zoom: 0.6; margin: 0 auto; } #menu .cpanel[data-tab=def] .tpanel { grid-template-columns: repeat(3, minmax(0, 1fr)); } #menu .tpanel button.pict, #menu .wallr button.pict { letter-spacing: 0; font-size: 10px; padding: 3px 4px !important; }      /* (two a row on a short screen: SENTRY joined the guard's two, TOWER_MOUNT) */ #menu .cpanel[data-tab=def] .tpanel { gap: 3px 6px; padding: 2px 6px; font-size: 10px; } #menu .cpanel[data-tab=def] .tpanel button, #menu .cpanel[data-tab=def] .row button { padding: 4px 6px; font-size: 10px; }
@@ -397,14 +397,14 @@
   html.phone #menu .shop button.buy:disabled i { position: absolute; grid-area: auto; left: 0; right: 0; top: 32%; text-align: center; font-size: 1em; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
   /* the career's pane, the briefing's map */
   html.phone #camp .career .cpane { flex: 1 1 auto; } html.phone #camp .carfoot:has(> #car-tip:empty) { display: none; }
-  html.phone #menu.base .hd .cred { font-size: calc(22 * var(--u)); } @media (max-width: 620px) { html.phone #menu.base #menu-body > p.note { zoom: var(--tz, 1); } }
+  html.phone #menu.base .hd .cred { font-size: calc(22 * var(--u)); } @media (max-width: 620px) and (orientation: portrait) { html.phone #menu.base #menu-body > p.note { zoom: var(--tz, 1); } }
   html.phone #menu.base .ctabs, html.phone #camp .mbar, html.phone #camp .career > p.fine, html.phone #camp .cartabs { zoom: var(--tz, 1); } html.phone #menu.base #menu-body { row-gap: calc(6px * var(--tz, 1)); }      /* (one size and place on every tab: fitPhone) */
   html.phone #camp .career[data-tab=rank] .cpane[data-p=rank], html.phone #camp .career[data-tab=doc] .cpane[data-p=doc], html.phone #camp .career[data-tab=badge] .cpane[data-p=badge] { display: flex; flex-direction: column; }
   html.phone #camp .career .cpane > .ladder, html.phone #camp .career .cpane > .docs, html.phone #camp .career .cpane > .badges { flex: 1 1 auto; max-height: calc(170 * var(--u)); grid-auto-rows: 1fr; }
   html.phone #camp .career .ladder > div, html.phone #camp button.doc { align-content: center; }
   /* a phone on its side: the line that needs no row of its own stands in the heading's bar */
-  @media (max-width: 620px) { html.phone #menu .shop { grid-template-columns: repeat(2, minmax(0, 1fr)); } html.phone #menu .tpanel:has(> button:nth-of-type(5) > img), html.phone #menu .tpanel:has(.oadr button:nth-of-type(5) > img) { grid-template-columns: repeat(3, minmax(0, 1fr)); } html.phone #menu .cpanel[data-tab=def] .row.oadr:has(> button:nth-of-type(5) > img) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 621px) {
+  @media (max-width: 620px) and (orientation: portrait) { html.phone #menu .shop { grid-template-columns: repeat(2, minmax(0, 1fr)); } html.phone #menu .tpanel:has(> button:nth-of-type(5) > img), html.phone #menu .tpanel:has(.oadr button:nth-of-type(5) > img) { grid-template-columns: repeat(3, minmax(0, 1fr)); } html.phone #menu .cpanel[data-tab=def] .row.oadr:has(> button:nth-of-type(5) > img) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 621px), (orientation: landscape) {
     html.phone #menu .tpanel { --tile: min(82px, 9.4vw, 20.5vh); } html.phone #menu .wallr { --tile: 42px; }
     html.phone #menu.base #menu-body > p.note:first-child, html.phone #camp-body > .row.modes {
       position: absolute; top: calc(var(--st) + 4 * var(--u)); left: calc(var(--sl) + 200 * var(--u)); right: calc(var(--sr) + 180 * var(--u)); height: calc(44 * var(--u)); line-height: calc(44 * var(--u)); min-height: 0;
@@ -420,11 +420,14 @@
     html.phone #menu-body > .obj.two:first-child { grid-column: 1; grid-row: 1; align-self: center; } html.phone #menu-body > .bmap { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 100%; height: auto; }
     html.phone #menu-body > .obj.two > div { flex-wrap: wrap; } html.phone #menu-body > .obj.two i { width: 100%; } html.phone #menu-body > p.bkey { grid-column: 1; grid-row: 2; letter-spacing: 0; white-space: nowrap; }
   }
-  @media (min-width: 621px) and (max-width: 799px), (min-width: 621px) and (max-height: 369px) {      /* (the SE, and under Safari's bars: the gaps go first, so the plan's dots keep their size. Astra round 28) */
+  @media (orientation: landscape) and (max-width: 799px), (orientation: landscape) and (max-height: 369px) {      /* (the SE, and under Safari's bars: the gaps go first, so the plan's dots keep their size. Astra round 28) */
     html.phone #menu .cpanel[data-tab=def] > p.sec:first-child, html.phone #menu .sdef > p.sec:first-child { margin: 0 !important; line-height: 1.1; } html.phone #menu.base .ctabs { margin: 0 0 4px; }
     html.phone #menu .wallr { --tile: 36px; } html.phone #menu .cpanel[data-tab=def] .tmap, html.phone #menu .sdef .tmap { zoom: 0.62; }
   }
-  @media (max-width: 620px) {      /* (upright: the tiles' pictures take what height is left over, so the plan keeps its size) */
+  @media (orientation: landscape) and (max-width: 620px) {      /* (the first SE sideways, 568x320, Astra round 187: its letters) */
+    html.phone #menu .tmap button.gdot { font-size: 18px !important; } html.phone #menu .tmap button.tall { font-size: 17px !important; } html.phone #menu.base .cpanel[data-tab=def] .tpanel:has(> button:nth-of-type(5)) { grid-template-columns: repeat(5, minmax(min-content, 1fr)); } html.phone #menu .tpanel:has(> button:nth-of-type(5)) button.pict { grid-template-columns: auto; padding: 3px 1px !important; } html.phone #menu .tpanel:has(> button:nth-of-type(5)) button.pict img { width: min(100%, 46px); margin: 0; } #menu div.faq { font-size: 9.1px; line-height: 1.25; } #menu div.faq p { margin: 0 0 3px; padding: 2px 6px; }
+  }
+  @media (max-width: 620px) and (orientation: portrait) {      /* (upright: the tiles' pictures take what height is left over, so the plan keeps its size) */
     html.phone #menu .cpanel[data-tab=def] .tpanel, html.phone #menu .sdef .tpanel { --tile: min(82px, 7.6vh); } html.phone #menu .wallr { --tile: min(64px, 6vh); }
     html.phone #menu .cpanel[data-tab=def] > p.sec:first-child, html.phone #menu .sdef > p.sec:first-child { margin: 0 !important; line-height: 1.1; } html.phone #menu.base .ctabs { margin: 0 0 4px; }
   }
@@ -444,7 +447,7 @@
 <div id="title" hidden><img id="title-art" alt=""><img id="title-logo" alt="JOINT FIRES"><div class="tag">AIR AND GROUND WAR</div><div id="t-ver" data-v></div>
   <div class="menu"><div class="go"><button class="main" id="t-continue">CONTINUE</button><button id="t-new" hidden>NEW CAMPAIGN</button></div><div class="row2"><button id="t-multi">PLAY TOGETHER</button><button id="t-opts">OPTIONS</button><button id="t-faq">FAQ</button></div></div></div>
 <div id="menu" hidden><div class="box"><div class="hd"><h2>PAUSED</h2><span id="menu-cr" class="cred" data-v title="Credits"></span><button id="menu-close" class="x" onclick="closeMenu()" title="Close (Esc)">&#x2715;</button></div><div id="menu-body"></div></div></div>
-<div id="mp" hidden><div class="box"><div class="hd"><h2>TWO PLAYERS</h2><button id="mp-close" class="x" onclick="closeMulti()" title="Close (Esc)">&#x2715;</button></div><div id="mp-body"></div></div></div>
+<div id="mp" hidden><div class="box"><div class="hd"><h2>TWO PLAYERS</h2><button id="mp-close" class="x" onclick="mpX()" title="Close (Esc)">&#x2715;</button></div><div id="mp-body"></div></div></div>
 <div id="place" hidden><div class="box"><div class="hd"><h2>REAL PLACE</h2><button id="place-close" class="x" onclick="closePlace()" title="Close (Esc)">&#x2715;</button></div><div id="place-body"></div></div></div>
 <div id="camp" hidden><div class="box"><div class="hd"><h2 id="camp-title">CAMPAIGN</h2><button id="camp-close" class="x" title="Close (Esc)" onclick="if ($('cloud-token')) { const r = $('cloud-repo').value.trim(), t = $('cloud-token').value.trim(); if (r && t) lsSet(CLOUD_KEY, { repo: r, token: t }); } campX()">&#x2715;</button></div><div id="camp-body"></div></div></div>
 <div id="rotate">ROTATE YOUR PHONE<br>TO LANDSCAPE</div>
@@ -458,8 +461,8 @@ const ICON_JPG = [];
 const CAMO_DEF = {"ramp":{"w":{"friendly":[[0.0,"0d140d"],[0.2,"2d3922"],[0.36,"5d5d34"],[0.52,"879253"],[0.72,"afba75"],[1.0,"f5fbc9"]],"enemy":[[0.0,"130f0a"],[0.12,"3c3121"],[0.22,"625338"],[0.38,"b49567"],[0.6,"d6b988"],[1.0,"fbf3d0"]]},"d":{"friendly":[[0.0,"1b150e"],[0.2,"5c4e39"],[0.36,"9a865e"],[0.52,"d6c090"],[0.72,"f6e3b2"],[1.0,"ffffee"]],"enemy":[[0.0,"130e0a"],[0.12,"4e3b29"],[0.22,"7c5b3f"],[0.38,"d49f6d"],[0.6,"ffd094"],[1.0,"ebc9a4"]]},"u":{"friendly":[[0.0,"111415"],[0.2,"394045"],[0.36,"606a6e"],[0.52,"909ca6"],[0.72,"b9c5cc"],[1.0,"fcffff"]],"enemy":[[0.0,"130f0b"],[0.12,"3f3023"],[0.22,"664f38"],[0.38,"b38d65"],[0.6,"d6af83"],[1.0,"fff1d0"]]}},"helmet":{"w":"4e4a32","d":"6c503a","u":"584532"}};
 const SND_FILES = {"ak":{"d":0.7,"f":"ak.m4a","lf":0.092,"lv":0.118},"ak_2":{"d":0.7,"f":"ak_2.m4a","lf":0.092,"lv":0.118},"ak_3":{"d":0.75,"f":"ak_3.m4a","lf":0.09,"lv":0.115},"akr":{"d":0.532,"f":"akr.m4a","lf":0.153,"lv":0.201,"new":1},"akr_2":{"d":0.55,"f":"akr_2.m4a","lf":0.158,"lv":0.208,"new":1},"akr_3":{"d":0.5,"f":"akr_3.m4a","lf":0.162,"lv":0.214,"new":1},"alarm":{"d":0.7,"f":"alarm.m4a","lf":0.023,"lv":0.023},"alarmhorn":{"d":2.601,"f":"alarmhorn.m4a","half":1,"loop":[0.15,2.4513],"lv":1},"arrive":{"d":0.68,"f":"arrive.m4a","half":1,"lf":0.096,"lv":0.097},"bike":{"d":3.625,"f":"bike.m4a","loop":[0.15,3.4748],"lv":0.834},"birds":{"d":10.24,"f":"birds.m4a","half":1,"loop":[0.15,10.0898],"lv":1},"bld_crumble":{"d":1.298,"f":"bld_crumble.m4a","half":1,"lf":0.589,"lv":0.598},"bld_crumble_2":{"d":1.279,"f":"bld_crumble_2.m4a","half":1,"lf":0.786,"lv":0.815},"bld_crumble_3":{"d":1.261,"f":"bld_crumble_3.m4a","half":1,"lf":0.671,"lv":0.691},"body_creak":{"d":0.742,"f":"body_creak.m4a","half":1,"lf":0.029,"lv":0.029},"body_creak_2":{"d":0.62,"f":"body_creak_2.m4a","half":1,"lf":0.031,"lv":0.031},"body_creak_3":{"d":0.62,"f":"body_creak_3.m4a","half":1,"lf":0.023,"lv":0.023},"bodyfall":{"d":0.512,"f":"bodyfall.m4a","lf":0.127,"lv":0.111},"bodyfall_2":{"d":0.5,"f":"bodyfall_2.m4a","lf":0.11,"lv":0.096},"bodyfall_3":{"d":0.35,"f":"bodyfall_3.m4a","lf":0.127,"lv":0.111},"bodyfall_in":{"d":0.565,"f":"bodyfall_in.m4a","lf":0.097,"lv":0.084},"boom_far":{"d":2.6,"f":"boom_far.m4a","half":1,"lf":2.303,"lv":2.303},"boom_far_2":{"d":2.6,"f":"boom_far_2.m4a","half":1,"lf":1.974,"lv":1.974},"boom_l":{"d":3.2,"f":"boom_l.m4a","lf":2.364,"lv":2.418},"boom_l_2":{"d":2.199,"f":"boom_l_2.m4a","lf":1.592,"lv":1.61},"boom_m":{"d":1.6,"f":"boom_m.m4a","lf":1.816,"lv":1.847},"boom_m_2":{"d":1.8,"f":"boom_m_2.m4a","lf":1.903,"lv":1.909},"boom_s":{"d":0.712,"f":"boom_s.m4a","lf":2.195,"lv":2.249},"boom_s_2":{"d":0.603,"f":"boom_s_2.m4a","lf":3.304,"lv":3.264},"boom_xl":{"d":4.43,"f":"boom_xl.m4a","lf":2.899,"lv":2.97},"brass":{"d":0.45,"f":"brass.m4a","lf":0.236,"lv":0.111,"new":1},"brass_2":{"d":0.441,"f":"brass_2.m4a","lf":0.191,"lv":0.165,"new":1},"breach":{"d":0.95,"f":"breach.m4a","lf":1.052,"lv":1.09},"buy":{"d":0.8,"f":"buy.m4a","lf":0.083,"lv":0.084},"buzz":{"d":0.16,"f":"buzz.m4a","lf":0.165,"lv":0.167},"cannon":{"d":1.786,"f":"cannon.m4a","lf":0.642,"lv":0.656},"cannon_2":{"d":1.8,"f":"cannon_2.m4a","lf":1.186,"lv":1.225},"cannon_3":{"d":1.795,"f":"cannon_3.m4a","lf":1.036,"lv":1.101},"cannon_far":{"d":1.8,"f":"cannon_far.m4a","half":1,"lf":1.084,"lv":1.084},"capture":{"d":3.193,"f":"capture.m4a","half":1,"lf":0.344,"lv":0.354},"cardoor":{"d":0.36,"f":"cardoor.m4a","lf":0.083,"lv":0.072},"carpass":{"d":4.0,"f":"carpass.m4a","half":1,"lf":0.097,"lv":0.085},"carpass_2":{"d":4.0,"f":"carpass_2.m4a","half":1,"lf":0.052,"lv":0.046},"cash":{"d":0.7,"f":"cash.m4a","lf":0.166,"lv":0.175},"cg":{"d":0.27,"f":"cg.m4a","lf":0.511,"lv":0.516,"new":1},"cg_2":{"d":0.27,"f":"cg_2.m4a","lf":0.524,"lv":0.531,"new":1},"cg_3":{"d":0.27,"f":"cg_3.m4a","lf":0.489,"lv":0.494,"new":1},"cg_pop":{"d":0.319,"f":"cg_pop.m4a","lf":0.171,"lv":0.152,"new":1},"cg_tail":{"d":1.3,"f":"cg_tail.m4a","lf":0.307,"lv":0.313,"new":1},"city":{"d":10.312,"f":"city.m4a","half":1,"loop":[0.15,10.1619],"lv":1.314},"click":{"d":0.117,"f":"click.m4a","lf":0.027,"lv":0.028},"climb":{"d":0.268,"f":"climb.m4a","half":1,"lf":0.087,"lv":0.077},"climb_2":{"d":0.35,"f":"climb_2.m4a","half":1,"lf":0.065,"lv":0.057},"climb_3":{"d":0.29,"f":"climb_3.m4a","half":1,"lf":0.057,"lv":0.05},"clink":{"d":0.232,"f":"clink.m4a","lf":0.367,"lv":0.341},"clink_2":{"d":0.387,"f":"clink_2.m4a","lf":0.322,"lv":0.337},"clunk":{"d":0.354,"f":"clunk.m4a","lf":0.131,"lv":0.113},"collapse":{"d":2.991,"f":"collapse.m4a","half":1,"lf":1.202,"lv":1.235},"collapse_2":{"d":2.976,"f":"collapse_2.m4a","half":1,"lf":0.821,"lv":0.827},"cookoff":{"d":1.447,"f":"cookoff.m4a","half":1,"lf":0.333,"lv":0.294},"cookoff_2":{"d":1.532,"f":"cookoff_2.m4a","half":1,"lf":0.312,"lv":0.276},"crack":{"d":0.39,"f":"crack.m4a","lf":0.137,"lv":0.123},"creak":{"d":0.929,"f":"creak.m4a","half":1,"lf":0.182,"lv":0.163},"creak_2":{"d":1.032,"f":"creak_2.m4a","half":1,"lf":0.129,"lv":0.115},"crickets":{"d":8.153,"f":"crickets.m4a","half":1,"loop":[0.15,8.0029],"lv":1},"crush_fence":{"d":0.518,"f":"crush_fence.m4a","half":1,"lf":1.452,"lv":1.46},"crush_fence_2":{"d":0.578,"f":"crush_fence_2.m4a","half":1,"lf":0.75,"lv":0.847},"crush_fence_3":{"d":0.714,"f":"crush_fence_3.m4a","half":1,"lf":0.911,"lv":1.015},"crush_wire":{"d":0.583,"f":"crush_wire.m4a","half":1,"lf":0.425,"lv":0.44},"crush_wire_2":{"d":0.587,"f":"crush_wire_2.m4a","half":1,"lf":0.439,"lv":0.452},"crush_wire_3":{"d":0.45,"f":"crush_wire_3.m4a","half":1,"lf":0.418,"lv":0.436},"debris_dirt":{"d":2.49,"f":"debris_dirt.m4a","half":1,"lf":3.555,"lv":3.384},"debris_dirt_2":{"d":2.0,"f":"debris_dirt_2.m4a","half":1,"lf":4.369,"lv":2.112},"debris_stone":{"d":2.191,"f":"debris_stone.m4a","half":1,"lf":0.905,"lv":0.918},"debris_stone_2":{"d":2.0,"f":"debris_stone_2.m4a","half":1,"lf":0.732,"lv":0.742},"deck":{"d":0.473,"f":"deck.m4a","lf":0.121,"lv":0.106},"diesel":{"d":3.309,"f":"diesel.m4a","loop":[0.15,3.1586],"lv":0.86},"ding":{"d":1.0,"f":"ding.m4a","lf":0.253,"lv":0.257},"door":{"d":0.8,"f":"door.m4a","lf":0.215,"lv":0.217},"dooropen":{"d":1.002,"f":"dooropen.m4a","lf":0.297,"lv":0.301},"dry":{"d":0.284,"f":"dry.m4a","lf":0.049,"lv":0.044},"dry_2":{"d":0.137,"f":"dry_2.m4a","lf":0.142,"lv":0.096},"engine":{"d":3.499,"f":"engine.m4a","loop":[0.15,3.3488],"lv":0.876},"farburst":{"d":1.478,"f":"farburst.m4a","half":1,"lf":0.163,"lv":0.166},"farburst_2":{"d":1.351,"f":"farburst_2.m4a","half":1,"lf":0.18,"lv":0.18},"farpop":{"d":0.95,"f":"farpop.m4a","half":1,"lf":0.225,"lv":0.237},"farpop_2":{"d":0.95,"f":"farpop_2.m4a","half":1,"lf":0.247,"lv":0.25},"farpop_3":{"d":0.95,"f":"farpop_3.m4a","half":1,"lf":0.302,"lv":0.314},"fire":{"d":6.152,"f":"fire.m4a","half":1,"loop":[0.15,6.0019],"lv":1},"fix_tap":{"d":0.429,"f":"fix_tap.m4a","half":1,"lf":0.54,"lv":0.526},"fix_tap_2":{"d":0.199,"f":"fix_tap_2.m4a","half":1,"lf":1.207,"lv":0.955},"fix_tap_3":{"d":0.146,"f":"fix_tap_3.m4a","half":1,"lf":0.628,"lv":0.602},"flak":{"d":0.591,"f":"flak.m4a","lf":0.227,"lv":0.241},"flame":{"d":0.4,"f":"flame.m4a","lf":0.101,"lv":0.101},"flesh":{"d":0.152,"f":"flesh.m4a","lf":0.261,"lv":0.235},"flesh_2":{"d":0.16,"f":"flesh_2.m4a","lf":0.121,"lv":0.102},"flesh_3":{"d":0.16,"f":"flesh_3.m4a","lf":0.141,"lv":0.118},"flesh_4":{"d":0.17,"f":"flesh_4.m4a","lf":0.141,"lv":0.111},"gate_hit":{"d":0.685,"f":"gate_hit.m4a","half":1,"lf":0.492,"lv":0.491},"gate_hit_2":{"d":0.42,"f":"gate_hit_2.m4a","half":1,"lf":0.535,"lv":0.55},"glass":{"d":0.964,"f":"glass.m4a","lf":0.478,"lv":0.362},"groan":{"d":2.5,"f":"groan.m4a","half":1,"lf":0.097,"lv":0.1},"groan_2":{"d":1.597,"f":"groan_2.m4a","half":1,"lf":0.184,"lv":0.187},"groan_3":{"d":3.226,"f":"groan_3.m4a","half":1,"lf":0.136,"lv":0.135},"groan_4":{"d":1.367,"f":"groan_4.m4a","half":1,"lf":0.223,"lv":0.223},"growl":{"d":2.242,"f":"growl.m4a","half":1,"lf":0.171,"lv":0.171},"growl_2":{"d":2.17,"f":"growl_2.m4a","half":1,"lf":0.133,"lv":0.136},"growl_3":{"d":2.4,"f":"growl_3.m4a","half":1,"lf":0.08,"lv":0.079},"gsh":{"d":0.22,"f":"gsh.m4a","lf":0.587,"lv":0.59,"new":1},"gsh_2":{"d":0.22,"f":"gsh_2.m4a","lf":0.582,"lv":0.585,"new":1},"gun":{"d":0.448,"f":"gun.m4a","lf":0.442,"lv":0.449},"gun_2":{"d":0.27,"f":"gun_2.m4a","lf":0.446,"lv":0.454},"gun_3":{"d":0.265,"f":"gun_3.m4a","lf":0.464,"lv":0.473},"gundrop":{"d":0.484,"f":"gundrop.m4a","lf":0.34,"lv":0.215},"gundrop_2":{"d":0.368,"f":"gundrop_2.m4a","lf":0.022,"lv":0.019},"hatch":{"d":0.338,"f":"hatch.m4a","lf":0.299,"lv":0.273},"hit":{"d":0.372,"f":"hit.m4a","lf":0.277,"lv":0.284},"hmg":{"d":0.6,"f":"hmg.m4a","lf":0.267,"lv":0.275},"hmg_2":{"d":0.6,"f":"hmg_2.m4a","lf":0.223,"lv":0.229},"hmg_3":{"d":0.45,"f":"hmg_3.m4a","lf":0.223,"lv":0.23},"horde_rec":{"d":6.393,"f":"horde_rec.m4a","half":1,"loop":[0.15,6.2429],"lv":1.022,"new":1},"horn":{"d":0.548,"f":"horn.m4a","lf":0.067,"lv":0.076},"howitzer":{"d":1.795,"f":"howitzer.m4a","lf":0.826,"lv":0.846},"howitzer_2":{"d":1.75,"f":"howitzer_2.m4a","lf":0.755,"lv":0.77},"hull":{"d":0.286,"f":"hull.m4a","lf":0.103,"lv":0.103},"hull_2":{"d":0.28,"f":"hull_2.m4a","lf":0.118,"lv":0.118},"hull_3":{"d":0.271,"f":"hull_3.m4a","lf":0.101,"lv":0.101},"hull_4":{"d":0.281,"f":"hull_4.m4a","lf":0.109,"lv":0.11},"hx_l":{"d":1.9,"f":"hx_l.m4a","lf":1.095,"lv":1.106,"new":1},"hx_l_2":{"d":1.9,"f":"hx_l_2.m4a","lf":1.055,"lv":1.068,"new":1},"hx_m":{"d":1.0,"f":"hx_m.m4a","lf":2.028,"lv":2.06,"new":1},"hx_m_2":{"d":1.778,"f":"hx_m_2.m4a","lf":1.232,"lv":1.243,"new":1},"hx_s":{"d":0.541,"f":"hx_s.m4a","lf":2.052,"lv":2.084,"new":1},"hx_s_2":{"d":0.79,"f":"hx_s_2.m4a","lf":2.099,"lv":2.121,"new":1},"imp_dirt":{"d":0.268,"f":"imp_dirt.m4a","lf":0.193,"lv":0.167},"imp_dirt_2":{"d":0.28,"f":"imp_dirt_2.m4a","lf":0.096,"lv":0.091},"imp_metal":{"d":0.33,"f":"imp_metal.m4a","lf":0.261,"lv":0.205},"imp_stone":{"d":0.4,"f":"imp_stone.m4a","lf":0.245,"lv":0.216},"imp_stone_2":{"d":0.349,"f":"imp_stone_2.m4a","lf":0.344,"lv":0.329},"imp_stone_3":{"d":0.347,"f":"imp_stone_3.m4a","lf":0.321,"lv":0.309},"imp_stone_4":{"d":0.227,"f":"imp_stone_4.m4a","lf":0.272,"lv":0.241},"imp_stone_5":{"d":0.344,"f":"imp_stone_5.m4a","lf":0.228,"lv":0.205},"imp_water":{"d":0.3,"f":"imp_water.m4a","lf":0.329,"lv":0.299},"insects":{"d":8.228,"f":"insects.m4a","half":1,"loop":[0.15,8.0779],"lv":1},"jet":{"d":3.8,"f":"jet.m4a","lf":0.331,"lv":0.338},"klaxon":{"d":1.578,"f":"klaxon.m4a","lf":0.767,"lv":0.816},"lmg":{"d":0.095,"f":"lmg.m4a","lf":0.623,"lv":0.612},"lmg_2":{"d":0.095,"f":"lmg_2.m4a","lf":0.604,"lv":0.589},"lmg_3":{"d":0.086,"f":"lmg_3.m4a","lf":0.648,"lv":0.608},"lob":{"d":0.35,"f":"lob.m4a","lf":0.302,"lv":0.308},"lock":{"d":0.148,"f":"lock.m4a","lf":0.037,"lv":0.037},"lowammo":{"d":0.098,"f":"lowammo.m4a","lf":0.071,"lv":0.075},"lunge":{"d":0.607,"f":"lunge.m4a","half":1,"lf":0.346,"lv":0.358},"lunge_2":{"d":0.476,"f":"lunge_2.m4a","half":1,"lf":0.258,"lv":0.264},"lunge_3":{"d":0.62,"f":"lunge_3.m4a","half":1,"lf":0.114,"lv":0.116},"m2":{"d":0.085,"f":"m2.m4a","lf":0.416,"lv":0.433,"new":1},"m2_2":{"d":0.085,"f":"m2_2.m4a","lf":0.434,"lv":0.45,"new":1},"m2_3":{"d":0.085,"f":"m2_3.m4a","lf":0.434,"lv":0.45,"new":1},"maverick":{"d":2.392,"f":"maverick.m4a","lf":0.666,"lv":0.691},"mg":{"d":0.298,"f":"mg.m4a","lf":0.219,"lv":0.22},"mg_2":{"d":0.35,"f":"mg_2.m4a","lf":0.244,"lv":0.248},"mg_3":{"d":0.1,"f":"mg_3.m4a","lf":0.24,"lv":0.242},"mg_far":{"d":0.5,"f":"mg_far.m4a","half":1,"lf":0.554,"lv":0.554},"mg_far_2":{"d":0.491,"f":"mg_far_2.m4a","half":1,"lf":0.531,"lv":0.531},"minigun":{"d":0.26,"f":"minigun.m4a","lf":0.496,"lv":0.505},"minigun_2":{"d":0.26,"f":"minigun_2.m4a","lf":0.519,"lv":0.529},"missile":{"d":1.6,"f":"missile.m4a","lf":0.527,"lv":0.568},"missile_2":{"d":1.6,"f":"missile_2.m4a","lf":0.682,"lv":0.676},"objective":{"d":1.1,"f":"objective.m4a","half":1,"lf":0.119,"lv":0.119},"pickup":{"d":0.149,"f":"pickup.m4a","lf":0.118,"lv":0.119},"pin":{"d":0.34,"f":"pin.m4a","lf":0.338,"lv":0.313},"pin_2":{"d":0.324,"f":"pin_2.m4a","lf":0.638,"lv":0.55},"pistol":{"d":0.42,"f":"pistol.m4a","lf":0.077,"lv":0.101},"pistol_2":{"d":0.62,"f":"pistol_2.m4a","lf":0.094,"lv":0.12},"plaster":{"d":0.55,"f":"plaster.m4a","half":1,"lf":0.278,"lv":0.472},"plaster_2":{"d":0.5,"f":"plaster_2.m4a","half":1,"lf":0.335,"lv":0.49},"plaster_3":{"d":0.548,"f":"plaster_3.m4a","half":1,"lf":0.397,"lv":0.716},"plaster_4":{"d":0.5,"f":"plaster_4.m4a","half":1,"lf":0.27,"lv":0.467},"plop":{"d":0.3,"f":"plop.m4a","lf":0.156,"lv":0.131},"plop_2":{"d":0.481,"f":"plop_2.m4a","lf":0.234,"lv":0.203},"plunge":{"d":1.273,"f":"plunge.m4a","lf":0.207,"lv":0.151},"radio":{"d":0.189,"f":"radio.m4a","lf":0.056,"lv":0.059},"rain":{"d":8.241,"f":"rain.m4a","half":1,"loop":[0.15,8.0911],"lv":1},"rain_lt":{"d":6.235,"f":"rain_lt.m4a","half":1,"loop":[0.15,6.0847],"lv":1},"rain_tin":{"d":3.983,"f":"rain_tin.m4a","half":1,"loop":[0.15,3.8328],"lv":1},"rearm":{"d":0.85,"f":"rearm.m4a","lf":0.176,"lv":0.157},"reload":{"d":0.586,"f":"reload.m4a","lf":0.155,"lv":0.119},"reload_2":{"d":0.82,"f":"reload_2.m4a","lf":0.18,"lv":0.158},"ric":{"d":0.42,"f":"ric.m4a","lf":0.329,"lv":0.254},"ric_2":{"d":0.403,"f":"ric_2.m4a","lf":0.366,"lv":0.303},"ric_3":{"d":0.497,"f":"ric_3.m4a","lf":0.402,"lv":0.316},"ric_4":{"d":0.533,"f":"ric_4.m4a","half":1,"lf":0.18,"lv":0.165,"new":1},"ric_5":{"d":0.5,"f":"ric_5.m4a","half":1,"lf":0.347,"lv":0.305,"new":1},"ric_6":{"d":0.45,"f":"ric_6.m4a","half":1,"lf":0.497,"lv":0.4,"new":1},"ric_7":{"d":0.45,"f":"ric_7.m4a","half":1,"lf":0.449,"lv":0.39,"new":1},"rifle":{"d":0.699,"f":"rifle.m4a","lf":0.129,"lv":0.171},"rifle_2":{"d":0.689,"f":"rifle_2.m4a","lf":0.152,"lv":0.202},"rifle_3":{"d":0.694,"f":"rifle_3.m4a","lf":0.137,"lv":0.18},"rifle_far":{"d":1.6,"f":"rifle_far.m4a","half":1,"lf":0.125,"lv":0.125},"rifle_far_2":{"d":1.594,"f":"rifle_far_2.m4a","half":1,"lf":0.23,"lv":0.23},"rk":{"d":0.868,"f":"rk.m4a","lf":0.319,"lv":0.322,"new":1},"rk_2":{"d":0.877,"f":"rk_2.m4a","lf":0.304,"lv":0.308,"new":1},"rk_3":{"d":0.87,"f":"rk_3.m4a","lf":0.285,"lv":0.288,"new":1},"rk_hiss":{"d":2.4,"f":"rk_hiss.m4a","lf":0.259,"lv":0.267,"new":1},"rocket":{"d":0.5,"f":"rocket.m4a","lf":0.354,"lv":0.325},"rocket_2":{"d":0.55,"f":"rocket_2.m4a","lf":0.322,"lv":0.318},"ropedrop":{"d":0.95,"f":"ropedrop.m4a","half":1,"lf":0.099,"lv":0.087},"rotor":{"d":2.411,"f":"rotor.m4a","loop":[0.15,2.261],"lv":0.6},"rotor_heavy":{"d":2.985,"f":"rotor_heavy.m4a","loop":[0.15,2.8346],"lv":0.598},"rotor_light":{"d":2.891,"f":"rotor_light.m4a","loop":[0.15,2.7407],"lv":0.603},"rpg":{"d":1.6,"f":"rpg.m4a","lf":0.472,"lv":0.48},"rt_ch47":{"d":3.088,"f":"rt_ch47.m4a","loop":[0.15,2.9378],"lv":0.602,"new":1},"rumble":{"d":2.495,"f":"rumble.m4a","half":1,"lf":0.563,"lv":0.563},"salvo":{"d":1.599,"f":"salvo.m4a","lf":0.419,"lv":0.429},"scream":{"d":1.8,"f":"scream.m4a","half":1,"lf":0.076,"lv":0.071},"scream_2":{"d":1.8,"f":"scream_2.m4a","half":1,"lf":0.084,"lv":0.077},"sh_ru":{"d":1.534,"f":"sh_ru.m4a","half":1,"lf":0.142,"lv":0.128},"sh_ru_2":{"d":1.34,"f":"sh_ru_2.m4a","half":1,"lf":0.117,"lv":0.105},"sh_ru_3":{"d":1.527,"f":"sh_ru_3.m4a","half":1,"lf":0.135,"lv":0.121},"sh_ru_4":{"d":0.995,"f":"sh_ru_4.m4a","half":1,"lf":0.123,"lv":0.109},"sh_ru_5":{"d":0.947,"f":"sh_ru_5.m4a","half":1,"lf":0.152,"lv":0.135},"sh_ru_6":{"d":1.113,"f":"sh_ru_6.m4a","half":1,"lf":0.12,"lv":0.107},"sh_zh":{"d":1.458,"f":"sh_zh.m4a","half":1,"lf":0.106,"lv":0.094},"sh_zh_2":{"d":1.036,"f":"sh_zh_2.m4a","half":1,"lf":0.106,"lv":0.094},"sh_zh_3":{"d":1.768,"f":"sh_zh_3.m4a","half":1,"lf":0.101,"lv":0.089},"sh_zh_4":{"d":1.255,"f":"sh_zh_4.m4a","half":1,"lf":0.107,"lv":0.095},"sh_zh_5":{"d":0.839,"f":"sh_zh_5.m4a","half":1,"lf":0.094,"lv":0.084},"sh_zh_6":{"d":1.285,"f":"sh_zh_6.m4a","half":1,"lf":0.095,"lv":0.085},"shahed":{"d":2.762,"f":"shahed.m4a","half":1,"loop":[0.15,2.6116],"lv":1.0},"shotgun":{"d":0.9,"f":"shotgun.m4a","lf":0.224,"lv":0.229},"sink":{"d":3.163,"f":"sink.m4a","half":1,"lf":0.923,"lv":0.939},"siren":{"d":5.634,"f":"siren.m4a","half":1,"loop":[0.15,5.4843],"lv":1},"sitelost":{"d":1.462,"f":"sitelost.m4a","lf":0.151,"lv":0.15},"sn_boom":{"d":2.0,"f":"sn_boom.m4a","lf":0.389,"lv":0.415,"new":1},"sniper":{"d":0.897,"f":"sniper.m4a","lf":0.481,"lv":0.481},"splash":{"d":1.6,"f":"splash.m4a","lf":1.151,"lv":1.131},"spray":{"d":6.294,"f":"spray.m4a","loop":[0.15,6.1442],"lv":1},"step_carpet":{"d":0.32,"f":"step_carpet.m4a","half":1,"lf":0.046,"lv":0.046},"step_carpet_2":{"d":0.315,"f":"step_carpet_2.m4a","half":1,"lf":0.053,"lv":0.053},"step_carpet_3":{"d":0.315,"f":"step_carpet_3.m4a","half":1,"lf":0.051,"lv":0.051},"step_carpet_4":{"d":0.312,"f":"step_carpet_4.m4a","half":1,"lf":0.081,"lv":0.081},"step_dirt":{"d":0.285,"f":"step_dirt.m4a","half":1,"lf":0.135,"lv":0.126},"step_dirt_2":{"d":0.293,"f":"step_dirt_2.m4a","half":1,"lf":0.139,"lv":0.127},"step_glass":{"d":0.378,"f":"step_glass.m4a","half":1,"lf":0.198,"lv":0.177},"step_glass_2":{"d":0.374,"f":"step_glass_2.m4a","half":1,"lf":0.287,"lv":0.206},"step_sand":{"d":0.297,"f":"step_sand.m4a","half":1,"lf":0.06,"lv":0.062},"step_sand_2":{"d":0.298,"f":"step_sand_2.m4a","half":1,"lf":0.053,"lv":0.054},"step_sand_3":{"d":0.294,"f":"step_sand_3.m4a","half":1,"lf":0.053,"lv":0.055},"step_sand_4":{"d":0.3,"f":"step_sand_4.m4a","half":1,"lf":0.119,"lv":0.121},"step_sand_5":{"d":0.24,"f":"step_sand_5.m4a","half":1,"lf":0.182,"lv":0.194},"step_slab":{"d":0.334,"f":"step_slab.m4a","half":1,"lf":0.185,"lv":0.193},"step_slab_2":{"d":0.328,"f":"step_slab_2.m4a","half":1,"lf":0.175,"lv":0.186},"step_slab_3":{"d":0.325,"f":"step_slab_3.m4a","half":1,"lf":0.133,"lv":0.137},"step_slab_4":{"d":0.326,"f":"step_slab_4.m4a","half":1,"lf":0.185,"lv":0.198},"step_snow":{"d":0.34,"f":"step_snow.m4a","half":1,"lf":0.103,"lv":0.09},"step_snow_2":{"d":0.291,"f":"step_snow_2.m4a","half":1,"lf":0.065,"lv":0.058},"step_steel":{"d":0.447,"f":"step_steel.m4a","half":1,"lf":0.061,"lv":0.062},"step_steel_2":{"d":0.444,"f":"step_steel_2.m4a","half":1,"lf":0.069,"lv":0.07},"step_steel_3":{"d":0.443,"f":"step_steel_3.m4a","half":1,"lf":0.072,"lv":0.073},"step_steel_4":{"d":0.449,"f":"step_steel_4.m4a","half":1,"lf":0.068,"lv":0.069},"step_stone":{"d":0.202,"f":"step_stone.m4a","half":1,"lf":0.087,"lv":0.076},"step_stone_2":{"d":0.294,"f":"step_stone_2.m4a","half":1,"lf":0.095,"lv":0.083},"step_tile":{"d":0.332,"f":"step_tile.m4a","half":1,"lf":0.1,"lv":0.1},"step_tile_2":{"d":0.335,"f":"step_tile_2.m4a","half":1,"lf":0.058,"lv":0.058},"step_tile_3":{"d":0.323,"f":"step_tile_3.m4a","half":1,"lf":0.082,"lv":0.083},"step_tile_4":{"d":0.33,"f":"step_tile_4.m4a","half":1,"lf":0.09,"lv":0.09},"step_water":{"d":0.419,"f":"step_water.m4a","half":1,"lf":0.154,"lv":0.141},"step_water_2":{"d":0.399,"f":"step_water_2.m4a","half":1,"lf":0.221,"lv":0.19},"step_wood":{"d":0.324,"f":"step_wood.m4a","half":1,"lf":0.12,"lv":0.12},"step_wood_2":{"d":0.327,"f":"step_wood_2.m4a","half":1,"lf":0.119,"lv":0.119},"step_wood_3":{"d":0.327,"f":"step_wood_3.m4a","half":1,"lf":0.12,"lv":0.12},"step_wood_4":{"d":0.327,"f":"step_wood_4.m4a","half":1,"lf":0.113,"lv":0.113},"sting":{"d":4.0,"f":"sting.m4a","lf":0.31,"lv":0.31},"surf":{"d":10.153,"f":"surf.m4a","half":1,"loop":[0.15,10.0025],"lv":1},"susp":{"d":0.42,"f":"susp.m4a","half":1,"lf":0.288,"lv":0.288},"susp_2":{"d":0.36,"f":"susp_2.m4a","half":1,"lf":0.314,"lv":0.314},"susp_3":{"d":0.36,"f":"susp_3.m4a","half":1,"lf":0.285,"lv":0.285},"tank":{"d":4.08,"f":"tank.m4a","loop":[0.15,3.9305],"lv":0.807},"tap":{"d":0.043,"f":"tap.m4a","lf":0.242,"lv":0.23},"tg_breech":{"d":0.7,"f":"tg_breech.m4a","half":1,"lf":0.161,"lv":0.14,"new":1},"tg_clank":{"d":0.74,"f":"tg_clank.m4a","half":1,"lf":0.128,"lv":0.099,"new":1},"tg_load":{"d":0.891,"f":"tg_load.m4a","half":1,"lf":0.121,"lv":0.11,"new":1},"tgun":{"d":3.586,"f":"tgun.m4a","lf":0.613,"lv":0.625,"new":1},"tgun_2":{"d":3.56,"f":"tgun_2.m4a","lf":1.052,"lv":1.111,"new":1},"tgun_3":{"d":3.552,"f":"tgun_3.m4a","lf":1.119,"lv":1.181,"new":1},"thud":{"d":0.35,"f":"thud.m4a","lf":0.162,"lv":0.162},"thunder":{"d":5.6,"f":"thunder.m4a","half":1,"lf":0.884,"lv":0.894,"new":1},"thunder_2":{"d":5.523,"f":"thunder_2.m4a","half":1,"lf":1.414,"lv":1.426,"new":1},"thunder_roll":{"d":6.8,"f":"thunder_roll.m4a","half":1,"lf":0.881,"lv":0.889,"new":1},"tk_m1":{"d":3.629,"f":"tk_m1.m4a","loop":[0.15,3.479],"lv":0.838,"new":1},"tk_ru":{"d":3.754,"f":"tk_ru.m4a","loop":[0.15,3.6041],"lv":0.776,"new":1},"toggle":{"d":0.067,"f":"toggle.m4a","lf":0.278,"lv":0.208},"toggle_2":{"d":0.101,"f":"toggle_2.m4a","lf":0.231,"lv":0.204},"tree":{"d":4.0,"f":"tree.m4a","half":1,"lf":0.523,"lv":0.556},"tree_2":{"d":3.6,"f":"tree_2.m4a","half":1,"lf":0.789,"lv":0.796},"treehit":{"d":0.863,"f":"treehit.m4a","half":1,"lf":0.648,"lv":0.652},"trk":{"d":3.241,"f":"trk.m4a","loop":[0.15,3.091],"lv":0.804,"new":1},"trk_clank":{"d":0.5,"f":"trk_clank.m4a","half":1,"lf":0.244,"lv":0.28},"trk_clank_2":{"d":0.5,"f":"trk_clank_2.m4a","half":1,"lf":0.312,"lv":0.357},"trk_clank_3":{"d":0.55,"f":"trk_clank_3.m4a","half":1,"lf":0.158,"lv":0.178},"ui_close":{"d":0.317,"f":"ui_close.m4a","lf":0.033,"lv":0.033},"ui_open":{"d":0.328,"f":"ui_open.m4a","lf":0.248,"lv":0.248},"vo_ack_attack":{"d":1.665,"f":"vo_ack_attack.m4a","half":1,"lv":1,"voice":1},"vo_ack_follow":{"d":1.956,"f":"vo_ack_follow.m4a","half":1,"lv":1,"voice":1},"vo_ack_hold":{"d":2.015,"f":"vo_ack_hold.m4a","half":1,"lv":1,"voice":1},"vo_airraid":{"d":1.18,"f":"vo_airraid.m4a","half":1,"lv":1,"voice":1},"vo_arty":{"d":1.256,"f":"vo_arty.m4a","half":1,"lv":1,"voice":1},"vo_base":{"d":1.191,"f":"vo_base.m4a","half":1,"lv":1,"voice":1},"vo_basedown":{"d":1.392,"f":"vo_basedown.m4a","half":1,"lv":1,"voice":1},"vo_baselost":{"d":1.372,"f":"vo_baselost.m4a","half":1,"lv":1,"voice":1},"vo_captured":{"d":1.16,"f":"vo_captured.m4a","half":1,"lv":1,"voice":1},"vo_charges":{"d":1.899,"f":"vo_charges.m4a","half":1,"lv":1,"voice":1},"vo_cleared":{"d":2.103,"f":"vo_cleared.m4a","half":1,"lv":1,"voice":1},"vo_counter":{"d":1.479,"f":"vo_counter.m4a","half":1,"lv":1,"voice":1},"vo_general":{"d":1.253,"f":"vo_general.m4a","half":1,"lv":1,"voice":1},"vo_hostages":{"d":1.372,"f":"vo_hostages.m4a","half":1,"lv":1,"voice":1},"vo_hq":{"d":1.741,"f":"vo_hq.m4a","half":1,"lv":1,"voice":1},"vo_retake":{"d":2.161,"f":"vo_retake.m4a","half":1,"lv":1,"voice":1},"vo_sitelost":{"d":0.924,"f":"vo_sitelost.m4a","half":1,"lv":1,"voice":1},"vo_sq_contact":{"d":0.752,"f":"vo_sq_contact.m4a","half":1,"lv":1,"voice":1},"vo_sq_contact_2":{"d":1.132,"f":"vo_sq_contact_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_cover":{"d":0.834,"f":"vo_sq_cover.m4a","half":1,"lv":1,"voice":1},"vo_sq_cover_2":{"d":0.733,"f":"vo_sq_cover_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_covering":{"d":0.637,"f":"vo_sq_covering.m4a","half":1,"lv":1,"voice":1},"vo_sq_covering_2":{"d":1.036,"f":"vo_sq_covering_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_flank":{"d":0.759,"f":"vo_sq_flank.m4a","half":1,"lv":1,"voice":1},"vo_sq_flank_2":{"d":1.131,"f":"vo_sq_flank_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_mandown":{"d":0.818,"f":"vo_sq_mandown.m4a","half":1,"lv":1,"voice":1},"vo_sq_mandown_2":{"d":1.71,"f":"vo_sq_mandown_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_moving":{"d":0.619,"f":"vo_sq_moving.m4a","half":1,"lv":1,"voice":1},"vo_sq_moving_2":{"d":0.767,"f":"vo_sq_moving_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_reload":{"d":0.676,"f":"vo_sq_reload.m4a","half":1,"lv":1,"voice":1},"vo_sq_reload_2":{"d":1.015,"f":"vo_sq_reload_2.m4a","half":1,"lv":1,"voice":1},"vo_sqr_contact":{"d":0.617,"f":"vo_sqr_contact.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_contact_2":{"d":0.785,"f":"vo_sqr_contact_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_cover":{"d":0.909,"f":"vo_sqr_cover.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_cover_2":{"d":1.419,"f":"vo_sqr_cover_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_covering":{"d":1.128,"f":"vo_sqr_covering.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_incoming":{"d":1.154,"f":"vo_sqr_incoming.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_mandown":{"d":1.177,"f":"vo_sqr_mandown.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_mandown_2":{"d":0.815,"f":"vo_sqr_mandown_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_pinned":{"d":1.133,"f":"vo_sqr_pinned.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_pinned_2":{"d":1.347,"f":"vo_sqr_pinned_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_reload":{"d":0.649,"f":"vo_sqr_reload.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_reload_2":{"d":0.888,"f":"vo_sqr_reload_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_taken":{"d":2.319,"f":"vo_taken.m4a","half":1,"lv":1,"voice":1},"vo_twomin":{"d":1.246,"f":"vo_twomin.m4a","half":1,"lv":1,"voice":1},"vo_won":{"d":1.179,"f":"vo_won.m4a","half":1,"lv":1,"voice":1},"vo_zombies":{"d":1.397,"f":"vo_zombies.m4a","half":1,"lv":1,"voice":1},"warn":{"d":0.5,"f":"warn.m4a","lf":0.033,"lv":0.034},"whizz":{"d":0.47,"f":"whizz.m4a","lf":0.203,"lv":0.193},"win":{"d":3.0,"f":"win.m4a","half":1,"lf":0.193,"lv":0.199},"wind":{"d":10.406,"f":"wind.m4a","half":1,"loop":[0.15,10.2565],"lv":1},"wreck":{"d":0.85,"f":"wreck.m4a","lf":0.984,"lv":0.961}};
 const MUS_FILES = {"city_calm":{"by":"Tsorthan Grove","d":77.07,"dpeak":0.433,"f":"city_calm.m4a","fam":"city","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,76.9195],"lufs":-23.3,"lv":2.917,"name":"ELECTRIC CITY I","peak":0.423,"src":"https://opengameart.org/content/electric-city","title":"Electric City"},"city_fight":{"by":"Tsorthan Grove","d":76.1,"dpeak":0.925,"f":"city_fight.m4a","fam":"city","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,75.95],"lufs":-11.8,"lv":0.777,"name":"ELECTRIC CITY II","peak":0.89,"src":"https://opengameart.org/content/electric-city","title":"Electric City"},"desert_calm":{"by":"Alexandr Zhelanov","d":72.27,"dpeak":0.784,"f":"desert_calm.m4a","fam":"desert","layer":"calm","lic":"CC BY 4.0","lic_url":"https://creativecommons.org/licenses/by/4.0/","loop":[0.15,72.1197],"lufs":-17.3,"lv":1.462,"name":"IRON WASTELAND","peak":0.78,"src":"https://opengameart.org/content/iron-wasteland","title":"Iron wasteland"},"desert_fight":{"by":"vitalezzz","d":93.3,"dpeak":0.934,"f":"desert_fight.m4a","fam":"desert","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,93.15],"lufs":-11.3,"lv":0.729,"name":"CURSE OF THE MOON","peak":0.866,"src":"https://opengameart.org/content/curse-of-the-moon","title":"Curse of the Moon"},"farm_calm":{"by":"yd","d":68.3,"dpeak":0.362,"f":"farm_calm.m4a","fam":"farm","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,68.15],"lufs":-23.6,"lv":3.02,"name":"FACTORY","peak":0.365,"src":"https://opengameart.org/content/factory-ambiance","title":"Factory ambiance"},"farm_fight":{"by":"tricksntraps","d":87.6,"dpeak":0.567,"f":"farm_fight.m4a","fam":"farm","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,87.45],"lufs":-16.3,"lv":1.298,"name":"NEW FACTORY","peak":0.411,"src":"https://opengameart.org/content/t-t-free-cyberpunk-pack-2","title":"T & T Free Cyberpunk Pack 2"},"island_calm":{"by":"vitalezzz","d":72.72,"dpeak":0.515,"f":"island_calm.m4a","fam":"island","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,72.57],"lufs":-17.3,"lv":1.462,"name":"GRAVITY TURN (CALM)","peak":0.519,"src":"https://opengameart.org/content/gravity-turn","title":"Gravity Turn"},"island_fight":{"by":"vitalezzz","d":87.6,"dpeak":0.899,"f":"island_fight.m4a","fam":"island","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,87.45],"lufs":-13.5,"lv":0.946,"name":"GRAVITY TURN (ACTION)","peak":0.819,"src":"https://opengameart.org/content/gravity-turn","title":"Gravity Turn"},"jungle_calm":{"by":"symphony","d":68.3,"dpeak":0.878,"f":"jungle_calm.m4a","fam":"jungle","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,68.15],"lufs":-15.2,"lv":1.145,"name":"INVADERLOOP","peak":0.89,"src":"https://opengameart.org/content/invaderloop","title":"Invaderloop"},"jungle_fight":{"by":"marcelofg55","d":93.3,"dpeak":0.791,"f":"jungle_fight.m4a","fam":"jungle","layer":"fight","lic":"CC BY 4.0","lic_url":"https://creativecommons.org/licenses/by/4.0/","loop":[0.15,93.15],"lufs":-12.7,"lv":0.862,"name":"BLACK ROCK","peak":0.747,"src":"https://opengameart.org/content/black-rock","title":"Black Rock"},"rock_calm":{"by":"Ruskerdax","d":68.3,"dpeak":0.889,"f":"rock_calm.m4a","fam":"rock","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,68.15],"lufs":-13.8,"lv":0.818,"name":"MENACING OTHERWORLD","peak":0.89,"src":"https://opengameart.org/content/menacing-otherworld","title":"Menacing Otherworld"},"rock_fight":{"by":"marcelofg55","d":93.3,"dpeak":0.911,"f":"rock_fight.m4a","fam":"rock","layer":"fight","lic":"CC BY 3.0","lic_url":"https://creativecommons.org/licenses/by/3.0/","loop":[0.15,93.15],"lufs":-10.9,"lv":0.701,"name":"METAL AGES","peak":0.82,"src":"https://opengameart.org/content/metal-ages","title":"Metal Ages"},"snow_calm":{"by":"bluszcz","d":68.3,"dpeak":0.367,"f":"snow_calm.m4a","fam":"snow","layer":"calm","lic":"CC BY 3.0","lic_url":"https://creativecommons.org/licenses/by/3.0/","loop":[0.15,68.15],"lufs":-21.3,"lv":2.317,"name":"DIGITAL EVENING","peak":0.371,"src":"https://opengameart.org/content/digital-evening","title":"digital evening"},"snow_fight":{"by":"tricksntraps","d":94.3,"dpeak":0.767,"f":"snow_fight.m4a","fam":"snow","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,94.15],"lufs":-12.6,"lv":0.849,"name":"AI FIGHT","peak":0.681,"src":"https://opengameart.org/content/t-t-free-cyberpunk-pack-2","title":"T & T Free Cyberpunk Pack 2"},"title":{"by":"congusbongus","d":92.3,"dpeak":0.873,"f":"title.m4a","fam":"title","layer":"calm","lic":"CC BY 4.0","lic_url":"https://creativecommons.org/licenses/by/4.0/","loop":[0.15,92.15],"lufs":-12.7,"lv":0.859,"name":"MAMMOTH","peak":0.89,"src":"https://opengameart.org/content/mammoth","title":"Mammoth"}};
-const BUILD = '6526b9b9b1';
-const VNUM = 'v1.49.10';
+const BUILD = 'd5829a5cc4';
+const VNUM = 'v1.49.11';
 
 
 
@@ -498,6 +501,13 @@ const GLR = (() => {
 
   const FRESH = new Map(), WARM_N = 2, WARM_ON = !/[?&]warm=0/.test(location.search); let warmRT = null, warming = false;
   const TB = new WeakMap();
+
+
+  let deco = null; const whiteTex = () => {
+    if (!deco) return mkTex(1, 1, new Uint8Array([255, 255, 255, 255]));
+    const t = mkTex(deco.width, deco.height); upTag = 'deco'; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, deco); return t;
+  };
   let white = null, slots = [], uLoc = {}, vbo = null, GEN = 0;
 
 
@@ -735,7 +745,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     maxTex = Math.min(8192, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096);
-    white = mkTex(1, 1, new Uint8Array([255, 255, 255, 255]));
+    white = whiteTex();
     slots = [white]; bTarget = undefined; n = 0; stencilDepth = 0; stencilDirty = false;
     heldBlit = blitProbe();
   }
@@ -756,7 +766,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
     try { gl.bindFramebuffer(gl.FRAMEBUFFER, null); if (f) gl.deleteFramebuffer(f); if (t) gl.deleteTexture(t); bound.fill(null); gl.getError(); } catch (err) { /* */ }
     return okB;
   }
-  let paintNow = 0, painted = false, ramps = null, rampN = 0, rampTex = null, rampAt = -1, rampOk = true;
+  let painted = false, ramps = null, rampN = 0, rampTex = null, rampAt = -1, rampOk = true;
 
 
 
@@ -771,7 +781,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
       const cw = Math.min(PCH, w - ox), ch = Math.min(PCH, h - oy), src = pScr.ent.tiles[0].tex;
       gl.bindFramebuffer(gl.FRAMEBUFFER, pFb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
       bind0(src); gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, x + ox, y + oy, cw, ch);
-      begin(pTo, 'set', '', 0); paintNow = p * 8; pCtx._quad(src, x + ox, y + oy, cw, ch, 0, 0, cw / PCH, ch / PCH, 255, 255, 255, 255); paintNow = 0; flush();
+      begin(pTo, 'set', '', 0); pCtx._quad(src, x + ox, y + oy, cw, ch, 0, 0, cw / PCH, ch / PCH, 255, 255, 255, 255); for (let k = (n - 6) * 6 + 4; k < n * 6; k += 6) F[k] += p * 8; painted = true; flush();
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, pFb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, null, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); bTarget = undefined; stats.paints = (stats.paints || 0) + 1;
   }
@@ -896,7 +906,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
 
       const px = img.__px, raw = !!px && fmt === gl.RGBA && px.length === w * h * 4 && img.__pxv === (img.__gv | 0); if (px) img.__px = null; if (raw) stats.rawWhole = (stats.rawWhole || 0) + 1;
       for (const x of [T0.tex, T0.lin]) if (x) { bind0(x); upTag = x === T0.lin ? 'linear' : 'redraw'; if (raw) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, fmt, gl.UNSIGNED_BYTE, px); else gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, fmt, gl.UNSIGNED_BYTE, img); }
-      T0.pn = T0.ln = undefined; e.pz = 0; stats.uploads++; stats.kept = (stats.kept || 0) + 1;
+      T0.pn = T0.ln = 0; e.pz = 0; stats.uploads++; stats.kept = (stats.kept || 0) + 1;
       return;
     }
     for (const t of e.tiles || []) for (const x of [t.tex, t.lin]) if (x && live.has(x)) { gl.deleteTexture(x); live.delete(x); }
@@ -913,7 +923,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
         tileCanvas.width = tw; tileCanvas.height = th; const g = ctx2(tileCanvas); cutFrom(img); g.drawImage(img.a8 ? img.canvas() : img, x, y, tw, th, 0, 0, tw, th);
         gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, tileCanvas);
       }
-      e.tiles.push({ tex, x, y, w: tw, h: th });
+      e.tiles.push({ tex, x, y, w: tw, h: th, pn: 0, ln: 0 });
     }
     stats.uploads++;
   }
@@ -1621,7 +1631,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
     p.last = frameNo;
     if (!partFill(p)) return null;
     P.delete(key); parts.delete(p);
-    const t = { tex: p.tex, x, y, w, h, last: frameNo, key, own: e.sparse, hd: !!img.__lo, img };
+    const t = { tex: p.tex, x, y, w, h, last: frameNo, key, own: e.sparse, hd: !!img.__lo, img, pn: 0, ln: 0 };
     e.sparse.set(key, t); sparseTiles.add(t); stats.uploads++; if (t.hd) lastHD = frameNo;
     if (hdIdle && !t.hd && img.__hd) {
       const he = TEX.get(img.__hd);
@@ -1675,7 +1685,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
     }
     const g = e.sparse.gone && e.sparse.gone.get(key);
     if (g !== undefined) { e.sparse.gone.delete(key); if (frameNo - g < 300) { stats.recut = (stats.recut || 0) + 1; if (img.__lo) stats.recutHd = (stats.recutHd || 0) + 1; } }
-    t = { tex, x, y, w, h, last: frameNo, key, own: e.sparse, hd: !!img.__lo, img };
+    t = { tex, x, y, w, h, last: frameNo, key, own: e.sparse, hd: !!img.__lo, img, pn: 0, ln: 0 };
     e.sparse.set(key, t); sparseTiles.add(t); sparseBytes += w * h * 4; stats.uploads++; if (t.hd) lastHD = frameNo;
     return t;
   }
@@ -1766,7 +1776,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
             for (const c of keep) {
               const q = pagePlace(pg, c.w, c.h); if (!q) continue;
               gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, q[0], q[1], c.px, c.py, c.w, c.h);
-              c.tiles = [{ tex: pg.tex, x: 0, y: 0, w: c.w, h: c.h, u0: q[0] / PAGE, v0: q[1] / PAGE, us: c.w / PAGE, vs: c.h / PAGE, pn: c.tiles[0] && c.tiles[0].pn }];
+              c.tiles = [{ tex: pg.tex, x: 0, y: 0, w: c.w, h: c.h, u0: q[0] / PAGE, v0: q[1] / PAGE, us: c.w / PAGE, vs: c.h / PAGE, pn: c.tiles[0] ? c.tiles[0].pn : 0, ln: 0 }];
               c.pg = pg; c.row = q[2]; c.px = q[0]; c.py = q[1]; q[2].ents.push(c); stats.pageMoved = (stats.pageMoved || 0) + 1;
             }
           }
@@ -1780,7 +1790,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
     stats.pageMs = (stats.pageMs || 0) + performance.now() - p0;
     bind0(pg.tex); upTag = 'atlas';
     smallSend(img, at[0], at[1], w, h);
-    e.tiles = [{ tex: pg.tex, x: 0, y: 0, w, h, u0: at[0] / PAGE, v0: at[1] / PAGE, us: w / PAGE, vs: h / PAGE }];
+    e.tiles = [{ tex: pg.tex, x: 0, y: 0, w, h, u0: at[0] / PAGE, v0: at[1] / PAGE, us: w / PAGE, vs: h / PAGE, pn: 0, ln: 0 }];
     e.pg = pg; e.row = at[2]; e.px = at[0]; e.py = at[1]; at[2].ents.push(e);
     stats.uploads++;
   }
@@ -1801,7 +1811,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
     let e = TEX.get(img);
     const kw = img.__iw || imgW(img), w = kw || img.videoWidth || img.width, h = kw ? img.__ih : img.videoHeight || img.height;
     const ver = img.__gv | 0;
-    if (!e) { e = { w, h, ver: -1, tiles: null }; TEX.set(img, e); if (img instanceof HTMLCanvasElement) CAN.set(img, e); }
+    if (!e) { e = { w, h, ver: -1, tiles: null, pz: 0, pT: null, pq: 0, pp: 0, pw: 0, pwN: 0 }; TEX.set(img, e); if (img instanceof HTMLCanvasElement) CAN.set(img, e); }
     e.last = frameNo;
     { const c = e.pg; if (c && !c.dead) { if (c.f !== frameNo) { c.prev = c.f === frameNo - 1 ? c.n : 0; c.f = frameNo; c.n = 0; } c.n++; } }
     if (e.ver !== ver || e.w !== w || e.h !== h || !e.tiles || e.gen !== GEN || (e.pg && e.pg.dead)) {
@@ -1817,7 +1827,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
       if (e.pg && !e.pg.dead && e.gen === GEN && e.w === w && e.h === h && img instanceof HTMLCanvasElement) {
         if (!zRoom(w * h * 4)) return e;
         if (bTarget !== undefined) flush(); upTag = 'atlasup';
-        bind0(e.pg.tex); smallSend(img, e.px, e.py, w, h); if (e.tiles[0]) e.tiles[0].pn = undefined; e.pz = 0;
+        bind0(e.pg.tex); smallSend(img, e.px, e.py, w, h); if (e.tiles[0]) e.tiles[0].pn = 0; e.pz = 0;
         e.ver = ver; stats.uploads++; stats.inPlace = (stats.inPlace || 0) + 1;
         return e;
       }
@@ -1843,7 +1853,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
         parts.delete(p); e.whole = null; sparseBytes -= w * h * 4;
         for (const t of e.tiles || []) for (const x of [t.tex, t.lin]) if (x && live.has(x)) { gl.deleteTexture(x); live.delete(x); }
         if (e.pg) e.pg = null;
-        e.tiles = [{ tex: p.tex, x: 0, y: 0, w, h }]; e.w = w; e.h = h; e.ver = ver; e.gen = GEN; stats.uploads++;
+        e.tiles = [{ tex: p.tex, x: 0, y: 0, w, h, pn: 0, ln: 0 }]; e.w = w; e.h = h; e.ver = ver; e.gen = GEN; stats.uploads++;
         if (!CAN.has(img) && img instanceof HTMLCanvasElement) CAN.set(img, e);
         return e;
       }
@@ -2050,7 +2060,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
     slots.push(tex); return slots.length - 1;
   }
   function vert(x, y, u, v, i, r, g, b, a) {
-    const o = n * 6; F[o] = x; F[o + 1] = y; F[o + 2] = u; F[o + 3] = v; F[o + 4] = i + paintNow; if (paintNow) painted = true;
+    const o = n * 6; F[o] = x; F[o + 1] = y; F[o + 2] = u; F[o + 3] = v; F[o + 4] = i;
     const c = (n * STRIDE) + 20; U8[c] = r; U8[c + 1] = g; U8[c + 2] = b; U8[c + 3] = a; n++;
   }
 
@@ -2064,7 +2074,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
       this.lineCap = 'butt'; this.lineJoin = 'miter'; this.font = '10px sans-serif'; this.textAlign = 'left'; this.textBaseline = 'alphabetic';
     }
 
-    fresh() { paintNow = 0; painted = false; this.stack.length = 0; if (this.st) stencilDepth = 0; this.m = [1, 0, 0, 1, 0, 0]; this.sc = ''; this.st = 0; this.poly = null; this.scr = null; this.softClip = false; this.path = []; this.cur = null; this.pp = []; this.pn = 0; }
+    fresh() { painted = false; this.stack.length = 0; if (this.st) stencilDepth = 0; this.m = [1, 0, 0, 1, 0, 0]; this.sc = ''; this.st = 0; this.poly = null; this.scr = null; this.softClip = false; this.path = []; this.cur = null; this.pp = []; this.pn = 0; }
 
     setTransform(a, b, c, d, e, f) { if (typeof a === 'object' && a) ({ a, b, c, d, e, f } = a); this.m = [a, b, c, d, e, f]; }
     resetTransform() { this.m = [1, 0, 0, 1, 0, 0]; }
@@ -2241,9 +2251,14 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
         for (let j = 0; j < 3; j++) { const p = tris[k + j]; vert(p[0], p[1], u0 + (p[0] - X0) * ku, v0 + (p[1] - Y0) * kv, i, r, g, b, a); }
       }
     }
+
+    decal(sx, sy, sw, sh, dx, dy, dw, dh) {
+      if (!deco || this.poly || this.scr || this.globalCompositeOperation === 'copy') return false; if (!ok) return true;
+      const W = deco.width, H = deco.height, A = Math.round(Math.min(1, this.globalAlpha) * 255); this._begin(); this._quad(white, dx, dy, dw, dh, sx / W, sy / H, (sx + sw) / W, (sy + sh) / H, A, A, A, A); return true;
+    }
     _quad(tex, x, y, w, h, u0, v0, u1, v1, r, g, b, a) {
       if (n >= VMAX - 12) { const s = [bTarget, bBlend, bSc, bSt]; flush(); [bTarget, bBlend, bSc, bSt] = s; }
-      const i = slotOf(tex) + paintNow; if (paintNow) painted = true; const m = this.m, m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5], xw = x + w, yh = y + h;
+      const i = slotOf(tex), m = this.m, m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5], xw = x + w, yh = y + h;
       const ax = m0 * x + m2 * y + m4, ay = m1 * x + m3 * y + m5, bx = m0 * xw + m2 * y + m4, by = m1 * xw + m3 * y + m5, cx = m0 * x + m2 * yh + m4, cy = m1 * x + m3 * yh + m5, dx = m0 * xw + m2 * yh + m4, dy = m1 * xw + m3 * yh + m5;
 
       let o = n * 6; const col = (((a & 255) << 24) | ((b & 255) << 16) | ((g & 255) << 8) | (r & 255)) >>> 0;
@@ -2678,7 +2693,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
     drawn(img) { return TEX.has(img) || !!img.__hd && TEX.has(img.__hd); },
     upOK(img) { if (!ok || !img) return true; const e = TEX.get(img); if (e && e.tiles && e.gen === GEN && e.ver === (img.__gv | 0) && !(e.pg && e.pg.dead)) return true; return upRoom((img.width || 0) * (img.height || 0) * 4); },
     get easeLeft() { return Math.max(0, slowUntil - frameNo); },
-    caps2: { UPCAP, UPN, UPSLOW, STRIP, STRIP2 }, set frozen(v) { frozen = !!v; }, setRamps(r) { if (n && bTarget !== undefined) flush(); ramps = r; rampN++; paintN++; const L = [...PTD]; PTD.clear(); for (const im of L) this.forget(im); }, paintOf: null, paintNew() { paintN++; }, set moving(v) { moving = !!v; }, set covered(v) { heldCov = !!v && PHONE; }, set under(v) { if (!v && under) flush(); under = !!v && ok && !!held; }, get under() { return under; }, set tag(v) { upGame = v || ''; }, set phase(v) { upPhase = v || ''; }, get phase() { return upPhase; }, get frozen() { return frozen; }, set warmCap(v) { warmCap = v || 0; }, set noStood(v) { noStood = !!v; }, ease(frames, wait) { slowUntil = Math.max(slowUntil, frameNo + frames); if (wait) stripFrom = Math.max(stripFrom, frameNo + wait); }, easeEnd() { slowUntil = 0; stripFrom = 0; }, get easing() { return frameNo < slowUntil; },
+    caps2: { UPCAP, UPN, UPSLOW, STRIP, STRIP2 }, set frozen(v) { frozen = !!v; }, setRamps(r) { if (n && bTarget !== undefined) flush(); ramps = r; rampN++; paintN++; const L = [...PTD]; PTD.clear(); for (const im of L) this.forget(im); }, setDeco(c) { deco = c; if (!ok || !gl) return; if (n && bTarget !== undefined) flush(); const o = white; white = whiteTex(); slots = [white]; bTarget = undefined; for (let k = 0; k < 8; k++) if (bound[k] === o) bound[k] = null; if (live.has(o)) { gl.deleteTexture(o); live.delete(o); } }, paintOf: null, paintNew() { paintN++; }, set moving(v) { moving = !!v; }, set covered(v) { heldCov = !!v && PHONE; }, set under(v) { if (!v && under) flush(); under = !!v && ok && !!held; }, get under() { return under; }, set tag(v) { upGame = v || ''; }, set phase(v) { upPhase = v || ''; }, get phase() { return upPhase; }, get frozen() { return frozen; }, set warmCap(v) { warmCap = v || 0; }, set noStood(v) { noStood = !!v; }, ease(frames, wait) { slowUntil = Math.max(slowUntil, frameNo + frames); if (wait) stripFrom = Math.max(stripFrom, frameNo + wait); }, easeEnd() { slowUntil = 0; stripFrom = 0; }, get easing() { return frameNo < slowUntil; },
     set twinsGo(v) { twinsGo = !!v; }, set upFree(v) { upFree = !!v; }, get upFree() { return upFree; }, get twinsGo() { return twinsGo; },
 
 
@@ -2771,7 +2786,7 @@ ${P ? PAINT : ''}void main() { vec4 c; float i = vI; ${chain}
     retarget(old, im) {
       for (const M of [warmNext, warmLast]) if (M && M.has(old)) { M.set(im, M.get(old)); M.delete(old); }
       const e = TEX.get(old); if (!e) return;
-      TEX.delete(old); TEX.set(im, e); if (e.img === old) e.img = im;
+      TEX.delete(old); TEX.set(im, e); if (e.img === old) e.img = im; if (PTD.delete(old)) PTD.add(im);
       for (const t of e.sparse ? e.sparse.values() : []) if (t.img === old) t.img = im;
     },
 
@@ -19290,15 +19305,17 @@ const turKey = (type, sk) => type === 'arty' && !(sk && REAL.on) && h32('artyb_t
 
 
 
-const SIDE_RING = { on: !/[?&]rings=0(&|$)/.test(location.search), from: 500, col: ['#e23a28', '#58c860', '#5ab4ff'], dark: 'rgba(12,15,22,0.45)', r: [25, 18, 11], air: 42, z: 3, c: null, n: 0, at: null, red: false };
+const SIDE_RING = { on: !/[?&]rings=0(&|$)/.test(location.search), from: 500, col: ['#e23a28', '#58c860', '#5ab4ff'], dark: 'rgba(12,15,22,0.45)', r: [25, 18, 11], air: 42, z: 3, c: null, n: 0, at: null, red: false, gap: 14 };
 const frontOwn = (o) => !!(o.amb || o.lent || o.fr) && o.fsq === undefined;
 const whose = (o, ours) => (!ours ? 0 : frontOwn(o) ? 1 : 2);
 function sideRing(type, q, x, y) {
   const S = SIDE_RING, z = S.z, air = type === 'air', k = air || isTank(type) ? 0 : type === 'bike' ? 2 : 1, cw = 56, ch = 31, m = air ? S.air / S.r[0] : 1, r = S.r[k] * m;
   const red = VPAINT.set === 'm'; if (S.c && S.red !== red) { if (typeof freeCanvas === 'function') freeCanvas(S.c); S.c = null; }
-  if (!S.c) { S.red = red; const c = S.c = document.createElement('canvas'), g = (c.width = cw * 3 * z, c.height = ch * 3 * z, c.getContext('2d', { willReadFrequently: true })); g.scale(z, z); c.__gllin = true; c.__pt = 0;
-    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (const [w, col] of red ? [[3.4, 'rgba(24,8,6,0.8)'], [1.4, b ? S.col[b] : '#ff5440']] : [[2.2, S.dark], [1.1, S.col[b]]]) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); g.ellipse(cw * a + cw / 2, ch * b + ch / 2, S.r[a], S.r[a] / 2, 0, 0, 7); g.stroke(); } }
-  ctx.drawImage(S.c, cw * k * z, ch * q * z, cw * z, ch * z, x - cw * m / 2, y - ch * m / 2, cw * m, ch * m); S.n++; if (S.at) S.at.push([type, q, x, y, r]);
+  if (!S.c) { S.red = red; const c = S.c = document.createElement('canvas'), g = (c.width = cw * 3 * z, c.height = (ch * 2 * z + S.gap / 2) * 2, c.getContext('2d', { willReadFrequently: true })); g.scale(z, z); c.__gllin = true; c.__pt = 0;
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (const [w, col] of red ? [[3.4, 'rgba(24,8,6,0.8)'], [1.4, b ? S.col[b] : '#ff5440']] : [[2.2, S.dark], [1.1, S.col[b]]]) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); g.ellipse(cw * a + cw / 2, ch * b + ch / 2 + (b > 1 ? S.gap / z : 0), S.r[a], S.r[a] / 2, 0, 0, 7); g.stroke(); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#ffffff'; g.fillRect(c.width / 2 - 4, c.height / 2 - 4, 8, 8); if (GLR.setDeco) GLR.setDeco(c); }
+  const sx = cw * k * z, sy = ch * q * z + (q > 1 ? S.gap : 0); if (!(ctx.decal && ctx.decal(sx, sy, cw * z, ch * z, x - cw * m / 2, y - ch * m / 2, cw * m, ch * m))) ctx.drawImage(S.c, sx, sy, cw * z, ch * z, x - cw * m / 2, y - ch * m / 2, cw * m, ch * m);
+  S.n++; if (S.at) S.at.push([type, q, x, y, r]);
 }
 function drawArmour(type, sk, dead, x, y, h, th, ridden, o) {
   if (dead && typeof drawWreckPic === 'function' && drawWreckPic(type === 'car' && carNew() ? CARN.wk[carSkin(o)] : type, sk, x, y, h, th)) return;
@@ -19896,7 +19913,7 @@ const sqbX = (R, k) => R[0] + k * (SQB.w + SQB.gap) + (SQB.nA > 0 && k >= SQB.nA
 function sqbPic(e, x, y) {
     ctx.imageSmoothingEnabled = false;
     if (isFoot(e.type)) { const sh = soldierSheet(e) || IMG.soldier_f; const hd = sh && sh.__hd && !sh.__hd.__cut && sh.__hd, z = hd ? 2 : 1; if (sh) ctx.drawImage(hd || sh, (2 * 32 + 9) * z, 12 * z, 14 * z, 14 * z, x + 1, y + 1, 18, 18); }
-    else { ctx.save(); ctx.beginPath(); ctx.rect(x + 1, y + 1, SQB.w - 2, 19); ctx.clip(); ctx.translate(x + SQB.w / 2, y + 13); ctx.scale(0.2, 0.2); try { if (isGroundVeh(e.type)) drawArmour(e.type, '_f', '', 0, 0, 0.6, 0.6, true, e.type === 'car' ? e : undefined); } catch (err) { /* no picture: the plate and its bar */ } ctx.restore(); }
+    else { ctx.save(); ctx.beginPath(); ctx.rect(x + 1, y + 1, SQB.w - 2, 19); ctx.clip(); ctx.translate(x + SQB.w / 2, y + 13); ctx.scale(0.2, 0.2); if (ctx === hudCtx) hudPaint(true); try { if (isGroundVeh(e.type)) drawArmour(e.type, '_f', '', 0, 0, 0.6, 0.6, true, e.type === 'car' ? e : undefined); } catch (err) { /* no picture: the plate and its bar */ } if (ctx === hudCtx) hudPaint(false); ctx.restore(); }
 }
 function squadBarDraw() {
   const R = squadBarRect(); SQB.at = R;
@@ -22839,7 +22856,7 @@ function netOpen(as) {
     netHello();
     sayLocal(back ? 'PLAYER 2 IS BACK' : 'PLAYER 2 HAS JOINED', 4);
   } else role = 'guest';
-  closeMulti();
+  closeMulti(); if (titleOpen) closeTitle();
 }
 function netLost() {
   if (!NET.connected && role === 'solo') return;
@@ -23417,8 +23434,10 @@ function netTick(dt) {
 
 
 const $ = (id) => document.getElementById(id);
-function openMulti() { keys.clear(); $('mp').hidden = false; $('mp').querySelector('h2').textContent = 'TWO PLAYERS'; mpScreen('start'); }
-function closeMulti() { $('mp').hidden = true; grabFocus(); }
+let mpTitle = false;
+function openMulti(title) { mpTitle = title === true; keys.clear(); $('mp').hidden = false; $('mp').querySelector('h2').textContent = 'TWO PLAYERS'; mpScreen('start'); }
+function closeMulti() { $('mp').hidden = true; mpTitle = false; grabFocus(); }
+function mpX() { const t = mpTitle && !NET.connected; closeMulti(); if (t) openTitle(); }
 async function copyText(id) {
   const el = $(id);
   try { await navigator.clipboard.writeText(el.value); } catch (err) { el.focus(); el.select(); try { document.execCommand('copy'); } catch (e2) { /* select-all is the fallback */ } }
@@ -23483,7 +23502,7 @@ function mpScreen(name) {
       const st = (t) => { const e = $('mp-qstat'); if (e) e.textContent = t; };
       $('mp-qhost').onclick = () => { st('SETTING UP...'); quickHost(st).catch((err) => st(String(err.message || err))); };
       $('mp-qjoin').onclick = () => { quickJoin(st).catch((err) => st(String(err.message || err))); };
-    } else $('mp-cloud').onclick = () => { $('mp').hidden = true; if (titleOpen) closeTitle(); openMaps(); cloudScreen(); };
+    } else $('mp-cloud').onclick = () => { const t = mpTitle; closeMulti(); if (titleOpen) closeTitle(); openMaps(); cloudScreen(); if (t) campBack = () => { closeMaps(); openTitle(); }; };
     if (!eng) return;
     const stun = () => { NET.useStun = document.querySelector('input[name=mp-where]:checked').value === 'net'; try { localStorage.setItem('strike.v1.mpnet', NET.useStun ? '1' : '0'); } catch (err) { /* private mode */ } NET.quick = false; return NET.useStun; };
     $('mp-host').onclick = async () => {
@@ -57504,7 +57523,7 @@ const FOGW = { on: typeof location !== 'undefined' && !/[?&]fog=0(&|$)/.test(loc
   sight: { foot: 540, veh: 600, raised: 660, heli: 750, base: 900 }, sight0: { foot: 800, veh: 900, raised: 1100, heli: 1400 }, byGun: true, band: 0.05, soft: 70, ownEvery: 1 / 32, discs: {}, reach: {}, stamps: 0, ms: 0,
   round: 400, stay: 0.5, cone: 40 * Math.PI / 180, dirs: 64, wedges: {},
   vis: new Map(), visMax: 800, blk: null, sky: false, win: null, winN: 0, wx: 0, wy: 0, winOld: true, wd: null, mapOld: true, chg: [], cc: 0, looks: 0, miss: 16, cap: 96,
-  black: 1, dim: 0.5, col: [8, 11, 15], fresh: [], mapDue: [], did: 0, up: 0, upMs: 0, raw: new Map(), mask: null, job: null, frames: 8, slice: 0, discsN: 0, last: [null, null], keep: 20, search: 20, hunts: 0, team: 5, near: 700, leash: 900, radarR: 2600, rad: [[], []], stale: null, brief: [1500, 350, 700], share: 3, mimg: null, my0: SIZE, my1: -1, px: null, ps: null, full: true, paints: 0, pms: 0 };
+  black: 1, dim: 0.5, col: [8, 11, 15], fresh: [], U: [], mapDue: [], did: 0, up: 0, upMs: 0, raw: new Map(), mask: null, job: null, frames: 8, slice: 0, discsN: 0, last: [null, null], keep: 20, search: 20, hunts: 0, team: 5, near: 700, leash: 900, radarR: 2600, rad: [[], []], stale: null, brief: [1500, 350, 700], share: 3, mimg: null, my0: SIZE, my1: -1, px: null, ps: null, full: true, paints: 0, pms: 0 };
 if (typeof location !== 'undefined' && /[?&]fogband=0(&|$)/.test(location.search)) { Object.assign(FOGW.sight, FOGW.sight0); FOGW.band = FOGW.cone = 0; }
 if (typeof location !== 'undefined' && /[?&]cone=0(&|$)/.test(location.search)) FOGW.cone = 0;
 FOGW.own = FOGW.on;
@@ -57721,9 +57740,9 @@ function fogBegin() {
   FOGW.did |= 1;
   fogChanges();
   for (let g = 0; g < 3; g++) FOGW.nb[g].fill(0);
-  const L = [], seenK = new Set(), near = new Set(), NB = []; let cost = 0, sky = false;
-  const ours = (x, y) => { const bx = Math.round(mapX(x, y)) >> 3, by = Math.round(mapY(x, y)) >> 3, k = by * 64 + bx; if (!near.has(k)) { near.add(k); NB.push(bx * 8 + 4, by * 8 + 4); } };
-  const sees = (cx, cy, r) => { const m = r / 45 + 6; for (let k = 0; k < NB.length; k += 2) if (Math.abs(NB[k] - cx) <= m && Math.abs(NB[k + 1] - cy) <= m) return true; return false; };
+  const L = [], seenK = new Set(), near = new Set(), NB = [], U = FOGW.U; let cost = 0, sky = false, nU = 0, nx0 = 1e9, nx1 = -1e9, ny0 = 1e9, ny1 = -1e9;
+  const ours = (x, y) => { const bx = Math.round(mapX(x, y)) >> 3, by = Math.round(mapY(x, y)) >> 3, k = by * 64 + bx; if (!near.has(k)) { near.add(k); const x8 = bx * 8 + 4, y8 = by * 8 + 4; NB.push(x8, y8); if (x8 < nx0) nx0 = x8; if (x8 > nx1) nx1 = x8; if (y8 < ny0) ny0 = y8; if (y8 > ny1) ny1 = y8; } };
+  const sees = (cx, cy, r) => { const m = r / 45 + 6; if (cx < nx0 - m || cx > nx1 + m || cy < ny0 - m || cy > ny1 + m) return false; for (let k = 0; k < NB.length; k += 2) if (Math.abs(NB[k] - cx) <= m && Math.abs(NB[k + 1] - cy) <= m) return true; return false; };
   const add = (side, x, y, r, over, th) => {
     const dir = th === null || th === undefined || r <= FOGW.round ? -1 : fogDir(th);
     const cx = Math.round(mapX(x, y)), cy = Math.round(mapY(x, y)); if (cx < 0 || cy < 0 || cx >= SIZE || cy >= SIZE) return;
@@ -57739,10 +57758,17 @@ function fogBegin() {
     if (pi !== me && fownHas(pi)) { const o = { on: false, x: 0, y: 0, a: 0, b: 0, r: 1e9, air: 0, cr: 0, ca: 0 }; fownAim(o, pi, 1); fownEach(o, (i, d) => { if (d <= 0) FOGW.nb[0][i >> 5] |= 1 << (i & 31); }); }
   }
   const W0 = typeof WAR !== 'undefined' && WAR && WAR.key && WAR.world === world && CONFIG.war !== false ? WAR.units : null;
-  for (const e of enemies) if (e.side >= 0 && e.alive && !e.gone) { ours(e.x, e.y); if ((ENEMY[e.type] || {}).air) sky = true; }
+  for (const e of enemies) if (e.alive && !e.gone) { U[nU++] = e; if (e.side >= 0) { ours(e.x, e.y); if ((ENEMY[e.type] || {}).air) sky = true; } } U.length = nU;
   if (W0) for (const u of W0) if (u.alive && !u.ws) ours(u.x, u.y);
-  for (const e of enemies) if (e.alive && !e.gone && !(e.gar >= 0)) add(e.side >= 0 ? 0 : 1, e.x, e.y, fogReach(e), e.tower >= 0 || !!(ENEMY[e.type] || {}).air, fogTurret(e));
-  if (W0) for (const u of W0) if (u.alive && !u.ride) add(u.ws ? 1 : 0, u.x, u.y, fogReach(u), false, fogTurret(u));
+
+  const K = new Map(), kind = (e) => ({ r: fogReach(e), up: e.tower >= 0 || !!(ENEMY[e.type] || {}).air }), of = (e) => { if (e.tower >= 0) return kind(e); let q = K.get(e.type); if (!q) K.set(e.type, q = kind(e)); return q; };
+  const S0 = FOGW.sight0, S1 = FOGW.sight, far = Math.max(S0.heli, S0.raised, S0.veh, S0.foot, S1.heli, S1.raised, S1.veh, S1.foot) / 45 + 6;
+  for (let k = 0; k < nU; k++) {
+    const e = U[k], theirs = !(e.side >= 0); let cx = 0, cy = 0; if (theirs) { cx = Math.round(mapX(e.x, e.y)); cy = Math.round(mapY(e.x, e.y)); if (cx < nx0 - far || cx > nx1 + far || cy < ny0 - far || cy > ny1 + far) continue; }
+    if (e.gar >= 0) continue; const q = of(e); if (theirs) { const m = q.r / 45 + 6; if (cx < nx0 - m || cx > nx1 + m || cy < ny0 - m || cy > ny1 + m) continue; }
+    add(theirs ? 1 : 0, e.x, e.y, q.r, q.up, fogTurret(e));
+  }
+  if (W0) for (const u of W0) if (u.alive && !u.ride) add(u.ws ? 1 : 0, u.x, u.y, of(u).r, false, fogTurret(u));
   const homes = [world.homeBase, world.homeBase2];
   for (const b of homes) if (b) { const m = baseMid(b); add(0, cellX(m.x, m.y), cellY(m.x, m.y), FOGW.sight.base); }
   world.bases.forEach((b, bi) => { const c = baseColor(bi), m = baseMid(b); if (c === MAPC.mine || c === MAPC.ally) add(0, cellX(m.x, m.y), cellY(m.x, m.y), FOGW.sight.base); else if (c === MAPC.enemy) add(1, cellX(m.x, m.y), cellY(m.x, m.y), FOGW.sight.base); });
@@ -57796,18 +57822,19 @@ function fogPaint() {
   if (!M) { M = FOGW.mask = document.createElement('canvas'); M.width = SIZE; M.height = SIZE; FOGW.mimg = M.getContext('2d', { willReadFrequently: true }).createImageData(SIZE, SIZE); FOGW.px = new Uint32Array(FOGW.mimg.data.buffer); FOGW.ps = new Int32Array(SIZE * FOGWW); FOGW.full = true; }
 
   const D = FOGW.px, E = FOGW.ex[0], S = FOGW.see[0], P = FOGW.ps, [r, gg, b] = FOGW.col, rgb = (b << 16) | (gg << 8) | r, cb = (rgb | (Math.round(FOGW.black * 255) << 24)) >>> 0, cd = (rgb | (Math.round(FOGW.dim * 255) << 24)) >>> 0, all = FOGW.full;
+  const O = FOWN.box; let under = all || !O;
   let y0 = SIZE, y1 = -1; const wx = FOGW.wx >> 5, wx1 = (FOGW.wx + FOGW.winN - 1) >> 5, wy = FOGW.wy, wy1 = wy + FOGW.winN;
   for (let w = 0; w < S.length; w++) {
     const v = S[w]; if (v === P[w] && !all) continue; P[w] = v;
     for (let k = 0, i = w * 32; k < 32; k++, i++) D[i] = !E[i] ? cb : (v >>> k) & 1 ? rgb : cd;
-    const y = (w / FOGWW) | 0, x = w % FOGWW; if (y < y0) y0 = y; y1 = y; if (y >= wy && y < wy1 && x >= wx && x <= wx1) { FOGW.winOld = true; FOGW.wd = null; }
+    const y = (w / FOGWW) | 0, x = w % FOGWW; if (y < y0) y0 = y; y1 = y; if (!under && y >= O[1] && y <= O[3] && x >= O[0] >> 5 && x <= O[2] >> 5) under = true; if (y >= wy && y < wy1 && x >= wx && x <= wx1) { FOGW.winOld = true; FOGW.wd = null; }
   }
   FOGW.full = false;
   if (y1 >= y0) {
     FOGW.my0 = Math.min(FOGW.my0, y0); FOGW.my1 = Math.max(FOGW.my1, y1);
     FOGW.mapOld = true; if (all) { FOGW.winOld = true; FOGW.wd = null; }
   }
-  fownLay();
+  if (under) fownLay();
   FOGW.paints++; FOGW.pms = performance.now() - t0; FOGW.did |= 2;
 }
 
@@ -60816,11 +60843,11 @@ function hdPatch(c) {
   };
 }
 hdPatch(ctx); hdPatch(shadowCtx);
-{ const raw = hudCtx.drawImage.bind(hudCtx);
-  hudCtx.drawImage = function (img, a, b, w, h, dx, dy, dw, dh) {
-    if (dh !== undefined && VPAINT.set && img && vpOf(img)) { const q = vpCell(img, a, b, w, h); if (q) return raw(q, 0, 0, q.width, q.height, dx, dy, dw, dh); }
-    return w === undefined ? raw(img, a, b) : dx === undefined ? raw(img, a, b, w, h) : raw(img, a, b, w, h, dx, dy, dw, dh);
-  }; }
+
+const hudPaint = (() => { const raw = hudCtx.drawImage.bind(hudCtx); let was; const f = function (img, a, b, w, h, dx, dy, dw, dh) {
+  if (dh !== undefined && VPAINT.set && img && vpOf(img)) { const q = vpCell(img, a, b, w, h); if (q) return raw(q, 0, 0, q.width, q.height, dx, dy, dw, dh); }
+  return w === undefined ? raw(img, a, b) : dx === undefined ? raw(img, a, b, w, h) : raw(img, a, b, w, h, dx, dy, dw, dh);
+}; return (on) => { if (on) { was = Object.getOwnPropertyDescriptor(hudCtx, 'drawImage'); hudCtx.drawImage = f; } else if (was) Object.defineProperty(hudCtx, 'drawImage', was); else delete hudCtx.drawImage; }; })();
 
 
 
@@ -61635,7 +61662,7 @@ function xcReady(name) {
 
 
 
-const ADPIC = { sam: 'tor', got: {}, n: 0 };
+const ADPIC = { sam: 'tor', got: {}, n: 0, t: 0, at: 0, most: 10 * 1048576 };
 const AD_LAZY = new Set(['drones', 'flags', 'flags_p', 'revet_desert', 'revet_desert_p', 'revet_green', 'revet_green_p', 'revet_shadow_p', 'props_bld', 'props_bld_p', 'props_bld_e', 'props_bld_e_p', 'props_bld_shadow_p', 'hangar_d', 'hangar_d_p', 'hangar_shadow_p', 'snow_true', 'props_true', 'props_true_p', 'props_true_e', 'props_true_e_p', 'props_true_shadow_p', 'props_small_p', 'props_small_p2', 'shilka_shadow', 'tor_shadow', 'sam_shadow', 'nasams_shadow', 'nasams_radar_shadow', 'patriot_hull_shadow', 'patriot_turret_shadow', 'patriot_radar_shadow', 'avenger_shadow', 'sentry_shadow', 'cram_shadow', 'nasams', 'nasams_radar', 'nasams_radar_head', 'patriot', 'patriot_hull', 'patriot_turret', 'patriot_radar', 'avenger', 'sentry1', 'sentry2', 'sentry3', 'sentry_bags', 'cram', 'mi24', 'mi24_s', 'z10_q', 'z10_shadow_q', 'mi17_q', 'mi17_shadow_q', 'mi24_q', 'logo4', 'shilka_hull', 'shilka_turret', 'tor_hull', 'tor_turret', 'sa22_hull', 'sa22_turret', 'sa22b_hull', 'sa22b_turret', 'tank_hull32', 'tank_hull32_f', 'htank_hull32', 'htank_hull32_f', 'apc32', 'apc32_f', 'tank_shadow32', 'htank_shadow32', 'apc_shadow32', 'artyb_turret', 'artyb_turret_f', 'bike2', 'bike2_f', 'bikegun', 'bikegun_f', 'bike_fire', 'bike_fire_f', 'bike2_shadow']);
 
 for (const n of ['t14_hull32', 'bmp2_hull32', 'msta_hull32', 'tusk_hull32', 't14_hull', 't14_turret', 't14_shadow', 'bmp2_hull', 'bmp2_turret', 'bmp2_shadow', 'msta_hull', 'msta_turret', 'msta_shadow', 'tusk_hull', 'tusk_turret', 'tusk_shadow', 'uaz', 'dpv_empty', 'dpv_driver', 'dpv_commander', 'dpv_gunner', 'dpv_gun', 'dpv_mg', 'm270_hull', 'm270_turret', 'm270_shadow', 'grad_hull', 'grad_turret', 'grad_shadow', 'paladin_hull_f', 'paladin_turret_f', 'paladin_shadow', 't72_hull', 'tos_turret', 'tos_shadow']) AD_LAZY.add(n);
@@ -61670,10 +61697,10 @@ const adHull = (e) => e.hh === undefined ? (e.hh = ((Math.imul(Math.round(e.x) +
 const AD_FULL = new Set(['bike2', 'bike2_f', 'bikegun', 'bikegun_f', 'bike_fire', 'bike_fire_f']);
 for (const n of ['cars_a_odd', 'cars_b_odd', 'cars_c_odd', 'cars_odd_shadow32']) AD_LAZY.add(n);
 function adReady(name) {
-  const G = ADPIC.got[name]; let fails = 0;
+  const G = ADPIC.got[name]; let fails = 0; if (G) G.t = ADPIC.t;
   if (G) { if (!G.bad || !G.next || performance.now() < G.next) return G.ok; fails = G.fails; }
   if (XKIT.off || hdState !== 'ready' || typeof HD_FILES === 'undefined' || !/^https?:/.test(location.protocol)) return false;
-  const file = HD_FILES[name], R = ADPIC.got[name] = { ok: false, bad: !file, fails: fails + 1 }, lost = () => { R.bad = true; R.next = performance.now() + AD_AGAIN[Math.min(fails, AD_AGAIN.length - 1)] * 1000; };
+  const file = HD_FILES[name], R = ADPIC.got[name] = { ok: false, bad: !file, fails: fails + 1, t: ADPIC.t }, lost = () => { R.bad = true; R.next = performance.now() + AD_AGAIN[Math.min(fails, AD_AGAIN.length - 1)] * 1000; };
 
   if (name === 'mi24' && airqOk() && HD_FILES.mi24_q) { delete ADPIC.got[name]; airqGet('mi24'); return false; }
   const small = PHONE && HD_FILES[name + '_s'];
@@ -61686,11 +61713,26 @@ function adReady(name) {
 function adShade(e) { const n = adKind(e.type, e.x, e.y) + '_shadow'; return !(e.side >= 0) && adReady(n) ? IMG[n] : null; }
 const AD_AGAIN = [2, 5, 15, 30, 60], AD_NEAR = 2600;
 function adWarm() {
-  if (hdState !== 'ready' || titleOpen || typeof enemies === 'undefined') return; const h = helis[me];
+  if (hdState !== 'ready' || titleOpen || typeof enemies === 'undefined') return; const h = helis[me]; ADPIC.t += Math.max(0, Math.min(10, time - ADPIC.at)); ADPIC.at = time;
   for (const e of enemies) {
     if (!e.alive || e.side >= 0) continue;
+    if (PHONE && (e.type === 'aa' || e.type === 'sam') && !(Math.abs(e.x - h.x) < AD_NEAR && Math.abs(e.y - h.y) < AD_NEAR)) continue;
     if (e.type === 'aa' || e.type === 'sam') { adSplit(e.type, e.x, e.y); adShade(e); } else if ((REAL.pic[e.type] || REAL.one[e.type]) && Math.abs(e.x - h.x) < AD_NEAR && Math.abs(e.y - h.y) < AD_NEAR) { if (realPic(e.type, '')) realShade(e.type, e); else realOne(e.type, ''); }
   }
+  adGive();
+}
+
+
+
+const AD_KEEP = 180, AD_SOON = 20;
+function adGive() {
+  if (!PHONE) return;
+  let old = null, all = 0;
+  for (const n in ADPIC.got) {
+    const R = ADPIC.got[n], c = IMG[n]; if (!R.ok || !(c instanceof HTMLCanvasElement) || c.__hd || ASSETS[n]) continue;
+    all += c.width * c.height * 4; if (!old || R.t < ADPIC.got[old].t) old = n;
+  }
+  if (old && ADPIC.t - ADPIC.got[old].t >= (all > ADPIC.most ? AD_SOON : AD_KEEP)) { const c = IMG[old]; delete IMG[old]; delete ADPIC.got[old]; freeCanvas(c); }
 }
 
 function unitName(e) {
@@ -66632,7 +66674,7 @@ function openTitle() {
   const go = (fn) => () => { closeTitle(); fn(); };
   $('t-continue').onclick = go(() => { if (tws) { if (regionPlayable(tws, tws.last)) theatrePick(tws.last, true); else openMaps('world'); return; } continueMap(); snapCamera(); if (typeof rejoinLook === 'function') rejoinLook().catch(() => {}); });
   const nw = $('t-new'); nw.hidden = !campBegun(prog); nw.innerHTML = 'NEW CAMPAIGN'; nw.classList.remove('armed'); armButton(nw, () => { if (newCampaign(closeTitle)) snapCamera(); else { nw.classList.remove('armed'); nw.innerHTML = 'STORAGE FULL'; } });
-  $('t-multi').onclick = go(() => openMulti());
+  $('t-multi').onclick = go(() => openMulti(true));
   $('t-opts').onclick = () => openOptions(null);
   $('t-faq').onclick = () => openFaq(null);
 }
