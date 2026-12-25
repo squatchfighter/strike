@@ -389,6 +389,8 @@
   html.phone #menu .shop button.buy:disabled i { position: absolute; grid-area: auto; left: 0; right: 0; top: 32%; text-align: center; font-size: 1em; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
   /* the career's pane, the briefing's map */
   html.phone #camp .career .cpane { flex: 1 1 auto; } html.phone #camp .carfoot:has(> #car-tip:empty) { display: none; }
+  html.phone #menu.base .hd .cred { font-size: calc(22 * var(--u)); } @media (max-width: 620px) { html.phone #menu.base #menu-body > p.note { zoom: var(--tz, 1); } }
+  html.phone #menu.base .ctabs, html.phone #camp .mbar, html.phone #camp .career > p.fine, html.phone #camp .cartabs { zoom: var(--tz, 1); } html.phone #menu.base #menu-body { row-gap: calc(6px * var(--tz, 1)); }      /* (one size and place on every tab: fitPhone) */
   html.phone #camp .career[data-tab=rank] .cpane[data-p=rank], html.phone #camp .career[data-tab=doc] .cpane[data-p=doc], html.phone #camp .career[data-tab=badge] .cpane[data-p=badge] { display: flex; flex-direction: column; }
   html.phone #camp .career .cpane > .ladder, html.phone #camp .career .cpane > .docs, html.phone #camp .career .cpane > .badges { flex: 1 1 auto; max-height: calc(170 * var(--u)); grid-auto-rows: 1fr; }
   html.phone #camp .career .ladder > div, html.phone #camp button.doc { align-content: center; }
@@ -446,10 +448,10 @@ const ICON_FILES = ["apache", "apc", "arty", "bike", "buggy", "chinook", "def_av
 const ICON_FILES2 = ["apache", "apc", "arty", "bike", "buggy", "chinook", "def_avenger", "def_bunker", "def_cram", "def_nasams", "def_nasams_radar", "def_patriot", "def_patriot_radar", "def_radar", "def_sentry1", "def_sentry2", "def_sentry3", "def_tower", "def_tower2", "def_wall", "def_wire", "ftank", "heavy", "himars", "jeep", "m270", "paladin", "rtank", "scout", "soldier_cmdo_f", "soldier_cmdo_f@d", "soldier_cmdo_f@u", "soldier_eng_f", "soldier_eng_f@d", "soldier_eng_f@u", "soldier_f", "soldier_f@d", "soldier_f@u", "soldier_gren_f", "soldier_gren_f@d", "soldier_gren_f@u", "soldier_medic_f", "soldier_medic_f@d", "soldier_medic_f@u", "soldier_rocket_f", "soldier_rocket_f@d", "soldier_rocket_f@u", "soldier_sniper_f", "soldier_sniper_f@d", "soldier_sniper_f@u", "tank", "tow"];
 const ICON_JPG = [];      // (the hero cards among them: .jpg, the rest .png)
 const CAMO_DEF = {"ramp":{"w":{"friendly":[[0.0,"0d140d"],[0.2,"2d3922"],[0.36,"5d5d34"],[0.52,"879253"],[0.72,"afba75"],[1.0,"f5fbc9"]],"enemy":[[0.0,"130f0b"],[0.12,"413325"],[0.22,"6a563e"],[0.38,"c29c6f"],[0.6,"e4bf91"],[1.0,"fffbd8"]]},"d":{"friendly":[[0.0,"1b150e"],[0.2,"5c4e39"],[0.36,"9a865e"],[0.52,"d6c090"],[0.72,"f6e3b2"],[1.0,"ffffee"]],"enemy":[[0.0,"130e0a"],[0.12,"4e3b29"],[0.22,"7c5b3f"],[0.38,"d49f6d"],[0.6,"ffd094"],[1.0,"ebc9a4"]]},"u":{"friendly":[[0.0,"111415"],[0.2,"394045"],[0.36,"606a6e"],[0.52,"909ca6"],[0.72,"b9c5cc"],[1.0,"fcffff"]],"enemy":[[0.0,"130f0b"],[0.12,"3f3023"],[0.22,"664f38"],[0.38,"b38d65"],[0.6,"d6af83"],[1.0,"fff1d0"]]}},"helmet":{"w":"614c36","d":"6c503a","u":"584532"}};
-const SND_FILES = {"ak": {"d": 0.7, "f": "ak.m4a", "lf": 0.092, "lv": 0.118}, "ak_2": {"d": 0.7, "f": "ak_2.m4a", "lf": 0.092, "lv": 0.118}, "ak_3": {"d": 0.75, "f": "ak_3.m4a", "lf": 0.09, "lv": 0.115}, "akr": {"d": 0.532, "f": "akr.m4a", "lf": 0.153, "lv": 0.201, "new": 1}, "akr_2": {"d": 0.55, "f": "akr_2.m4a", "lf": 0.158, "lv": 0.208, "new": 1}, "akr_3": {"d": 0.5, "f": "akr_3.m4a", "lf": 0.162, "lv": 0.214, "new": 1}, "alarm": {"d": 0.7, "f": "alarm.m4a", "lf": 0.023, "lv": 0.023}, "alarmhorn": {"d": 2.601, "f": "alarmhorn.m4a", "half": 1, "loop": [0.15, 2.4513], "lv": 1}, "arrive": {"d": 0.68, "f": "arrive.m4a", "half": 1, "lf": 0.096, "lv": 0.097}, "bike": {"d": 3.625, "f": "bike.m4a", "loop": [0.15, 3.4748], "lv": 0.834}, "birds": {"d": 10.24, "f": "birds.m4a", "half": 1, "loop": [0.15, 10.0898], "lv": 1}, "bodyfall": {"d": 0.512, "f": "bodyfall.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_2": {"d": 0.5, "f": "bodyfall_2.m4a", "lf": 0.11, "lv": 0.096}, "bodyfall_3": {"d": 0.35, "f": "bodyfall_3.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_in": {"d": 0.565, "f": "bodyfall_in.m4a", "lf": 0.097, "lv": 0.084}, "boom_far": {"d": 2.6, "f": "boom_far.m4a", "half": 1, "lf": 2.303, "lv": 2.303}, "boom_far_2": {"d": 2.6, "f": "boom_far_2.m4a", "half": 1, "lf": 1.974, "lv": 1.974}, "boom_l": {"d": 3.2, "f": "boom_l.m4a", "lf": 2.364, "lv": 2.418}, "boom_l_2": {"d": 2.199, "f": "boom_l_2.m4a", "lf": 1.592, "lv": 1.61}, "boom_m": {"d": 1.6, "f": "boom_m.m4a", "lf": 1.816, "lv": 1.847}, "boom_m_2": {"d": 1.8, "f": "boom_m_2.m4a", "lf": 1.903, "lv": 1.909}, "boom_s": {"d": 0.712, "f": "boom_s.m4a", "lf": 2.195, "lv": 2.249}, "boom_s_2": {"d": 0.603, "f": "boom_s_2.m4a", "lf": 3.304, "lv": 3.264}, "boom_xl": {"d": 4.43, "f": "boom_xl.m4a", "lf": 2.899, "lv": 2.97}, "brass": {"d": 0.45, "f": "brass.m4a", "lf": 0.236, "lv": 0.111, "new": 1}, "brass_2": {"d": 0.441, "f": "brass_2.m4a", "lf": 0.191, "lv": 0.165, "new": 1}, "breach": {"d": 0.95, "f": "breach.m4a", "lf": 1.052, "lv": 1.09}, "buy": {"d": 0.8, "f": "buy.m4a", "lf": 0.083, "lv": 0.084}, "buzz": {"d": 0.16, "f": "buzz.m4a", "lf": 0.165, "lv": 0.167}, "cannon": {"d": 1.786, "f": "cannon.m4a", "lf": 0.642, "lv": 0.656}, "cannon_2": {"d": 1.8, "f": "cannon_2.m4a", "lf": 1.186, "lv": 1.225}, "cannon_3": {"d": 1.795, "f": "cannon_3.m4a", "lf": 1.036, "lv": 1.101}, "cannon_far": {"d": 1.8, "f": "cannon_far.m4a", "half": 1, "lf": 1.084, "lv": 1.084}, "capture": {"d": 3.193, "f": "capture.m4a", "half": 1, "lf": 0.344, "lv": 0.354}, "cardoor": {"d": 0.36, "f": "cardoor.m4a", "lf": 0.083, "lv": 0.072}, "carpass": {"d": 4.0, "f": "carpass.m4a", "half": 1, "lf": 0.097, "lv": 0.085}, "carpass_2": {"d": 4.0, "f": "carpass_2.m4a", "half": 1, "lf": 0.052, "lv": 0.046}, "cash": {"d": 0.7, "f": "cash.m4a", "lf": 0.166, "lv": 0.175}, "cg": {"d": 0.27, "f": "cg.m4a", "lf": 0.511, "lv": 0.516, "new": 1}, "cg_2": {"d": 0.27, "f": "cg_2.m4a", "lf": 0.524, "lv": 0.531, "new": 1}, "cg_3": {"d": 0.27, "f": "cg_3.m4a", "lf": 0.489, "lv": 0.494, "new": 1}, "cg_pop": {"d": 0.319, "f": "cg_pop.m4a", "lf": 0.171, "lv": 0.152, "new": 1}, "cg_tail": {"d": 1.3, "f": "cg_tail.m4a", "lf": 0.307, "lv": 0.313, "new": 1}, "city": {"d": 10.312, "f": "city.m4a", "half": 1, "loop": [0.15, 10.1619], "lv": 1.314}, "click": {"d": 0.117, "f": "click.m4a", "lf": 0.027, "lv": 0.028}, "climb": {"d": 0.268, "f": "climb.m4a", "half": 1, "lf": 0.087, "lv": 0.077}, "climb_2": {"d": 0.35, "f": "climb_2.m4a", "half": 1, "lf": 0.065, "lv": 0.057}, "climb_3": {"d": 0.29, "f": "climb_3.m4a", "half": 1, "lf": 0.057, "lv": 0.05}, "clunk": {"d": 0.354, "f": "clunk.m4a", "lf": 0.131, "lv": 0.113}, "collapse": {"d": 2.991, "f": "collapse.m4a", "half": 1, "lf": 1.202, "lv": 1.235}, "collapse_2": {"d": 2.976, "f": "collapse_2.m4a", "half": 1, "lf": 0.821, "lv": 0.827}, "cookoff": {"d": 1.447, "f": "cookoff.m4a", "half": 1, "lf": 0.333, "lv": 0.294}, "cookoff_2": {"d": 1.532, "f": "cookoff_2.m4a", "half": 1, "lf": 0.312, "lv": 0.276}, "crack": {"d": 0.39, "f": "crack.m4a", "lf": 0.137, "lv": 0.123}, "creak": {"d": 0.929, "f": "creak.m4a", "half": 1, "lf": 0.182, "lv": 0.163}, "creak_2": {"d": 1.032, "f": "creak_2.m4a", "half": 1, "lf": 0.129, "lv": 0.115}, "crickets": {"d": 8.153, "f": "crickets.m4a", "half": 1, "loop": [0.15, 8.0029], "lv": 1}, "debris_dirt": {"d": 2.49, "f": "debris_dirt.m4a", "half": 1, "lf": 3.555, "lv": 3.384}, "debris_dirt_2": {"d": 2.0, "f": "debris_dirt_2.m4a", "half": 1, "lf": 4.369, "lv": 2.112}, "debris_stone": {"d": 2.191, "f": "debris_stone.m4a", "half": 1, "lf": 0.905, "lv": 0.918}, "debris_stone_2": {"d": 2.0, "f": "debris_stone_2.m4a", "half": 1, "lf": 0.732, "lv": 0.742}, "deck": {"d": 0.473, "f": "deck.m4a", "lf": 0.121, "lv": 0.106}, "diesel": {"d": 3.309, "f": "diesel.m4a", "loop": [0.15, 3.1586], "lv": 0.86}, "ding": {"d": 1.0, "f": "ding.m4a", "lf": 0.253, "lv": 0.257}, "door": {"d": 0.8, "f": "door.m4a", "lf": 0.215, "lv": 0.217}, "dooropen": {"d": 1.002, "f": "dooropen.m4a", "lf": 0.297, "lv": 0.301}, "dry": {"d": 0.284, "f": "dry.m4a", "lf": 0.049, "lv": 0.044}, "dry_2": {"d": 0.137, "f": "dry_2.m4a", "lf": 0.142, "lv": 0.096}, "engine": {"d": 3.499, "f": "engine.m4a", "loop": [0.15, 3.3488], "lv": 0.876}, "farburst": {"d": 1.478, "f": "farburst.m4a", "half": 1, "lf": 0.163, "lv": 0.166}, "farburst_2": {"d": 1.351, "f": "farburst_2.m4a", "half": 1, "lf": 0.18, "lv": 0.18}, "farpop": {"d": 0.95, "f": "farpop.m4a", "half": 1, "lf": 0.225, "lv": 0.237}, "farpop_2": {"d": 0.95, "f": "farpop_2.m4a", "half": 1, "lf": 0.247, "lv": 0.25}, "farpop_3": {"d": 0.95, "f": "farpop_3.m4a", "half": 1, "lf": 0.302, "lv": 0.314}, "fire": {"d": 6.152, "f": "fire.m4a", "half": 1, "loop": [0.15, 6.0019], "lv": 1}, "flak": {"d": 0.591, "f": "flak.m4a", "lf": 0.227, "lv": 0.241}, "flame": {"d": 0.4, "f": "flame.m4a", "lf": 0.101, "lv": 0.101}, "flesh": {"d": 0.152, "f": "flesh.m4a", "lf": 0.261, "lv": 0.235}, "flesh_2": {"d": 0.16, "f": "flesh_2.m4a", "lf": 0.121, "lv": 0.102}, "flesh_3": {"d": 0.16, "f": "flesh_3.m4a", "lf": 0.141, "lv": 0.118}, "flesh_4": {"d": 0.17, "f": "flesh_4.m4a", "lf": 0.141, "lv": 0.111}, "glass": {"d": 0.964, "f": "glass.m4a", "lf": 0.478, "lv": 0.362}, "groan": {"d": 2.5, "f": "groan.m4a", "half": 1, "lf": 0.097, "lv": 0.1}, "groan_2": {"d": 1.597, "f": "groan_2.m4a", "half": 1, "lf": 0.184, "lv": 0.187}, "groan_3": {"d": 3.226, "f": "groan_3.m4a", "half": 1, "lf": 0.136, "lv": 0.135}, "groan_4": {"d": 1.367, "f": "groan_4.m4a", "half": 1, "lf": 0.223, "lv": 0.223}, "growl": {"d": 2.242, "f": "growl.m4a", "half": 1, "lf": 0.171, "lv": 0.171}, "growl_2": {"d": 2.17, "f": "growl_2.m4a", "half": 1, "lf": 0.133, "lv": 0.136}, "growl_3": {"d": 2.4, "f": "growl_3.m4a", "half": 1, "lf": 0.08, "lv": 0.079}, "gsh": {"d": 0.22, "f": "gsh.m4a", "lf": 0.587, "lv": 0.59, "new": 1}, "gsh_2": {"d": 0.22, "f": "gsh_2.m4a", "lf": 0.582, "lv": 0.585, "new": 1}, "gun": {"d": 0.448, "f": "gun.m4a", "lf": 0.442, "lv": 0.449}, "gun_2": {"d": 0.27, "f": "gun_2.m4a", "lf": 0.446, "lv": 0.454}, "gun_3": {"d": 0.265, "f": "gun_3.m4a", "lf": 0.464, "lv": 0.473}, "gundrop": {"d": 0.484, "f": "gundrop.m4a", "lf": 0.34, "lv": 0.215}, "gundrop_2": {"d": 0.368, "f": "gundrop_2.m4a", "lf": 0.022, "lv": 0.019}, "hatch": {"d": 0.338, "f": "hatch.m4a", "lf": 0.299, "lv": 0.273}, "hit": {"d": 0.372, "f": "hit.m4a", "lf": 0.277, "lv": 0.284}, "hmg": {"d": 0.6, "f": "hmg.m4a", "lf": 0.267, "lv": 0.275}, "hmg_2": {"d": 0.6, "f": "hmg_2.m4a", "lf": 0.223, "lv": 0.229}, "hmg_3": {"d": 0.45, "f": "hmg_3.m4a", "lf": 0.223, "lv": 0.23}, "horde_rec": {"d": 6.393, "f": "horde_rec.m4a", "half": 1, "loop": [0.15, 6.2429], "lv": 1.022, "new": 1}, "horn": {"d": 0.548, "f": "horn.m4a", "lf": 0.067, "lv": 0.076}, "howitzer": {"d": 1.795, "f": "howitzer.m4a", "lf": 0.826, "lv": 0.846}, "howitzer_2": {"d": 1.75, "f": "howitzer_2.m4a", "lf": 0.755, "lv": 0.77}, "hx_l": {"d": 1.9, "f": "hx_l.m4a", "lf": 1.095, "lv": 1.106, "new": 1}, "hx_l_2": {"d": 1.9, "f": "hx_l_2.m4a", "lf": 1.055, "lv": 1.068, "new": 1}, "hx_m": {"d": 1.0, "f": "hx_m.m4a", "lf": 2.028, "lv": 2.06, "new": 1}, "hx_m_2": {"d": 1.778, "f": "hx_m_2.m4a", "lf": 1.232, "lv": 1.243, "new": 1}, "hx_s": {"d": 0.541, "f": "hx_s.m4a", "lf": 2.052, "lv": 2.084, "new": 1}, "hx_s_2": {"d": 0.79, "f": "hx_s_2.m4a", "lf": 2.099, "lv": 2.121, "new": 1}, "imp_dirt": {"d": 0.268, "f": "imp_dirt.m4a", "lf": 0.193, "lv": 0.167}, "imp_dirt_2": {"d": 0.28, "f": "imp_dirt_2.m4a", "lf": 0.096, "lv": 0.091}, "imp_metal": {"d": 0.33, "f": "imp_metal.m4a", "lf": 0.261, "lv": 0.205}, "imp_stone": {"d": 0.4, "f": "imp_stone.m4a", "lf": 0.245, "lv": 0.216}, "imp_stone_2": {"d": 0.349, "f": "imp_stone_2.m4a", "lf": 0.344, "lv": 0.329}, "imp_stone_3": {"d": 0.347, "f": "imp_stone_3.m4a", "lf": 0.321, "lv": 0.309}, "imp_stone_4": {"d": 0.227, "f": "imp_stone_4.m4a", "lf": 0.272, "lv": 0.241}, "imp_stone_5": {"d": 0.344, "f": "imp_stone_5.m4a", "lf": 0.228, "lv": 0.205}, "imp_water": {"d": 0.3, "f": "imp_water.m4a", "lf": 0.329, "lv": 0.299}, "insects": {"d": 8.228, "f": "insects.m4a", "half": 1, "loop": [0.15, 8.0779], "lv": 1}, "jet": {"d": 3.8, "f": "jet.m4a", "lf": 0.331, "lv": 0.338}, "klaxon": {"d": 1.578, "f": "klaxon.m4a", "lf": 0.767, "lv": 0.816}, "lmg": {"d": 0.095, "f": "lmg.m4a", "lf": 0.623, "lv": 0.612}, "lmg_2": {"d": 0.095, "f": "lmg_2.m4a", "lf": 0.604, "lv": 0.589}, "lmg_3": {"d": 0.086, "f": "lmg_3.m4a", "lf": 0.648, "lv": 0.608}, "lob": {"d": 0.35, "f": "lob.m4a", "lf": 0.302, "lv": 0.308}, "lock": {"d": 0.148, "f": "lock.m4a", "lf": 0.037, "lv": 0.037}, "lowammo": {"d": 0.098, "f": "lowammo.m4a", "lf": 0.071, "lv": 0.075}, "lunge": {"d": 0.607, "f": "lunge.m4a", "half": 1, "lf": 0.346, "lv": 0.358}, "lunge_2": {"d": 0.476, "f": "lunge_2.m4a", "half": 1, "lf": 0.258, "lv": 0.264}, "lunge_3": {"d": 0.62, "f": "lunge_3.m4a", "half": 1, "lf": 0.114, "lv": 0.116}, "m2": {"d": 0.085, "f": "m2.m4a", "lf": 0.416, "lv": 0.433, "new": 1}, "m2_2": {"d": 0.085, "f": "m2_2.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "m2_3": {"d": 0.085, "f": "m2_3.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "maverick": {"d": 2.392, "f": "maverick.m4a", "lf": 0.666, "lv": 0.691}, "mg": {"d": 0.298, "f": "mg.m4a", "lf": 0.219, "lv": 0.22}, "mg_2": {"d": 0.35, "f": "mg_2.m4a", "lf": 0.244, "lv": 0.248}, "mg_3": {"d": 0.1, "f": "mg_3.m4a", "lf": 0.24, "lv": 0.242}, "mg_far": {"d": 0.5, "f": "mg_far.m4a", "half": 1, "lf": 0.554, "lv": 0.554}, "mg_far_2": {"d": 0.491, "f": "mg_far_2.m4a", "half": 1, "lf": 0.531, "lv": 0.531}, "minigun": {"d": 0.26, "f": "minigun.m4a", "lf": 0.496, "lv": 0.505}, "minigun_2": {"d": 0.26, "f": "minigun_2.m4a", "lf": 0.519, "lv": 0.529}, "missile": {"d": 1.6, "f": "missile.m4a", "lf": 0.527, "lv": 0.568}, "missile_2": {"d": 1.6, "f": "missile_2.m4a", "lf": 0.682, "lv": 0.676}, "objective": {"d": 1.1, "f": "objective.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "pickup": {"d": 0.149, "f": "pickup.m4a", "lf": 0.118, "lv": 0.119}, "pistol": {"d": 0.42, "f": "pistol.m4a", "lf": 0.077, "lv": 0.101}, "pistol_2": {"d": 0.62, "f": "pistol_2.m4a", "lf": 0.094, "lv": 0.12}, "plop": {"d": 0.3, "f": "plop.m4a", "lf": 0.156, "lv": 0.131}, "plop_2": {"d": 0.481, "f": "plop_2.m4a", "lf": 0.234, "lv": 0.203}, "plunge": {"d": 1.273, "f": "plunge.m4a", "lf": 0.207, "lv": 0.151}, "radio": {"d": 0.189, "f": "radio.m4a", "lf": 0.056, "lv": 0.059}, "rain": {"d": 8.241, "f": "rain.m4a", "half": 1, "loop": [0.15, 8.0911], "lv": 1}, "rain_lt": {"d": 6.235, "f": "rain_lt.m4a", "half": 1, "loop": [0.15, 6.0847], "lv": 1}, "rain_tin": {"d": 3.983, "f": "rain_tin.m4a", "half": 1, "loop": [0.15, 3.8328], "lv": 1}, "rearm": {"d": 0.85, "f": "rearm.m4a", "lf": 0.176, "lv": 0.157}, "reload": {"d": 0.586, "f": "reload.m4a", "lf": 0.155, "lv": 0.119}, "reload_2": {"d": 0.82, "f": "reload_2.m4a", "lf": 0.18, "lv": 0.158}, "ric": {"d": 0.42, "f": "ric.m4a", "lf": 0.329, "lv": 0.254}, "ric_2": {"d": 0.403, "f": "ric_2.m4a", "lf": 0.366, "lv": 0.303}, "ric_3": {"d": 0.497, "f": "ric_3.m4a", "lf": 0.402, "lv": 0.316}, "ric_4": {"d": 0.533, "f": "ric_4.m4a", "half": 1, "lf": 0.18, "lv": 0.165, "new": 1}, "ric_5": {"d": 0.5, "f": "ric_5.m4a", "half": 1, "lf": 0.347, "lv": 0.305, "new": 1}, "ric_6": {"d": 0.45, "f": "ric_6.m4a", "half": 1, "lf": 0.497, "lv": 0.4, "new": 1}, "ric_7": {"d": 0.45, "f": "ric_7.m4a", "half": 1, "lf": 0.449, "lv": 0.39, "new": 1}, "rifle": {"d": 0.699, "f": "rifle.m4a", "lf": 0.129, "lv": 0.171}, "rifle_2": {"d": 0.689, "f": "rifle_2.m4a", "lf": 0.152, "lv": 0.202}, "rifle_3": {"d": 0.694, "f": "rifle_3.m4a", "lf": 0.137, "lv": 0.18}, "rifle_far": {"d": 1.6, "f": "rifle_far.m4a", "half": 1, "lf": 0.125, "lv": 0.125}, "rifle_far_2": {"d": 1.594, "f": "rifle_far_2.m4a", "half": 1, "lf": 0.23, "lv": 0.23}, "rk": {"d": 0.868, "f": "rk.m4a", "lf": 0.319, "lv": 0.322, "new": 1}, "rk_2": {"d": 0.877, "f": "rk_2.m4a", "lf": 0.304, "lv": 0.308, "new": 1}, "rk_3": {"d": 0.87, "f": "rk_3.m4a", "lf": 0.285, "lv": 0.288, "new": 1}, "rk_hiss": {"d": 2.4, "f": "rk_hiss.m4a", "lf": 0.259, "lv": 0.267, "new": 1}, "rocket": {"d": 0.5, "f": "rocket.m4a", "lf": 0.354, "lv": 0.325}, "rocket_2": {"d": 0.55, "f": "rocket_2.m4a", "lf": 0.322, "lv": 0.318}, "ropedrop": {"d": 0.95, "f": "ropedrop.m4a", "half": 1, "lf": 0.099, "lv": 0.087}, "rotor": {"d": 2.411, "f": "rotor.m4a", "loop": [0.15, 2.261], "lv": 0.6}, "rotor_heavy": {"d": 2.985, "f": "rotor_heavy.m4a", "loop": [0.15, 2.8346], "lv": 0.598}, "rotor_light": {"d": 2.891, "f": "rotor_light.m4a", "loop": [0.15, 2.7407], "lv": 0.603}, "rpg": {"d": 1.6, "f": "rpg.m4a", "lf": 0.472, "lv": 0.48}, "rt_ch47": {"d": 3.088, "f": "rt_ch47.m4a", "loop": [0.15, 2.9378], "lv": 0.602, "new": 1}, "rumble": {"d": 2.495, "f": "rumble.m4a", "half": 1, "lf": 0.563, "lv": 0.563}, "salvo": {"d": 1.599, "f": "salvo.m4a", "lf": 0.419, "lv": 0.429}, "scream": {"d": 1.8, "f": "scream.m4a", "half": 1, "lf": 0.076, "lv": 0.071}, "scream_2": {"d": 1.8, "f": "scream_2.m4a", "half": 1, "lf": 0.084, "lv": 0.077}, "sh_ru": {"d": 1.534, "f": "sh_ru.m4a", "half": 1, "lf": 0.142, "lv": 0.128}, "sh_ru_2": {"d": 1.34, "f": "sh_ru_2.m4a", "half": 1, "lf": 0.117, "lv": 0.105}, "sh_ru_3": {"d": 1.527, "f": "sh_ru_3.m4a", "half": 1, "lf": 0.135, "lv": 0.121}, "sh_ru_4": {"d": 0.995, "f": "sh_ru_4.m4a", "half": 1, "lf": 0.123, "lv": 0.109}, "sh_ru_5": {"d": 0.947, "f": "sh_ru_5.m4a", "half": 1, "lf": 0.152, "lv": 0.135}, "sh_ru_6": {"d": 1.113, "f": "sh_ru_6.m4a", "half": 1, "lf": 0.12, "lv": 0.107}, "sh_zh": {"d": 1.458, "f": "sh_zh.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_2": {"d": 1.036, "f": "sh_zh_2.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_3": {"d": 1.768, "f": "sh_zh_3.m4a", "half": 1, "lf": 0.101, "lv": 0.089}, "sh_zh_4": {"d": 1.255, "f": "sh_zh_4.m4a", "half": 1, "lf": 0.107, "lv": 0.095}, "sh_zh_5": {"d": 0.839, "f": "sh_zh_5.m4a", "half": 1, "lf": 0.094, "lv": 0.084}, "sh_zh_6": {"d": 1.285, "f": "sh_zh_6.m4a", "half": 1, "lf": 0.095, "lv": 0.085}, "shotgun": {"d": 0.9, "f": "shotgun.m4a", "lf": 0.224, "lv": 0.229}, "sink": {"d": 3.163, "f": "sink.m4a", "half": 1, "lf": 0.923, "lv": 0.939}, "siren": {"d": 5.634, "f": "siren.m4a", "half": 1, "loop": [0.15, 5.4843], "lv": 1}, "sitelost": {"d": 1.462, "f": "sitelost.m4a", "lf": 0.151, "lv": 0.15}, "sn_boom": {"d": 2.0, "f": "sn_boom.m4a", "lf": 0.389, "lv": 0.415, "new": 1}, "sniper": {"d": 0.897, "f": "sniper.m4a", "lf": 0.481, "lv": 0.481}, "splash": {"d": 1.6, "f": "splash.m4a", "lf": 1.151, "lv": 1.131}, "spray": {"d": 6.294, "f": "spray.m4a", "loop": [0.15, 6.1442], "lv": 1}, "step_carpet": {"d": 0.32, "f": "step_carpet.m4a", "half": 1, "lf": 0.046, "lv": 0.046}, "step_carpet_2": {"d": 0.315, "f": "step_carpet_2.m4a", "half": 1, "lf": 0.053, "lv": 0.053}, "step_carpet_3": {"d": 0.315, "f": "step_carpet_3.m4a", "half": 1, "lf": 0.051, "lv": 0.051}, "step_carpet_4": {"d": 0.312, "f": "step_carpet_4.m4a", "half": 1, "lf": 0.081, "lv": 0.081}, "step_dirt": {"d": 0.285, "f": "step_dirt.m4a", "half": 1, "lf": 0.135, "lv": 0.126}, "step_dirt_2": {"d": 0.293, "f": "step_dirt_2.m4a", "half": 1, "lf": 0.139, "lv": 0.127}, "step_glass": {"d": 0.378, "f": "step_glass.m4a", "half": 1, "lf": 0.198, "lv": 0.177}, "step_glass_2": {"d": 0.374, "f": "step_glass_2.m4a", "half": 1, "lf": 0.287, "lv": 0.206}, "step_slab": {"d": 0.334, "f": "step_slab.m4a", "half": 1, "lf": 0.185, "lv": 0.193}, "step_slab_2": {"d": 0.328, "f": "step_slab_2.m4a", "half": 1, "lf": 0.175, "lv": 0.186}, "step_slab_3": {"d": 0.325, "f": "step_slab_3.m4a", "half": 1, "lf": 0.133, "lv": 0.137}, "step_slab_4": {"d": 0.326, "f": "step_slab_4.m4a", "half": 1, "lf": 0.185, "lv": 0.198}, "step_snow": {"d": 0.34, "f": "step_snow.m4a", "half": 1, "lf": 0.103, "lv": 0.09}, "step_snow_2": {"d": 0.291, "f": "step_snow_2.m4a", "half": 1, "lf": 0.065, "lv": 0.058}, "step_steel": {"d": 0.447, "f": "step_steel.m4a", "half": 1, "lf": 0.061, "lv": 0.062}, "step_steel_2": {"d": 0.444, "f": "step_steel_2.m4a", "half": 1, "lf": 0.069, "lv": 0.07}, "step_steel_3": {"d": 0.443, "f": "step_steel_3.m4a", "half": 1, "lf": 0.072, "lv": 0.073}, "step_steel_4": {"d": 0.449, "f": "step_steel_4.m4a", "half": 1, "lf": 0.068, "lv": 0.069}, "step_stone": {"d": 0.202, "f": "step_stone.m4a", "half": 1, "lf": 0.087, "lv": 0.076}, "step_stone_2": {"d": 0.294, "f": "step_stone_2.m4a", "half": 1, "lf": 0.095, "lv": 0.083}, "step_tile": {"d": 0.332, "f": "step_tile.m4a", "half": 1, "lf": 0.1, "lv": 0.1}, "step_tile_2": {"d": 0.335, "f": "step_tile_2.m4a", "half": 1, "lf": 0.058, "lv": 0.058}, "step_tile_3": {"d": 0.323, "f": "step_tile_3.m4a", "half": 1, "lf": 0.082, "lv": 0.083}, "step_tile_4": {"d": 0.33, "f": "step_tile_4.m4a", "half": 1, "lf": 0.09, "lv": 0.09}, "step_water": {"d": 0.419, "f": "step_water.m4a", "half": 1, "lf": 0.154, "lv": 0.141}, "step_water_2": {"d": 0.399, "f": "step_water_2.m4a", "half": 1, "lf": 0.221, "lv": 0.19}, "step_wood": {"d": 0.324, "f": "step_wood.m4a", "half": 1, "lf": 0.12, "lv": 0.12}, "step_wood_2": {"d": 0.327, "f": "step_wood_2.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "step_wood_3": {"d": 0.327, "f": "step_wood_3.m4a", "half": 1, "lf": 0.12, "lv": 0.12}, "step_wood_4": {"d": 0.327, "f": "step_wood_4.m4a", "half": 1, "lf": 0.113, "lv": 0.113}, "sting": {"d": 4.0, "f": "sting.m4a", "lf": 0.31, "lv": 0.31}, "surf": {"d": 10.153, "f": "surf.m4a", "half": 1, "loop": [0.15, 10.0025], "lv": 1}, "tank": {"d": 4.08, "f": "tank.m4a", "loop": [0.15, 3.9305], "lv": 0.807}, "tap": {"d": 0.043, "f": "tap.m4a", "lf": 0.242, "lv": 0.23}, "tg_breech": {"d": 0.7, "f": "tg_breech.m4a", "half": 1, "lf": 0.161, "lv": 0.14, "new": 1}, "tg_clank": {"d": 0.74, "f": "tg_clank.m4a", "half": 1, "lf": 0.128, "lv": 0.099, "new": 1}, "tg_load": {"d": 0.891, "f": "tg_load.m4a", "half": 1, "lf": 0.121, "lv": 0.11, "new": 1}, "tgun": {"d": 3.586, "f": "tgun.m4a", "lf": 0.613, "lv": 0.625, "new": 1}, "tgun_2": {"d": 3.56, "f": "tgun_2.m4a", "lf": 1.052, "lv": 1.111, "new": 1}, "tgun_3": {"d": 3.552, "f": "tgun_3.m4a", "lf": 1.119, "lv": 1.181, "new": 1}, "thud": {"d": 0.35, "f": "thud.m4a", "lf": 0.162, "lv": 0.162}, "thunder": {"d": 5.6, "f": "thunder.m4a", "half": 1, "lf": 0.884, "lv": 0.894, "new": 1}, "thunder_2": {"d": 5.523, "f": "thunder_2.m4a", "half": 1, "lf": 1.414, "lv": 1.426, "new": 1}, "thunder_roll": {"d": 6.8, "f": "thunder_roll.m4a", "half": 1, "lf": 0.881, "lv": 0.889, "new": 1}, "tk_m1": {"d": 3.629, "f": "tk_m1.m4a", "loop": [0.15, 3.479], "lv": 0.838, "new": 1}, "tk_ru": {"d": 3.754, "f": "tk_ru.m4a", "loop": [0.15, 3.6041], "lv": 0.776, "new": 1}, "toggle": {"d": 0.067, "f": "toggle.m4a", "lf": 0.278, "lv": 0.208}, "toggle_2": {"d": 0.101, "f": "toggle_2.m4a", "lf": 0.231, "lv": 0.204}, "tree": {"d": 4.0, "f": "tree.m4a", "half": 1, "lf": 0.523, "lv": 0.556}, "tree_2": {"d": 3.6, "f": "tree_2.m4a", "half": 1, "lf": 0.789, "lv": 0.796}, "treehit": {"d": 0.863, "f": "treehit.m4a", "half": 1, "lf": 0.648, "lv": 0.652}, "trk": {"d": 3.241, "f": "trk.m4a", "loop": [0.15, 3.091], "lv": 0.804, "new": 1}, "ui_close": {"d": 0.317, "f": "ui_close.m4a", "lf": 0.033, "lv": 0.033}, "ui_open": {"d": 0.328, "f": "ui_open.m4a", "lf": 0.248, "lv": 0.248}, "vo_ack_attack": {"d": 1.665, "f": "vo_ack_attack.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_follow": {"d": 1.956, "f": "vo_ack_follow.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_hold": {"d": 2.015, "f": "vo_ack_hold.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_airraid": {"d": 1.18, "f": "vo_airraid.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_arty": {"d": 1.256, "f": "vo_arty.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_base": {"d": 1.191, "f": "vo_base.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_basedown": {"d": 1.392, "f": "vo_basedown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_baselost": {"d": 1.372, "f": "vo_baselost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_captured": {"d": 1.16, "f": "vo_captured.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_charges": {"d": 1.899, "f": "vo_charges.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_cleared": {"d": 2.103, "f": "vo_cleared.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_counter": {"d": 1.479, "f": "vo_counter.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_general": {"d": 1.253, "f": "vo_general.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hostages": {"d": 1.372, "f": "vo_hostages.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hq": {"d": 1.741, "f": "vo_hq.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_retake": {"d": 2.161, "f": "vo_retake.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sitelost": {"d": 0.924, "f": "vo_sitelost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact": {"d": 0.752, "f": "vo_sq_contact.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact_2": {"d": 1.132, "f": "vo_sq_contact_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover": {"d": 0.834, "f": "vo_sq_cover.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover_2": {"d": 0.733, "f": "vo_sq_cover_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering": {"d": 0.637, "f": "vo_sq_covering.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering_2": {"d": 1.036, "f": "vo_sq_covering_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank": {"d": 0.759, "f": "vo_sq_flank.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank_2": {"d": 1.131, "f": "vo_sq_flank_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown": {"d": 0.818, "f": "vo_sq_mandown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown_2": {"d": 1.71, "f": "vo_sq_mandown_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving": {"d": 0.619, "f": "vo_sq_moving.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving_2": {"d": 0.767, "f": "vo_sq_moving_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload": {"d": 0.676, "f": "vo_sq_reload.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload_2": {"d": 1.015, "f": "vo_sq_reload_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sqr_contact": {"d": 0.617, "f": "vo_sqr_contact.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_contact_2": {"d": 0.785, "f": "vo_sqr_contact_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover": {"d": 0.909, "f": "vo_sqr_cover.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover_2": {"d": 1.419, "f": "vo_sqr_cover_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_covering": {"d": 1.128, "f": "vo_sqr_covering.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_incoming": {"d": 1.154, "f": "vo_sqr_incoming.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown": {"d": 1.177, "f": "vo_sqr_mandown.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown_2": {"d": 0.815, "f": "vo_sqr_mandown_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_pinned": {"d": 1.133, "f": "vo_sqr_pinned.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_pinned_2": {"d": 1.347, "f": "vo_sqr_pinned_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload": {"d": 0.649, "f": "vo_sqr_reload.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload_2": {"d": 0.888, "f": "vo_sqr_reload_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_taken": {"d": 2.319, "f": "vo_taken.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_twomin": {"d": 1.246, "f": "vo_twomin.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_won": {"d": 1.179, "f": "vo_won.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_zombies": {"d": 1.397, "f": "vo_zombies.m4a", "half": 1, "lv": 1, "voice": 1}, "warn": {"d": 0.5, "f": "warn.m4a", "lf": 0.033, "lv": 0.034}, "whizz": {"d": 0.47, "f": "whizz.m4a", "lf": 0.203, "lv": 0.193}, "win": {"d": 3.0, "f": "win.m4a", "half": 1, "lf": 0.193, "lv": 0.199}, "wind": {"d": 10.406, "f": "wind.m4a", "half": 1, "loop": [0.15, 10.2565], "lv": 1}, "wreck": {"d": 0.85, "f": "wreck.m4a", "lf": 0.984, "lv": 0.961}};
+const SND_FILES = {"ak": {"d": 0.7, "f": "ak.m4a", "lf": 0.092, "lv": 0.118}, "ak_2": {"d": 0.7, "f": "ak_2.m4a", "lf": 0.092, "lv": 0.118}, "ak_3": {"d": 0.75, "f": "ak_3.m4a", "lf": 0.09, "lv": 0.115}, "akr": {"d": 0.532, "f": "akr.m4a", "lf": 0.153, "lv": 0.201, "new": 1}, "akr_2": {"d": 0.55, "f": "akr_2.m4a", "lf": 0.158, "lv": 0.208, "new": 1}, "akr_3": {"d": 0.5, "f": "akr_3.m4a", "lf": 0.162, "lv": 0.214, "new": 1}, "alarm": {"d": 0.7, "f": "alarm.m4a", "lf": 0.023, "lv": 0.023}, "alarmhorn": {"d": 2.601, "f": "alarmhorn.m4a", "half": 1, "loop": [0.15, 2.4513], "lv": 1}, "arrive": {"d": 0.68, "f": "arrive.m4a", "half": 1, "lf": 0.096, "lv": 0.097}, "bike": {"d": 3.625, "f": "bike.m4a", "loop": [0.15, 3.4748], "lv": 0.834}, "birds": {"d": 10.24, "f": "birds.m4a", "half": 1, "loop": [0.15, 10.0898], "lv": 1}, "bld_crumble": {"d": 1.298, "f": "bld_crumble.m4a", "half": 1, "lf": 0.589, "lv": 0.598}, "bld_crumble_2": {"d": 1.279, "f": "bld_crumble_2.m4a", "half": 1, "lf": 0.786, "lv": 0.815}, "bld_crumble_3": {"d": 1.261, "f": "bld_crumble_3.m4a", "half": 1, "lf": 0.671, "lv": 0.691}, "body_creak": {"d": 0.742, "f": "body_creak.m4a", "half": 1, "lf": 0.029, "lv": 0.029}, "body_creak_2": {"d": 0.62, "f": "body_creak_2.m4a", "half": 1, "lf": 0.031, "lv": 0.031}, "body_creak_3": {"d": 0.62, "f": "body_creak_3.m4a", "half": 1, "lf": 0.023, "lv": 0.023}, "bodyfall": {"d": 0.512, "f": "bodyfall.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_2": {"d": 0.5, "f": "bodyfall_2.m4a", "lf": 0.11, "lv": 0.096}, "bodyfall_3": {"d": 0.35, "f": "bodyfall_3.m4a", "lf": 0.127, "lv": 0.111}, "bodyfall_in": {"d": 0.565, "f": "bodyfall_in.m4a", "lf": 0.097, "lv": 0.084}, "boom_far": {"d": 2.6, "f": "boom_far.m4a", "half": 1, "lf": 2.303, "lv": 2.303}, "boom_far_2": {"d": 2.6, "f": "boom_far_2.m4a", "half": 1, "lf": 1.974, "lv": 1.974}, "boom_l": {"d": 3.2, "f": "boom_l.m4a", "lf": 2.364, "lv": 2.418}, "boom_l_2": {"d": 2.199, "f": "boom_l_2.m4a", "lf": 1.592, "lv": 1.61}, "boom_m": {"d": 1.6, "f": "boom_m.m4a", "lf": 1.816, "lv": 1.847}, "boom_m_2": {"d": 1.8, "f": "boom_m_2.m4a", "lf": 1.903, "lv": 1.909}, "boom_s": {"d": 0.712, "f": "boom_s.m4a", "lf": 2.195, "lv": 2.249}, "boom_s_2": {"d": 0.603, "f": "boom_s_2.m4a", "lf": 3.304, "lv": 3.264}, "boom_xl": {"d": 4.43, "f": "boom_xl.m4a", "lf": 2.899, "lv": 2.97}, "brass": {"d": 0.45, "f": "brass.m4a", "lf": 0.236, "lv": 0.111, "new": 1}, "brass_2": {"d": 0.441, "f": "brass_2.m4a", "lf": 0.191, "lv": 0.165, "new": 1}, "breach": {"d": 0.95, "f": "breach.m4a", "lf": 1.052, "lv": 1.09}, "buy": {"d": 0.8, "f": "buy.m4a", "lf": 0.083, "lv": 0.084}, "buzz": {"d": 0.16, "f": "buzz.m4a", "lf": 0.165, "lv": 0.167}, "cannon": {"d": 1.786, "f": "cannon.m4a", "lf": 0.642, "lv": 0.656}, "cannon_2": {"d": 1.8, "f": "cannon_2.m4a", "lf": 1.186, "lv": 1.225}, "cannon_3": {"d": 1.795, "f": "cannon_3.m4a", "lf": 1.036, "lv": 1.101}, "cannon_far": {"d": 1.8, "f": "cannon_far.m4a", "half": 1, "lf": 1.084, "lv": 1.084}, "capture": {"d": 3.193, "f": "capture.m4a", "half": 1, "lf": 0.344, "lv": 0.354}, "cardoor": {"d": 0.36, "f": "cardoor.m4a", "lf": 0.083, "lv": 0.072}, "carpass": {"d": 4.0, "f": "carpass.m4a", "half": 1, "lf": 0.097, "lv": 0.085}, "carpass_2": {"d": 4.0, "f": "carpass_2.m4a", "half": 1, "lf": 0.052, "lv": 0.046}, "cash": {"d": 0.7, "f": "cash.m4a", "lf": 0.166, "lv": 0.175}, "cg": {"d": 0.27, "f": "cg.m4a", "lf": 0.511, "lv": 0.516, "new": 1}, "cg_2": {"d": 0.27, "f": "cg_2.m4a", "lf": 0.524, "lv": 0.531, "new": 1}, "cg_3": {"d": 0.27, "f": "cg_3.m4a", "lf": 0.489, "lv": 0.494, "new": 1}, "cg_pop": {"d": 0.319, "f": "cg_pop.m4a", "lf": 0.171, "lv": 0.152, "new": 1}, "cg_tail": {"d": 1.3, "f": "cg_tail.m4a", "lf": 0.307, "lv": 0.313, "new": 1}, "city": {"d": 10.312, "f": "city.m4a", "half": 1, "loop": [0.15, 10.1619], "lv": 1.314}, "click": {"d": 0.117, "f": "click.m4a", "lf": 0.027, "lv": 0.028}, "climb": {"d": 0.268, "f": "climb.m4a", "half": 1, "lf": 0.087, "lv": 0.077}, "climb_2": {"d": 0.35, "f": "climb_2.m4a", "half": 1, "lf": 0.065, "lv": 0.057}, "climb_3": {"d": 0.29, "f": "climb_3.m4a", "half": 1, "lf": 0.057, "lv": 0.05}, "clink": {"d": 0.232, "f": "clink.m4a", "lf": 0.367, "lv": 0.341}, "clink_2": {"d": 0.387, "f": "clink_2.m4a", "lf": 0.322, "lv": 0.337}, "clunk": {"d": 0.354, "f": "clunk.m4a", "lf": 0.131, "lv": 0.113}, "collapse": {"d": 2.991, "f": "collapse.m4a", "half": 1, "lf": 1.202, "lv": 1.235}, "collapse_2": {"d": 2.976, "f": "collapse_2.m4a", "half": 1, "lf": 0.821, "lv": 0.827}, "cookoff": {"d": 1.447, "f": "cookoff.m4a", "half": 1, "lf": 0.333, "lv": 0.294}, "cookoff_2": {"d": 1.532, "f": "cookoff_2.m4a", "half": 1, "lf": 0.312, "lv": 0.276}, "crack": {"d": 0.39, "f": "crack.m4a", "lf": 0.137, "lv": 0.123}, "creak": {"d": 0.929, "f": "creak.m4a", "half": 1, "lf": 0.182, "lv": 0.163}, "creak_2": {"d": 1.032, "f": "creak_2.m4a", "half": 1, "lf": 0.129, "lv": 0.115}, "crickets": {"d": 8.153, "f": "crickets.m4a", "half": 1, "loop": [0.15, 8.0029], "lv": 1}, "crush_fence": {"d": 0.518, "f": "crush_fence.m4a", "half": 1, "lf": 1.452, "lv": 1.46}, "crush_fence_2": {"d": 0.578, "f": "crush_fence_2.m4a", "half": 1, "lf": 0.75, "lv": 0.847}, "crush_fence_3": {"d": 0.714, "f": "crush_fence_3.m4a", "half": 1, "lf": 0.911, "lv": 1.015}, "crush_wire": {"d": 0.583, "f": "crush_wire.m4a", "half": 1, "lf": 0.425, "lv": 0.44}, "crush_wire_2": {"d": 0.587, "f": "crush_wire_2.m4a", "half": 1, "lf": 0.439, "lv": 0.452}, "crush_wire_3": {"d": 0.45, "f": "crush_wire_3.m4a", "half": 1, "lf": 0.418, "lv": 0.436}, "debris_dirt": {"d": 2.49, "f": "debris_dirt.m4a", "half": 1, "lf": 3.555, "lv": 3.384}, "debris_dirt_2": {"d": 2.0, "f": "debris_dirt_2.m4a", "half": 1, "lf": 4.369, "lv": 2.112}, "debris_stone": {"d": 2.191, "f": "debris_stone.m4a", "half": 1, "lf": 0.905, "lv": 0.918}, "debris_stone_2": {"d": 2.0, "f": "debris_stone_2.m4a", "half": 1, "lf": 0.732, "lv": 0.742}, "deck": {"d": 0.473, "f": "deck.m4a", "lf": 0.121, "lv": 0.106}, "diesel": {"d": 3.309, "f": "diesel.m4a", "loop": [0.15, 3.1586], "lv": 0.86}, "ding": {"d": 1.0, "f": "ding.m4a", "lf": 0.253, "lv": 0.257}, "door": {"d": 0.8, "f": "door.m4a", "lf": 0.215, "lv": 0.217}, "dooropen": {"d": 1.002, "f": "dooropen.m4a", "lf": 0.297, "lv": 0.301}, "dry": {"d": 0.284, "f": "dry.m4a", "lf": 0.049, "lv": 0.044}, "dry_2": {"d": 0.137, "f": "dry_2.m4a", "lf": 0.142, "lv": 0.096}, "engine": {"d": 3.499, "f": "engine.m4a", "loop": [0.15, 3.3488], "lv": 0.876}, "farburst": {"d": 1.478, "f": "farburst.m4a", "half": 1, "lf": 0.163, "lv": 0.166}, "farburst_2": {"d": 1.351, "f": "farburst_2.m4a", "half": 1, "lf": 0.18, "lv": 0.18}, "farpop": {"d": 0.95, "f": "farpop.m4a", "half": 1, "lf": 0.225, "lv": 0.237}, "farpop_2": {"d": 0.95, "f": "farpop_2.m4a", "half": 1, "lf": 0.247, "lv": 0.25}, "farpop_3": {"d": 0.95, "f": "farpop_3.m4a", "half": 1, "lf": 0.302, "lv": 0.314}, "fire": {"d": 6.152, "f": "fire.m4a", "half": 1, "loop": [0.15, 6.0019], "lv": 1}, "fix_tap": {"d": 0.429, "f": "fix_tap.m4a", "half": 1, "lf": 0.54, "lv": 0.526}, "fix_tap_2": {"d": 0.199, "f": "fix_tap_2.m4a", "half": 1, "lf": 1.207, "lv": 0.955}, "fix_tap_3": {"d": 0.146, "f": "fix_tap_3.m4a", "half": 1, "lf": 0.628, "lv": 0.602}, "flak": {"d": 0.591, "f": "flak.m4a", "lf": 0.227, "lv": 0.241}, "flame": {"d": 0.4, "f": "flame.m4a", "lf": 0.101, "lv": 0.101}, "flesh": {"d": 0.152, "f": "flesh.m4a", "lf": 0.261, "lv": 0.235}, "flesh_2": {"d": 0.16, "f": "flesh_2.m4a", "lf": 0.121, "lv": 0.102}, "flesh_3": {"d": 0.16, "f": "flesh_3.m4a", "lf": 0.141, "lv": 0.118}, "flesh_4": {"d": 0.17, "f": "flesh_4.m4a", "lf": 0.141, "lv": 0.111}, "gate_hit": {"d": 0.685, "f": "gate_hit.m4a", "half": 1, "lf": 0.492, "lv": 0.491}, "gate_hit_2": {"d": 0.42, "f": "gate_hit_2.m4a", "half": 1, "lf": 0.535, "lv": 0.55}, "glass": {"d": 0.964, "f": "glass.m4a", "lf": 0.478, "lv": 0.362}, "groan": {"d": 2.5, "f": "groan.m4a", "half": 1, "lf": 0.097, "lv": 0.1}, "groan_2": {"d": 1.597, "f": "groan_2.m4a", "half": 1, "lf": 0.184, "lv": 0.187}, "groan_3": {"d": 3.226, "f": "groan_3.m4a", "half": 1, "lf": 0.136, "lv": 0.135}, "groan_4": {"d": 1.367, "f": "groan_4.m4a", "half": 1, "lf": 0.223, "lv": 0.223}, "growl": {"d": 2.242, "f": "growl.m4a", "half": 1, "lf": 0.171, "lv": 0.171}, "growl_2": {"d": 2.17, "f": "growl_2.m4a", "half": 1, "lf": 0.133, "lv": 0.136}, "growl_3": {"d": 2.4, "f": "growl_3.m4a", "half": 1, "lf": 0.08, "lv": 0.079}, "gsh": {"d": 0.22, "f": "gsh.m4a", "lf": 0.587, "lv": 0.59, "new": 1}, "gsh_2": {"d": 0.22, "f": "gsh_2.m4a", "lf": 0.582, "lv": 0.585, "new": 1}, "gun": {"d": 0.448, "f": "gun.m4a", "lf": 0.442, "lv": 0.449}, "gun_2": {"d": 0.27, "f": "gun_2.m4a", "lf": 0.446, "lv": 0.454}, "gun_3": {"d": 0.265, "f": "gun_3.m4a", "lf": 0.464, "lv": 0.473}, "gundrop": {"d": 0.484, "f": "gundrop.m4a", "lf": 0.34, "lv": 0.215}, "gundrop_2": {"d": 0.368, "f": "gundrop_2.m4a", "lf": 0.022, "lv": 0.019}, "hatch": {"d": 0.338, "f": "hatch.m4a", "lf": 0.299, "lv": 0.273}, "hit": {"d": 0.372, "f": "hit.m4a", "lf": 0.277, "lv": 0.284}, "hmg": {"d": 0.6, "f": "hmg.m4a", "lf": 0.267, "lv": 0.275}, "hmg_2": {"d": 0.6, "f": "hmg_2.m4a", "lf": 0.223, "lv": 0.229}, "hmg_3": {"d": 0.45, "f": "hmg_3.m4a", "lf": 0.223, "lv": 0.23}, "horde_rec": {"d": 6.393, "f": "horde_rec.m4a", "half": 1, "loop": [0.15, 6.2429], "lv": 1.022, "new": 1}, "horn": {"d": 0.548, "f": "horn.m4a", "lf": 0.067, "lv": 0.076}, "howitzer": {"d": 1.795, "f": "howitzer.m4a", "lf": 0.826, "lv": 0.846}, "howitzer_2": {"d": 1.75, "f": "howitzer_2.m4a", "lf": 0.755, "lv": 0.77}, "hull": {"d": 0.286, "f": "hull.m4a", "lf": 0.103, "lv": 0.103}, "hull_2": {"d": 0.28, "f": "hull_2.m4a", "lf": 0.118, "lv": 0.118}, "hull_3": {"d": 0.271, "f": "hull_3.m4a", "lf": 0.101, "lv": 0.101}, "hull_4": {"d": 0.281, "f": "hull_4.m4a", "lf": 0.109, "lv": 0.11}, "hx_l": {"d": 1.9, "f": "hx_l.m4a", "lf": 1.095, "lv": 1.106, "new": 1}, "hx_l_2": {"d": 1.9, "f": "hx_l_2.m4a", "lf": 1.055, "lv": 1.068, "new": 1}, "hx_m": {"d": 1.0, "f": "hx_m.m4a", "lf": 2.028, "lv": 2.06, "new": 1}, "hx_m_2": {"d": 1.778, "f": "hx_m_2.m4a", "lf": 1.232, "lv": 1.243, "new": 1}, "hx_s": {"d": 0.541, "f": "hx_s.m4a", "lf": 2.052, "lv": 2.084, "new": 1}, "hx_s_2": {"d": 0.79, "f": "hx_s_2.m4a", "lf": 2.099, "lv": 2.121, "new": 1}, "imp_dirt": {"d": 0.268, "f": "imp_dirt.m4a", "lf": 0.193, "lv": 0.167}, "imp_dirt_2": {"d": 0.28, "f": "imp_dirt_2.m4a", "lf": 0.096, "lv": 0.091}, "imp_metal": {"d": 0.33, "f": "imp_metal.m4a", "lf": 0.261, "lv": 0.205}, "imp_stone": {"d": 0.4, "f": "imp_stone.m4a", "lf": 0.245, "lv": 0.216}, "imp_stone_2": {"d": 0.349, "f": "imp_stone_2.m4a", "lf": 0.344, "lv": 0.329}, "imp_stone_3": {"d": 0.347, "f": "imp_stone_3.m4a", "lf": 0.321, "lv": 0.309}, "imp_stone_4": {"d": 0.227, "f": "imp_stone_4.m4a", "lf": 0.272, "lv": 0.241}, "imp_stone_5": {"d": 0.344, "f": "imp_stone_5.m4a", "lf": 0.228, "lv": 0.205}, "imp_water": {"d": 0.3, "f": "imp_water.m4a", "lf": 0.329, "lv": 0.299}, "insects": {"d": 8.228, "f": "insects.m4a", "half": 1, "loop": [0.15, 8.0779], "lv": 1}, "jet": {"d": 3.8, "f": "jet.m4a", "lf": 0.331, "lv": 0.338}, "klaxon": {"d": 1.578, "f": "klaxon.m4a", "lf": 0.767, "lv": 0.816}, "lmg": {"d": 0.095, "f": "lmg.m4a", "lf": 0.623, "lv": 0.612}, "lmg_2": {"d": 0.095, "f": "lmg_2.m4a", "lf": 0.604, "lv": 0.589}, "lmg_3": {"d": 0.086, "f": "lmg_3.m4a", "lf": 0.648, "lv": 0.608}, "lob": {"d": 0.35, "f": "lob.m4a", "lf": 0.302, "lv": 0.308}, "lock": {"d": 0.148, "f": "lock.m4a", "lf": 0.037, "lv": 0.037}, "lowammo": {"d": 0.098, "f": "lowammo.m4a", "lf": 0.071, "lv": 0.075}, "lunge": {"d": 0.607, "f": "lunge.m4a", "half": 1, "lf": 0.346, "lv": 0.358}, "lunge_2": {"d": 0.476, "f": "lunge_2.m4a", "half": 1, "lf": 0.258, "lv": 0.264}, "lunge_3": {"d": 0.62, "f": "lunge_3.m4a", "half": 1, "lf": 0.114, "lv": 0.116}, "m2": {"d": 0.085, "f": "m2.m4a", "lf": 0.416, "lv": 0.433, "new": 1}, "m2_2": {"d": 0.085, "f": "m2_2.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "m2_3": {"d": 0.085, "f": "m2_3.m4a", "lf": 0.434, "lv": 0.45, "new": 1}, "maverick": {"d": 2.392, "f": "maverick.m4a", "lf": 0.666, "lv": 0.691}, "mg": {"d": 0.298, "f": "mg.m4a", "lf": 0.219, "lv": 0.22}, "mg_2": {"d": 0.35, "f": "mg_2.m4a", "lf": 0.244, "lv": 0.248}, "mg_3": {"d": 0.1, "f": "mg_3.m4a", "lf": 0.24, "lv": 0.242}, "mg_far": {"d": 0.5, "f": "mg_far.m4a", "half": 1, "lf": 0.554, "lv": 0.554}, "mg_far_2": {"d": 0.491, "f": "mg_far_2.m4a", "half": 1, "lf": 0.531, "lv": 0.531}, "minigun": {"d": 0.26, "f": "minigun.m4a", "lf": 0.496, "lv": 0.505}, "minigun_2": {"d": 0.26, "f": "minigun_2.m4a", "lf": 0.519, "lv": 0.529}, "missile": {"d": 1.6, "f": "missile.m4a", "lf": 0.527, "lv": 0.568}, "missile_2": {"d": 1.6, "f": "missile_2.m4a", "lf": 0.682, "lv": 0.676}, "objective": {"d": 1.1, "f": "objective.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "pickup": {"d": 0.149, "f": "pickup.m4a", "lf": 0.118, "lv": 0.119}, "pin": {"d": 0.34, "f": "pin.m4a", "lf": 0.338, "lv": 0.313}, "pin_2": {"d": 0.324, "f": "pin_2.m4a", "lf": 0.638, "lv": 0.55}, "pistol": {"d": 0.42, "f": "pistol.m4a", "lf": 0.077, "lv": 0.101}, "pistol_2": {"d": 0.62, "f": "pistol_2.m4a", "lf": 0.094, "lv": 0.12}, "plaster": {"d": 0.55, "f": "plaster.m4a", "half": 1, "lf": 0.278, "lv": 0.472}, "plaster_2": {"d": 0.5, "f": "plaster_2.m4a", "half": 1, "lf": 0.335, "lv": 0.49}, "plaster_3": {"d": 0.548, "f": "plaster_3.m4a", "half": 1, "lf": 0.397, "lv": 0.716}, "plaster_4": {"d": 0.5, "f": "plaster_4.m4a", "half": 1, "lf": 0.27, "lv": 0.467}, "plop": {"d": 0.3, "f": "plop.m4a", "lf": 0.156, "lv": 0.131}, "plop_2": {"d": 0.481, "f": "plop_2.m4a", "lf": 0.234, "lv": 0.203}, "plunge": {"d": 1.273, "f": "plunge.m4a", "lf": 0.207, "lv": 0.151}, "radio": {"d": 0.189, "f": "radio.m4a", "lf": 0.056, "lv": 0.059}, "rain": {"d": 8.241, "f": "rain.m4a", "half": 1, "loop": [0.15, 8.0911], "lv": 1}, "rain_lt": {"d": 6.235, "f": "rain_lt.m4a", "half": 1, "loop": [0.15, 6.0847], "lv": 1}, "rain_tin": {"d": 3.983, "f": "rain_tin.m4a", "half": 1, "loop": [0.15, 3.8328], "lv": 1}, "rearm": {"d": 0.85, "f": "rearm.m4a", "lf": 0.176, "lv": 0.157}, "reload": {"d": 0.586, "f": "reload.m4a", "lf": 0.155, "lv": 0.119}, "reload_2": {"d": 0.82, "f": "reload_2.m4a", "lf": 0.18, "lv": 0.158}, "ric": {"d": 0.42, "f": "ric.m4a", "lf": 0.329, "lv": 0.254}, "ric_2": {"d": 0.403, "f": "ric_2.m4a", "lf": 0.366, "lv": 0.303}, "ric_3": {"d": 0.497, "f": "ric_3.m4a", "lf": 0.402, "lv": 0.316}, "ric_4": {"d": 0.533, "f": "ric_4.m4a", "half": 1, "lf": 0.18, "lv": 0.165, "new": 1}, "ric_5": {"d": 0.5, "f": "ric_5.m4a", "half": 1, "lf": 0.347, "lv": 0.305, "new": 1}, "ric_6": {"d": 0.45, "f": "ric_6.m4a", "half": 1, "lf": 0.497, "lv": 0.4, "new": 1}, "ric_7": {"d": 0.45, "f": "ric_7.m4a", "half": 1, "lf": 0.449, "lv": 0.39, "new": 1}, "rifle": {"d": 0.699, "f": "rifle.m4a", "lf": 0.129, "lv": 0.171}, "rifle_2": {"d": 0.689, "f": "rifle_2.m4a", "lf": 0.152, "lv": 0.202}, "rifle_3": {"d": 0.694, "f": "rifle_3.m4a", "lf": 0.137, "lv": 0.18}, "rifle_far": {"d": 1.6, "f": "rifle_far.m4a", "half": 1, "lf": 0.125, "lv": 0.125}, "rifle_far_2": {"d": 1.594, "f": "rifle_far_2.m4a", "half": 1, "lf": 0.23, "lv": 0.23}, "rk": {"d": 0.868, "f": "rk.m4a", "lf": 0.319, "lv": 0.322, "new": 1}, "rk_2": {"d": 0.877, "f": "rk_2.m4a", "lf": 0.304, "lv": 0.308, "new": 1}, "rk_3": {"d": 0.87, "f": "rk_3.m4a", "lf": 0.285, "lv": 0.288, "new": 1}, "rk_hiss": {"d": 2.4, "f": "rk_hiss.m4a", "lf": 0.259, "lv": 0.267, "new": 1}, "rocket": {"d": 0.5, "f": "rocket.m4a", "lf": 0.354, "lv": 0.325}, "rocket_2": {"d": 0.55, "f": "rocket_2.m4a", "lf": 0.322, "lv": 0.318}, "ropedrop": {"d": 0.95, "f": "ropedrop.m4a", "half": 1, "lf": 0.099, "lv": 0.087}, "rotor": {"d": 2.411, "f": "rotor.m4a", "loop": [0.15, 2.261], "lv": 0.6}, "rotor_heavy": {"d": 2.985, "f": "rotor_heavy.m4a", "loop": [0.15, 2.8346], "lv": 0.598}, "rotor_light": {"d": 2.891, "f": "rotor_light.m4a", "loop": [0.15, 2.7407], "lv": 0.603}, "rpg": {"d": 1.6, "f": "rpg.m4a", "lf": 0.472, "lv": 0.48}, "rt_ch47": {"d": 3.088, "f": "rt_ch47.m4a", "loop": [0.15, 2.9378], "lv": 0.602, "new": 1}, "rumble": {"d": 2.495, "f": "rumble.m4a", "half": 1, "lf": 0.563, "lv": 0.563}, "salvo": {"d": 1.599, "f": "salvo.m4a", "lf": 0.419, "lv": 0.429}, "scream": {"d": 1.8, "f": "scream.m4a", "half": 1, "lf": 0.076, "lv": 0.071}, "scream_2": {"d": 1.8, "f": "scream_2.m4a", "half": 1, "lf": 0.084, "lv": 0.077}, "sh_ru": {"d": 1.534, "f": "sh_ru.m4a", "half": 1, "lf": 0.142, "lv": 0.128}, "sh_ru_2": {"d": 1.34, "f": "sh_ru_2.m4a", "half": 1, "lf": 0.117, "lv": 0.105}, "sh_ru_3": {"d": 1.527, "f": "sh_ru_3.m4a", "half": 1, "lf": 0.135, "lv": 0.121}, "sh_ru_4": {"d": 0.995, "f": "sh_ru_4.m4a", "half": 1, "lf": 0.123, "lv": 0.109}, "sh_ru_5": {"d": 0.947, "f": "sh_ru_5.m4a", "half": 1, "lf": 0.152, "lv": 0.135}, "sh_ru_6": {"d": 1.113, "f": "sh_ru_6.m4a", "half": 1, "lf": 0.12, "lv": 0.107}, "sh_zh": {"d": 1.458, "f": "sh_zh.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_2": {"d": 1.036, "f": "sh_zh_2.m4a", "half": 1, "lf": 0.106, "lv": 0.094}, "sh_zh_3": {"d": 1.768, "f": "sh_zh_3.m4a", "half": 1, "lf": 0.101, "lv": 0.089}, "sh_zh_4": {"d": 1.255, "f": "sh_zh_4.m4a", "half": 1, "lf": 0.107, "lv": 0.095}, "sh_zh_5": {"d": 0.839, "f": "sh_zh_5.m4a", "half": 1, "lf": 0.094, "lv": 0.084}, "sh_zh_6": {"d": 1.285, "f": "sh_zh_6.m4a", "half": 1, "lf": 0.095, "lv": 0.085}, "shotgun": {"d": 0.9, "f": "shotgun.m4a", "lf": 0.224, "lv": 0.229}, "sink": {"d": 3.163, "f": "sink.m4a", "half": 1, "lf": 0.923, "lv": 0.939}, "siren": {"d": 5.634, "f": "siren.m4a", "half": 1, "loop": [0.15, 5.4843], "lv": 1}, "sitelost": {"d": 1.462, "f": "sitelost.m4a", "lf": 0.151, "lv": 0.15}, "sn_boom": {"d": 2.0, "f": "sn_boom.m4a", "lf": 0.389, "lv": 0.415, "new": 1}, "sniper": {"d": 0.897, "f": "sniper.m4a", "lf": 0.481, "lv": 0.481}, "splash": {"d": 1.6, "f": "splash.m4a", "lf": 1.151, "lv": 1.131}, "spray": {"d": 6.294, "f": "spray.m4a", "loop": [0.15, 6.1442], "lv": 1}, "step_carpet": {"d": 0.32, "f": "step_carpet.m4a", "half": 1, "lf": 0.046, "lv": 0.046}, "step_carpet_2": {"d": 0.315, "f": "step_carpet_2.m4a", "half": 1, "lf": 0.053, "lv": 0.053}, "step_carpet_3": {"d": 0.315, "f": "step_carpet_3.m4a", "half": 1, "lf": 0.051, "lv": 0.051}, "step_carpet_4": {"d": 0.312, "f": "step_carpet_4.m4a", "half": 1, "lf": 0.081, "lv": 0.081}, "step_dirt": {"d": 0.285, "f": "step_dirt.m4a", "half": 1, "lf": 0.135, "lv": 0.126}, "step_dirt_2": {"d": 0.293, "f": "step_dirt_2.m4a", "half": 1, "lf": 0.139, "lv": 0.127}, "step_glass": {"d": 0.378, "f": "step_glass.m4a", "half": 1, "lf": 0.198, "lv": 0.177}, "step_glass_2": {"d": 0.374, "f": "step_glass_2.m4a", "half": 1, "lf": 0.287, "lv": 0.206}, "step_sand": {"d": 0.297, "f": "step_sand.m4a", "half": 1, "lf": 0.06, "lv": 0.062}, "step_sand_2": {"d": 0.298, "f": "step_sand_2.m4a", "half": 1, "lf": 0.053, "lv": 0.054}, "step_sand_3": {"d": 0.294, "f": "step_sand_3.m4a", "half": 1, "lf": 0.053, "lv": 0.055}, "step_sand_4": {"d": 0.3, "f": "step_sand_4.m4a", "half": 1, "lf": 0.119, "lv": 0.121}, "step_sand_5": {"d": 0.24, "f": "step_sand_5.m4a", "half": 1, "lf": 0.182, "lv": 0.194}, "step_slab": {"d": 0.334, "f": "step_slab.m4a", "half": 1, "lf": 0.185, "lv": 0.193}, "step_slab_2": {"d": 0.328, "f": "step_slab_2.m4a", "half": 1, "lf": 0.175, "lv": 0.186}, "step_slab_3": {"d": 0.325, "f": "step_slab_3.m4a", "half": 1, "lf": 0.133, "lv": 0.137}, "step_slab_4": {"d": 0.326, "f": "step_slab_4.m4a", "half": 1, "lf": 0.185, "lv": 0.198}, "step_snow": {"d": 0.34, "f": "step_snow.m4a", "half": 1, "lf": 0.103, "lv": 0.09}, "step_snow_2": {"d": 0.291, "f": "step_snow_2.m4a", "half": 1, "lf": 0.065, "lv": 0.058}, "step_steel": {"d": 0.447, "f": "step_steel.m4a", "half": 1, "lf": 0.061, "lv": 0.062}, "step_steel_2": {"d": 0.444, "f": "step_steel_2.m4a", "half": 1, "lf": 0.069, "lv": 0.07}, "step_steel_3": {"d": 0.443, "f": "step_steel_3.m4a", "half": 1, "lf": 0.072, "lv": 0.073}, "step_steel_4": {"d": 0.449, "f": "step_steel_4.m4a", "half": 1, "lf": 0.068, "lv": 0.069}, "step_stone": {"d": 0.202, "f": "step_stone.m4a", "half": 1, "lf": 0.087, "lv": 0.076}, "step_stone_2": {"d": 0.294, "f": "step_stone_2.m4a", "half": 1, "lf": 0.095, "lv": 0.083}, "step_tile": {"d": 0.332, "f": "step_tile.m4a", "half": 1, "lf": 0.1, "lv": 0.1}, "step_tile_2": {"d": 0.335, "f": "step_tile_2.m4a", "half": 1, "lf": 0.058, "lv": 0.058}, "step_tile_3": {"d": 0.323, "f": "step_tile_3.m4a", "half": 1, "lf": 0.082, "lv": 0.083}, "step_tile_4": {"d": 0.33, "f": "step_tile_4.m4a", "half": 1, "lf": 0.09, "lv": 0.09}, "step_water": {"d": 0.419, "f": "step_water.m4a", "half": 1, "lf": 0.154, "lv": 0.141}, "step_water_2": {"d": 0.399, "f": "step_water_2.m4a", "half": 1, "lf": 0.221, "lv": 0.19}, "step_wood": {"d": 0.324, "f": "step_wood.m4a", "half": 1, "lf": 0.12, "lv": 0.12}, "step_wood_2": {"d": 0.327, "f": "step_wood_2.m4a", "half": 1, "lf": 0.119, "lv": 0.119}, "step_wood_3": {"d": 0.327, "f": "step_wood_3.m4a", "half": 1, "lf": 0.12, "lv": 0.12}, "step_wood_4": {"d": 0.327, "f": "step_wood_4.m4a", "half": 1, "lf": 0.113, "lv": 0.113}, "sting": {"d": 4.0, "f": "sting.m4a", "lf": 0.31, "lv": 0.31}, "surf": {"d": 10.153, "f": "surf.m4a", "half": 1, "loop": [0.15, 10.0025], "lv": 1}, "susp": {"d": 0.42, "f": "susp.m4a", "half": 1, "lf": 0.288, "lv": 0.288}, "susp_2": {"d": 0.36, "f": "susp_2.m4a", "half": 1, "lf": 0.314, "lv": 0.314}, "susp_3": {"d": 0.36, "f": "susp_3.m4a", "half": 1, "lf": 0.285, "lv": 0.285}, "tank": {"d": 4.08, "f": "tank.m4a", "loop": [0.15, 3.9305], "lv": 0.807}, "tap": {"d": 0.043, "f": "tap.m4a", "lf": 0.242, "lv": 0.23}, "tg_breech": {"d": 0.7, "f": "tg_breech.m4a", "half": 1, "lf": 0.161, "lv": 0.14, "new": 1}, "tg_clank": {"d": 0.74, "f": "tg_clank.m4a", "half": 1, "lf": 0.128, "lv": 0.099, "new": 1}, "tg_load": {"d": 0.891, "f": "tg_load.m4a", "half": 1, "lf": 0.121, "lv": 0.11, "new": 1}, "tgun": {"d": 3.586, "f": "tgun.m4a", "lf": 0.613, "lv": 0.625, "new": 1}, "tgun_2": {"d": 3.56, "f": "tgun_2.m4a", "lf": 1.052, "lv": 1.111, "new": 1}, "tgun_3": {"d": 3.552, "f": "tgun_3.m4a", "lf": 1.119, "lv": 1.181, "new": 1}, "thud": {"d": 0.35, "f": "thud.m4a", "lf": 0.162, "lv": 0.162}, "thunder": {"d": 5.6, "f": "thunder.m4a", "half": 1, "lf": 0.884, "lv": 0.894, "new": 1}, "thunder_2": {"d": 5.523, "f": "thunder_2.m4a", "half": 1, "lf": 1.414, "lv": 1.426, "new": 1}, "thunder_roll": {"d": 6.8, "f": "thunder_roll.m4a", "half": 1, "lf": 0.881, "lv": 0.889, "new": 1}, "tk_m1": {"d": 3.629, "f": "tk_m1.m4a", "loop": [0.15, 3.479], "lv": 0.838, "new": 1}, "tk_ru": {"d": 3.754, "f": "tk_ru.m4a", "loop": [0.15, 3.6041], "lv": 0.776, "new": 1}, "toggle": {"d": 0.067, "f": "toggle.m4a", "lf": 0.278, "lv": 0.208}, "toggle_2": {"d": 0.101, "f": "toggle_2.m4a", "lf": 0.231, "lv": 0.204}, "tree": {"d": 4.0, "f": "tree.m4a", "half": 1, "lf": 0.523, "lv": 0.556}, "tree_2": {"d": 3.6, "f": "tree_2.m4a", "half": 1, "lf": 0.789, "lv": 0.796}, "treehit": {"d": 0.863, "f": "treehit.m4a", "half": 1, "lf": 0.648, "lv": 0.652}, "trk": {"d": 3.241, "f": "trk.m4a", "loop": [0.15, 3.091], "lv": 0.804, "new": 1}, "trk_clank": {"d": 0.5, "f": "trk_clank.m4a", "half": 1, "lf": 0.244, "lv": 0.28}, "trk_clank_2": {"d": 0.5, "f": "trk_clank_2.m4a", "half": 1, "lf": 0.312, "lv": 0.357}, "trk_clank_3": {"d": 0.55, "f": "trk_clank_3.m4a", "half": 1, "lf": 0.158, "lv": 0.178}, "ui_close": {"d": 0.317, "f": "ui_close.m4a", "lf": 0.033, "lv": 0.033}, "ui_open": {"d": 0.328, "f": "ui_open.m4a", "lf": 0.248, "lv": 0.248}, "vo_ack_attack": {"d": 1.665, "f": "vo_ack_attack.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_follow": {"d": 1.956, "f": "vo_ack_follow.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_ack_hold": {"d": 2.015, "f": "vo_ack_hold.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_airraid": {"d": 1.18, "f": "vo_airraid.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_arty": {"d": 1.256, "f": "vo_arty.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_base": {"d": 1.191, "f": "vo_base.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_basedown": {"d": 1.392, "f": "vo_basedown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_baselost": {"d": 1.372, "f": "vo_baselost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_captured": {"d": 1.16, "f": "vo_captured.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_charges": {"d": 1.899, "f": "vo_charges.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_cleared": {"d": 2.103, "f": "vo_cleared.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_counter": {"d": 1.479, "f": "vo_counter.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_general": {"d": 1.253, "f": "vo_general.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hostages": {"d": 1.372, "f": "vo_hostages.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_hq": {"d": 1.741, "f": "vo_hq.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_retake": {"d": 2.161, "f": "vo_retake.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sitelost": {"d": 0.924, "f": "vo_sitelost.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact": {"d": 0.752, "f": "vo_sq_contact.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_contact_2": {"d": 1.132, "f": "vo_sq_contact_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover": {"d": 0.834, "f": "vo_sq_cover.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_cover_2": {"d": 0.733, "f": "vo_sq_cover_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering": {"d": 0.637, "f": "vo_sq_covering.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_covering_2": {"d": 1.036, "f": "vo_sq_covering_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank": {"d": 0.759, "f": "vo_sq_flank.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_flank_2": {"d": 1.131, "f": "vo_sq_flank_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown": {"d": 0.818, "f": "vo_sq_mandown.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_mandown_2": {"d": 1.71, "f": "vo_sq_mandown_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving": {"d": 0.619, "f": "vo_sq_moving.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_moving_2": {"d": 0.767, "f": "vo_sq_moving_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload": {"d": 0.676, "f": "vo_sq_reload.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sq_reload_2": {"d": 1.015, "f": "vo_sq_reload_2.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_sqr_contact": {"d": 0.617, "f": "vo_sqr_contact.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_contact_2": {"d": 0.785, "f": "vo_sqr_contact_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover": {"d": 0.909, "f": "vo_sqr_cover.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_cover_2": {"d": 1.419, "f": "vo_sqr_cover_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_covering": {"d": 1.128, "f": "vo_sqr_covering.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_incoming": {"d": 1.154, "f": "vo_sqr_incoming.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown": {"d": 1.177, "f": "vo_sqr_mandown.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_mandown_2": {"d": 0.815, "f": "vo_sqr_mandown_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_pinned": {"d": 1.133, "f": "vo_sqr_pinned.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_pinned_2": {"d": 1.347, "f": "vo_sqr_pinned_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload": {"d": 0.649, "f": "vo_sqr_reload.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_sqr_reload_2": {"d": 0.888, "f": "vo_sqr_reload_2.m4a", "half": 1, "lf": 1, "lv": 1, "new": 1, "voice": 1}, "vo_taken": {"d": 2.319, "f": "vo_taken.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_twomin": {"d": 1.246, "f": "vo_twomin.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_won": {"d": 1.179, "f": "vo_won.m4a", "half": 1, "lv": 1, "voice": 1}, "vo_zombies": {"d": 1.397, "f": "vo_zombies.m4a", "half": 1, "lv": 1, "voice": 1}, "warn": {"d": 0.5, "f": "warn.m4a", "lf": 0.033, "lv": 0.034}, "whizz": {"d": 0.47, "f": "whizz.m4a", "lf": 0.203, "lv": 0.193}, "win": {"d": 3.0, "f": "win.m4a", "half": 1, "lf": 0.193, "lv": 0.199}, "wind": {"d": 10.406, "f": "wind.m4a", "half": 1, "loop": [0.15, 10.2565], "lv": 1}, "wreck": {"d": 0.85, "f": "wreck.m4a", "lf": 0.984, "lv": 0.961}};
 const MUS_FILES = {"city_calm": {"by": "Tsorthan Grove", "d": 77.07, "dpeak": 0.433, "f": "city_calm.m4a", "fam": "city", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 76.9195], "lufs": -23.3, "lv": 2.917, "name": "ELECTRIC CITY I", "peak": 0.423, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "city_fight": {"by": "Tsorthan Grove", "d": 76.1, "dpeak": 0.925, "f": "city_fight.m4a", "fam": "city", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 75.95], "lufs": -11.8, "lv": 0.777, "name": "ELECTRIC CITY II", "peak": 0.89, "src": "https://opengameart.org/content/electric-city", "title": "Electric City"}, "desert_calm": {"by": "Alexandr Zhelanov", "d": 72.27, "dpeak": 0.784, "f": "desert_calm.m4a", "fam": "desert", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 72.1197], "lufs": -17.3, "lv": 1.462, "name": "IRON WASTELAND", "peak": 0.78, "src": "https://opengameart.org/content/iron-wasteland", "title": "Iron wasteland"}, "desert_fight": {"by": "vitalezzz", "d": 93.3, "dpeak": 0.934, "f": "desert_fight.m4a", "fam": "desert", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 93.15], "lufs": -11.3, "lv": 0.729, "name": "CURSE OF THE MOON", "peak": 0.866, "src": "https://opengameart.org/content/curse-of-the-moon", "title": "Curse of the Moon"}, "farm_calm": {"by": "yd", "d": 68.3, "dpeak": 0.362, "f": "farm_calm.m4a", "fam": "farm", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -23.6, "lv": 3.02, "name": "FACTORY", "peak": 0.365, "src": "https://opengameart.org/content/factory-ambiance", "title": "Factory ambiance"}, "farm_fight": {"by": "tricksntraps", "d": 87.6, "dpeak": 0.567, "f": "farm_fight.m4a", "fam": "farm", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -16.3, "lv": 1.298, "name": "NEW FACTORY", "peak": 0.411, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "island_calm": {"by": "vitalezzz", "d": 72.72, "dpeak": 0.515, "f": "island_calm.m4a", "fam": "island", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 72.57], "lufs": -17.3, "lv": 1.462, "name": "GRAVITY TURN (CALM)", "peak": 0.519, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "island_fight": {"by": "vitalezzz", "d": 87.6, "dpeak": 0.899, "f": "island_fight.m4a", "fam": "island", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 87.45], "lufs": -13.5, "lv": 0.946, "name": "GRAVITY TURN (ACTION)", "peak": 0.819, "src": "https://opengameart.org/content/gravity-turn", "title": "Gravity Turn"}, "jungle_calm": {"by": "symphony", "d": 68.3, "dpeak": 0.878, "f": "jungle_calm.m4a", "fam": "jungle", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -15.2, "lv": 1.145, "name": "INVADERLOOP", "peak": 0.89, "src": "https://opengameart.org/content/invaderloop", "title": "Invaderloop"}, "jungle_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.791, "f": "jungle_fight.m4a", "fam": "jungle", "layer": "fight", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 93.15], "lufs": -12.7, "lv": 0.862, "name": "BLACK ROCK", "peak": 0.747, "src": "https://opengameart.org/content/black-rock", "title": "Black Rock"}, "rock_calm": {"by": "Ruskerdax", "d": 68.3, "dpeak": 0.889, "f": "rock_calm.m4a", "fam": "rock", "layer": "calm", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 68.15], "lufs": -13.8, "lv": 0.818, "name": "MENACING OTHERWORLD", "peak": 0.89, "src": "https://opengameart.org/content/menacing-otherworld", "title": "Menacing Otherworld"}, "rock_fight": {"by": "marcelofg55", "d": 93.3, "dpeak": 0.911, "f": "rock_fight.m4a", "fam": "rock", "layer": "fight", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 93.15], "lufs": -10.9, "lv": 0.701, "name": "METAL AGES", "peak": 0.82, "src": "https://opengameart.org/content/metal-ages", "title": "Metal Ages"}, "snow_calm": {"by": "bluszcz", "d": 68.3, "dpeak": 0.367, "f": "snow_calm.m4a", "fam": "snow", "layer": "calm", "lic": "CC BY 3.0", "lic_url": "https://creativecommons.org/licenses/by/3.0/", "loop": [0.15, 68.15], "lufs": -21.3, "lv": 2.317, "name": "DIGITAL EVENING", "peak": 0.371, "src": "https://opengameart.org/content/digital-evening", "title": "digital evening"}, "snow_fight": {"by": "tricksntraps", "d": 94.3, "dpeak": 0.767, "f": "snow_fight.m4a", "fam": "snow", "layer": "fight", "lic": "CC0", "lic_url": "https://creativecommons.org/publicdomain/zero/1.0/", "loop": [0.15, 94.15], "lufs": -12.6, "lv": 0.849, "name": "AI FIGHT", "peak": 0.681, "src": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2", "title": "T & T Free Cyberpunk Pack 2"}, "title": {"by": "congusbongus", "d": 92.3, "dpeak": 0.873, "f": "title.m4a", "fam": "title", "layer": "calm", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/", "loop": [0.15, 92.15], "lufs": -12.7, "lv": 0.859, "name": "MAMMOTH", "peak": 0.89, "src": "https://opengameart.org/content/mammoth", "title": "Mammoth"}};
-const BUILD = 'd1f4c9cd66';
-const VNUM = 'v1.49.00';      // (the readable number, v1.39.00: deploy.sh counts it in the site repo; '' in a local build)
+const BUILD = '5b254c016b';
+const VNUM = 'v1.49.01';      // (the readable number, v1.39.00: deploy.sh counts it in the site repo; '' in a local build)
 
 
 
@@ -4484,6 +4486,7 @@ function generateWorldTry(seed, real, spec, rl, bv, attempt, gapOpp, lmRelax, qu
 
   const seamHit = (r, pad) => !!E && ((E.w && r.x - pad < IN0 + SEAM_KEEP) || (E.e && r.x + (r.w || r.s) + pad > IN1 - SEAM_KEEP) || (E.n && r.y - pad < IN0 + SEAM_KEEP) || (E.s && r.y + (r.h || r.s) + pad > IN1 - SEAM_KEEP));
   const mainB = Array.isArray(sp.biome) ? sp.biome[0] : sp.biome === 'classic' ? 'grass' : sp.biome;
+  const yardTree = (k) => (mainB === 'snow' ? P.PINE + (k & 3) : mainB === 'desert' ? P.PALM + (k & 3) : P.TREE + k);      // (a yard's or a square's tree, k 0..5: the map's own kind, #2317)
 
 
 
@@ -4708,6 +4711,9 @@ function generateWorldTry(seed, real, spec, rl, bv, attempt, gapOpp, lmRelax, qu
 
     const BLOCK = 6;                                 // one road + a 5x5 block
     const edge = makeFbm(seed + 404 + n, 0.06, 1);
+
+    const land = [0, 0, 0]; for (let y = r.y; y < r.y + r.s; y++) for (let x = r.x; x < r.x + r.s; x++) { const t = w.ground[y * SIZE + x]; if (t > T.SAND && t < T.ASPHALT) land[t === T.SNOW ? 1 : t === T.DESERT ? 2 : 0]++; }
+    const clime = land[1] > Math.max(land[0], land[2]) ? 1 : land[2] > land[0] ? 2 : 0;
     const cx = r.x + r.s / 2, cy = r.y + r.s / 2, half = r.s / 2;
     const nb = Math.floor((r.s - 1) / BLOCK), keep = new Set();
     const dry = (bx, by) => { for (let y = by; y <= by + BLOCK; y++) for (let x = bx; x <= bx + BLOCK; x++) if (isWater(x, y)) return false; return true; };
@@ -4774,10 +4780,10 @@ function generateWorldTry(seed, real, spec, rl, bv, attempt, gapOpp, lmRelax, qu
           addSmall(ox, oy, anyHouse()); addSmall(ox + 1, oy + 1, anyHouse());
         } else {                                                              // park
           for (const [x, y] of cells) {
-            w.ground[y * SIZE + x] = T.GRASS; w.blocked[y * SIZE + x] = 1; w.override[y * SIZE + x] = -1;
+            w.ground[y * SIZE + x] = [T.GRASS, T.SNOW, T.DESERT][clime]; w.blocked[y * SIZE + x] = 1; w.override[y * SIZE + x] = -1;
             const pr = rnd();
-            if (pr < 0.5) w.small[y * SIZE + x] = P.TREE + ri(0, 5);
-            else if (pr < 0.7) w.small[y * SIZE + x] = P.FLOWERS + ri(0, 2);
+            if (pr < 0.5) { const k = ri(0, 5); w.small[y * SIZE + x] = clime ? [0, P.PINE, P.PALM][clime] + (k & 3) : P.TREE + k; }
+            else if (pr < 0.7) { const k = ri(0, 2); w.small[y * SIZE + x] = clime ? [0, P.SNOWBUSH, P.DRYBUSH][clime] + (k & 1) : P.FLOWERS + k; }
           }
         }
       }
@@ -5747,7 +5753,7 @@ function generateWorldTry(seed, real, spec, rl, bv, attempt, gapOpp, lmRelax, qu
       if (!r) break;
       addXL(r.x + 1, r.y + 1, XL.FARM); addXL(r.x + 7, r.y + 6, XL.FARM2);
       for (const [x, y] of [[6, 1], [8, 2], [1, 7], [3, 8], [10, 1]]) if (g() < 0.8) small(r.x + x, r.y + y, (g() < 0.5 ? P.HOUSE : HOUSE2) + gi(0, 5));
-      for (const [x, y] of [[5, 5], [0, 5], [11, 4], [5, 10]]) small(r.x + x, r.y + y, P.TREE + gi(0, 5));
+      for (const [x, y] of [[5, 5], [0, 5], [11, 4], [5, 10]]) small(r.x + x, r.y + y, yardTree(gi(0, 5)));
       keep.push(r); roadFrom(r, r.x + 5, r.y + 6);
     }
 
@@ -5777,7 +5783,7 @@ function generateWorldTry(seed, real, spec, rl, bv, attempt, gapOpp, lmRelax, qu
         const [bx, by] = b;
         for (let y = by + 1; y <= by + 6; y++) for (let x = bx + 1; x <= bx + 6; x++) { const i = y * SIZE + x; if (w.large[i] >= 0 && w.large[i] < 100) w.large[i] = -1; if (y <= by + 5 && x <= bx + 5) { w.small[i] = -1; w.ground[i] = T.CONCRETE; w.override[i] = -1; w.blocked[i] = 1; } }
         if (idx === XL.STADIUM) addXL(bx + 1, by + 1, idx);
-        else { addXL(bx + 2, by + 2, idx); for (const [x, y] of [[1, 1], [5, 1], [1, 5], [5, 5]]) small(bx + x, by + y, P.TREE + gi(0, 5)); }
+        else { addXL(bx + 2, by + 2, idx); for (const [x, y] of [[1, 1], [5, 1], [1, 5], [5, 5]]) small(bx + x, by + y, yardTree(gi(0, 5))); }
         blocks.splice(blocks.indexOf(b), 1);
       });
     });
@@ -15886,13 +15892,13 @@ function enemyFire(e, pi, at) {                       // (at: a point to fire at
     if (e.type === 'aa' && time - (world.bases[e.base].ammoT || -1e9) < 60 && Math.random() < 0.5) return;   // AA: half rate for a minute
   }                                                          // (its target left the game this frame)
   e.shotPi = pi; e.shotT = e.fT = time;                                                 // (aim help ranks it with air defence for a while: `lockThreat`)
-  const def0 = eDef(e), heli = helis[pi], rk = def0.rockets && !(HRKT.on && e.type === 'gunship') && time > (e.rnext || 0), def = rk ? ENEMY.bikerkt : def0;
+  const def0 = eDef(e), heli = helis[pi], rk = def0.rockets && !(HRKT.on && e.type === 'gunship') && time > (e.rnext || 0), cx = !rk && !at && warCoax(e, pi), def = rk ? ENEMY.bikerkt : cx ? ENEMY.buggy : def0; if (cx) { e.altT = time; e.coaxN = (e.coaxN || 0) + 1; e.altG = e.coaxN % WARV.burst[0] ? ENEMY.buggy.rate : WARV.burst[1] * rand(0.8, 1.3); }
   if (rk) e.rnext = time + def0.rockets * rand(0.8, 1.2);
 
   const ua = upAim(e), lead = ua ? 0.28 + (Math.min(1.2, gdist(e.x, e.y, heli.x, heli.y) / def.shot) - 0.28) * ua : 0.28;
   e.bloom = Math.max(0, (e.bloom || 0) - (time - (e.bloomT || time)) * 0.5) + 0.1; e.bloomT = time;    // a long burst walks off target
-  const sw = Math.hypot(((e.supp || 0) * 36 + Math.min(1, e.bloom) * 14 + pilWob(e)) * (1 - 0.5 * ua), at || players[pi].kind !== 'foot' ? 0 : runWide(heli, e.x, e.y, rk ? 'bikerkt' : e.type, def.hit)), x1 = (at ? at.x : heli.x + heli.vx * lead) + rand(-sw, sw) * (at ? 1.6 : 1), y1 = (at ? at.y : heli.y + heli.vy * 0.5 * lead) + rand(-sw, sw) * 0.5 * (at ? 1.6 : 1);   // pinned down: wild shots
-  if (isGroundVeh(e.type)) { e.recoilT = time; recoilAim(e); e.recoilK = LOOK(e.type) === 'tank' || LOOK(e.type) === 'arty' ? 1 : 0.2; gunShake(e); }
+  const sw = (cx ? WARV.wide : 1) * Math.hypot(((e.supp || 0) * 36 + Math.min(1, e.bloom) * 14 + pilWob(e)) * (1 - 0.5 * ua), at || players[pi].kind !== 'foot' ? 0 : runWide(heli, e.x, e.y, rk ? 'bikerkt' : cx ? 'buggy' : e.type, def.hit)), x1 = (at ? at.x : heli.x + heli.vx * lead) + rand(-sw, sw) * (at ? 1.6 : 1), y1 = (at ? at.y : heli.y + heli.vy * 0.5 * lead) + rand(-sw, sw) * 0.5 * (at ? 1.6 : 1);   // pinned down: wild shots
+  if (isGroundVeh(e.type)) { e.recoilT = time; recoilAim(e); e.recoilK = cx ? 0.1 : LOOK(e.type) === 'tank' || LOOK(e.type) === 'arty' ? 1 : 0.2; gunShake(e); }
   const a = aimOf(e), c = Math.cos(a), s = Math.sin(a), reach = isFoot(e.type) ? 6 : 24;
   const mz = unitMuzzle(e, a), x0 = mz ? mz.x : e.x + c * reach, y0 = mz ? mz.y : e.y + s * reach * 0.5;      // (from the muzzle drawn: gunMuzzle)
   if (def.minRange && gdist(e.x, e.y, heli.x, heli.y) < def.minRange) return;            // artillery can't hit what's on top of it
@@ -15900,7 +15906,7 @@ function enemyFire(e, pi, at) {                       // (at: a point to fire at
   let gx1 = x1, gy1 = y1, gz1 = veh(pi).air ? HELI_Z : players[pi].kind === 'foot' ? 7 * manK() : 7, gT = Math.max(0.08, gdist(x0, y0, x1, y1) / def.shot);
   const ez0 = (mz ? mz.z : def.z) + (e.gar >= 0 ? 12 : 0) + (e.post ? postLift(e) : 0);
   if (!rk && e.type === 'gren' && !veh(pi).air) { const gr = grenIndoorReach(x0, y0, x1, y1), ga = grenAim(x0, y0, ez0, gr.x1, gr.y1, GREN.v.enemy, true); gx1 = ga.x1; gy1 = ga.y1; gz1 = 0; gT = Math.max(0.08, ga.T); }   // a grenade: bounces and rolls (physics.js)
-  addShot({ enemy: true, kind: rk ? 'bikerkt' : e.type, pi, x0, y0, z0: ez0, x1: gx1, y1: gy1, z1: gz1, t: 0, T: gT, dmg: def.dmg * upDmg(e) * (veh(pi).air ? 1 : (def.vsGround || 1)), hit: def.hit, x: x0, y: y0, z: def.z });
+  addShot({ enemy: true, kind: rk ? 'bikerkt' : cx ? 'buggy' : e.type, pi, x0, y0, z0: ez0, x1: gx1, y1: gy1, z1: gz1, t: 0, T: gT, dmg: def.dmg * upDmg(e) * (veh(pi).air ? 1 : (def.vsGround || 1)), hit: def.hit, x: x0, y: y0, z: def.z });
 }
 
 
@@ -16799,10 +16805,10 @@ function updateEnemies(dt0) {
       continue;
     }
     if (pi < 0 && FOGW.on && !(e.side >= 0) && fogHunt(e, def, dt)) { e.engaged = false; continue; }      // (?fog=1: out of their sight, to where they last saw you, then a search there: fog.js)
-    if (d > 1500) { e.engaged = false; if (!e.goal && e.base !== -2 && !(e.wp && WAR_MEET.wake && warMeetOf(e)) && (pi >= 0 || !e.loop || fogFar(e.x, e.y, 1500))) { if (e.field && e.loop && !e.halt) patrolBeatFar(e, def, dt); continue; } }       // far away: leave it asleep (unless it is on the march; a patrol walks its beat: patrolBeat)
+    if (d > 1500) { e.engaged = false; if (!e.goal && e.base !== -2 && !(e.wp && WAR_MEET.wake && warMeetOf(e)) && !warVehReal(e) && (pi >= 0 || !e.loop || fogFar(e.x, e.y, 1500))) { if (e.field && e.loop && !e.halt) patrolBeatFar(e, def, dt); continue; } }       // far away: leave it asleep (unless it is on the march; a patrol walks its beat: patrolBeat)
     const heli = pi >= 0 ? helis[pi] : null;
     const toHeli = heli ? gangle(e.x, e.y, heli.x, heli.y) : e.h;
-    e.engaged = !!heli && d < def.range * radarMul(e) * (1 + 0.2 * upAim(e)) && !(e.wp && d > WAR_MEET.close && warMeetShy(e, pi));
+    e.engaged = !!heli && d < def.range * radarMul(e) * (1 + 0.2 * upAim(e)) && !(e.wp && (d > WAR_MEET.close && warMeetShy(e, pi) || d > WARV.coax && warCoax(e, pi) || warBusy(e, pi)));
     e.cool -= dt;
     if (e.type === 'aa' || def.airOnly) {
       if (heli && d < def.range * 1.4) e.h = rotateToward(e.h, toHeli, 2.6 * dt);
@@ -16814,7 +16820,7 @@ function updateEnemies(dt0) {
       if (heli) hrktTry(e, e.hv === 'hind' ? 'hind' : 'z10', null, pi, d, toHeli);      // (its pods: HRKT)
     } else if (e.engaged) {
       if (aimsFree(e)) turretTurn(e, toHeli, dt); else e.h = rotateToward(e.h, toHeli, (e.type === 'gunship' ? 2.2 : 6) * dt);
-      if (def.hunts && !veh(pi).air && d > 260 && !(e.rly && waveCover(e))) {        // tanks close in on anything on the ground, around whatever is in the way
+      if (def.hunts && !veh(pi).air && !warCoax(e, pi) && d > 260 && !(e.rly && waveCover(e))) {        // tanks close in on anything on the ground, around whatever is in the way
         e.h = rotateToward(e.h, toHeli, (pilTwo(e) ? 3 : 1.2) * dt);
         const nx = e.x + Math.cos(e.h) * def.speed * 0.9 * dt, ny = e.y + Math.sin(e.h) * def.speed * 0.45 * dt;
         if (vehBlocked(e, e.type, nx, ny)) e.h += (e.phase % 2 < 1 ? 1 : -1) * 0.9 * dt;      // (never into another's hull: it turns off, #1493)
@@ -16822,7 +16828,7 @@ function updateEnemies(dt0) {
         else if (!wallShoot(e, def, nx, ny, 'a', 60, dt) && !breachWall(e, nx, ny, 'a', 60, dt)) e.h += (e.phase % 2 < 1 ? 1 : -1) * 1.5 * dt;
       }
     } else if (e.goal) moveWave(e, dt);
-    else if (e.wp && e.wqi !== undefined && typeof warHold === 'function' && warHold(e, def, dt)) { /* a soldier of the war made real: he keeps his place in his squad's formation (war.js) */ }
+    else if (e.wp && (e.wqi !== undefined || warVehReal(e)) && typeof warHold === 'function' && warHold(e, def, dt)) { /* a soldier of the war made real: he keeps his place in his squad's formation (war.js) */ }
     else if (e.base === -2) siegeHome(e, dt);
     else if (e.field && e.loop && !e.halt && patrolBeat(e, def, dt)) { /* a field patrol's beat: guard their bases or probe yours (campaign.js patrolBeat) */ }
     else if (e.loop && !e.halt) {
@@ -22257,9 +22263,9 @@ const FPIC = { got: new Map(), of: new WeakMap(), n: 0, near: 420, paint: { hois
 function furnPic(n, four) {
   const k = four ? n + '_4' : n, R = FPIC.got.get(k); if (R) return R.im;
   if (typeof HD_FILES === 'undefined' || !HD_FILES['furn_' + k] || !/^https?:/.test(location.protocol)) return null;
-  const r = { im: null, t: time }; FPIC.got.set(k, r); FPIC.n++;
-  fetch(new URL('hd/' + HD_FILES['furn_' + k] + '?v=' + BUILD, location.href).href).then((q) => { if (!q.ok) throw new Error('http ' + q.status); return q.blob(); }).then((b) => {
-    const im = new Image(); im.onload = () => toBitmap(im).then((bm) => { if (FPIC.got.get(k) !== r) return; if (FPIC.paint[n]) bm.__pt = FPIC.paint[n]; r.im = bm; }); if (GLR.on) im.__blob = b; im.src = URL.createObjectURL(b);
+  const r = { im: null, t: time, url: '', free() { if (r.url) URL.revokeObjectURL(r.url); r.url = ''; } }; FPIC.got.set(k, r); FPIC.n++;
+  trueGet(new URL('hd/' + HD_FILES['furn_' + k] + '?v=' + BUILD, location.href).href).then((b) => {
+    const im = new Image(); im.onload = () => toBitmap(im).then((bm) => { if (FPIC.got.get(k) !== r) { r.free(); return; } if (FPIC.paint[n]) bm.__pt = FPIC.paint[n]; r.im = bm; if (bm !== im) r.free(); }); im.onerror = () => { r.bad = true; r.free(); }; if (GLR.on) im.__blob = b; if (FPIC.got.get(k) === r) im.src = r.url = URL.createObjectURL(b);
   }).catch(() => { r.bad = true; });
   return null;
 }
@@ -22285,7 +22291,7 @@ function furnPics() {
     for (const n of S) want.add(n);
   }
   for (const n of want) furnPic(n);
-  for (const [k, r] of FPIC.got) if (!want.has(k.replace(/_4$/, '')) && (r.im || r.bad)) { if (r.im && GLR.forget) GLR.forget(r.im); FPIC.got.delete(k); }
+  for (const [k, r] of FPIC.got) if (!want.has(k.replace(/_4$/, '')) && (r.im || r.bad)) { if (r.im && GLR.forget) GLR.forget(r.im); r.free(); FPIC.got.delete(k); }
 }
 
 
@@ -22692,9 +22698,7 @@ function netMessage(m) {
       if (m.crew !== currentCrew()) return;
       if (m.prog) { const later = takeProgress(m.prog); saveProgress(loadProgress()); if (later && campaign && !campaign.theatre) { startMap(loadProgress().last || 1, { noBrief: true }); return; } }      // (their campaign was started after ours: on in that one, #1884)
       if (mapSave(m.st) && applyDelta(m.st)) { say('MERGED PLAYER 2\'S SAVED PROGRESS', 4); autosave(true); }
-      const c = cloudCfg();                         // player 2 has no cloud save (or another one): hand ours over, once
-      if (c && m.cloud !== c.repo) netSend({ t: 'cloud', repo: c.repo, token: c.token });
-      else if (!c && m.ck && m.ck.repo && m.ck.token) { setCloud(m.ck); if (campaign) { cloudPull(campaign.id); autosave(true); } }   // we have none and player 2 has: take theirs
+
       return;
     }
     if (m.t === 'tat') { TOUR.guestAt = m.tw; return; }                 // (WORLD TOUR: player 2 is in that window now)
@@ -22790,7 +22794,7 @@ function netMessage(m) {
         if (campaign.won) surrender();
         campaign.zoneHeld = world.bases.map((_, bi) => zoneHeld(bi));
         if (m.prog) takeProgress(m.prog);
-        netSend({ t: 'merge', crew: currentCrew(), st: mapGet(campaign.id), prog: progOut(loadProgress()), cloud: cloudCfg() ? cloudCfg().repo : null, ck: cloudCfg() || undefined });
+        netSend({ t: 'merge', crew: currentCrew(), st: mapGet(campaign.id), prog: progOut(loadProgress()) });
         autosave(false);
       }
       if (m.bk) pnlGot(Object.assign({ all: 1 }, m.bk));      // (last: our bases are up by now)
@@ -22824,7 +22828,7 @@ function netMessage(m) {
     case 'zturn': if (enemies[m.k] && !enemies[m.k].alive) enemies[m.k].turnT = time; break;      // (bitten: the body turns and gets up, zombies.js)
     case 'wenl': if (typeof warEnlistGone === 'function') warEnlistGone(m.x, m.y, m.v); break;
     case 'gpic': hindAhead(); break;                                    // (a helicopter raid is coming: the Hind's sheet, game.js GUNPIC)
-    case 'enew': { const e = unpackExtra(m.a); if (e.side >= 0 && (m.k === undefined || m.fr)) e.fresh = time + 8; if (m.k !== undefined) { while (enemies.length < m.k) enemies.push({ type: e.type, x: 0, y: 0, h: 0, th: 0, hp: 0, alive: false, gone: true }); if (m.g !== undefined) e.g = m.g; if (m.b !== undefined) { e.h = e.th = m.b; e.bornT = time; } enemies[m.k] = e; } else enemies.push(e); break; }   // (a number past our list's end: the gap held by gone placeholders, so it lands at the host's number)
+    case 'enew': { const e = unpackExtra(m.a); if (m.w && typeof warTwinGone === 'function') warTwinGone(e); if (e.side >= 0 && (m.k === undefined || m.fr)) e.fresh = time + 8; if (m.k !== undefined) { while (enemies.length < m.k) enemies.push({ type: e.type, x: 0, y: 0, h: 0, th: 0, hp: 0, alive: false, gone: true }); if (m.g !== undefined) e.g = m.g; if (m.b !== undefined) { e.h = e.th = m.b; e.bornT = time; } enemies[m.k] = e; } else enemies.push(e); break; }   // (a number past our list's end: the gap held by gone placeholders, so it lands at the host's number)
     case 'post': unpackPosts([m.a]); postShow(); break;
     case 'pgs': { const e = enemies[m.k]; if (e) { e.pgs = m.s; e.pgT = time; } break; }      // (a guard starts up or down his ladder: posts.js POSTWALK)
     case 'seats': if (campaign) campaign.seats = m.seats.slice(); break;
@@ -22835,9 +22839,7 @@ function netMessage(m) {
     case 'lost': if (campaign && campaign.built.includes(m.bi)) { campaign.built.splice(campaign.built.indexOf(m.bi), 1); baseMark(m.bi, false); } break;
     case 'build': if (campaign) { buildFriendlyBase(m.bi, { quiet: true, by: m.by }); sayLocal('FORWARD BASE BUILT', 4); } break;
     case 'iwon': if (intState[m.k]) { intState[m.k].won = m.why; intState[m.k].wonT = time; } break;   // an HQ mission done: get out
-    case 'cloud':                                       // the host's cloud save settings, passed over the direct link
-      if (m.repo && m.token) setCloud({ repo: m.repo, token: m.token });
-      break;
+    case 'cloud': break;                                // (an older host's key to the saves: not taken, #2638)
     case 'wst': theatreGot(m.ws); break;              // the host's world campaign changed
     case 'won': {
       if (campaign) { campaign.won = true; surrender(); }
@@ -25236,6 +25238,7 @@ function assaultStep(e, def, dt) {                          // true: seen to
 
   if (e.aslG === undefined || s >= 0 || s < -ASLT.out || gdist(e.x, e.y, e.aslGX, e.aslGY) > 14 || time - (e.wallT || -9) < 0.5) { e.aslG = time; e.aslGX = e.x; e.aslGY = e.y; }
   if (time - e.aslG > ASLT.held && time >= e.aslG && !((BLAST[e.type] || BLAST[LOOK(e.type)] || [0])[0] >= 16)) { e.aslG = time; e.aslOff = time + ASLT.off; }
+  if (e.base !== -2 && s >= ASLT.in && !e.mu && (e.goal.zone >= -1 || e.goal.zone === -3)) { e.base = -2; e.siegeZone = e.goal.zone; e.goal = null; }      // (in over the wall, not by the gate he marched to: he is there. The march drove him back towards the gate and the assault in again, to and fro on one spot: aslmarch.js, #2510)
   const off = e.aslOff > time && s < 0;
   if (e.base !== -2 && !gap && !off && !(e.aslW && s < 0 && s > -ASLT.out - 2 && time - (e.aslWT || -9) < 3)) return false;          // (still on the march. Not one that has just backed off from concrete to fire at it: marching up and backing off undid each other, a tank stood 2.6 cells before a shut concrete gate for good, wallshoot D, 2026-12-24)
   if (s > -ASLT.out) siegeSay(e, mx, my);
@@ -29631,7 +29634,8 @@ function comeOutY(o) { const m = o.em; if (LOT[world.large[m.cell]]) return m.pa
 
 
 
-const TRUES = { state: '', s: {}, still: 30, got: {} };      // (still: s without a byte after which a download counts as failed, trueGet)
+const TRUES = { state: '', s: {}, still: 30, got: {}, came: 0, out: 0 };      // (still: s in which nothing at all arrives after which a download counts as failed, trueGet; came: counted up with whatever arrives; out: files asked for and not in yet)
+try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.decodedBodySize > 0 && !(e.responseStatus >= 400) && /^https?:/.test(e.name)) TRUES.came++; }).observe({ type: 'resource' }); } catch (e) { /* (the files of trueGet count themselves) */ }
 const trueNow = () => performance.now() / 1000;
 function trueWants() { const w = ['props_true', 'props_true_shadow']; if (world.bases && world.bases.some((b) => b.tl)) w.push('props_true_e'); return w; }
 
@@ -29647,15 +29651,16 @@ const trueUrl = (n) => new URL('hd/' + HD_FILES[n] + '?v=' + BUILD, location.hre
 const trueHave = () => typeof HD_FILES !== 'undefined' && /^https?:/.test(location.protocol) && !!HD_FILES.props_true_p && !!HD_FILES.props_true_shadow_p;
 
 
-function trueGet(url, n) {
-  const ac = typeof AbortController === 'function' ? new AbortController() : null; let idle = 0, was = performance.now(), dog = 0;
-  const hung = new Promise((ok, no) => { dog = setInterval(() => { const now = performance.now(); idle += Math.min(1, (now - was) / 1000); was = now; if (idle > TRUES.still) { no(new Error('no byte for ' + TRUES.still + ' s')); if (ac) ac.abort(); } }, 500); });
-  const got = fetch(url, { priority: 'high', ...(ac ? { signal: ac.signal } : {}) }).then((q) => {
-    if (!q.ok) throw new Error('http ' + q.status); idle = 0; const g = TRUES.got[n] = [0, +q.headers.get('content-length') || 400000]; if (!q.body || !q.body.getReader) return q.blob();
-    const rd = q.body.getReader(), bits = [], next = () => rd.read().then((b) => { idle = 0; if (b.done) { g[0] = g[1]; return new Blob(bits, { type: q.headers.get('content-type') || 'image/png' }); } bits.push(b.value); g[0] = Math.min(g[1], g[0] + b.value.length); return next(); });
+function trueGet(url, n, low) {                              // (n: whose bytes the loading screen's bar counts; every other HD file comes this way too, game.js picSrc, hdSrc: 2026-12-25, a file that neither came nor failed was waited for all session)
+
+  const ac = typeof AbortController === 'function' ? new AbortController() : null; let idle = 0, was = performance.now(), dog = 0, came = TRUES.came; TRUES.out++;
+  const hung = new Promise((ok, no) => { dog = setInterval(() => { const now = performance.now(); idle += Math.min(1, (now - was) / 1000); was = now; if (came !== TRUES.came) { came = TRUES.came; if (TRUES.out > 6) idle = 0; } if (idle > TRUES.still) { no(new Error('no byte for ' + TRUES.still + ' s')); if (ac) ac.abort(); } }, 500); });
+  const got = fetch(url, { ...(n ? { priority: 'high' } : low ? { priority: 'low' } : {}), ...(ac ? { signal: ac.signal } : {}) }).then((q) => {
+    if (!q.ok) throw new Error('http ' + q.status); idle = 0; TRUES.came++; const g = [0, +q.headers.get('content-length') || 400000]; if (n) TRUES.got[n] = g; if (!q.body || !q.body.getReader) return q.blob();
+    const rd = q.body.getReader(), bits = [], next = () => rd.read().then((b) => { idle = 0; TRUES.came++; if (b.done) { g[0] = g[1]; return new Blob(bits, { type: q.headers.get('content-type') || 'image/png' }); } bits.push(b.value); g[0] = Math.min(g[1], g[0] + b.value.length); return next(); });
     return next();
   });
-  const end = () => clearInterval(dog); got.then(end, end); return Promise.race([got, hung]).finally(end);
+  const end = () => { if (dog) { clearInterval(dog); dog = 0; TRUES.out--; } }; got.then(end, end); return Promise.race([got, hung]).finally(end);
 }
 
 function truePart() { const w = trueWants(); let s = 0; for (const n of w) { const q = TRUES.s[n], g = TRUES.got[n]; s += q && q.st === 'on' ? 1 : g ? 0.95 * g[0] / g[1] : 0; } return s / w.length; }
@@ -30609,8 +30614,11 @@ const BLAST = { gunship: [26, 1.6], tank: [54, 3.2], gren: [46, 2.5], rocket: [3
 const OWNF = { on: !/[?&]ownfire=0\b/.test(location.search), pad: 8, coax: 460, gap: 0.13, near: 363, step: 300, seek: 1.5, solid: 0, mg: 0, held: 0, went: 0, n: 0 };
 const ownReach = (b, x, y) => (world.large[b.bld] >= 100 && LOT[world.large[b.bld]] ? lotReach(b.bld, x, y) : gdist(x, y, b.x, b.y) - 44);
 
+
+
+const savedNear = (x, y, r) => { if (typeof rescues === 'undefined') return false; for (const q of rescues) for (const id of q.ids || []) { const c = civs[id]; if (c && c.alive && !c.gone && c.board === undefined && !(c.inside >= 0) && gdist(x, y, c.x, c.y) < r) return true; } return false; };
 function ownRisk(e, x, y, blast) {
-  if (!OWNF.on) return 0; let r = 0; const lob = (ENEMY[e.type] || {}).lob, d = gdist(e.x, e.y, x, y);
+  if (!OWNF.on) return 0; let r = savedNear(x, y, blast + 8 * manK() + OWNF.pad) ? 1 : 0; const lob = (ENEMY[e.type] || {}).lob, d = gdist(e.x, e.y, x, y);
   for (const b of ourBuildings()) {
     if (Math.abs(b.x - x) > d + 260 || !b.alive || b.bld === e.gar) continue;
     if (!r && ownReach(b, x, y) < blast + OWNF.pad) r = 1;
@@ -37913,7 +37921,7 @@ function hdUp(e) {
 
 
 
-const WAR_MEET = { on: !/[?&]meet=0\b/.test(location.search), quiet: 8, max: 100, own: 200, waves: 2, gap: 12, breathe: 30, lead: { foot: 5, air: 22 }, back: 2.2, pass: 9, half: 1.8, base: 5, home: 14, far: 45, extra: PHONE ? 8 : 16, move: 4, see: 620, away: 14, close: 320, storm: /[?&]meetstorm=1\b/.test(location.search), airq: /[?&]meetair=0\b/.test(location.search) ? -1 : 3, least: 4, long: 240, beside: 0.9, eye: !/[?&]meeteye=0\b/.test(location.search), wake: !/[?&]meetwake=0\b/.test(location.search) };
+const WAR_MEET = { on: !/[?&]meet=0\b/.test(location.search), quiet: 8, max: 100, own: 200, waves: 2, gap: 12, breathe: 30, lead: { foot: 5, air: 22 }, back: 2.2, pass: 9, half: 1.8, base: 5, home: 14, far: 45, extra: PHONE ? 8 : 16, move: 4, see: 620, away: 14, close: 320, wait: 12, storm: /[?&]meetstorm=1\b/.test(location.search), airq: /[?&]meetair=0\b/.test(location.search) ? -1 : 3, least: 4, long: 240, stall: 25, wet: 1500, beside: 0.9, eye: !/[?&]meeteye=0\b/.test(location.search), wake: !/[?&]meetwake=0\b/.test(location.search) };
 const warMeetOf = (u) => u.meet || (u.sq && u.sq.meet) || (u.wsq && u.wsq.meet) || null;
 function warMeetN(side, isV) {      // (how many of a side are away at one: warSpawn)
   const W0 = WAR; if (!W0.mt) return 0; let n = 0;
@@ -37928,7 +37936,8 @@ function warMeetSlot(side, M, lat, back) {
   const s = side === 0 ? -1 : 1, b = M.own ? back : WAR_MEET.half + back; return warPx(M.cx + M.ux * s * b - M.uy * lat, M.cy + M.uy * s * b + M.ux * lat);
 }
 function warMeetGo(q, qd, mid, u) {
-  const M = warMeetOf(u); if (!q) return warMeetSlot(u.ws, M, (u.lat < 0 ? -2.4 : 2.4), 1.2);      // (the file's head at the line itself: WAR_MEET.back behind it, its middle was 150 px short, further than WAR_FORM.marchOut, and the squad stood in file for good)
+  const M = warMeetOf(u); if (!q) return warMeetSlot(u.ws, M, (u.lat < 0 ? -2.4 : 2.4), u.ws === 1 && WARV.on && M.pl && !M.up ? WAR_MEET.wait : 1.2);      // (their vehicle waits out of its gun's reach till ours are up: it was there first and shot him alone, 7 deaths of 23, #2534)
+
   const d = q.meetLat || 0; return q.march && qd !== undefined ? warMeetSlot(u.ws, M, d, (M.own || !WAR_MEET.wake ? WAR_MEET.back : 0) + qd * WAR_FORM.file) : warMeetSlot(u.ws, M, d + ((qd || 0) - mid) * WAR_FORM.gap * 0.8, M.own ? WAR_MEET.back : 0);
 }
 
@@ -37938,7 +37947,7 @@ function warMeetFrom(u, gx, gy) {
 }
 
 const warMeetOut = (L) => (WAR.mt ? L.filter((u) => !warMeetOf(u)) : L);
-function warMeetEnd(won, why) { (WAR.mtLog || (WAR.mtLog = [])).push(why + Math.round(time - WAR.mt.t)); if (WAR.mtLog.length > 40) WAR.mtLog.shift(); const W0 = WAR; for (const q of W0.squads) if (q.meet) { q.meet = null; q.n0 = q.n || q.n0; } for (const u of W0.units) if (u.meet) u.meet = null; W0.mt = null; W0.mtG = null; W0.mtN = time + (won ? WAR_MEET.gap : 0); W0.mtQ = time; }
+function warMeetEnd(won, why) { (WAR.mtLog || (WAR.mtLog = [])).push(why + Math.round(time - WAR.mt.t)); if (WAR.mtLog.length > 40) WAR.mtLog.shift(); const W0 = WAR; for (const q of W0.squads) if (q.meet) { q.meet = null; q.n0 = q.n || q.n0; } for (const u of W0.units) if (u.meet) u.meet = null; for (const e of W0.promo || []) if (e.meet) e.meet = null; W0.mt = null; W0.mtG = null; W0.mtN = time + (won ? WAR_MEET.gap : 0); W0.mtQ = time; }
 
 const warMeetPack = () => { const M = typeof WAR !== 'undefined' && WAR && WAR.mt; return M ? [Math.round(M.t * 10), Math.round(M.cx), Math.round(M.cy), +M.ux.toFixed(2), +M.uy.toFixed(2), M.own, (M.tk || [0, 0])[0], (M.tk || [0, 0])[1], ...(M.pl ? [+M.pl[0].toFixed(1), +M.pl[1].toFixed(1)] : [])] : 0; };
 function warMeetFollow() {
@@ -37968,6 +37977,8 @@ function warMeetTick() {      // (once a second, warThink)
   if (M) {
     const n = [0, 0]; for (const u of W0.units) if (u.alive && warMeetOf(u) === M) n[u.ws]++; for (const e of W0.promo || []) if (e.alive && warMeetOf(e) === M) n[1]++;
     const d = Math.hypot(hx - M.cx, hy - M.cy), done = !n[0] && (M.own || !M.met || M.w[0] >= WAR_MEET.waves) || !M.own && !n[1] && (!M.met || M.w[1] >= WAR_MEET.waves), met = n[1] && !M.own && (W0.units.some((u) => u.alive && warMeetOf(u) === M && near(u)) || (W0.promo || []).some((e) => e.alive && warMeetOf(e) === M && near(e)));
+    warMeetStall(M);
+    if (M.pl && !M.up) { let c = 0; for (const u of W0.units) if (u.alive && u.ws === 0 && warMeetOf(u) === M && gdist(u.x, u.y, h.x, h.y) < 450) c++; if (c >= 3) M.up = true; }
     if (M.own) { if ((B === M.own - 1 && !(air && !WAR_MEET.storm)) || M.bT === undefined || M.bT > time) M.bT = time; }      // (a helicopter swings out over the fence and back)
     const out = done ? 'won' : home ? 'home' : time - M.t > (M.own ? WAR_MEET.own : WAR_MEET.eye && time - W0.mtQ < WAR_MEET.quiet ? WAR_MEET.long : WAR_MEET.max) ? 'time' : !M.own && d > WAR_MEET.far ? 'far' : M.own && time - M.bT > WAR_MEET.away ? 'left' : '';
     if (out) { if (done) W0.stats.meetWon = (W0.stats.meetWon || 0) + 1; warMeetEnd(done, out); return; }
@@ -37996,7 +38007,7 @@ function warMeetWay(cx, cy) {
 
 
 
-const warMeetShy = (e, pi) => !!WAR_MEET.eye && isFoot(e.type) && players[pi].kind === 'foot' && !!(warMeetOf(e) || {}).pl;
+const warMeetShy = (e, pi) => !!WAR_MEET.eye && isFoot(e.type) && players[pi].kind === 'foot' && !!warMeetOf(e);      // (at a base of theirs as well)
 
 
 const meetEye = () => { const d = window.devicePixelRatio || 1, dw = window.innerWidth * d, dh = window.innerHeight * d, s = viewDims(360, dw, dh).scale; return [Math.round(dw / s / 2), Math.round(dh / s / 2)]; };
@@ -38010,16 +38021,31 @@ function warMeetAt(hx, hy, vx, vy, air, who) {
   return null;
 }
 
+
+function warMeetWet(ax, ay, bx, by) {
+  const n = Math.max(1, Math.round(gdist(ax, ay, bx, by) / 30)); let w = 0; for (let k = 1; k < n; k++) if (onWater(ax + (bx - ax) * k / n, ay + (by - ay) * k / n)) { if (++w >= 2) return true; } else w = 0; return false;
+}
+
+function warMeetStall(M) {
+  const W0 = WAR, p = warPx(M.cx, M.cy);
+  for (const q of W0.squads) {
+    if (q.meet !== M || q.cx === undefined || !(q.n > 0)) continue; const d = gdist(q.cx, q.cy, p.x, p.y), c = q.mtP; if (!c || c.M !== M || d < c.d - 30 || d < 380 || q.eng) { q.mtP = { M, d: c && c.M === M ? Math.min(c.d, d) : d, t: time }; continue; }
+    if (time - c.t < WAR_MEET.stall) continue; q.meet = null; q.mtNo = time + 90; q.mtP = null; W0.stats.meetStall = (W0.stats.meetStall || 0) + 1; M.st = M.st || [0, 0]; if (M.st[q.side]++ < 2) { warMeetTake(q.side, 1, M); return; }
+  }
+}
+
 function warMeetTake(side, n, M, sent) {      // (sent: player 2's device, the host's own count)
   if (side === 1 && !sent) n += holdSquad();      // (theirs, for HOLD A: HOLDW, combat.js; once a fight, asked by the host)
   M.tk = M.tk || [0, 0]; M.tk[side] += n;      // (how many were asked for: warMeetPack)
   const W0 = WAR, p = warPx(M.cx, M.cy);
   for (let k = 0; k < n; k++) {
-    let b = null, bd = 1e9; for (const q of W0.squads) if (q.side === side && !q.meet && !q.must && q.mode === 'line' && !q.eng && q.n >= 4) { const d = gdist(q.cx === undefined ? p.x : q.cx, q.cy === undefined ? p.y : q.cy, p.x, p.y); if (d < bd) { bd = d; b = q; } }
+    let b = null, bd = 1e9; for (const q of W0.squads) if (q.side === side && !q.meet && !q.must && q.mode === 'line' && !q.eng && q.n >= 4 && !(q.mtNo > time)) { const d = q.cx === undefined ? 0 : gdist(q.cx, q.cy, p.x, p.y) + (warMeetWet(q.cx, q.cy, p.x, p.y) ? WAR_MEET.wet : 0); if (d < bd) { bd = d; b = q; } }
     if (!b) { W0.mtS = side; const q = warSquadOut(side, 6, 12, 0, false, warLane(side)); W0.mtS = -1; if (q.n0) b = q; }
     if (b) { b.meet = M; b.wt = 0; b.meetLat = (k - (n - 1) / 2) * 6.4; b.march = true; W0.stats.meetSq = (W0.stats.meetSq || 0) + 1; }
   }
+  if (WARV.on && (W0.units.some((o) => o.alive && o.ws === side && o.meet === M) || side === 1 && (W0.promo || []).some((e) => e.alive && e.meet === M))) return;      // (one of each side at a time)
   let u = null, ud = 1e9; for (const o of W0.units) if (o.alive && o.ws === side && (o.type === 'tank' || o.type === 'apc') && !o.engaged && !o.must && !o.mend && !o.carry && !o.meet) { const d = gdist(o.x, o.y, p.x, p.y); if (d < ud) { ud = d; u = o; } }
+  if (side === 1 && WARV.on) for (const e of W0.promo || []) if (e.alive && (e.type === 'tank' || e.type === 'apc') && !e.engaged && !e.meet) { const d = gdist(e.x, e.y, p.x, p.y); if (d < ud) { ud = d; u = e; } }      // (one near him is a real enemy already)
   if (u) u.meet = M;
 }
 
@@ -47367,7 +47393,7 @@ function roofImg(kind) {
   R.asked[kind] = true;
   trueAsk('snow_' + kind, (ok, fail) => {                   // (one that fails is asked for again, base.js; the other kinds are none of its business: until 2026-12-25 it took all the caps with it, #2477)
     const im = new Image(); im.onload = () => { im.__gllin = true; R.img[kind] = im; IMG['snow_' + kind] = im; ok(); }; im.onerror = fail;
-    im.src = new URL('hd/' + f + '?v=' + BUILD, location.href).href;
+    picSrc(im, new URL('hd/' + f + '?v=' + BUILD, location.href).href);
   }, R.s);
   return null;
 }
@@ -47447,7 +47473,7 @@ function wetRoofSheet(kind) {                                   // the mask shee
 
   trueAsk('wet_' + kind, (ok, fail) => {
     const im = new Image(); im.onerror = fail; im.onload = () => { im.onload = im.onerror = null; R.src[kind] = { im, idle: 0 }; ok(); delete R.s['wet_' + kind]; };
-    im.src = new URL('hd/' + f + '?v=' + BUILD, location.href).href;
+    picSrc(im, new URL('hd/' + f + '?v=' + BUILD, location.href).href);
   }, R.s); return null;
 }
 
@@ -49781,13 +49807,21 @@ function warEnlistGone(x, y, v) {                           // the guest: its ow
   const u = (v ? warOurWheels : warOurFoot)(x, y, 400)[0]; if (!u) return;
   u.alive = false; u.promoted = true; warGone(u, 'guest'); WAR.units = WAR.units.filter((q) => !q.promoted);
 }
+const warDrawn = (u) => u.dF >= (FPS.frames || 0) - 1;      // (drawn the frame before: warDyn)
+function warTwinGone(e) {                                    // the guest: the host's war soldier is real here now (`enew` w): our own copy's nearest of theirs in sight, on foot or not as he is, gives way to him
+  if (typeof WAR === 'undefined' || !WAR || role !== 'guest') return; const f = isFoot(e.type); let b = null, d = 400;
+  for (const u of WAR.units) if (u.alive && u.ws === 1 && !u.ride && warDrawn(u) && !warVeh(u.type) === f) { const q = gdist(u.x, u.y, e.x, e.y); if (q < d) { d = q; b = u; } }
+  if (b) { b.alive = false; b.promoted = true; warGone(b, 'twin'); WAR.units = WAR.units.filter((q) => !q.promoted); }
+}
 function warPromoN(isV) { let n = 0; if (WAR && WAR.promo) for (const e of WAR.promo) if (e.alive && isFoot(e.type) !== isV) n++; return n; }
 function warPromote() {
   const W0 = WAR, auth = role !== 'guest', P = W0.promo || (W0.promo = []);
   let gone = 0;
   for (const u of W0.units) {
     if (!u.alive || u.ws !== 1 || u.ride || !(warNearPlayer(u.x, u.y, WAR_PROMO_R) || warSeeBox(u.x, u.y, WAR_SEE_IN))) continue;
-    if (!auth && onScreen(u.x, u.y, 40)) continue;                             // (the guest: never one you can see; it goes once off your screen)
+
+
+    if (!auth && onScreen(u.x, u.y, 40) && warDrawn(u)) continue;
     u.alive = false; u.promoted = true; gone++; warGone(u, auth ? 'promote' : 'guest');
     if (!auth) continue;
     const t = WAR_REAL[u.type] || 'inf', def = ENEMY[t];
@@ -49795,8 +49829,9 @@ function warPromote() {
     const e = makeEnemy(t, u.x, u.y, -1); if (u.em) { e.em = u.em; e.em.type = t; }
     Object.assign(e, { wave: false, gar: -1, war: true, wlat: u.lat, wsq: u.sq || null, wqi: u.qi, wback: u.back, h: u.h, th: u.th, hp: Math.max(1, Math.round(def.hp * Math.min(1, u.hp / (WAR_HP[u.type] || 1)))) });
     if (u.convoy) { e.convoy = true; if (u.cvy) e.cvy = true; }                // (a convoy's vehicle is still one as a real enemy: the map's CONVOY DESTROYED, battlemap.js)
+    if (WARV.on && u.meet) e.meet = u.meet;
     e.wp = W0; const k = enemyPut(e); P.push(e);                              // (wp: drawn with the war's, warDyn; a gone one's slot first)
-    if (role === 'host') netSend({ t: 'enew', a: packExtra(e), k });
+    if (role === 'host') netSend({ t: 'enew', a: packExtra(e), k, w: 1 });
     W0.stats.promoted = (W0.stats.promoted || 0) + 1;
   }
   if (gone) W0.units = W0.units.filter((u) => !u.promoted);
@@ -50510,16 +50545,17 @@ function warPromoFire(foes, dt, guards) {
     e.wcool = (e.wcool === undefined ? Math.random() * 2 : e.wcool) - dt;
     if (e.wcool > 0) continue;
     const foot = isFoot(e.type), range = foot ? 330 : 520;
-    let best = null, bd = range;
-    for (const o of foes) { const d = gdist(e.x, e.y, o.x, o.y); if (d < bd) { bd = d; best = o; } }
+    let best = null, bd = range; const vr = warVehReal(e); let bs = -1e9;
+    for (const o of foes) { const d = gdist(e.x, e.y, o.x, o.y); if (vr) { if (d < range) { const s = warTier(e, o, d) * 1e5 - d; if (s > bs) { bs = s; bd = d; best = o; } } } else if (d < bd) { bd = d; best = o; } }      // (a crew picks as on the rest of the front, armour first; it took the nearest, a rifleman: #2534, warbold)
     if (!best) { e.wcool = 0.5; continue; }
-    if (e.engaged) { const [pi, dp] = nearestPlayer(e.x, e.y, false, false); if (pi >= 0 && dp < bd) { e.wcool = 0.5; continue; } }
+    if (warVehReal(e)) e.wbT = time;      // (it has our men or vehicles in reach: its crew is busy with them, not with one man on foot. Its turret swung to and fro between them and him, and only its machine gun at him ever fired)
+    if (e.engaged) { const [pi, dp] = nearestPlayer(e.x, e.y, false, false); if (pi >= 0 && dp < bd && !(warVehReal(e) && players[pi].kind === 'foot')) { e.wcool = 0.5; continue; } }      // (a crew's gun goes for vehicles and squads before one man on foot: #2534)
     e.wcool = (foot ? rand(1.1, 2.2) : rand(3, 4.5)) * (e.type === 'rocket' ? 2.2 : 1);
     if (!foot && !turretTurn(e, gangle(e.x, e.y, best.x, best.y), dt)) { e.wcool = 0; continue; }     // (its turret on it first, then the shot: TURRET)
     const S = e.wsh || (e.wsh = { ws: 1, supp: 0, role: '' });
     S.x = e.x; S.y = e.y; S.type = e.type; S.h = e.h; S.th = e.th;
-    warFire(S, best, bd);
-    if (WAR_MEET.eye && warMeetOf(e)) e.cool = Math.max(e.cool || 0, e.wcool);      // (one rifle, one target: he shot at the player as well, at his full rate, with one of ours nearer to him; the squads at a player's battle, 2026-12-25)
+    warFire(S, best, bd); e.wshT = time;
+    if (warVehReal(e) || (WAR_MEET.eye && warMeetOf(e))) e.cool = Math.max(e.cool || 0, e.wcool);      // (one rifle, one target: he shot at the player as well, at his full rate, with one of ours nearer to him; the squads at a player's battle, 2026-12-25)
     if (!e.engaged) { if (foot) e.h = S.h; else e.th = S.th; }
   }
 }
@@ -50576,8 +50612,9 @@ function warThink(dt) {
     q.m = null;
   }
 
+  const arm = [WARV.on ? live[1].filter((u) => !isFoot(u.type)).concat((W0.promo || []).filter((e) => e.alive && !isFoot(e.type))) : [], []];      // (arm: their armour within WARV.near px of it: an emboldened squad stays in its line and does not step out towards tanks. While those near you stood still for good it could, #2534; warbold)
   for (const q of W0.squads) {
-    q.cx = q.sx / q.n; q.cy = q.sy / q.n;
+    q.cx = q.sx / q.n; q.cy = q.sy / q.n; q.arm = arm[q.side].some((e) => gdist(e.x, e.y, q.cx, q.cy) < WARV.near);
     const pl = q.meet ? warMeetSlot(q.side, q.meet, q.meetLat || 0, q.meet.own ? WAR_MEET.back : 0) : warSlotF(q.side, q.lat, q.back, q.f !== undefined ? q.f : W0.fl !== undefined ? W0.fl : W0.f), d = gdist(q.cx, q.cy, pl.x, pl.y);
     if (q.mode !== 'line') q.march = false; else if (!q.march && d > WAR_FORM.marchIn) q.march = true; else if (q.march && d < WAR_FORM.marchOut) q.march = false;
   }
@@ -50586,7 +50623,7 @@ function warThink(dt) {
       if (!q.boldSaid && time - (W0.boldT === undefined ? -1e9 : W0.boldT) > WAR_BOLD.gap) { q.boldSaid = true; W0.boldT = time; W0.stats.bold = (W0.stats.bold || 0) + 1; const c = warSquadAt(q); warReport('bold', 0, c.x, c.y, { sq: q.id }); }
       q.boldT = time;
     } else if (q.boldSaid && time - (q.boldT || 0) > WAR_BOLD.quiet) q.boldSaid = false;
-    if (q.mode !== 'retreat' && q.n0 >= 4 && q.n <= q.n0 * (q.bold ? WAR_BOLD.retreat : 0.45) && q.eng) {
+    if (q.mode !== 'retreat' && q.n0 >= 4 && q.n <= q.n0 * (q.bold && !q.arm ? WAR_BOLD.retreat : 0.45) && q.eng) {
       q.mode = 'retreat'; q.until = time + 14; W0.stats.retreats++;
       const c = warSquadAt(q); warReport('retreat', q.side, c.x, c.y);
     } else if (q.mode === 'retreat' && time > q.until) { q.mode = 'line'; q.n0 = q.n; }   // (a remnant of 2 or fewer is taken in by the next squad of its lane: warTakeIn, WAR_FOCUS)
@@ -50640,7 +50677,7 @@ function warThink(dt) {
 
 
         let bs = -1e9;
-        const take = (o) => { const d = gdist(u.x, u.y, o.x, o.y); if (d >= range) return; const s = (WAR_SET.ai.roles[0] ? warTier(u, o, d) : troopTier(u, o, d)) * 1e5 - d; if (s > bs) { bs = s; bd = d; best = o; } };
+        const take = (o) => { const d = gdist(u.x, u.y, o.x, o.y); if (d >= (WARV.on && o.wp && u.type === 'rocket' && !isFoot(o.type) ? WARV.rocket : range)) return; const s = (WAR_SET.ai.roles[0] ? warTier(u, o, d) : troopTier(u, o, d)) * 1e5 - d; if (s > bs) { bs = s; bd = d; best = o; } };
         for (let i = 0, L = live[1]; i < L.length; i++) take(L[i]);      // (by index: for ... of makes garbage, garbage)
         if (W0.promo) for (let i = 0, L = W0.promo; i < L.length; i++) if (L[i].alive) take(L[i]);                // the real ones too
         if (W0.mtG && warMeetOf(u)) for (const o of W0.mtG) if (o.alive && (foot ? isFoot(o.type) : true)) take(o);      // (at a meeting place: their soldiers round it, warmeet.js)
@@ -50835,15 +50872,24 @@ function warThink(dt) {
 }
 
 
+
+
+const WARV = { on: !/[?&]warveh=0\b/.test(typeof location !== 'undefined' ? location.search : ''), coax: 430, near: 560, rocket: 500, burst: [5, 4.5], wide: 2 };
+
+
+const warCoax = (e, pi) => e.type === 'tank' && pi >= 0 && players[pi].kind === 'foot' && warVehReal(e);
+const warBusy = (e, pi) => time - (e.wbT === undefined ? -99 : e.wbT) < 5 && time >= e.wbT && players[pi].kind === 'foot';
+const warVehReal = (e) => WARV.on && !!e.wp && e.wp === WAR && !isFoot(e.type);
 function warHold(e, def, dt) {
-  const W0 = WAR; if (!W0 || !W0.key || e.wp !== W0 || !isFoot(e.type) || e.wqi === undefined) return false;
-  const f = e.wf || (e.wf = { ws: 1, type: 'inf', ph: 0, supp: 0, cover: false, t: -9 });
+  const W0 = WAR, vr = warVehReal(e); if (!W0 || !W0.key || e.wp !== W0 || (!vr && (!isFoot(e.type) || e.wqi === undefined))) return false;
+  const f = e.wf || (e.wf = { ws: 1, type: vr ? Object.keys(WAR_REAL).find((k) => WAR_REAL[k] === e.type) || 'tank' : 'inf', ph: 0, supp: 0, cover: false, t: -9 });
   if (time - f.t > 0.25 || time < f.t) {                       // (4x a second, as the war's own men)
-    f.t = time; f.sq = e.wsq || null; f.qi = e.wqi; f.qd = e.wqd; f.lat = e.wlat || 0; f.back = e.wback || WAR_FORM.back; f.x = e.x; f.y = e.y; f.engaged = false; f.tgt = null;
+    f.t = time; f.sq = e.wsq || null; f.qi = e.wqi; f.qd = e.wqd; f.lat = e.wlat || 0; f.back = e.wback || WAR_FORM.back; f.x = e.x; f.y = e.y; f.engaged = false; f.tgt = null; if (vr) { f.meet = e.meet && e.meet === W0.mt ? e.meet : null; if (time - (e.wshT === undefined ? -99 : e.wshT) < 5) f.tgtT = time; }
     warPlan(f, W0.push);
   }
   if (f.wx === undefined) return false;
   const d = gdist(e.x, e.y, f.wx, f.wy);
+  if (vr) { if (d > 40) unitMove(e, def, f.wx, f.wy, dt, d > WAR_MARCH.d); else e.moving = false; return true; }
   if (d > 14) unitMove(e, def, f.wx, f.wy, dt, f.role === 'retreat' || d > WAR_MARCH.d);
   return true;
 }
@@ -50902,7 +50948,7 @@ function warPlan(u, push) {
     else if (q && q.mode === 'flank') { role = 'flank'; const sp = (u.lat - q.lat) * 0.3; if (q.stage === 0) { lat = q.fl * 1.6 + sp; back = 0.2; } else { lat = q.fl * 0.75 + sp; back = -3.6; } }
     else if (u.ws === 1) { back = WAR_RED.line + (q && q.wave2 ? WAR_RED.depth : 0); role = 'follow'; red = true; }      // (theirs: a line abreast behind the armour, the second wave WAR_RED.depth cells behind it)
     else { back = q && qd !== undefined ? 0.4 + Math.abs(qd - mid) * WAR_FORM.wedge : 0.4 + (u.back - 1.5) * 0.4; role = 'follow'; }      // (a wedge: the middle man forward)
-  } else if (!v && q && q.bold && q.mode === 'line' && qd !== undefined && !must) {     // emboldened: the squad stands in the assault wedge (WAR_BOLD)
+  } else if (!v && q && q.bold && !q.arm && q.mode === 'line' && qd !== undefined && !must) {     // emboldened: the squad stands in the assault wedge (WAR_BOLD)
     back = q.back - (mid - Math.abs(qd - mid)) * WAR_FORM.wedge; bw = true;      // (the wings on the line, the middle man forward: a wedge set back behind the line left its wings out of the fight, warbold)
   } else if (v) {                                    // vehicles patrol up and down the line; with something to shoot at they stand on their slot
 
@@ -52152,6 +52198,8 @@ function sndHush() {
 
 const sndFree = () => new Promise((r) => { const w = () => (SND.ctx && SND.ctx.state === 'interrupted' || !sndSettled() ? setTimeout(w, 250) : r()); w(); });
 const MREC_SETTLE = 2;
+
+const sndLater = (f, ms) => { const c = SND.ctx, w = () => { if (SND.ctx !== c) return; if (c.state === 'interrupted') setTimeout(w, 500); else f(); }; setTimeout(w, ms); };
 function sndSettled() { const n = performance.now(), S = MREC_SETTLE * 1000; return n - (SND.askAt || -1e9) >= S && n - (SND.liveAt || -1e9) >= S; }
 
 
@@ -52943,16 +52991,17 @@ function smpLoad(base) {                                  // base: where the fil
   if (SMP.state !== 'idle' || !SMP.on || !SND.ctx) return;
   SMP.base = base || null;
   if (!base && !/^https?:/.test(location.protocol)) { SMP.state = 'off'; return; }
-  const names = Object.keys(SMP.files).filter((n) => (!phoneMix() || pmWants(n)) && !sndDrop(n)).sort((a, b) => ((SMP_FIRST.indexOf(a) + 1) || 99) - ((SMP_FIRST.indexOf(b) + 1) || 99));
+  const names = Object.keys(SMP.files).filter((n) => (!phoneMix() || pmWants(n)) && !sndDrop(n)).filter((n) => !bedLater(n)).sort((a, b) => ((SMP_FIRST.indexOf(a) + 1) || 99) - ((SMP_FIRST.indexOf(b) + 1) || 99));
   SMP.state = 'loading';
   (function next() {
     const name = names.shift();
     if (!name) { SMP.state = 'done'; return; }
     const F = SMP.files[name], url = base ? base + F.f : new URL('hd/snd/' + F.f + '?v=' + BUILD, location.href).href;
     sndFetch(url)
-      .then((ab) => { SMP.bytes += ab.byteLength; return sndFree().then(() => smpDecode(SND.ctx, ab)); })
+      .then((ab) => { SMP.bytes += ab.byteLength; if (voKeep(name)) { SMP.raw[name] = ab; return null; } return sndFree().then(() => smpDecode(SND.ctx, ab)); })
       .then((buf) => sndFree().then(() => buf))
       .then((buf) => {
+        if (!buf) return;                                    // (a radio voice: kept as its file, voGet)
         let hk = 1; if (F.half || phoneMix() || sndHalf(name)) { const h = smpThin(SND.ctx, buf, name); if (!F.half) hk = smpHalfK(buf, h); buf = h; }
         if (SNDNEW.on && !F.loop && !phoneMix()) buf = smpTail(SND.ctx, buf);      // (not on phones: the copy costs more than it saves there, phonemem)
         const d = buf.getChannelData(0); let pk = 0, off = 0;
@@ -52976,13 +53025,70 @@ function smpRetry(now) {
   const name = SMP.failed.find((n) => (SMP_RETRY.tries[n] || 0) < SMP_RETRY.n); if (!name) return;
   SMP_RETRY.tries[name] = (SMP_RETRY.tries[name] || 0) + 1; SMP.failed.splice(SMP.failed.indexOf(name), 1);
   const F = SMP.files[name], url = SMP.base ? SMP.base + F.f : new URL('hd/snd/' + F.f + '?v=' + BUILD, location.href).href;
-  sndFetch(url).then((ab) => smpDecode(SND.ctx, ab)).then((buf) => {
+  sndFetch(url).then((ab) => { if (voKeep(name)) { SMP.raw[name] = ab; return null; } return smpDecode(SND.ctx, ab); }).then((buf) => {
+    if (!buf) return;
     let hk = 1; if (F.half || phoneMix() || sndHalf(name)) { const h = smpThin(SND.ctx, buf, name); if (!F.half) hk = smpHalfK(buf, h); buf = h; }
     if (SNDNEW.on && !F.loop && !phoneMix()) buf = smpTail(SND.ctx, buf);      // (not on phones: the copy costs more than it saves there, phonemem)
     SMP.buf[name] = { buf, off: 0, lv: (F.lv || 1) * hk, lf: (F.lf || F.lv || 1) * hk, loop: F.loop || null, hk };
     if (F.loop) smpLoopsFresh(); else { const b = name.replace(/_\d$/, ''), fam = SMP.files[b] ? b : name; (SMP.takes[fam] = SMP.takes[fam] || []).push(name); }
     sndNote('sound file ' + F.f + ' loaded on try ' + (SMP_RETRY.tries[name] + 1));
   }).catch((e) => { SMP.failed.push(name); sndNote('sound file ' + F.f + ' failed again: ' + (e && e.message || e)); });
+}
+
+
+
+
+
+
+
+
+const BEDS = { on: !/[?&]beds=all/.test(location.search), of: { city: 1, surf: 1, birds: 1, insects: 1, crickets: 1, rain: 1 }, every: 1, keep: 60, max: 4, city: 60, sea: [420, 800, 1200, 1600], t: 0, at: {}, busy: null, fail: {}, cached: false, slice: 60000 };
+const bedComes = (k) => BEDS.on && SMP.on && !!SMP.files[k] && !phoneMix() && SMP.state === 'done' && !BEDS.fail[k] && !SMP.buf[k];      // (not in yet, but it will be: nothing made stands in, silent)
+const bedLater = (name) => BEDS.on && !!BEDS.of[name] && !bedWant(name);
+function bedWant(key) {
+  if (typeof world === 'undefined' || !world) return false;
+  const mf = musicFamily(), fam = AMB_FAM[mf] || [1, 0.8, 0], wx = skyWx(), wet = wx.rain > 0.7;      // (heavy rain: nothing living is heard, SKY_SND.rainHush)
+  if (key === 'rain') return wx.rain > 0;
+  if (key === 'birds') return fam[1] > 0 && wx.dark < 0.8 && !wet;
+  if (key === 'insects') return fam[2] > 0 && !wet;
+  if (key === 'crickets') return NIGHT_FAM[mf] !== 0 && wx.dark > 0.05 && !wet;
+  if (key === 'city') { const mx = mapX(cam.x, cam.y), my = mapY(cam.x, cam.y); return (world.cities || []).some((r) => Math.hypot(Math.max(r.x - mx, 0, mx - (r.x + r.s)), Math.max(r.y - my, 0, my - (r.y + r.s))) < BEDS.city); }
+  if (key === 'surf') { if (typeof onWater !== 'function') return false; for (const r of BEDS.sea) for (let k = 0; k < 12; k++) { const a = k / 12 * 6.2832; if (onWater(cam.x + Math.cos(a) * r, cam.y + Math.sin(a) * r * 0.5)) return true; } return false; }
+  return false;
+}
+function bedTick(now) {                                   // from soundTick; now: performance.now() / 1000
+  if (!BEDS.on || SMP.state !== 'done' || phoneMix() || !SMP.on || !SND.ctx || SND.ctx.state !== 'running' || now - BEDS.t < BEDS.every) return;
+  BEDS.t = now;
+  if (!BEDS.clean) { BEDS.clean = true; for (const k of ['city', 'rain']) if (bedComes(k) && SND.loops[k] && !SND.loops[k].smp) bedSwap(k); }      // (the made ones that stood in while the files came)
+  const inn = [], want = [];
+  for (const k in BEDS.of) { if (!SMP.files[k]) continue; const w = bedWant(k); if (w) BEDS.at[k] = now; if (SMP.buf[k]) inn.push(k); else if (w && !(BEDS.fail[k] > now)) want.push(k); }
+  for (const k of inn) { const idle = now - (BEDS.at[k] || 0); if (idle > BEDS.keep || idle > 0 && inn.length >= BEDS.max && want.length) { bedDrop(k); return; } }
+  if (want.length && !BEDS.busy && inn.length < BEDS.max) bedLoad(want[0]);
+  else if (!want.length && !BEDS.busy) bedCache();
+}
+const bedUrl = (k) => (SMP.base ? SMP.base + SMP.files[k].f : new URL('hd/snd/' + SMP.files[k].f + '?v=' + BUILD, location.href).href);
+function bedLoad(k) {
+  const F = SMP.files[k]; BEDS.busy = k;
+  sndFetch(bedUrl(k)).then((ab) => sndFree().then(() => smpDecode(SND.ctx, ab))).then((buf) => (F.half ? sndFree().then(() => bedHalf(SND.ctx, buf)) : buf)).then((buf) => {
+    delete BEDS.fail[k]; SMP.buf[k] = { buf, off: 0, lv: F.lv || 1, lf: F.lf || F.lv || 1, loop: F.loop, hk: 1 }; bedSwap(k); (SND.beds = SND.beds || []).push('+' + k);
+  }).catch((e) => { BEDS.fail[k] = performance.now() / 1000 + 20; bedSwap(k); sndNote('sound file ' + F.f + ' failed: ' + (e && e.message || e)); }).then(() => { BEDS.busy = null; });
+}
+function bedHalf(c, buf) {                                // smpHalf, BEDS.slice samples a turn
+  const d = buf.getChannelData(0), n = d.length >> 1, o = c.createBuffer(1, n, buf.sampleRate / 2), e = o.getChannelData(0); let i = 1; e[0] = d[0];
+  return new Promise((r) => { const go = () => { for (const to = Math.min(n, i + BEDS.slice); i < to; i++) e[i] = 0.25 * d[2 * i - 1] + 0.5 * d[2 * i] + 0.25 * (d[2 * i + 1] || 0); if (i < n) setTimeout(go, 12); else r(o); }; go(); });
+}
+
+
+function bedSwap(k) {
+  if (SND.ctx && SND.ctx.state === 'interrupted') { sndFree().then(() => bedSwap(k)); return; }
+  const L = SND.loops[k]; if (!L) return; delete SND.loops[k];
+  const g = L.out.gain, t = SND.ctx.currentTime; g.cancelScheduledValues(0); g.setTargetAtTime(0, t, 0.6);
+  sndLater(() => { for (const q of [L.src].concat(L.more || [])) try { if (q) q.stop(); } catch (e) { /* never started */ } try { L.out.disconnect(); } catch (e) { /* gone */ } }, 4000);
+}
+function bedDrop(k) { bedSwap(k); delete SMP.buf[k]; (SND.beds = SND.beds || []).push('-' + k); }
+function bedCache() {                                     // once: the files not needed yet, for the offline copy
+  if (BEDS.cached || SMP.base) return; BEDS.cached = true;
+  const L = Object.keys(BEDS.of).filter((k) => SMP.files[k] && !SMP.buf[k]); (function next() { const k = L.shift(); if (k) sndFetch(bedUrl(k)).catch(() => {}).then(() => setTimeout(next, 500)); })();
 }
 
 
@@ -52999,6 +53105,11 @@ function smpPlay(name, p, arg, key) {
   if (name === 'hgun' && CGUN.rate[k.replace(/_\d$/, '')]) s.playbackRate.value *= CGUN.rate[k.replace(/_\d$/, '')] / SND_VAR.hgun[1];      // (the Hind's GSh low, the Z-10's cannon high: CGUN)
   if ((name === 'thunder' || name === 'thunder_roll') && SMP_FAR_SET[k]) { s.playbackRate.value *= THUN.slow; g.gain.value *= THUN.slowG; }      // (a phone's: the far blast drawn out)
   if (name === 'jet' && p.x !== undefined) SND.jetRate = jetPass(s, p.x, p.y, t);
+  if (name === 'hull') { s.playbackRate.value *= PASS_SND.hullR[arg === undefined ? 1 : arg] || 1; if (arg === 2) thump(p, { from: 190, to: 85, peak: PASS_SND.hull[2].thump, decay: 0.05 }); }      // (thin skin high, armour low with its thud)
+  if (name === 'susp') { if (arg) s.playbackRate.value *= 0.75; thump(p, { from: 95, to: 42, peak: 0.4, decay: 0.24 }); }      // (the weight under the springs, as the made one; tracks lower)
+  if ((name === 'body_creak' && arg) || (name === 'trk_clank' && arg === 2)) s.playbackRate.value *= 0.75;      // (a tracked hull deeper; a thrown track slower and longer)
+  if (name === 'clink') g.gain.value *= 0.35 + 0.65 * (arg === undefined ? 1 : arg);      // (how hard it lands, as the made one)
+  if (name === 'bld_crumble' && arg === 2) { s.playbackRate.value *= 0.8; g.gain.value *= 1.3; }      // (big pieces: slower, lower, louder)
   if (name === 'rk_hiss' && RKT.pass) rkPass(s, g, p, t);
   let end = (B.buf.duration - B.off) / s.playbackRate.value;
   s.start(t, B.off);
@@ -53100,7 +53211,7 @@ function smpLoopsFresh() {
     const L = SND.loops[k];
     if (!L || (L.smp && !(k === 'rain' && !L.mix && SMP.buf.rain_lt && mixOn())) || !(AMB_REC[k] ? SMP.buf[k === 'tin' ? 'rain_tin' : k] : k === 'rotor' || k === 'rotor2' ? SMP.buf.rotor : SMP.buf.engine && tankKey())) continue;
     L.out.gain.cancelScheduledValues(0); L.out.gain.setTargetAtTime(0, SND.ctx.currentTime, 0.06);
-    setTimeout(() => { try { L.out.disconnect(); } catch (e) { /* gone */ } }, 500);
+    sndLater(() => { try { L.out.disconnect(); } catch (e) { /* gone */ } }, 500);
     delete SND.loops[k];
   }
 }
@@ -53656,7 +53767,8 @@ const IMP_R = 460, WHIZZ_R = 90, CRACK_R = 36;
 
 
 const PASS_SND = { ricR: 340, ricMetal: 0.4, ricStone: 0.25, ricGap: 0.12, ricAt: [0.012, 0.03],
-  hull: [{ f: 3400, r: [1, 1.52, 2.31], peak: 0.09, decay: 0.05 }, { f: 2300, r: [1, 1.47, 2.09, 2.76], peak: 0.11, decay: 0.09 }, { f: 1250, r: [1, 1.39, 2.17], peak: 0.12, decay: 0.07, thump: 0.22 }] };
+  hull: [{ f: 3400, r: [1, 1.52, 2.31], peak: 0.09, decay: 0.05 }, { f: 2300, r: [1, 1.47, 2.09, 2.76], peak: 0.11, decay: 0.09 }, { f: 1250, r: [1, 1.39, 2.17], peak: 0.12, decay: 0.07, thump: 0.22 }],
+  hullR: [1.3, 1, 0.74] };      // (hullR: a recorded round on your hull, played by the same three classes; 2026-12-24, #1897)
 function soundLand(s, metal) {                 // (metal: a round of yours, whether it hurt metal: combat.js HCUE; else from what is near)
   if (!SMP.on || !(SMP.takes.imp_dirt || SMP.takes.ric) || !audioReady()) return;      // (the phone mix: no impacts, but ricochets: PM.SET)
   if (s.blocked && s.ins !== undefined) return;
@@ -54103,17 +54215,37 @@ function ackTone(id) {
   sfx('ack', undefined, undefined, k, true); return true;
 }
 function radioVoice(id, same = VOICE_SAME, wait = VOICE_WAIT) {
-  const B = SMP.on ? SMP.buf['vo_' + id] : null;
-  if (!B || !sndAsk() || typeof callsOn === 'function' && !callsOn()) return false;
-  const c = SND.ctx, now = c.currentTime, V = SND.vo || (SND.vo = { last: {}, busy: 0, next: null, log: [] });
+  if (!voHas(id) || !sndAsk() || typeof callsOn === 'function' && !callsOn()) return false;
+  const now = SND.ctx.currentTime, V = SND.vo || (SND.vo = { last: {}, busy: 0, next: null, log: [] });
   if (now - (V.last[id] || -99) < same) return false;
   if (now < V.busy) { V.next = { id, at: now, same, wait }; return 'wait'; }
-  const s = c.createBufferSource(), g = c.createGain(), dur = B.buf.duration - B.off;
+  V.last[id] = now;
+  const B = SMP.buf['vo_' + id]; if (B) voPlay(id, B); else voGet(id, V, now, Math.max(wait, VOP.wait));
+  return true;
+}
+function voPlay(id, B) {
+  const c = SND.ctx, now = c.currentTime, V = SND.vo, s = c.createBufferSource(), g = c.createGain(), dur = B.buf.duration - B.off;
   s.buffer = B.buf; g.gain.value = VOICE_LV * B.lv; s.connect(g); g.connect(SND.master);
   s.start(now, B.off); s.onended = () => { try { s.disconnect(); g.disconnect(); } catch (e) { /* gone */ } };
-  V.last[id] = now; V.busy = now + dur + VOICE_GAP; V.log.push({ id, at: +now.toFixed(2), d: +dur.toFixed(2) }); if (V.log.length > 20) V.log.shift();
+  V.get = null; V.busy = now + dur + VOICE_GAP;      // (one still being decoded comes too late: this one has the radio)
+  V.log.push({ id, at: +now.toFixed(2), d: +dur.toFixed(2) }); if (V.log.length > 20) V.log.shift();
   musicDuck(VOICE_DUCK, now, now + dur);
-  return true;
+}
+
+
+const VOP = { hold: 2.5, wait: 1.2 };
+SMP.raw = {};
+const voKeep = (name) => name.startsWith('vo_') && !phoneMix();
+const voHas = (id) => SMP.on && (!!SMP.buf['vo_' + id] || !!SMP.raw['vo_' + id]);
+function voGet(id, V, at, wait) {
+  const c = SND.ctx, F = SMP.files['vo_' + id], k = V.get = { id }; V.busy = at + VOP.hold;
+  const url = SMP.base ? SMP.base + F.f : new URL('hd/snd/' + F.f + '?v=' + BUILD, location.href).href, free = () => { if (V.get === k) { V.get = null; V.busy = 0; } };
+  const raw = SMP.raw['vo_' + id];
+  (raw ? Promise.resolve(raw.slice(0)) : sndFetch(url)).then((ab) => (V.get === k && c === SND.ctx && sndAsk() ? smpDecode(c, ab) : null)).then((buf) => {
+    if (V.get !== k) return;
+    const ok = buf && c === SND.ctx && sndAsk() && (typeof callsOn !== 'function' || callsOn()) && c.currentTime - at <= Math.min(wait, VOP.hold); free();
+    if (ok) voPlay(id, { buf, off: 0, lv: F.lv || 1 });
+  }).catch((e) => { free(); sndNote('radio call ' + F.f + ' failed: ' + (e && e.message || e)); });
 }
 function voiceTick(now) {                                    // (soundTick: a call that waited, when the radio is free)
   const V = SND.vo; if (!V || !V.next || now < V.busy) return;
@@ -54185,7 +54317,7 @@ function musicCue(kind) {
   for (const at of Q.snares) hit(at, 1900, 0.16, 0.45, 'bandpass');
   if (Q.crash >= 0) hit(Q.crash, 5500, 1.3, 0.22, 'highpass');
   const len = MCUE.len[kind]; musicDuck(MCUE.duck[kind], t0, t0 + len);
-  setTimeout(() => { try { out.disconnect(); } catch (e) { /* gone */ } }, (len + 2) * 1000);
+  sndLater(() => { try { out.disconnect(); } catch (e) { /* gone */ } }, (len + 2) * 1000);
   return true;
 }
 
@@ -54562,7 +54694,7 @@ function ambLoopRec(key) {
   return { ...L, smp: true, src: V && V.s };
 }
 
-function cityLoop() { return SMP.on && SMP.buf.city ? ambLoopRec('city') : ambLoop(300, 800); }
+function cityLoop() { return SMP.on && SMP.buf.city || bedComes('city') ? ambLoopRec('city') : ambLoop(300, 800); }
 
 
 
@@ -54615,13 +54747,13 @@ const ROOF_SND = { metal: { site: 1 }, solid: [0.55, 850], floor: [0.4, 0.6], re
 const ramp01 = (a, k) => { const u = Math.max(0, Math.min(1, (k - a[0]) / (a[1] - a[0]))); return u * u * (3 - 2 * u); };
 function rainMix(k) { return { lt: Math.cos(Math.PI / 2 * ramp01(RAIN_K.lt, k)), hv: Math.sin(Math.PI / 2 * ramp01(RAIN_K.hv, k)), wash: RAIN_K.washG * ramp01(RAIN_K.wash, k), lv: k <= 0 ? 0 : Math.min(1, k / 0.1) * (RAIN_K.lv + (1 - RAIN_K.lv) * k) }; }
 function rainLoop() {
-  if (!(SMP.on && SMP.buf.rain)) return mixOn() ? rainMade() : ambLoopRec('rain');
+  if (!(SMP.on && SMP.buf.rain)) return mixOn() && !bedComes('rain') ? rainMade() : ambLoopRec('rain');      // (its file on the way: silent, BEDS)
   if (!mixOn() || !SMP.buf.rain_lt) return ambLoopRec('rain');
   const c = SND.ctx, L = loopOut(0.04), hv = c.createGain(), lt = c.createGain(), wash = c.createGain(), b = noiseSrc(true), bl = c.createBiquadFilter();
   for (const g of [hv, lt, wash]) { g.gain.value = 0; g.connect(L.out); }
-  const V = smpLoop('rain', { out: hv }); smpLoop('rain_lt', { out: lt });
+  const V = smpLoop('rain', { out: hv }), D = smpLoop('rain_lt', { out: lt });
   bl.type = 'lowpass'; bl.frequency.value = 320; b.connect(bl); bl.connect(wash); b.start();
-  return { ...L, smp: true, src: V && V.s, mix: { hv, lt, wash } };
+  return { ...L, smp: true, src: V && V.s, more: [D && D.s, b], mix: { hv, lt, wash } };
 }
 function roofOver(ins, ground) {                            // { g, lp }: how much of the rain on what is over you comes through
   if (!ins) return { g: ground ? WEATHER_SND.tinVeh : 0, lp: 16000 };
@@ -54925,7 +55057,7 @@ function dmgHit(kind, lost, v) {
   const D = SND.dmg || (SND.dmg = { next: 0, until: -1, log: [] }), f = lost / (v.armor || 1);
   const k = kind === 'foot' ? 'thud' : f < DMG.tick ? 'tick' : f < DMG.slam ? 'hit' : 'slam';
   const hk = v.air ? 0 : typeof isTank === 'function' && isTank(kind) ? 2 : 1;
-  if (k === 'thud') sfx('thud'); else if (k === 'tick') { sfx('hull', undefined, undefined, hk, true); if (SMP.takes.imp_metal) sfx('imp_metal', undefined, undefined, 0, true); }
+  if (k === 'thud') sfx('thud'); else if (k === 'tick') { sfx('hull', undefined, undefined, hk, true); if (SMP.takes.imp_metal && !SMP.takes.hull) sfx('imp_metal', undefined, undefined, 0, true); }
   else { sfx('hit', undefined, undefined, 0, k === 'slam'); sfx('hull', undefined, undefined, hk, true); if (k === 'slam' && SMP.takes.imp_metal) sfx('imp_metal', undefined, undefined, 0, true); }
   D.log.push(k + ' ' + f.toFixed(3)); if (D.log.length > 20) D.log.shift();
 }
@@ -55433,7 +55565,7 @@ function soundStep(dt) {
   const t = SND.ctx.currentTime, stop = sndStopped();      // (one reading of the clock and of the menus a frame)
   SND.frameWas = t - (SND.frameT || 0) <= FRAME_T ? SND.frameVo || 0 : 0;
   SND.frameN = 0; SND.frameVo = 0; SND.frameT = t; SND.tickN = (SND.tickN || 0) + 1;
-  sndPrune(); smpRetry(performance.now()); tgunTick(t); thunTick(dt);
+  sndPrune(); smpRetry(performance.now()); bedTick(performance.now() / 1000); tgunTick(t); thunTick(dt);
   const slow = sndSlowDue(t);      // (what can wait a tenth of a second, a job a frame: sndload, sndcost)
   SND.room = mixOn() ? roomNow() : null; roomTick(t); alertTick(t); soundDieTick(); uiTick(); hudTick(slow.hud); if (slow.fb) fbTick(t); if (slow.mv) { mpfTick(performance.now()); vdmSndTick(t); } if (slow.bld) bldSndTick(t); ownTick(t, stop); shoveTick(t); boardTick(t); if (slow.bld) alarmTick(t, stop);
   const pl = player, kind = pl.kind, quiet = stop || pl.dead > 0;
@@ -55772,7 +55904,7 @@ const SQUAD_SND = { scan: 0.25, r: 700, quiet: 12, mag: [7, 11], move: 2, gap: 8
 const SQ_CUE = { rpg: 'incoming', grenade: 'incoming', pinned: 'pinned', tank: 'tank', flank: 'flank', moving: 'moving' };
 const SQ_RANK = ['incoming', 'mandown', 'tank', 'contact', 'flank', 'pinned', 'cover', 'reload', 'covering', 'moving'];
 function sqKey(id, two) {                                   // the call's file: the recording when there is one (SQR, ?snd=new), else eSpeak's; the second take when there is one
-  for (const b of ['sqr_' + id, 'sq_' + id]) { const k = two && SMP.buf['vo_' + b + '_2'] ? b + '_2' : b; if (SMP.buf['vo_' + k]) return k; }
+  for (const b of ['sqr_' + id, 'sq_' + id]) { const k = two && voHas(b + '_2') ? b + '_2' : b; if (voHas(k)) return k; }
   return null;
 }
 function squadTick(t, dt) {
@@ -58681,9 +58813,11 @@ function bmInfo() {
 const PUI = { lit: null, card: false, sel: null, memo: null, strip: [], row: [], rowAt: null, cardAt: null, tiles: [], flags: [], badges: [], keep: [], pic: new Map(), glow: [0, 0, 0, 0, 0], glowT: 0, rings: 0,
   col: ['#f4f1e6', '#ffd23e', '#53d6ff', '#d09bff', '#ff9f45'], name: ['YOURS', 'ALPHA', 'BRAVO', 'CHARLIE', 'DELTA'], word: { attack: 'ATTACK', defend: 'DEFEND', go: 'GO HERE', me: 'TO ME' } };
 const puiOn = () => typeof PLT !== 'undefined' && PLT.on && typeof platoons === 'function';      // (the units' half's own switch)
-function platoonLit(seat) { return PUI.lit === null || seat !== seatOf(me) ? -1 : PUI.lit; }      // what is bought joins it
+
+function puiFresh() { if (PUI.w === world && PUI.seat === me) return; if (PUI.w !== undefined) { PUI.lit = null; PUI.card = false; PUI.sel = null; } PUI.w = world; PUI.seat = me; }
+function platoonLit(seat) { puiFresh(); return PUI.lit === null || seat !== seatOf(me) ? -1 : PUI.lit; }      // what is bought joins it
 function puiList() {                               // read once a tick: the HUD, the map and the world ask in the same frame
-  const M = PUI.memo, now = performance.now(); if (M && M.t === time && now - M.at < 250 && M.w === world && M.me === me) return M.L;      // (the clock stands while the MAP is open: read again there too, player 2's come from the host)
+  puiFresh(); const M = PUI.memo, now = performance.now(); if (M && M.t === time && now - M.at < 250 && M.w === world && M.me === me) return M.L;      // (the clock stands while the MAP is open: read again there too, player 2's come from the host)
   const L = platoons(seatOf(me)) || []; PUI.memo = { t: time, at: now, w: world, me, L };
   if (PUI.lit !== null && PUI.lit > 0 && !L.some((q) => q.p === PUI.lit)) { PUI.lit = null; PUI.card = false; PUI.sel = null; }
   return L;
@@ -58748,7 +58882,7 @@ function puiTap(x, y) {
   return false;
 }
 
-function puiMapOpen() { PUI.lit = null; PUI.card = false; PUI.sel = null; PUI.memo = null; }      // (it opens with nothing lit; what you light stays lit after it closes: your next buys join it)
+function puiMapOpen() { puiFresh(); PUI.lit = null; PUI.card = false; PUI.sel = null; PUI.memo = null; }      // (it opens with nothing lit; what you light stays lit after it closes: your next buys join it)
 const puiMid = (q) => { let n = 0, x = 0, y = 0; for (const e of q.units) if (e.alive && !e.gone && insideAt(e.x, e.y) < 0) { x += mapX(e.x, e.y); y += mapY(e.x, e.y); n++; } return n ? [x / n, y / n] : null; };
 
 function puiRow(B, mr, cy0) {
@@ -58759,6 +58893,7 @@ function puiRow(B, mr, cy0) {
   return out;
 }
 function puiPress(p) {
+  puiFresh();
   if (PUI.card && PUI.sel && p >= 0 && p !== PUI.lit) { platoonMove(PUI.sel.units, p); PUI.sel = null; PUI.memo = null; return; }      // (a squad picked on the card changes over)
   PUI.sel = null; if (PUI.lit === p) { PUI.card = p >= 0 && !PUI.card; return; }
   PUI.lit = p; PUI.card = false;
@@ -59415,22 +59550,28 @@ const CIV_CYCLE = /^civ\d_(walk|run|tied|tieddown)$/, CIV_TIED_P = /^civ\d_tied(
 
 
 
-const HDAG = { m: new Map(), busy: '', n: 0 };
+const HDAG = { m: new Map(), busy: '', busyT: 0, n: 0, late: null };      // (busyT: one that hangs keeps the others from being asked again for 5 s, not till it is given up)
 function hdAgain(key, ask) {
   if (HDAG.busy === key) HDAG.busy = ''; const R = HDAG.m.get(key);
   if (!ask) { if (R) { HDAG.m.delete(key); HDAG.n++; } return; }
   const fails = R ? R.fails + 1 : 0; HDAG.m.set(key, { ask, fails, next: performance.now() + TRIM.wait[Math.min(fails, TRIM.wait.length - 1)] * 1000 });
 }
+const HD_LATE = 8000;      // ms without a sheet coming in, or failing, after which the HD set is used as it is (loadHD)
 function hdAgainTick() {
-  if (HDAG.busy || !HDAG.m.size || hdState === 'loading') return; const now = performance.now();
-  for (const [k, R] of HDAG.m) if (now >= R.next) { HDAG.busy = k; R.ask(); return; }
+  if (HDAG.late) HDAG.late();
+  const now = performance.now(); if ((HDAG.busy && now - HDAG.busyT < 5000) || !HDAG.m.size || hdState === 'loading') return;
+  for (const [k, R] of HDAG.m) if (now >= R.next && !R.out) { HDAG.busy = k; HDAG.busyT = now; R.out = true; R.ask(); return; }      // (out: on its way, not asked for twice; hdAgain puts a new entry when it fails)
 }
 function loadHD() {
   if (hdState !== 'off' || !detailHD() || !/^https?:/.test(location.protocol) || typeof HD_FILES === 'undefined') return;
   const names = Object.keys(HD_FILES).filter((n) => !n.startsWith('c4_') && !(PHONE && (n === 'props_in4' || n === 'rotor' || CIV_CYCLE.test(n))) && !(!PHONE && CIV_TIED_P.test(n)) && !camoName(n) && !AD_LAZY.has(n) && !LAZY_IMG.has(n) && !TRIM.file.test(n) && !trimHas(n) && !n.startsWith('tracks_') && !n.startsWith('board_') && !n.startsWith('sea_') && !n.startsWith('build_') && !n.startsWith('dogs_'));     // (the 4x cells come later, when needed, V4; phones never load 4x; the soldiers come by camouflage set: camoHD; a phone's rotor stays the page's sheet: a smoothed sheet is held whole, and the blur is soft at any size)
   if (!names.length) return;
   hdState = 'loading'; trimTick();
-  let left = names.length + 1; hdSheetsLeft = left;            // (+1: the soldiers' set in use, counted as one)
+  let left = names.length + 1, lastT = performance.now(); hdSheetsLeft = left;            // (+1: the soldiers' set in use, counted as one)
+
+
+  const one = () => { lastT = performance.now(); hdSheetsLeft = --left; if (left <= 0) HDAG.late = null; if (hdState === 'loading' ? left === 0 : hdState === 'missing' && hdCount) { hdState = hdCount ? 'ready' : 'missing'; resize(); } };
+  HDAG.late = () => { if (hdState !== 'loading') { HDAG.late = null; return; } if (hdCount && performance.now() - lastT > HD_LATE) { hdState = 'ready'; HDAG.late = null; if (typeof diagNote === 'function') diagNote('hd', left + ' still coming, on without them'); resize(); } };
   if (typeof iconWarm === 'function' && !ICON.run) iconWarm(true);      // (base.js: the buy pictures with the first sheets, not after the map starts: buyfirst)
   const ask = (name, again) => {
     const im = new Image(), lo = IMG[name];
@@ -59445,13 +59586,13 @@ function loadHD() {
         if (name === 'heli' && IMG.heli2) derivedHD('heli2', (im) => recolored(im, HELI2_TINT), bm);
       }
       if (again) { hdAgain(name); if (hdState === 'missing' && hdCount) { hdState = 'ready'; resize(); } return; }
-      hdSheetsLeft = --left; if (left === 0) { hdState = 'ready'; resize(); }
+      one();
     });
-    im.onerror = () => { im.onload = im.onerror = null; hdAgain(name, () => ask(name, true)); if (again) return; hdSheetsLeft = --left; if (left === 0) { hdState = hdCount ? 'ready' : 'missing'; resize(); } };
+    im.onerror = () => { im.onload = im.onerror = null; hdAgain(name, () => ask(name, true)); if (!again) one(); };
     hdSrc(im, new URL('hd/' + HD_FILES[name] + '?v=' + BUILD, location.href).href, lo);     // a new build never picks up an old cached sheet
   };
   for (const name of names) ask(name);
-  camoHD(() => { hdSheetsLeft = --left; if (left === 0) { hdState = hdCount ? 'ready' : 'missing'; resize(); } });
+  camoHD(one);
 }
 
 
@@ -59459,9 +59600,13 @@ function loadHD() {
 
 const heliTs = (im, lo) => { if (lo && (lo.naturalWidth || lo.width) === HELI.cols * HELI.size && (lo.naturalHeight || lo.height) === 4 * HELI.size) im.__ts = HELI.size * 2; };
 function hdSrc(im, url, lo) {
-  im.__lo = lo || null;
-  if (!GLR.on || typeof fetch !== 'function' || !lo) { im.src = url; return; }
-  fetch(url).then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.blob(); }).then((b) => { im.__blob = b; im.src = URL.createObjectURL(b); }, () => { im.src = url; });
+  im.__lo = lo || null; picSrc(im, url, GLR.on && !!lo);
+}
+
+
+function picSrc(im, url, keep) {
+  if (typeof fetch !== 'function' || !/^https?:/.test(url)) { im.src = url; return; }
+  trueGet(url, 0, true).then((b) => { if (keep) im.__blob = b; else im.addEventListener('load', () => setTimeout(() => URL.revokeObjectURL(u), 20000), { once: true }); const u = URL.createObjectURL(b); im.src = u; }, () => { if (im.onerror) im.onerror(); });
 }
 
 
@@ -59592,7 +59737,7 @@ function airqTry(name, ok, fail) {
     lo.__q = q; if (lo.__hd && lo.__hd.__lo === lo) lo.__hd.__lo = q;     // (the twin drawn while HD pieces are on their way: the half, not the page's sheet)
     imgFresh(name);                                        // (if it was drawn before this came: decoded for nothing from here on)
   };
-  q.src = new URL('hd/' + HD_FILES[name + '_q'] + '?v=' + BUILD, location.href).href;
+  picSrc(q, new URL('hd/' + HD_FILES[name + '_q'] + '?v=' + BUILD, location.href).href);
 }
 
 
@@ -59645,7 +59790,7 @@ function trimGet(name) {
     if (name === 'heli' && IMG.heli2 && !IMG.heli2.__tr) { const c = IMG.heli2; delete IMG.heli2; if (c instanceof HTMLCanvasElement) freeCanvas(c); else if (GLR.forget) GLR.forget(c); heli2Want(); }
   };
   lo.onload = got; hd.onload = got; lo.onerror = bad; hd.onerror = bad;
-  lo.src = url(name + '_t'); hdSrc(hd, url(name + '_t2'), lo); return true;
+  picSrc(lo, url(name + '_t')); hdSrc(hd, url(name + '_t2'), lo); return true;
 }
 
 
@@ -59675,7 +59820,7 @@ function pksTick() {
     imgFresh('props_small');                               // (the page's sheet, decoded since the boot: let go, its cells are drawn from the repacked one from here on)
   };
   lo.onload = got; hd.onload = got; lo.onerror = bad; hd.onerror = bad;
-  lo.src = url('props_small_p'); hdSrc(hd, url('props_small_p2'), lo);
+  picSrc(lo, url('props_small_p')); hdSrc(hd, url('props_small_p2'), lo);
 }
 function airqTick() {
   if (!airqOk() || typeof enemies === 'undefined') return;
@@ -59751,7 +59896,7 @@ function v4Camo() {
 function v4Fetch(P) {
   P.state = 1;
   const fail = () => { P.state = -1; };
-  fetch(new URL('hd/' + HD_FILES['c4_' + P.name] + '?v=' + BUILD, location.href).href).then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.blob(); })
+  trueGet(new URL('hd/' + HD_FILES['c4_' + P.name] + '?v=' + BUILD, location.href).href)
     .then((b) => b.slice(0, 4).arrayBuffer().then((h) => { const n = new DataView(h).getUint32(0, true); return b.slice(4, 4 + n).text().then((t) => {
       const j = JSON.parse(t); P.cw = j.cw; P.ch = j.ch; P.cols = j.cols; P.rows = j.rows; P.off = j.off; P.box = j.box; P.grp = j.grp || null; P.gsz = j.gsz || null; P.at = 4 + n; P.blob = b;
       P.ring = j.ring ? j.ring : j.grp ? j.cols : j.rows > 1 ? j.cols * 2 : j.cols;   // (headings round the compass: a helicopter's 32 fill two rows, level and again pitched; a man's 8 are a row; a car's 16 too, a kind a row: the pack says so)
@@ -59976,7 +60121,7 @@ function camoApply(st) {
   if (typeof iconWarm === 'function') { ICON.warm = false; setTimeout(iconWarm, 0); }      // (base.js: the BASE screen's pictures in this set's colours, fetched before the screen is opened)
   if (old && old !== st) {                                    // (the set no longer worn goes, with its HD twins: not counted, their pieces let go)
     const O = CAMO.sets[old];
-    if (O) for (const n of CAMO.names) { if (O[n] instanceof HTMLImageElement && /^blob:/.test(O[n].src)) URL.revokeObjectURL(O[n].src); const lo = O[n], hd = lo && (lo.__hd || (lo.__img && lo.__img.__hd)); if (hd && S[n] !== lo) { if (typeof GLR !== 'undefined' && GLR.forget) GLR.forget(hd); hdCount = Math.max(0, hdCount - 1); lo.__hd = null; if (lo.__img) lo.__img.__hd = null; } }
+    if (O) for (const n of CAMO.names) { if (O[n] instanceof HTMLImageElement && /^blob:/.test(O[n].src)) URL.revokeObjectURL(O[n].src); const lo = O[n], hd = lo && (lo.__hd || (lo.__img && lo.__img.__hd)); if (hd && S[n] !== lo) { if (typeof GLR !== 'undefined' && GLR.forget) GLR.forget(hd); urlFree(hd); hdCount = Math.max(0, hdCount - 1); lo.__hd = null; if (lo.__img) lo.__img.__hd = null; } }
     CAMO.sets[old] = null;
   }
   if (hdState !== 'off') { const done = CAMO.after; CAMO.after = null; camoHD(done); }
@@ -60062,7 +60207,7 @@ function xcReady(name) {
   if (PHONE ? !xkOk() || xcHeld(brd) >= (brd ? XCYC.phoneB : XCYC.phone) : !xkCan()) return false;
   const st = CAMO.set, at = st === 'w' ? '' : '@' + st, file = (PHONE && HD_FILES[name + '_p' + at]) || HD_FILES[name + at];      // (_p: a phone's own lighter sheet, where there is one: the dive's three stages)
   const R = XCYC.got[name] = { ok: false, bad: !file };
-  if (file) xkOne(file, (lo) => { if (XCYC.got[name] !== R) return; if (!lo) { R.bad = true; return; } IMG[name] = lo; R.ok = true; XCYC.n++; if (V4.live) v4Mark(); }, PHONE && brd);
+  if (file) xkOne(file, (lo) => { if (XCYC.got[name] !== R) { if (lo) urlFree(lo.__hd); return; } if (!lo) { R.bad = true; return; } IMG[name] = lo; R.ok = true; XCYC.n++; if (V4.live) v4Mark(); }, PHONE && brd);
   return false;
 }
 
@@ -60117,7 +60262,7 @@ function adReady(name) {
 
   if (name === 'mi24' && airqOk() && HD_FILES.mi24_q) { delete ADPIC.got[name]; airqGet('mi24'); return false; }      // (a phone: the Hind's half-size sheet, AIRQ; the Z-10 stands in till it is here)
   const small = PHONE && HD_FILES[name + '_s'];
-  if (small) { const im = new Image(); im.onload = () => { IMG[name] = im; R.ok = true; ADPIC.n++; }; im.onerror = lost; im.src = new URL('hd/' + small + '?v=' + BUILD, location.href).href; return false; }
+  if (small) { const im = new Image(); im.onload = () => { IMG[name] = im; R.ok = true; ADPIC.n++; }; im.onerror = lost; picSrc(im, new URL('hd/' + small + '?v=' + BUILD, location.href).href); return false; }
   if (file) xkOne(file, (lo) => { if (!lo) { lost(); return; } if (name === 'mi24') lo.__strips = true; IMG[name] = lo; R.ok = true; ADPIC.n++; if (V4.live) v4Mark(); }, PHONE && !AD_FULL.has(name));     // (the Hind's sheet, 9.4 MB at the page's size: sent in strips, gl2d texOf; gunSheet draws the Z-10 till it is in)
   return false;
 }
@@ -60154,7 +60299,7 @@ function xkReady(kit, f) {
   if (!names.every((n) => HD_FILES[n + sfx])) { R.bad = true; return false; }
   let left = names.length; XKIT.asked++;
   for (const n of names) xkOne(HD_FILES[n + sfx], (lo) => {
-    if (XKIT.got[id] !== R) return;                           // (the set changed meanwhile)
+    if (XKIT.got[id] !== R) { if (lo) urlFree(lo.__hd); return; }                           // (the set changed meanwhile)
     if (lo) R.lo[n] = lo;
     if (--left) return;
     if (!names.every((q) => R.lo[q])) { R.bad = true; return; }
@@ -60183,23 +60328,23 @@ function halfOff(b, im, done) {
   });
 }
 function xkOne(file, done, lite) {
-  fetch(new URL('hd/' + file + '?v=' + BUILD, location.href).href).then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.blob(); }).then((b) => {
+  trueGet(new URL('hd/' + file + '?v=' + BUILD, location.href).href).then((b) => {
     const im = new Image();
-    im.onerror = () => done(null);
+    im.onerror = () => { urlFree(im); done(null); };
     im.onload = () => halfOff(b, im, (c) => {
       if (!PHONE && /_shadow/.test(file)) { c.__gllin = true; c.__strips = true; }      // (a real unit's shadow, REAL.shade: soft as the others', SOFT_SHADOWS, and sent in strips: the GRAD's and the TOS's went whole in a frame of a zoom, zoomring 2026-12-22)
       if (lite) { im.onerror = im.onload = null; URL.revokeObjectURL(im.src); done(c); return; }
       im.__lo = c;
-      toBitmap(im).then((bm) => { bm.__lo = c; hdTwin(c, bm, file); done(c); });
+      toBitmap(im).then((bm) => { bm.__lo = c; if (bm !== im) urlFree(im); hdTwin(c, bm, file); done(c); });
     });
     if (GLR.on && !lite) im.__blob = b;
     im.src = URL.createObjectURL(b);
   }).catch(() => done(null));
 }
 function xkDrop() {
-  for (const id in XKIT.got) { const R = XKIT.got[id]; if (R.ok) for (const n of R.names) { const lo = IMG[n]; if (lo && lo.__hd && typeof GLR !== 'undefined' && GLR.forget) { GLR.forget(lo.__hd); GLR.forget(lo); } else if (lo && lo === R.lo[n] && lo instanceof HTMLCanvasElement) freeCanvas(lo); delete IMG[n]; } }      // (a phone's set is a canvas of its own, xkOne lite: released, not left for the collector. 2026-12-17)
+  for (const id in XKIT.got) { const R = XKIT.got[id]; if (R.ok) for (const n of R.names) { const lo = IMG[n]; if (lo && lo.__hd && typeof GLR !== 'undefined' && GLR.forget) { GLR.forget(lo.__hd); GLR.forget(lo); urlFree(lo.__hd); } else if (lo && lo === R.lo[n] && lo instanceof HTMLCanvasElement) freeCanvas(lo); delete IMG[n]; } }      // (a phone's set is a canvas of its own, xkOne lite: released, not left for the collector. 2026-12-17)
   XKIT.got = {};
-  for (const n in XCYC.got) if (XCYC.got[n].ok) { const lo = IMG[n]; if (lo && lo.__hd && typeof GLR !== 'undefined' && GLR.forget) { GLR.forget(lo.__hd); GLR.forget(lo); } delete IMG[n]; }
+  for (const n in XCYC.got) if (XCYC.got[n].ok) { const lo = IMG[n]; if (lo && lo.__hd && typeof GLR !== 'undefined' && GLR.forget) { GLR.forget(lo.__hd); GLR.forget(lo); urlFree(lo.__hd); } delete IMG[n]; }
   XCYC.got = {};
   for (const [name, P] of [...V4.packs]) if (xkName(P.base)) { for (const c of P.cells) if (c) v4Drop(c); P.blob = null; V4.packs.delete(name); }
 }
@@ -60216,6 +60361,8 @@ const IMG = {};
 const WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(navigator.userAgent) || /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 
+
+const urlFree = (im) => { if (im instanceof HTMLImageElement && /^blob:/.test(im.src)) URL.revokeObjectURL(im.src); };
 const toBitmap = (im) => (GLR.on ? Promise.resolve(im) : WEBKIT ? (im.decode ? im.decode().then(() => im, () => im) : Promise.resolve(im)) : typeof createImageBitmap === 'function' ? createImageBitmap(im).catch(() => im) : Promise.resolve(im));
 
 
@@ -61506,6 +61653,24 @@ function fitLabel(b) {
   const f0 = parseFloat(getComputedStyle(b).fontSize) || 12;
   for (const k of [0.92, 0.85, 0.78, 0.7]) { b.style.fontSize = (f0 * k).toFixed(2) + 'px'; if (b.scrollWidth <= b.clientWidth + 0.5) return; }
 }
+function fitTabs(box) {                                   // (a row of tabs is lettered at one size: its longest name's)
+  const T = [...box.querySelectorAll('.ctab')].filter((b) => b.style.letterSpacing); if (!T.length) return;
+  const f = T.reduce((m, b) => (b.style.fontSize && (!m || parseFloat(b.style.fontSize) < parseFloat(m)) ? b.style.fontSize : m), ''); for (const b of T[0].parentNode.children) { b.style.letterSpacing = '0'; if (f) b.style.fontSize = f; }
+}
+
+
+
+function tabPanes(box) {                                   // the ways a panel can be seen, [a tab each], and the one that is: none without tabs
+  const P = [...box.querySelectorAll('.cpanel')], C = box.querySelector('.career'), T = box.querySelector('.cartabs');
+  if (P.length > 1) { const on = P.findIndex((q) => !q.hidden); return { n: P.length, on, show: (i) => P.forEach((q, j) => { q.hidden = j !== i; }) }; }
+  if (C && T && T.offsetParent !== null) { const L = [...T.children].map((b) => b.dataset.t); return { n: L.length, on: L.indexOf(C.dataset.tab), show: (i) => { C.dataset.tab = L[i]; } }; }
+  return null;
+}
+function tabsTall(box) {
+  const T = tabPanes(box); if (!T || T.on < 0) return 0;
+  let h = box.offsetHeight; for (let i = 0; i < T.n; i++) if (i !== T.on) { T.show(i); h = Math.max(h, box.offsetHeight); }
+  T.show(T.on); if (FIT.mo) FIT.mo.takeRecords(); return h;
+}
 function fitScreen() {
   if (FIT.busy) return;
   const el = openScreen(); if (!el) return;
@@ -61514,8 +61679,9 @@ function fitScreen() {
   try {
     if (PHONE && box) { fitPhone(el, box); return; }
     for (const b of el.querySelectorAll('button, button small, button.doc b, button.doc span')) if (b.offsetParent !== null) fitLabel(b);
-    if (!box) return;
+    if (!box) return; fitTabs(box);
     box.style.transform = 'none'; box.style.maxHeight = 'none'; box.style.overflow = 'visible';
+    box.style.minHeight = ''; const tall = tabsTall(box); if (tall) box.style.minHeight = tall + 'px';
     const cs = getComputedStyle(el), H = el.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0), W = el.clientWidth;
     const ms = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ms')) || 1;
     const k = Math.min(ms, (H - FIT.PAD) / box.offsetHeight, (W - FIT.PAD) / box.offsetWidth);
@@ -61529,10 +61695,11 @@ function fitScreen() {
 
 
 
-FIT.KMAX = 1.5; FIT.was = {};
+FIT.KMAX = 1.5; FIT.KT = 1.2; FIT.was = {};      // (KT: a row of tabs and what stands over it, drawn at this size, less on a low screen, whatever k is, so they stay put from tab to tab: template.html --tz, tabsstill)
 function nameHits(box) {                                   // (a tile's name over its price: drawn too big for its tile)
   const rg = document.createRange();
-  for (const e of box.querySelectorAll('.ladder > div, .badges > div')) if (e.offsetParent !== null && e.scrollWidth > e.clientWidth + 1) return true;
+  for (const e of box.querySelectorAll('.ladder > div, .badges > div')) if (e.offsetParent !== null && e.scrollWidth > e.clientWidth) return true;      // (one pixel over and three letters are dots: BASE BREAK…)
+  for (const b of box.querySelectorAll('.badges > div > b, .ladder > div > b')) if (b.offsetParent !== null && b.getBoundingClientRect().right > b.parentNode.getBoundingClientRect().right - parseFloat(getComputedStyle(b.parentNode).paddingRight) - 1) return true;      // (its own width, and the box's 1 px line: the one above is rounded)
   for (const i of box.querySelectorAll('button.buy:not(:disabled) > i, button.pict > i, button.doc > em')) {
     if (i.offsetParent === null) continue;
     for (const n of i.parentNode.childNodes) if (n !== i && (n.nodeType === 3 ? n.textContent.trim() : n.tagName === 'B')) {
@@ -61546,25 +61713,26 @@ function fitPhone(el, box) {
   const W = el.clientWidth, H = el.clientHeight, [L, R, T, B] = safeSides(), st = box.style, h2 = box.querySelector('h2');
   const key = [el.id, el.className, h2 ? h2.textContent : '', W, H].join('|');
   const lay = (k) => {
-    st.setProperty('--u', (1 / k).toFixed(5) + 'px'); st.setProperty('--pic', (480 / (window.devicePixelRatio || 1) / k).toFixed(2) + 'px'); st.setProperty('--sl', L / k + 'px'); st.setProperty('--sr', R / k + 'px'); st.setProperty('--st', T / k + 'px'); st.setProperty('--sb', B / k + 'px');
+    st.setProperty('--u', (1 / k).toFixed(5) + 'px'); st.setProperty('--tz', (Math.min(FIT.KT, H / 310) / k).toFixed(4)); st.setProperty('--pic', (480 / (window.devicePixelRatio || 1) / k).toFixed(2) + 'px'); st.setProperty('--sl', L / k + 'px'); st.setProperty('--sr', R / k + 'px'); st.setProperty('--st', T / k + 'px'); st.setProperty('--sb', B / k + 'px');
     st.width = W / k + 'px'; st.height = 'auto';
-    return box.offsetHeight * k <= H + 0.5 && box.scrollWidth <= box.clientWidth + 1 && (k <= 0.85 || !nameHits(box));
+    return box.offsetHeight * k <= H + 0.5 && box.scrollWidth <= box.clientWidth + 1 && [...box.querySelectorAll('.tmap')].every((m) => m.offsetParent === null || m.getBoundingClientRect().right <= m.parentNode.getBoundingClientRect().right + 1) && (k <= 0.85 || !nameHits(box));
   };
   const names = [...box.querySelectorAll('button, button small, button.doc b, button.doc span')].filter((b) => b.offsetParent !== null);
   for (const b of names) { b.style.letterSpacing = ''; b.style.fontSize = ''; }      // (measured at their own size, not the last fit's)
   st.maxHeight = 'none'; st.overflow = 'visible'; st.transform = 'none'; st.transformOrigin = '0 0';
 
   let k = FIT.was[key] || 0;
-  if (!(k && lay(k) && (k >= FIT.KMAX || !lay(k + 0.05)))) { k = FIT.KMAX; while (k > 0.5 && !lay(k)) k = Math.round((k - 0.05) * 100) / 100; }
+  if (!(k && lay(k) && (k >= FIT.KMAX || !lay(k + 0.02)))) { k = FIT.KMAX; while (k > 0.5 && !lay(k)) k = Math.round((k - 0.02) * 100) / 100; }
   lay(k); FIT.was[key] = k;
   st.height = H / k + 'px'; st.transform = k === 1 ? 'none' : 'scale(' + k + ')';
   box.dataset.fit = k.toFixed(3);
   for (const b of names) fitLabel(b);
+  fitTabs(box);
 }
 if (PHONE) document.documentElement.classList.add('phone');
 function watchFit() {
   if (typeof MutationObserver === 'undefined') return;
-  const mo = new MutationObserver(() => fitScreen());
+  const mo = FIT.mo = new MutationObserver(() => fitScreen());
   for (const id of SCREENS) { const el = $(id); if (el) mo.observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class', 'disabled'] }); }
   window.addEventListener('resize', () => setTimeout(fitScreen, 0));
   if (window.visualViewport) window.visualViewport.addEventListener('resize', () => setTimeout(fitScreen, 0));
@@ -65399,7 +65567,8 @@ if (/^https?:/.test(location.protocol) && 'serviceWorker' in navigator) navigato
 function keepHDOffline() {
   if (!/^https?:/.test(location.protocol) || typeof caches === 'undefined' || !navigator.onLine || !detailHD()) return;
 
-  const urls = Object.keys(HD_FILES).filter((k) => !(PHONE && (k.startsWith('c4_') || k === 'props_in4' || AD_LAZY.has(k) || LAZY_IMG.has(k) || trimHas(k) || k.startsWith('tracks_') || k.startsWith('sea_'))) && !(!PHONE && TRIM.file.test(k)) && !xkName(k)).map((k) => new URL('hd/' + HD_FILES[k] + '?v=' + BUILD, location.href).href)
+
+  const urls = Object.keys(HD_FILES).filter((k) => !(PHONE && (k.startsWith('c4_') || k === 'props_in4' || AD_LAZY.has(k) || LAZY_IMG.has(k) || trimHas(k) || k.startsWith('tracks_') || k.startsWith('sea_'))) && !(!trimOn() && TRIM.file.test(k)) && !xkName(k)).map((k) => new URL('hd/' + HD_FILES[k] + '?v=' + BUILD, location.href).href)
     .concat(Object.values(typeof SND_FILES !== 'undefined' ? SND_FILES : {}).map((e) => new URL('hd/snd/' + e.f + '?v=' + BUILD, location.href).href))     // (and the recorded sounds)
     .concat((typeof ICON_FILES !== 'undefined' ? ICON_FILES : []).map((n) => new URL('hd/icons' + (typeof iconBig === 'function' && iconBig(n) ? '2' : '') + '/' + encodeURIComponent(n) + '.png?v=' + BUILD, location.href).href));   // (and the BASE screen's pictures)
   caches.open('strike-hd').then((c) => c.keys().then((ks) => {

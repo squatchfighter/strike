@@ -80,6 +80,48 @@
   ],
   "lv": 1
  },
+ "bld_crumble": {
+  "d": 1.298,
+  "f": "bld_crumble.m4a",
+  "half": 1,
+  "lf": 0.589,
+  "lv": 0.598
+ },
+ "bld_crumble_2": {
+  "d": 1.279,
+  "f": "bld_crumble_2.m4a",
+  "half": 1,
+  "lf": 0.786,
+  "lv": 0.815
+ },
+ "bld_crumble_3": {
+  "d": 1.261,
+  "f": "bld_crumble_3.m4a",
+  "half": 1,
+  "lf": 0.671,
+  "lv": 0.691
+ },
+ "body_creak": {
+  "d": 0.742,
+  "f": "body_creak.m4a",
+  "half": 1,
+  "lf": 0.029,
+  "lv": 0.029
+ },
+ "body_creak_2": {
+  "d": 0.62,
+  "f": "body_creak_2.m4a",
+  "half": 1,
+  "lf": 0.031,
+  "lv": 0.031
+ },
+ "body_creak_3": {
+  "d": 0.62,
+  "f": "body_creak_3.m4a",
+  "half": 1,
+  "lf": 0.023,
+  "lv": 0.023
+ },
  "bodyfall": {
   "d": 0.512,
   "f": "bodyfall.m4a",
@@ -322,6 +364,18 @@
   "lf": 0.057,
   "lv": 0.05
  },
+ "clink": {
+  "d": 0.232,
+  "f": "clink.m4a",
+  "lf": 0.367,
+  "lv": 0.341
+ },
+ "clink_2": {
+  "d": 0.387,
+  "f": "clink_2.m4a",
+  "lf": 0.322,
+  "lv": 0.337
+ },
  "clunk": {
   "d": 0.354,
   "f": "clunk.m4a",
@@ -385,6 +439,48 @@
    8.0029
   ],
   "lv": 1
+ },
+ "crush_fence": {
+  "d": 0.518,
+  "f": "crush_fence.m4a",
+  "half": 1,
+  "lf": 1.452,
+  "lv": 1.46
+ },
+ "crush_fence_2": {
+  "d": 0.578,
+  "f": "crush_fence_2.m4a",
+  "half": 1,
+  "lf": 0.75,
+  "lv": 0.847
+ },
+ "crush_fence_3": {
+  "d": 0.714,
+  "f": "crush_fence_3.m4a",
+  "half": 1,
+  "lf": 0.911,
+  "lv": 1.015
+ },
+ "crush_wire": {
+  "d": 0.583,
+  "f": "crush_wire.m4a",
+  "half": 1,
+  "lf": 0.425,
+  "lv": 0.44
+ },
+ "crush_wire_2": {
+  "d": 0.587,
+  "f": "crush_wire_2.m4a",
+  "half": 1,
+  "lf": 0.439,
+  "lv": 0.452
+ },
+ "crush_wire_3": {
+  "d": 0.45,
+  "f": "crush_wire_3.m4a",
+  "half": 1,
+  "lf": 0.418,
+  "lv": 0.436
  },
  "debris_dirt": {
   "d": 2.49,
@@ -513,6 +609,27 @@
   ],
   "lv": 1
  },
+ "fix_tap": {
+  "d": 0.429,
+  "f": "fix_tap.m4a",
+  "half": 1,
+  "lf": 0.54,
+  "lv": 0.526
+ },
+ "fix_tap_2": {
+  "d": 0.199,
+  "f": "fix_tap_2.m4a",
+  "half": 1,
+  "lf": 1.207,
+  "lv": 0.955
+ },
+ "fix_tap_3": {
+  "d": 0.146,
+  "f": "fix_tap_3.m4a",
+  "half": 1,
+  "lf": 0.628,
+  "lv": 0.602
+ },
  "flak": {
   "d": 0.591,
   "f": "flak.m4a",
@@ -548,6 +665,20 @@
   "f": "flesh_4.m4a",
   "lf": 0.141,
   "lv": 0.111
+ },
+ "gate_hit": {
+  "d": 0.685,
+  "f": "gate_hit.m4a",
+  "half": 1,
+  "lf": 0.492,
+  "lv": 0.491
+ },
+ "gate_hit_2": {
+  "d": 0.42,
+  "f": "gate_hit_2.m4a",
+  "half": 1,
+  "lf": 0.535,
+  "lv": 0.55
  },
  "glass": {
   "d": 0.964,
@@ -706,6 +837,30 @@
   "f": "howitzer_2.m4a",
   "lf": 0.755,
   "lv": 0.77
+ },
+ "hull": {
+  "d": 0.286,
+  "f": "hull.m4a",
+  "lf": 0.103,
+  "lv": 0.103
+ },
+ "hull_2": {
+  "d": 0.28,
+  "f": "hull_2.m4a",
+  "lf": 0.118,
+  "lv": 0.118
+ },
+ "hull_3": {
+  "d": 0.271,
+  "f": "hull_3.m4a",
+  "lf": 0.101,
+  "lv": 0.101
+ },
+ "hull_4": {
+  "d": 0.281,
+  "f": "hull_4.m4a",
+  "lf": 0.109,
+  "lv": 0.11
  },
  "hx_l": {
   "d": 1.9,
@@ -978,6 +1133,18 @@
   "lf": 0.118,
   "lv": 0.119
  },
+ "pin": {
+  "d": 0.34,
+  "f": "pin.m4a",
+  "lf": 0.338,
+  "lv": 0.313
+ },
+ "pin_2": {
+  "d": 0.324,
+  "f": "pin_2.m4a",
+  "lf": 0.638,
+  "lv": 0.55
+ },
  "pistol": {
   "d": 0.42,
   "f": "pistol.m4a",
@@ -989,6 +1156,34 @@
   "f": "pistol_2.m4a",
   "lf": 0.094,
   "lv": 0.12
+ },
+ "plaster": {
+  "d": 0.55,
+  "f": "plaster.m4a",
+  "half": 1,
+  "lf": 0.278,
+  "lv": 0.472
+ },
+ "plaster_2": {
+  "d": 0.5,
+  "f": "plaster_2.m4a",
+  "half": 1,
+  "lf": 0.335,
+  "lv": 0.49
+ },
+ "plaster_3": {
+  "d": 0.548,
+  "f": "plaster_3.m4a",
+  "half": 1,
+  "lf": 0.397,
+  "lv": 0.716
+ },
+ "plaster_4": {
+  "d": 0.5,
+  "f": "plaster_4.m4a",
+  "half": 1,
+  "lf": 0.27,
+  "lv": 0.467
  },
  "plop": {
   "d": 0.3,
@@ -1458,6 +1653,41 @@
   "lf": 0.287,
   "lv": 0.206
  },
+ "step_sand": {
+  "d": 0.297,
+  "f": "step_sand.m4a",
+  "half": 1,
+  "lf": 0.06,
+  "lv": 0.062
+ },
+ "step_sand_2": {
+  "d": 0.298,
+  "f": "step_sand_2.m4a",
+  "half": 1,
+  "lf": 0.053,
+  "lv": 0.054
+ },
+ "step_sand_3": {
+  "d": 0.294,
+  "f": "step_sand_3.m4a",
+  "half": 1,
+  "lf": 0.053,
+  "lv": 0.055
+ },
+ "step_sand_4": {
+  "d": 0.3,
+  "f": "step_sand_4.m4a",
+  "half": 1,
+  "lf": 0.119,
+  "lv": 0.121
+ },
+ "step_sand_5": {
+  "d": 0.24,
+  "f": "step_sand_5.m4a",
+  "half": 1,
+  "lf": 0.182,
+  "lv": 0.194
+ },
  "step_slab": {
   "d": 0.334,
   "f": "step_slab.m4a",
@@ -1628,6 +1858,27 @@
   ],
   "lv": 1
  },
+ "susp": {
+  "d": 0.42,
+  "f": "susp.m4a",
+  "half": 1,
+  "lf": 0.288,
+  "lv": 0.288
+ },
+ "susp_2": {
+  "d": 0.36,
+  "f": "susp_2.m4a",
+  "half": 1,
+  "lf": 0.314,
+  "lv": 0.314
+ },
+ "susp_3": {
+  "d": 0.36,
+  "f": "susp_3.m4a",
+  "half": 1,
+  "lf": 0.285,
+  "lv": 0.285
+ },
  "tank": {
   "d": 4.08,
   "f": "tank.m4a",
@@ -1780,6 +2031,27 @@
   ],
   "lv": 0.804,
   "new": 1
+ },
+ "trk_clank": {
+  "d": 0.5,
+  "f": "trk_clank.m4a",
+  "half": 1,
+  "lf": 0.244,
+  "lv": 0.28
+ },
+ "trk_clank_2": {
+  "d": 0.5,
+  "f": "trk_clank_2.m4a",
+  "half": 1,
+  "lf": 0.312,
+  "lv": 0.357
+ },
+ "trk_clank_3": {
+  "d": 0.55,
+  "f": "trk_clank_3.m4a",
+  "half": 1,
+  "lf": 0.158,
+  "lv": 0.178
  },
  "ui_close": {
   "d": 0.317,
