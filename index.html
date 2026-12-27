@@ -98,6 +98,8 @@
   #mp label, #place label, #camp label { display: block; cursor: pointer; margin: 6px 0; }
   #mp label span, #place label span, #camp label span { display: block; margin-left: 24px; color: var(--dim); font-size: 11px; }
   #mp .fr-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 8px; } .fr-btn .fr-pic { width: 46px; height: 29px; } #mp-body > .fr-pic { display: block; width: 128px; height: 80px; margin: 4px auto 10px; color: var(--yellow); }
+  #camp .gs-big { width: 100%; font-size: 18px; margin: 8px 0; } #camp-body > .fr-pic { display: block; width: 128px; height: 80px; margin: 4px auto 10px; color: var(--yellow); } #camp .fr-name input { width: 100%; box-sizing: border-box; background: #0c1014; color: var(--text); border: 1px solid var(--line2); font-size: 18px; padding: 8px; margin-top: 4px; } .gs-l { margin: 4px 0; } @media (max-height: 430px) and (orientation: landscape) { .gs-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; } } .gs-p { min-height: 34px; display: flex; align-items: center; justify-content: space-between; } #camp .gs-p > button { flex: 0 0 auto; } @media (max-height: 345px) { #camp-body > .fr-pic { width: 58px; height: 36px; margin: 0 auto 2px; } #camp .fr-name input { padding: 4px 8px; margin-top: 2px; } #camp .gs-big { margin: 4px 0; } .gs-p { min-height: 28px; } #camp .gs-p > button { padding: 4px 10px; margin: 2px 0; } }
+  #camp .gs-seat { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; } .gs-seat .fr-pic { width: 72px; height: 45px; color: var(--yellow); } #camp .gs-seat { font-size: 13px; letter-spacing: 0; } .gs-seat .tag { font-size: 12px; color: var(--yellow); } @media (max-height: 430px) { #camp .gs-seat { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 0 6px; padding: 5px 6px; line-height: 1.25; } .gs-seat .fr-pic { grid-row: 1 / span 3; width: 50px; height: 31px; } }
   #mp-byhand { width: 100%; margin-top: 8px !important; }
   #mp .fr-name input { width: 100%; box-sizing: border-box; background: #0c1014; color: var(--text); border: 1px solid var(--line2); font-size: 18px; padding: 8px; margin-top: 4px; } #fr-go { width: 100%; font-size: 18px; margin-top: 6px !important; }
   #mp .err, #place .err, #camp .err { color: var(--red); min-height: 1.2em; }
@@ -414,7 +416,7 @@
       margin: 0 !important; padding: 0 !important; border: 0; background: none; text-align: center; white-space: nowrap; font-size: calc(14 * var(--u)); }
     html.phone #camp-body > .row.modes { left: calc(var(--sl) + 150 * var(--u)); right: calc(var(--sr) + 62 * var(--u)); display: flex; flex-wrap: nowrap; gap: calc(6 * var(--u)); } html.phone #camp-body > .row.modes .lbl { font-size: calc(11 * var(--u)); }
     html.phone #camp button.mode { height: calc(38 * var(--u)); padding: 0 !important; line-height: 1; font-size: calc(12 * var(--u)); letter-spacing: 0; } html.phone #camp-body > p:first-child { margin: 0 0 2px; }
-    html.phone #camp-body > .row:not(.modes):not(.more), html.phone #mp-body > .row { flex: 1 1 auto; max-height: calc(76 * var(--u)); flex-wrap: nowrap; }
+    html.phone #camp-body > .row:not(.modes):not(.more), html.phone #mp-body > .row { flex: 1 1 auto; max-height: calc(76 * var(--u)); flex-wrap: nowrap; } html.phone #camp-body > .row.seats:not(.modes):not(.more) { max-height: calc(118 * var(--u)); }
     html.phone #menu-body:has(> #m-resume) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     html.phone #menu-body:has(> #m-resume) > button { grid-column: span 2; } html.phone #menu-body:has(> #m-resume) > #m-resume { grid-column: 1 / -1; }
     html.phone #menu-body:has(> #m-resume) > button#m-restart, html.phone #menu-body:has(> #m-restart) > #m-quit { grid-column: span 3; }
@@ -464,8 +466,8 @@ const ICON_JPG = [];
 const CAMO_DEF = {"ramp":{"w":{"friendly":[[0.0,"0d140d"],[0.2,"2d3922"],[0.36,"5d5d34"],[0.52,"879253"],[0.72,"afba75"],[1.0,"f5fbc9"]],"enemy":[[0.0,"130f0a"],[0.12,"3c3121"],[0.22,"625338"],[0.38,"b49567"],[0.6,"d6b988"],[1.0,"fbf3d0"]]},"d":{"friendly":[[0.0,"1b150e"],[0.2,"5c4e39"],[0.36,"9a865e"],[0.52,"d6c090"],[0.72,"f6e3b2"],[1.0,"ffffee"]],"enemy":[[0.0,"130e0a"],[0.12,"4e3b29"],[0.22,"7c5b3f"],[0.38,"d49f6d"],[0.6,"ffd094"],[1.0,"ebc9a4"]]},"u":{"friendly":[[0.0,"111415"],[0.2,"394045"],[0.36,"606a6e"],[0.52,"909ca6"],[0.72,"b9c5cc"],[1.0,"fcffff"]],"enemy":[[0.0,"130f0b"],[0.12,"3f3023"],[0.22,"664f38"],[0.38,"b38d65"],[0.6,"d6af83"],[1.0,"fff1d0"]]}},"helmet":{"w":"4e4a32","d":"6c503a","u":"584532"}};
 const SND_FILES = {"ak":{"d":0.7,"f":"ak.m4a","lf":0.092,"lv":0.118},"ak_2":{"d":0.7,"f":"ak_2.m4a","lf":0.092,"lv":0.118},"ak_3":{"d":0.75,"f":"ak_3.m4a","lf":0.09,"lv":0.115},"akr":{"d":0.532,"f":"akr.m4a","lf":0.153,"lv":0.201,"new":1},"akr_2":{"d":0.55,"f":"akr_2.m4a","lf":0.158,"lv":0.208,"new":1},"akr_3":{"d":0.5,"f":"akr_3.m4a","lf":0.162,"lv":0.214,"new":1},"alarm":{"d":0.7,"f":"alarm.m4a","lf":0.023,"lv":0.023},"alarmhorn":{"d":2.601,"f":"alarmhorn.m4a","half":1,"loop":[0.15,2.4513],"lv":1},"arrive":{"d":0.68,"f":"arrive.m4a","half":1,"lf":0.096,"lv":0.097},"bike":{"d":3.625,"f":"bike.m4a","loop":[0.15,3.4748],"lv":0.834},"birds":{"d":10.24,"f":"birds.m4a","half":1,"loop":[0.15,10.0898],"lv":1},"bld_crumble":{"d":1.298,"f":"bld_crumble.m4a","half":1,"lf":0.589,"lv":0.598},"bld_crumble_2":{"d":1.279,"f":"bld_crumble_2.m4a","half":1,"lf":0.786,"lv":0.815},"bld_crumble_3":{"d":1.261,"f":"bld_crumble_3.m4a","half":1,"lf":0.671,"lv":0.691},"body_creak":{"d":0.742,"f":"body_creak.m4a","half":1,"lf":0.029,"lv":0.029},"body_creak_2":{"d":0.62,"f":"body_creak_2.m4a","half":1,"lf":0.031,"lv":0.031},"body_creak_3":{"d":0.62,"f":"body_creak_3.m4a","half":1,"lf":0.023,"lv":0.023},"bodyfall":{"d":0.512,"f":"bodyfall.m4a","lf":0.127,"lv":0.111},"bodyfall_2":{"d":0.5,"f":"bodyfall_2.m4a","lf":0.11,"lv":0.096},"bodyfall_3":{"d":0.35,"f":"bodyfall_3.m4a","lf":0.127,"lv":0.111},"bodyfall_in":{"d":0.565,"f":"bodyfall_in.m4a","lf":0.097,"lv":0.084},"boom_far":{"d":2.6,"f":"boom_far.m4a","half":1,"lf":2.303,"lv":2.303},"boom_far_2":{"d":2.6,"f":"boom_far_2.m4a","half":1,"lf":1.974,"lv":1.974},"boom_l":{"d":3.2,"f":"boom_l.m4a","lf":2.364,"lv":2.418},"boom_l_2":{"d":2.199,"f":"boom_l_2.m4a","lf":1.592,"lv":1.61},"boom_m":{"d":1.6,"f":"boom_m.m4a","lf":1.816,"lv":1.847},"boom_m_2":{"d":1.8,"f":"boom_m_2.m4a","lf":1.903,"lv":1.909},"boom_s":{"d":0.712,"f":"boom_s.m4a","lf":2.195,"lv":2.249},"boom_s_2":{"d":0.603,"f":"boom_s_2.m4a","lf":3.304,"lv":3.264},"boom_xl":{"d":4.43,"f":"boom_xl.m4a","lf":2.899,"lv":2.97},"brass":{"d":0.45,"f":"brass.m4a","lf":0.236,"lv":0.111,"new":1},"brass_2":{"d":0.441,"f":"brass_2.m4a","lf":0.191,"lv":0.165,"new":1},"breach":{"d":0.95,"f":"breach.m4a","lf":1.052,"lv":1.09},"buy":{"d":0.8,"f":"buy.m4a","lf":0.083,"lv":0.084},"buzz":{"d":0.16,"f":"buzz.m4a","lf":0.165,"lv":0.167},"cannon":{"d":1.786,"f":"cannon.m4a","lf":0.642,"lv":0.656},"cannon_2":{"d":1.8,"f":"cannon_2.m4a","lf":1.186,"lv":1.225},"cannon_3":{"d":1.795,"f":"cannon_3.m4a","lf":1.036,"lv":1.101},"cannon_far":{"d":1.8,"f":"cannon_far.m4a","half":1,"lf":1.084,"lv":1.084},"capture":{"d":3.193,"f":"capture.m4a","half":1,"lf":0.344,"lv":0.354},"cardoor":{"d":0.36,"f":"cardoor.m4a","lf":0.083,"lv":0.072},"carpass":{"d":4.0,"f":"carpass.m4a","half":1,"lf":0.097,"lv":0.085},"carpass_2":{"d":4.0,"f":"carpass_2.m4a","half":1,"lf":0.052,"lv":0.046},"cash":{"d":0.7,"f":"cash.m4a","lf":0.166,"lv":0.175},"cg":{"d":0.27,"f":"cg.m4a","lf":0.511,"lv":0.516,"new":1},"cg_2":{"d":0.27,"f":"cg_2.m4a","lf":0.524,"lv":0.531,"new":1},"cg_3":{"d":0.27,"f":"cg_3.m4a","lf":0.489,"lv":0.494,"new":1},"cg_pop":{"d":0.319,"f":"cg_pop.m4a","lf":0.171,"lv":0.152,"new":1},"cg_tail":{"d":1.3,"f":"cg_tail.m4a","lf":0.307,"lv":0.313,"new":1},"city":{"d":10.312,"f":"city.m4a","half":1,"loop":[0.15,10.1619],"lv":1.314},"click":{"d":0.117,"f":"click.m4a","lf":0.027,"lv":0.028},"climb":{"d":0.268,"f":"climb.m4a","half":1,"lf":0.087,"lv":0.077},"climb_2":{"d":0.35,"f":"climb_2.m4a","half":1,"lf":0.065,"lv":0.057},"climb_3":{"d":0.29,"f":"climb_3.m4a","half":1,"lf":0.057,"lv":0.05},"clink":{"d":0.232,"f":"clink.m4a","lf":0.367,"lv":0.341},"clink_2":{"d":0.387,"f":"clink_2.m4a","lf":0.322,"lv":0.337},"clunk":{"d":0.354,"f":"clunk.m4a","lf":0.131,"lv":0.113},"collapse":{"d":2.991,"f":"collapse.m4a","half":1,"lf":1.202,"lv":1.235},"collapse_2":{"d":2.976,"f":"collapse_2.m4a","half":1,"lf":0.821,"lv":0.827},"cookoff":{"d":1.447,"f":"cookoff.m4a","half":1,"lf":0.333,"lv":0.294},"cookoff_2":{"d":1.532,"f":"cookoff_2.m4a","half":1,"lf":0.312,"lv":0.276},"crack":{"d":0.39,"f":"crack.m4a","lf":0.137,"lv":0.123},"creak":{"d":0.929,"f":"creak.m4a","half":1,"lf":0.182,"lv":0.163},"creak_2":{"d":1.032,"f":"creak_2.m4a","half":1,"lf":0.129,"lv":0.115},"crickets":{"d":8.153,"f":"crickets.m4a","half":1,"loop":[0.15,8.0029],"lv":1},"crush_fence":{"d":0.518,"f":"crush_fence.m4a","half":1,"lf":1.452,"lv":1.46},"crush_fence_2":{"d":0.578,"f":"crush_fence_2.m4a","half":1,"lf":0.75,"lv":0.847},"crush_fence_3":{"d":0.714,"f":"crush_fence_3.m4a","half":1,"lf":0.911,"lv":1.015},"crush_wire":{"d":0.583,"f":"crush_wire.m4a","half":1,"lf":0.425,"lv":0.44},"crush_wire_2":{"d":0.587,"f":"crush_wire_2.m4a","half":1,"lf":0.439,"lv":0.452},"crush_wire_3":{"d":0.45,"f":"crush_wire_3.m4a","half":1,"lf":0.418,"lv":0.436},"debris_dirt":{"d":2.49,"f":"debris_dirt.m4a","half":1,"lf":3.555,"lv":3.384},"debris_dirt_2":{"d":2.0,"f":"debris_dirt_2.m4a","half":1,"lf":4.369,"lv":2.112},"debris_stone":{"d":2.191,"f":"debris_stone.m4a","half":1,"lf":0.905,"lv":0.918},"debris_stone_2":{"d":2.0,"f":"debris_stone_2.m4a","half":1,"lf":0.732,"lv":0.742},"deck":{"d":0.473,"f":"deck.m4a","lf":0.121,"lv":0.106},"diesel":{"d":3.309,"f":"diesel.m4a","loop":[0.15,3.1586],"lv":0.86},"ding":{"d":1.0,"f":"ding.m4a","lf":0.253,"lv":0.257},"door":{"d":0.8,"f":"door.m4a","lf":0.215,"lv":0.217},"dooropen":{"d":1.002,"f":"dooropen.m4a","lf":0.297,"lv":0.301},"dry":{"d":0.284,"f":"dry.m4a","lf":0.049,"lv":0.044},"dry_2":{"d":0.137,"f":"dry_2.m4a","lf":0.142,"lv":0.096},"engine":{"d":3.499,"f":"engine.m4a","loop":[0.15,3.3488],"lv":0.876},"f35_fan":{"d":3.3,"f":"f35_fan.m4a","half":1,"jet":1,"loop":[0.15,3.15],"lv":1},"f35_idle":{"d":4.3,"f":"f35_idle.m4a","half":1,"jet":1,"loop":[0.15,4.15],"lv":1},"f35_roar":{"d":5.3,"f":"f35_roar.m4a","half":1,"jet":1,"loop":[0.15,5.15],"lv":1},"farburst":{"d":1.478,"f":"farburst.m4a","half":1,"lf":0.163,"lv":0.166},"farburst_2":{"d":1.351,"f":"farburst_2.m4a","half":1,"lf":0.18,"lv":0.18},"farpop":{"d":0.95,"f":"farpop.m4a","half":1,"lf":0.225,"lv":0.237},"farpop_2":{"d":0.95,"f":"farpop_2.m4a","half":1,"lf":0.247,"lv":0.25},"farpop_3":{"d":0.95,"f":"farpop_3.m4a","half":1,"lf":0.302,"lv":0.314},"fire":{"d":6.152,"f":"fire.m4a","half":1,"loop":[0.15,6.0019],"lv":1},"fix_tap":{"d":0.429,"f":"fix_tap.m4a","half":1,"lf":0.54,"lv":0.526},"fix_tap_2":{"d":0.199,"f":"fix_tap_2.m4a","half":1,"lf":1.207,"lv":0.955},"fix_tap_3":{"d":0.146,"f":"fix_tap_3.m4a","half":1,"lf":0.628,"lv":0.602},"flak":{"d":0.591,"f":"flak.m4a","lf":0.227,"lv":0.241},"flame":{"d":0.4,"f":"flame.m4a","lf":0.101,"lv":0.101},"flesh":{"d":0.152,"f":"flesh.m4a","lf":0.261,"lv":0.235},"flesh_2":{"d":0.16,"f":"flesh_2.m4a","lf":0.121,"lv":0.102},"flesh_3":{"d":0.16,"f":"flesh_3.m4a","lf":0.141,"lv":0.118},"flesh_4":{"d":0.17,"f":"flesh_4.m4a","lf":0.141,"lv":0.111},"gate_hit":{"d":0.685,"f":"gate_hit.m4a","half":1,"lf":0.492,"lv":0.491},"gate_hit_2":{"d":0.42,"f":"gate_hit_2.m4a","half":1,"lf":0.535,"lv":0.55},"glass":{"d":0.964,"f":"glass.m4a","lf":0.478,"lv":0.362},"groan":{"d":2.5,"f":"groan.m4a","half":1,"lf":0.097,"lv":0.1},"groan_2":{"d":1.597,"f":"groan_2.m4a","half":1,"lf":0.184,"lv":0.187},"groan_3":{"d":3.226,"f":"groan_3.m4a","half":1,"lf":0.136,"lv":0.135},"groan_4":{"d":1.367,"f":"groan_4.m4a","half":1,"lf":0.223,"lv":0.223},"growl":{"d":2.242,"f":"growl.m4a","half":1,"lf":0.171,"lv":0.171},"growl_2":{"d":2.17,"f":"growl_2.m4a","half":1,"lf":0.133,"lv":0.136},"growl_3":{"d":2.4,"f":"growl_3.m4a","half":1,"lf":0.08,"lv":0.079},"gsh":{"d":0.22,"f":"gsh.m4a","lf":0.587,"lv":0.59,"new":1},"gsh_2":{"d":0.22,"f":"gsh_2.m4a","lf":0.582,"lv":0.585,"new":1},"gun":{"d":0.448,"f":"gun.m4a","lf":0.442,"lv":0.449},"gun_2":{"d":0.27,"f":"gun_2.m4a","lf":0.446,"lv":0.454},"gun_3":{"d":0.265,"f":"gun_3.m4a","lf":0.464,"lv":0.473},"gundrop":{"d":0.484,"f":"gundrop.m4a","lf":0.34,"lv":0.215},"gundrop_2":{"d":0.368,"f":"gundrop_2.m4a","lf":0.022,"lv":0.019},"hatch":{"d":0.338,"f":"hatch.m4a","lf":0.299,"lv":0.273},"hit":{"d":0.372,"f":"hit.m4a","lf":0.277,"lv":0.284},"hmg":{"d":0.6,"f":"hmg.m4a","lf":0.267,"lv":0.275},"hmg_2":{"d":0.6,"f":"hmg_2.m4a","lf":0.223,"lv":0.229},"hmg_3":{"d":0.45,"f":"hmg_3.m4a","lf":0.223,"lv":0.23},"horde_rec":{"d":6.393,"f":"horde_rec.m4a","half":1,"loop":[0.15,6.2429],"lv":1.022,"new":1},"horn":{"d":0.548,"f":"horn.m4a","lf":0.067,"lv":0.076},"howitzer":{"d":1.795,"f":"howitzer.m4a","lf":0.826,"lv":0.846},"howitzer_2":{"d":1.75,"f":"howitzer_2.m4a","lf":0.755,"lv":0.77},"hull":{"d":0.286,"f":"hull.m4a","lf":0.103,"lv":0.103},"hull_2":{"d":0.28,"f":"hull_2.m4a","lf":0.118,"lv":0.118},"hull_3":{"d":0.271,"f":"hull_3.m4a","lf":0.101,"lv":0.101},"hull_4":{"d":0.281,"f":"hull_4.m4a","lf":0.109,"lv":0.11},"hx_l":{"d":1.9,"f":"hx_l.m4a","lf":1.095,"lv":1.106,"new":1},"hx_l_2":{"d":1.9,"f":"hx_l_2.m4a","lf":1.055,"lv":1.068,"new":1},"hx_m":{"d":1.0,"f":"hx_m.m4a","lf":2.028,"lv":2.06,"new":1},"hx_m_2":{"d":1.778,"f":"hx_m_2.m4a","lf":1.232,"lv":1.243,"new":1},"hx_s":{"d":0.541,"f":"hx_s.m4a","lf":2.052,"lv":2.084,"new":1},"hx_s_2":{"d":0.79,"f":"hx_s_2.m4a","lf":2.099,"lv":2.121,"new":1},"imp_dirt":{"d":0.268,"f":"imp_dirt.m4a","lf":0.193,"lv":0.167},"imp_dirt_2":{"d":0.28,"f":"imp_dirt_2.m4a","lf":0.096,"lv":0.091},"imp_metal":{"d":0.33,"f":"imp_metal.m4a","lf":0.261,"lv":0.205},"imp_stone":{"d":0.4,"f":"imp_stone.m4a","lf":0.245,"lv":0.216},"imp_stone_2":{"d":0.349,"f":"imp_stone_2.m4a","lf":0.344,"lv":0.329},"imp_stone_3":{"d":0.347,"f":"imp_stone_3.m4a","lf":0.321,"lv":0.309},"imp_stone_4":{"d":0.227,"f":"imp_stone_4.m4a","lf":0.272,"lv":0.241},"imp_stone_5":{"d":0.344,"f":"imp_stone_5.m4a","lf":0.228,"lv":0.205},"imp_water":{"d":0.3,"f":"imp_water.m4a","lf":0.329,"lv":0.299},"insects":{"d":8.228,"f":"insects.m4a","half":1,"loop":[0.15,8.0779],"lv":1},"jet":{"d":3.8,"f":"jet.m4a","lf":0.331,"lv":0.338},"klaxon":{"d":1.578,"f":"klaxon.m4a","lf":0.767,"lv":0.816},"lmg":{"d":0.095,"f":"lmg.m4a","lf":0.623,"lv":0.612},"lmg_2":{"d":0.095,"f":"lmg_2.m4a","lf":0.604,"lv":0.589},"lmg_3":{"d":0.086,"f":"lmg_3.m4a","lf":0.648,"lv":0.608},"lob":{"d":0.35,"f":"lob.m4a","lf":0.302,"lv":0.308},"lock":{"d":0.148,"f":"lock.m4a","lf":0.037,"lv":0.037},"lowammo":{"d":0.098,"f":"lowammo.m4a","lf":0.071,"lv":0.075},"lunge":{"d":0.607,"f":"lunge.m4a","half":1,"lf":0.346,"lv":0.358},"lunge_2":{"d":0.476,"f":"lunge_2.m4a","half":1,"lf":0.258,"lv":0.264},"lunge_3":{"d":0.62,"f":"lunge_3.m4a","half":1,"lf":0.114,"lv":0.116},"m2":{"d":0.085,"f":"m2.m4a","lf":0.416,"lv":0.433,"new":1},"m2_2":{"d":0.085,"f":"m2_2.m4a","lf":0.434,"lv":0.45,"new":1},"m2_3":{"d":0.085,"f":"m2_3.m4a","lf":0.434,"lv":0.45,"new":1},"maverick":{"d":2.392,"f":"maverick.m4a","lf":0.666,"lv":0.691},"mg":{"d":0.298,"f":"mg.m4a","lf":0.219,"lv":0.22},"mg_2":{"d":0.35,"f":"mg_2.m4a","lf":0.244,"lv":0.248},"mg_3":{"d":0.1,"f":"mg_3.m4a","lf":0.24,"lv":0.242},"mg_far":{"d":0.5,"f":"mg_far.m4a","half":1,"lf":0.554,"lv":0.554},"mg_far_2":{"d":0.491,"f":"mg_far_2.m4a","half":1,"lf":0.531,"lv":0.531},"minigun":{"d":0.26,"f":"minigun.m4a","lf":0.496,"lv":0.505},"minigun_2":{"d":0.26,"f":"minigun_2.m4a","lf":0.519,"lv":0.529},"missile":{"d":1.6,"f":"missile.m4a","lf":0.527,"lv":0.568},"missile_2":{"d":1.6,"f":"missile_2.m4a","lf":0.682,"lv":0.676},"objective":{"d":1.1,"f":"objective.m4a","half":1,"lf":0.119,"lv":0.119},"pickup":{"d":0.149,"f":"pickup.m4a","lf":0.118,"lv":0.119},"pin":{"d":0.34,"f":"pin.m4a","lf":0.338,"lv":0.313},"pin_2":{"d":0.324,"f":"pin_2.m4a","lf":0.638,"lv":0.55},"pistol":{"d":0.42,"f":"pistol.m4a","lf":0.077,"lv":0.101},"pistol_2":{"d":0.62,"f":"pistol_2.m4a","lf":0.094,"lv":0.12},"plaster":{"d":0.55,"f":"plaster.m4a","half":1,"lf":0.278,"lv":0.472},"plaster_2":{"d":0.5,"f":"plaster_2.m4a","half":1,"lf":0.335,"lv":0.49},"plaster_3":{"d":0.548,"f":"plaster_3.m4a","half":1,"lf":0.397,"lv":0.716},"plaster_4":{"d":0.5,"f":"plaster_4.m4a","half":1,"lf":0.27,"lv":0.467},"plop":{"d":0.3,"f":"plop.m4a","lf":0.156,"lv":0.131},"plop_2":{"d":0.481,"f":"plop_2.m4a","lf":0.234,"lv":0.203},"plunge":{"d":1.273,"f":"plunge.m4a","lf":0.207,"lv":0.151},"radio":{"d":0.189,"f":"radio.m4a","lf":0.056,"lv":0.059},"rain":{"d":8.241,"f":"rain.m4a","half":1,"loop":[0.15,8.0911],"lv":1},"rain_lt":{"d":6.235,"f":"rain_lt.m4a","half":1,"loop":[0.15,6.0847],"lv":1},"rain_tin":{"d":3.983,"f":"rain_tin.m4a","half":1,"loop":[0.15,3.8328],"lv":1},"rearm":{"d":0.85,"f":"rearm.m4a","lf":0.176,"lv":0.157},"reload":{"d":0.586,"f":"reload.m4a","lf":0.155,"lv":0.119},"reload_2":{"d":0.82,"f":"reload_2.m4a","lf":0.18,"lv":0.158},"ric":{"d":0.42,"f":"ric.m4a","lf":0.329,"lv":0.254},"ric_2":{"d":0.403,"f":"ric_2.m4a","lf":0.366,"lv":0.303},"ric_3":{"d":0.497,"f":"ric_3.m4a","lf":0.402,"lv":0.316},"ric_4":{"d":0.533,"f":"ric_4.m4a","half":1,"lf":0.18,"lv":0.165,"new":1},"ric_5":{"d":0.5,"f":"ric_5.m4a","half":1,"lf":0.347,"lv":0.305,"new":1},"ric_6":{"d":0.45,"f":"ric_6.m4a","half":1,"lf":0.497,"lv":0.4,"new":1},"ric_7":{"d":0.45,"f":"ric_7.m4a","half":1,"lf":0.449,"lv":0.39,"new":1},"rifle":{"d":0.699,"f":"rifle.m4a","lf":0.129,"lv":0.171},"rifle_2":{"d":0.689,"f":"rifle_2.m4a","lf":0.152,"lv":0.202},"rifle_3":{"d":0.694,"f":"rifle_3.m4a","lf":0.137,"lv":0.18},"rifle_far":{"d":1.6,"f":"rifle_far.m4a","half":1,"lf":0.125,"lv":0.125},"rifle_far_2":{"d":1.594,"f":"rifle_far_2.m4a","half":1,"lf":0.23,"lv":0.23},"rk":{"d":0.868,"f":"rk.m4a","lf":0.319,"lv":0.322,"new":1},"rk_2":{"d":0.877,"f":"rk_2.m4a","lf":0.304,"lv":0.308,"new":1},"rk_3":{"d":0.87,"f":"rk_3.m4a","lf":0.285,"lv":0.288,"new":1},"rk_hiss":{"d":2.4,"f":"rk_hiss.m4a","lf":0.259,"lv":0.267,"new":1},"rocket":{"d":0.5,"f":"rocket.m4a","lf":0.354,"lv":0.325},"rocket_2":{"d":0.55,"f":"rocket_2.m4a","lf":0.322,"lv":0.318},"ropedrop":{"d":0.95,"f":"ropedrop.m4a","half":1,"lf":0.099,"lv":0.087},"rotor":{"d":2.411,"f":"rotor.m4a","loop":[0.15,2.261],"lv":0.6},"rotor_heavy":{"d":2.985,"f":"rotor_heavy.m4a","loop":[0.15,2.8346],"lv":0.598},"rotor_light":{"d":2.891,"f":"rotor_light.m4a","loop":[0.15,2.7407],"lv":0.603},"rpg":{"d":1.6,"f":"rpg.m4a","lf":0.472,"lv":0.48},"rt_ch47":{"d":3.088,"f":"rt_ch47.m4a","loop":[0.15,2.9378],"lv":0.602,"new":1},"rumble":{"d":2.495,"f":"rumble.m4a","half":1,"lf":0.563,"lv":0.563},"salvo":{"d":1.599,"f":"salvo.m4a","lf":0.419,"lv":0.429},"scream":{"d":1.8,"f":"scream.m4a","half":1,"lf":0.076,"lv":0.071},"scream_2":{"d":1.8,"f":"scream_2.m4a","half":1,"lf":0.084,"lv":0.077},"sh_ru":{"d":1.534,"f":"sh_ru.m4a","half":1,"lf":0.142,"lv":0.128},"sh_ru_2":{"d":1.34,"f":"sh_ru_2.m4a","half":1,"lf":0.117,"lv":0.105},"sh_ru_3":{"d":1.527,"f":"sh_ru_3.m4a","half":1,"lf":0.135,"lv":0.121},"sh_ru_4":{"d":0.995,"f":"sh_ru_4.m4a","half":1,"lf":0.123,"lv":0.109},"sh_ru_5":{"d":0.947,"f":"sh_ru_5.m4a","half":1,"lf":0.152,"lv":0.135},"sh_ru_6":{"d":1.113,"f":"sh_ru_6.m4a","half":1,"lf":0.12,"lv":0.107},"sh_zh":{"d":1.458,"f":"sh_zh.m4a","half":1,"lf":0.106,"lv":0.094},"sh_zh_2":{"d":1.036,"f":"sh_zh_2.m4a","half":1,"lf":0.106,"lv":0.094},"sh_zh_3":{"d":1.768,"f":"sh_zh_3.m4a","half":1,"lf":0.101,"lv":0.089},"sh_zh_4":{"d":1.255,"f":"sh_zh_4.m4a","half":1,"lf":0.107,"lv":0.095},"sh_zh_5":{"d":0.839,"f":"sh_zh_5.m4a","half":1,"lf":0.094,"lv":0.084},"sh_zh_6":{"d":1.285,"f":"sh_zh_6.m4a","half":1,"lf":0.095,"lv":0.085},"shahed":{"d":2.762,"f":"shahed.m4a","half":1,"loop":[0.15,2.6116],"lv":1.0},"shotgun":{"d":0.9,"f":"shotgun.m4a","lf":0.224,"lv":0.229},"sink":{"d":3.163,"f":"sink.m4a","half":1,"lf":0.923,"lv":0.939},"siren":{"d":5.634,"f":"siren.m4a","half":1,"loop":[0.15,5.4843],"lv":1},"sitelost":{"d":1.462,"f":"sitelost.m4a","lf":0.151,"lv":0.15},"sn_boom":{"d":2.0,"f":"sn_boom.m4a","lf":0.389,"lv":0.415,"new":1},"sniper":{"d":0.897,"f":"sniper.m4a","lf":0.481,"lv":0.481},"splash":{"d":1.6,"f":"splash.m4a","lf":1.151,"lv":1.131},"spray":{"d":6.294,"f":"spray.m4a","loop":[0.15,6.1442],"lv":1},"step_carpet":{"d":0.32,"f":"step_carpet.m4a","half":1,"lf":0.046,"lv":0.046},"step_carpet_2":{"d":0.315,"f":"step_carpet_2.m4a","half":1,"lf":0.053,"lv":0.053},"step_carpet_3":{"d":0.315,"f":"step_carpet_3.m4a","half":1,"lf":0.051,"lv":0.051},"step_carpet_4":{"d":0.312,"f":"step_carpet_4.m4a","half":1,"lf":0.081,"lv":0.081},"step_dirt":{"d":0.285,"f":"step_dirt.m4a","half":1,"lf":0.135,"lv":0.126},"step_dirt_2":{"d":0.293,"f":"step_dirt_2.m4a","half":1,"lf":0.139,"lv":0.127},"step_glass":{"d":0.378,"f":"step_glass.m4a","half":1,"lf":0.198,"lv":0.177},"step_glass_2":{"d":0.374,"f":"step_glass_2.m4a","half":1,"lf":0.287,"lv":0.206},"step_sand":{"d":0.297,"f":"step_sand.m4a","half":1,"lf":0.06,"lv":0.062},"step_sand_2":{"d":0.298,"f":"step_sand_2.m4a","half":1,"lf":0.053,"lv":0.054},"step_sand_3":{"d":0.294,"f":"step_sand_3.m4a","half":1,"lf":0.053,"lv":0.055},"step_sand_4":{"d":0.3,"f":"step_sand_4.m4a","half":1,"lf":0.119,"lv":0.121},"step_sand_5":{"d":0.24,"f":"step_sand_5.m4a","half":1,"lf":0.182,"lv":0.194},"step_slab":{"d":0.334,"f":"step_slab.m4a","half":1,"lf":0.185,"lv":0.193},"step_slab_2":{"d":0.328,"f":"step_slab_2.m4a","half":1,"lf":0.175,"lv":0.186},"step_slab_3":{"d":0.325,"f":"step_slab_3.m4a","half":1,"lf":0.133,"lv":0.137},"step_slab_4":{"d":0.326,"f":"step_slab_4.m4a","half":1,"lf":0.185,"lv":0.198},"step_snow":{"d":0.34,"f":"step_snow.m4a","half":1,"lf":0.103,"lv":0.09},"step_snow_2":{"d":0.291,"f":"step_snow_2.m4a","half":1,"lf":0.065,"lv":0.058},"step_steel":{"d":0.447,"f":"step_steel.m4a","half":1,"lf":0.061,"lv":0.062},"step_steel_2":{"d":0.444,"f":"step_steel_2.m4a","half":1,"lf":0.069,"lv":0.07},"step_steel_3":{"d":0.443,"f":"step_steel_3.m4a","half":1,"lf":0.072,"lv":0.073},"step_steel_4":{"d":0.449,"f":"step_steel_4.m4a","half":1,"lf":0.068,"lv":0.069},"step_stone":{"d":0.202,"f":"step_stone.m4a","half":1,"lf":0.087,"lv":0.076},"step_stone_2":{"d":0.294,"f":"step_stone_2.m4a","half":1,"lf":0.095,"lv":0.083},"step_tile":{"d":0.332,"f":"step_tile.m4a","half":1,"lf":0.1,"lv":0.1},"step_tile_2":{"d":0.335,"f":"step_tile_2.m4a","half":1,"lf":0.058,"lv":0.058},"step_tile_3":{"d":0.323,"f":"step_tile_3.m4a","half":1,"lf":0.082,"lv":0.083},"step_tile_4":{"d":0.33,"f":"step_tile_4.m4a","half":1,"lf":0.09,"lv":0.09},"step_water":{"d":0.419,"f":"step_water.m4a","half":1,"lf":0.154,"lv":0.141},"step_water_2":{"d":0.399,"f":"step_water_2.m4a","half":1,"lf":0.221,"lv":0.19},"step_wood":{"d":0.324,"f":"step_wood.m4a","half":1,"lf":0.12,"lv":0.12},"step_wood_2":{"d":0.327,"f":"step_wood_2.m4a","half":1,"lf":0.119,"lv":0.119},"step_wood_3":{"d":0.327,"f":"step_wood_3.m4a","half":1,"lf":0.12,"lv":0.12},"step_wood_4":{"d":0.327,"f":"step_wood_4.m4a","half":1,"lf":0.113,"lv":0.113},"sting":{"d":4.0,"f":"sting.m4a","lf":0.31,"lv":0.31},"surf":{"d":10.153,"f":"surf.m4a","half":1,"loop":[0.15,10.0025],"lv":1},"susp":{"d":0.42,"f":"susp.m4a","half":1,"lf":0.288,"lv":0.288},"susp_2":{"d":0.36,"f":"susp_2.m4a","half":1,"lf":0.314,"lv":0.314},"susp_3":{"d":0.36,"f":"susp_3.m4a","half":1,"lf":0.285,"lv":0.285},"tank":{"d":4.08,"f":"tank.m4a","loop":[0.15,3.9305],"lv":0.807},"tap":{"d":0.043,"f":"tap.m4a","lf":0.242,"lv":0.23},"tg_breech":{"d":0.7,"f":"tg_breech.m4a","half":1,"lf":0.161,"lv":0.14,"new":1},"tg_clank":{"d":0.74,"f":"tg_clank.m4a","half":1,"lf":0.128,"lv":0.099,"new":1},"tg_load":{"d":0.891,"f":"tg_load.m4a","half":1,"lf":0.121,"lv":0.11,"new":1},"tgun":{"d":3.586,"f":"tgun.m4a","lf":0.613,"lv":0.625,"new":1},"tgun_2":{"d":3.56,"f":"tgun_2.m4a","lf":1.052,"lv":1.111,"new":1},"tgun_3":{"d":3.552,"f":"tgun_3.m4a","lf":1.119,"lv":1.181,"new":1},"thud":{"d":0.35,"f":"thud.m4a","lf":0.162,"lv":0.162},"thunder":{"d":5.6,"f":"thunder.m4a","half":1,"lf":0.884,"lv":0.894,"new":1},"thunder_2":{"d":5.523,"f":"thunder_2.m4a","half":1,"lf":1.414,"lv":1.426,"new":1},"thunder_roll":{"d":6.8,"f":"thunder_roll.m4a","half":1,"lf":0.881,"lv":0.889,"new":1},"tk_m1":{"d":3.629,"f":"tk_m1.m4a","loop":[0.15,3.479],"lv":0.838,"new":1},"tk_ru":{"d":3.754,"f":"tk_ru.m4a","loop":[0.15,3.6041],"lv":0.776,"new":1},"toggle":{"d":0.067,"f":"toggle.m4a","lf":0.278,"lv":0.208},"toggle_2":{"d":0.101,"f":"toggle_2.m4a","lf":0.231,"lv":0.204},"tree":{"d":4.0,"f":"tree.m4a","half":1,"lf":0.523,"lv":0.556},"tree_2":{"d":3.6,"f":"tree_2.m4a","half":1,"lf":0.789,"lv":0.796},"treehit":{"d":0.863,"f":"treehit.m4a","half":1,"lf":0.648,"lv":0.652},"trk":{"d":3.241,"f":"trk.m4a","loop":[0.15,3.091],"lv":0.804,"new":1},"trk_clank":{"d":0.5,"f":"trk_clank.m4a","half":1,"lf":0.244,"lv":0.28},"trk_clank_2":{"d":0.5,"f":"trk_clank_2.m4a","half":1,"lf":0.312,"lv":0.357},"trk_clank_3":{"d":0.55,"f":"trk_clank_3.m4a","half":1,"lf":0.158,"lv":0.178},"ui_close":{"d":0.317,"f":"ui_close.m4a","lf":0.033,"lv":0.033},"ui_open":{"d":0.328,"f":"ui_open.m4a","lf":0.248,"lv":0.248},"vo_ack_attack":{"d":1.665,"f":"vo_ack_attack.m4a","half":1,"lv":1,"voice":1},"vo_ack_follow":{"d":1.956,"f":"vo_ack_follow.m4a","half":1,"lv":1,"voice":1},"vo_ack_hold":{"d":2.015,"f":"vo_ack_hold.m4a","half":1,"lv":1,"voice":1},"vo_airraid":{"d":1.18,"f":"vo_airraid.m4a","half":1,"lv":1,"voice":1},"vo_arty":{"d":1.256,"f":"vo_arty.m4a","half":1,"lv":1,"voice":1},"vo_base":{"d":1.191,"f":"vo_base.m4a","half":1,"lv":1,"voice":1},"vo_basedown":{"d":1.392,"f":"vo_basedown.m4a","half":1,"lv":1,"voice":1},"vo_baselost":{"d":1.372,"f":"vo_baselost.m4a","half":1,"lv":1,"voice":1},"vo_captured":{"d":1.16,"f":"vo_captured.m4a","half":1,"lv":1,"voice":1},"vo_charges":{"d":1.899,"f":"vo_charges.m4a","half":1,"lv":1,"voice":1},"vo_cleared":{"d":2.103,"f":"vo_cleared.m4a","half":1,"lv":1,"voice":1},"vo_counter":{"d":1.479,"f":"vo_counter.m4a","half":1,"lv":1,"voice":1},"vo_general":{"d":1.253,"f":"vo_general.m4a","half":1,"lv":1,"voice":1},"vo_hostages":{"d":1.372,"f":"vo_hostages.m4a","half":1,"lv":1,"voice":1},"vo_hq":{"d":1.741,"f":"vo_hq.m4a","half":1,"lv":1,"voice":1},"vo_retake":{"d":2.161,"f":"vo_retake.m4a","half":1,"lv":1,"voice":1},"vo_sitelost":{"d":0.924,"f":"vo_sitelost.m4a","half":1,"lv":1,"voice":1},"vo_sq_contact":{"d":0.752,"f":"vo_sq_contact.m4a","half":1,"lv":1,"voice":1},"vo_sq_contact_2":{"d":1.132,"f":"vo_sq_contact_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_cover":{"d":0.834,"f":"vo_sq_cover.m4a","half":1,"lv":1,"voice":1},"vo_sq_cover_2":{"d":0.733,"f":"vo_sq_cover_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_covering":{"d":0.637,"f":"vo_sq_covering.m4a","half":1,"lv":1,"voice":1},"vo_sq_covering_2":{"d":1.036,"f":"vo_sq_covering_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_flank":{"d":0.759,"f":"vo_sq_flank.m4a","half":1,"lv":1,"voice":1},"vo_sq_flank_2":{"d":1.131,"f":"vo_sq_flank_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_mandown":{"d":0.818,"f":"vo_sq_mandown.m4a","half":1,"lv":1,"voice":1},"vo_sq_mandown_2":{"d":1.71,"f":"vo_sq_mandown_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_moving":{"d":0.619,"f":"vo_sq_moving.m4a","half":1,"lv":1,"voice":1},"vo_sq_moving_2":{"d":0.767,"f":"vo_sq_moving_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_reload":{"d":0.676,"f":"vo_sq_reload.m4a","half":1,"lv":1,"voice":1},"vo_sq_reload_2":{"d":1.015,"f":"vo_sq_reload_2.m4a","half":1,"lv":1,"voice":1},"vo_sqr_contact":{"d":0.617,"f":"vo_sqr_contact.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_contact_2":{"d":0.785,"f":"vo_sqr_contact_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_cover":{"d":0.909,"f":"vo_sqr_cover.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_cover_2":{"d":1.419,"f":"vo_sqr_cover_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_covering":{"d":1.128,"f":"vo_sqr_covering.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_incoming":{"d":1.154,"f":"vo_sqr_incoming.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_mandown":{"d":1.177,"f":"vo_sqr_mandown.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_mandown_2":{"d":0.815,"f":"vo_sqr_mandown_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_pinned":{"d":1.133,"f":"vo_sqr_pinned.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_pinned_2":{"d":1.347,"f":"vo_sqr_pinned_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_reload":{"d":0.649,"f":"vo_sqr_reload.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_reload_2":{"d":0.888,"f":"vo_sqr_reload_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_taken":{"d":2.319,"f":"vo_taken.m4a","half":1,"lv":1,"voice":1},"vo_twomin":{"d":1.246,"f":"vo_twomin.m4a","half":1,"lv":1,"voice":1},"vo_won":{"d":1.179,"f":"vo_won.m4a","half":1,"lv":1,"voice":1},"vo_zombies":{"d":1.397,"f":"vo_zombies.m4a","half":1,"lv":1,"voice":1},"warn":{"d":0.5,"f":"warn.m4a","lf":0.033,"lv":0.034},"whizz":{"d":0.47,"f":"whizz.m4a","lf":0.203,"lv":0.193},"win":{"d":3.0,"f":"win.m4a","half":1,"lf":0.193,"lv":0.199},"wind":{"d":10.406,"f":"wind.m4a","half":1,"loop":[0.15,10.2565],"lv":1},"wreck":{"d":0.85,"f":"wreck.m4a","lf":0.984,"lv":0.961}};
 const MUS_FILES = {"city_calm":{"by":"Tsorthan Grove","d":77.07,"dpeak":0.433,"f":"city_calm.m4a","fam":"city","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,76.9195],"lufs":-23.3,"lv":2.917,"name":"ELECTRIC CITY I","peak":0.423,"src":"https://opengameart.org/content/electric-city","title":"Electric City"},"city_fight":{"by":"Tsorthan Grove","d":76.1,"dpeak":0.925,"f":"city_fight.m4a","fam":"city","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,75.95],"lufs":-11.8,"lv":0.777,"name":"ELECTRIC CITY II","peak":0.89,"src":"https://opengameart.org/content/electric-city","title":"Electric City"},"desert_calm":{"by":"Alexandr Zhelanov","d":72.27,"dpeak":0.784,"f":"desert_calm.m4a","fam":"desert","layer":"calm","lic":"CC BY 4.0","lic_url":"https://creativecommons.org/licenses/by/4.0/","loop":[0.15,72.1197],"lufs":-17.3,"lv":1.462,"name":"IRON WASTELAND","peak":0.78,"src":"https://opengameart.org/content/iron-wasteland","title":"Iron wasteland"},"desert_fight":{"by":"vitalezzz","d":93.3,"dpeak":0.934,"f":"desert_fight.m4a","fam":"desert","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,93.15],"lufs":-11.3,"lv":0.729,"name":"CURSE OF THE MOON","peak":0.866,"src":"https://opengameart.org/content/curse-of-the-moon","title":"Curse of the Moon"},"farm_calm":{"by":"yd","d":68.3,"dpeak":0.362,"f":"farm_calm.m4a","fam":"farm","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,68.15],"lufs":-23.6,"lv":3.02,"name":"FACTORY","peak":0.365,"src":"https://opengameart.org/content/factory-ambiance","title":"Factory ambiance"},"farm_fight":{"by":"tricksntraps","d":87.6,"dpeak":0.567,"f":"farm_fight.m4a","fam":"farm","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,87.45],"lufs":-16.3,"lv":1.298,"name":"NEW FACTORY","peak":0.411,"src":"https://opengameart.org/content/t-t-free-cyberpunk-pack-2","title":"T & T Free Cyberpunk Pack 2"},"island_calm":{"by":"vitalezzz","d":72.72,"dpeak":0.515,"f":"island_calm.m4a","fam":"island","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,72.57],"lufs":-17.3,"lv":1.462,"name":"GRAVITY TURN (CALM)","peak":0.519,"src":"https://opengameart.org/content/gravity-turn","title":"Gravity Turn"},"island_fight":{"by":"vitalezzz","d":87.6,"dpeak":0.899,"f":"island_fight.m4a","fam":"island","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,87.45],"lufs":-13.5,"lv":0.946,"name":"GRAVITY TURN (ACTION)","peak":0.819,"src":"https://opengameart.org/content/gravity-turn","title":"Gravity Turn"},"jungle_calm":{"by":"symphony","d":68.3,"dpeak":0.878,"f":"jungle_calm.m4a","fam":"jungle","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,68.15],"lufs":-15.2,"lv":1.145,"name":"INVADERLOOP","peak":0.89,"src":"https://opengameart.org/content/invaderloop","title":"Invaderloop"},"jungle_fight":{"by":"marcelofg55","d":93.3,"dpeak":0.791,"f":"jungle_fight.m4a","fam":"jungle","layer":"fight","lic":"CC BY 4.0","lic_url":"https://creativecommons.org/licenses/by/4.0/","loop":[0.15,93.15],"lufs":-12.7,"lv":0.862,"name":"BLACK ROCK","peak":0.747,"src":"https://opengameart.org/content/black-rock","title":"Black Rock"},"rock_calm":{"by":"Ruskerdax","d":68.3,"dpeak":0.889,"f":"rock_calm.m4a","fam":"rock","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,68.15],"lufs":-13.8,"lv":0.818,"name":"MENACING OTHERWORLD","peak":0.89,"src":"https://opengameart.org/content/menacing-otherworld","title":"Menacing Otherworld"},"rock_fight":{"by":"marcelofg55","d":93.3,"dpeak":0.911,"f":"rock_fight.m4a","fam":"rock","layer":"fight","lic":"CC BY 3.0","lic_url":"https://creativecommons.org/licenses/by/3.0/","loop":[0.15,93.15],"lufs":-10.9,"lv":0.701,"name":"METAL AGES","peak":0.82,"src":"https://opengameart.org/content/metal-ages","title":"Metal Ages"},"snow_calm":{"by":"bluszcz","d":68.3,"dpeak":0.367,"f":"snow_calm.m4a","fam":"snow","layer":"calm","lic":"CC BY 3.0","lic_url":"https://creativecommons.org/licenses/by/3.0/","loop":[0.15,68.15],"lufs":-21.3,"lv":2.317,"name":"DIGITAL EVENING","peak":0.371,"src":"https://opengameart.org/content/digital-evening","title":"digital evening"},"snow_fight":{"by":"tricksntraps","d":94.3,"dpeak":0.767,"f":"snow_fight.m4a","fam":"snow","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,94.15],"lufs":-12.6,"lv":0.849,"name":"AI FIGHT","peak":0.681,"src":"https://opengameart.org/content/t-t-free-cyberpunk-pack-2","title":"T & T Free Cyberpunk Pack 2"},"title":{"by":"congusbongus","d":92.3,"dpeak":0.873,"f":"title.m4a","fam":"title","layer":"calm","lic":"CC BY 4.0","lic_url":"https://creativecommons.org/licenses/by/4.0/","loop":[0.15,92.15],"lufs":-12.7,"lv":0.859,"name":"MAMMOTH","peak":0.89,"src":"https://opengameart.org/content/mammoth","title":"Mammoth"}};
-const BUILD = '372cfaf41e';
-const VNUM = 'v1.52.01';
+const BUILD = '7ed5dc4a79';
+const VNUM = 'v1.52.02';
 
 
 
@@ -13093,7 +13095,7 @@ const MSG_CRIT = [
 [4, 'tap', /^PADS FULL$/, 'PADS FULL'], [4, 'tap', /^HELICOPTER AT .*$/, '$&'],
 [4, 'tap', /^NO (?:GROUND CLEAR|CLEAR GROUND) FOR .*$/, 'NO CLEAR GROUND'], [4, 'tap', /^WINGMAN ALREADY WITH YOU.*$/, 'WINGMAN ALREADY HERE'], [4, 'tap', /^.* READY IN (\d+) S$/, 'READY IN $1 S'], [4, 'tap', /^DEFENCE REFUNDED: NO SPOT LEFT$/, 'NO ROOM: REFUNDED'],
 [4, 'tap', /^CARRYING THE INTEL: .*$/, 'NO HEAVY WEAPON'], [4, 'tap', /^TOO CLOSE FOR THE HOWITZER$/, 'TOO CLOSE'], [4, 'tap', /^STAY BY THE PANEL$/, 'ALARM STILL ON'], [4, 'tap', /^CANNOT STORM IT: .*$/, 'NO WAY IN'], [4, 'tap', /^.*: AT MOST (\d+) TRACKED VEHICLES$/, '$1 TANKS MAX'],
-[4, 'cloud', /^CLOUD (?:KEY REFUSED|SAVE KEY GONE).*$/, 'CLOUD KEY REFUSED'], [4, 'store', /^(STORAGE FULL|NEWER SAVE LOADED|NEWER BATTLE KEPT FOR THE NEXT UPDATE)$/, '$1'], [4, 'cloud', /^COULD NOT LOAD THE PLACE.*$/, 'PLACE NOT LOADED'],
+[4, 'cloud', /^CLOUD (?:KEY REFUSED|SAVE KEY GONE).*$/, 'CLOUD KEY REFUSED'], [4, 'store', /^(STORAGE FULL|SAVE TOO LARGE|NEWER SAVE LOADED|NEWER BATTLE KEPT FOR THE NEXT UPDATE)$/, '$1'], [4, 'cloud', /^COULD NOT LOAD THE PLACE.*$/, 'PLACE NOT LOADED'],
 ];
 function msgCrit(text) { for (const [rank, kind, re, to] of MSG_CRIT) if (re.test(text)) return { rank, kind, text: text.replace(re, to) }; return null; }
 /*/CRIT*/
@@ -23131,7 +23133,7 @@ for (const e of enemies) e.tx = undefined;
 if (!NET.mapNo) sayLocal(NET.quick || (FR.me && FR.room && !NET.leaving) ? 'LINK LOST: RECONNECTING...' : 'LINK LOST. FLYING SOLO', 4);
 }
 if (NET.mapNo) { NET.quick = false; quickStop(); quickOff(); lsSet(QUICK_KEY, {}); sayLocal('UPDATE BOTH DEVICES', 6); if ($('menu').hidden && $('camp').hidden) { openMulti(); mpError('UPDATE BOTH DEVICES'); } return; }
-friendLost(was, NET.leaving);
+friendLost(was, NET.leaving); gmGone();
 if (NET.quick && !NET.leaving) quickResume(was);
 }
 
@@ -23175,7 +23177,7 @@ function quickStop() { clearTimeout(QUICK.timer); QUICK.gen++; }
 function quickNote() { if (NET.quick && NET.connected) lsSet(QUICK_KEY, { role, sid: QUICK.sid, t: Date.now() }); }
 function quickOff(last) { const f = QUICK.out; if (!f) return; QUICK.out = ''; const put = () => cloudPut(f, { sid: '', t: Date.now() }, last); (last ? put() : cloudGet(f).catch(() => null).then(put)).catch(() => {}); }
 addEventListener('pagehide', () => { if (!NET.connected) quickOff(true); });
-const quickOk = () => typeof cloudCfg === 'function' && !!cloudCfg();
+const quickOk = () => gmLive() || (typeof cloudCfg === 'function' && !!cloudCfg());
 const sleep = (ms) => new Promise((r) => { QUICK.timer = setTimeout(r, ms); });
 async function quickHost(status, wait = 300000) {
 friendStop(); quickStop(); const gen = QUICK.gen;
@@ -23251,7 +23253,7 @@ PNL.again = 0; world.ringSaid = null;
 const aliveCars = new Set(cars.map((c) => c.id));
 netSend({
 t: 'hello', fr: FR.on ? 1 : undefined, mm: mapNeed(), seed, place: currentPlace, tl: targetsLeft, who: myName(), crew: FR.on ? '' : currentCrew(),
-camp: campaign ? { id: campaign.id, lv: lvl(), ...(campaign.dn ? { dn: 1 } : {}), fb: [...(campaign.fell || [])], dl: launchPack(), hr: homeRunPack(), ds: defSpotPack(), cg: campaign.cg || 0, elapsed: campaign.elapsed, wave: campaign.waveClock, waves: campaign.waves, won: campaign.won, built: campaign.built, owners: campaign.owners, fo: packForts(), pt: packPits(), ct: packCraters(), sc: typeof packScars === 'function' ? packScars() : null, po: packPosts(), seats: FR.on ? friendSeats() : campaign.seats, cr: campaign.credits, mode: campaign.mode, run: campaign.run, rl: campaign.rl || 0, bv: campaign.bv || 0, mi: campaign.mis || null, ev: campaign.evt || null, nests: nests.map(packNest), sw: campaign.survWave || 0, rs: packRescued(), rb: CIV_NO.base, si: packSites(), ix: packInteriors(), mx: typeof packMines === 'function' ? packMines()[0] : [], ms: typeof packMines === 'function' ? packMines()[1] : [], th: campaign.theatre ? loadWorld() : null } : null,
+camp: campaign ? { id: campaign.id, lv: lvl(), ...(campaign.dn ? { dn: 1 } : {}), fb: [...(campaign.fell || [])], dl: launchPack(), hr: homeRunPack(), ds: defSpotPack(), cg: campaign.cg || 0, elapsed: campaign.elapsed, wave: campaign.waveClock, waves: campaign.waves, won: campaign.won, built: campaign.built, owners: campaign.owners, fo: packForts(), pt: packPits(), ct: packCraters(), sc: typeof packScars === 'function' ? packScars() : null, po: packPosts(), seats: FR.on ? friendSeats() : campaign.seats, ids: FR.on ? undefined : campaign.ids, cr: campaign.credits, mode: campaign.mode, run: campaign.run, rl: campaign.rl || 0, bv: campaign.bv || 0, mi: campaign.mis || null, ev: campaign.evt || null, nests: nests.map(packNest), sw: campaign.survWave || 0, rs: packRescued(), rb: CIV_NO.base, si: packSites(), ix: packInteriors(), mx: typeof packMines === 'function' ? packMines()[0] : [], ms: typeof packMines === 'function' ? packMines()[1] : [], th: campaign.theatre ? loadWorld() : null } : null,
 ex: zc() ? enemies.slice(zc().nSpawn).map((e) => packExtra(e)) : [], prog: FR.on ? null : progOut(loadProgress()),
 zfree: !campaign && freeZ ? { mode: freeZ.mode, nests: nests.map(packNest), n: freeZ.nSpawn } : null, po: campaign ? null : packPosts(),
 cells: [...changedCells].map((i) => [i, world.small[i], world.large[i]]), cp: parkPack(), th: thruPack(),
@@ -23342,7 +23344,7 @@ if (m.t === 'give') { giveUnits(1, m.type); return; }
 if (m.t === 'who') {
 NET.maps = mapList(m.mm) || MAP_OLD;
 players[1].who = FR.on ? friendName(m.name) : m.name || '';
-const tc = crewOf([myName(), players[1].who]);
+const inGame = !FR.on && gmLive() && !!m.pid && m.crew === currentCrew(), tc = inGame ? currentCrew() : crewOf([myName(), players[1].who]);
 if (currentCrew() !== tc && !FR.on) {
 setCrew(tc);
 if (m.prog) takeProgress(m.prog);
@@ -23356,7 +23358,8 @@ if (NET.back) {
 const p = players[1], h = helis[1]; p.holdUntil = time + 0.5; NET.back = false;
 netSend({ t: 'veh', pi: 1, kind: p.kind, vid: p.vid, x: Math.round(h.x), y: Math.round(h.y), h: +h.heading.toFixed(2) });
 } else if (campaign && s === 1 && world.home2) sendHome(1);
-if (campaign) netSend({ t: 'seats', seats: campaign.seats }); if (FR.on && FR.room) netSend({ t: 'fpass', p: FR.room.pass });
+if (inGame) gmJoin(m.pid, players[1].who, m.own);
+if (campaign) netSend({ t: 'seats', seats: campaign.seats, ids: FR.on ? undefined : campaign.ids }); if (FR.on && FR.room) netSend({ t: 'fpass', p: FR.room.pass });
 if (campaign) autosave(false);
 return;
 }
@@ -23399,7 +23402,7 @@ case 'hello': {
 if (!mapFits(mapList(m.mm) || [MAP_OLD[0], MAP_OLD[1], (m.camp && m.camp.bv) || 0, (m.camp && m.camp.th && m.camp.th.gen) || 0], mapCan())) { mapRefuse(true); return; }
 NET.mapIn = true; role = 'guest'; setMe(1); NET.fog = m.fw === undefined ? undefined : !!m.fw; NET.night = m.nt === undefined ? undefined : !!m.nt;
 {
-const tc = crewOf([m.who, myName()]);
+const tc = gmHas(m.crew) ? m.crew : crewOf([m.who, myName()]);
 if (m.fr) friendMe(); else {
 NET.synced = m.crew === tc;
 if (NET.synced && currentCrew() !== tc) setCrew(tc);
@@ -23426,7 +23429,7 @@ campaign.nSpawn = enemies.length;
 for (const a of m.ex) enemies.push(unpackExtra(a));
 nests = (m.camp.nests || []).map(unpackNest); unpackRescued(m.camp.rs, m.camp.rb);
 unpackForts(m.camp.fo); unpackPits(m.camp.pt); unpackCraters(m.camp.ct); unpackSites(m.camp.si); if (typeof unpackMines === 'function') unpackMines(m.camp.mx, m.camp.ms); unpackInteriors(m.camp.ix, true); if (typeof unpackScars === 'function') unpackScars(m.camp.sc);
-if (m.camp.seats) campaign.seats = m.camp.seats.slice();
+if (m.camp.seats) campaign.seats = m.camp.seats.slice(); if (m.camp.ids) { campaign.ids = m.camp.ids.slice(); GM.played = gmHas(m.crew) ? { [meGet().id]: { n: (gmBring(m.camp.id) || {}).n || 0 } } : {}; }
 defSpotLoad(m.camp.ds);
 if (m.camp.hr) homeRunRecv(m.camp.hr);
 campaign.mis = m.camp.mi || { type: 'conquest' }; campaign.failed = false; if (typeof questApply === 'function') questApply();
@@ -23454,7 +23457,7 @@ m.pl.forEach((a, pi) => { players[pi].kind = a[0]; players[pi].vid = a[1]; });
 if (m.sk) m.sk.forEach(([s, k], pi) => { players[pi].score = players[pi].lastScore = s || 0; players[pi].kills = Object.assign({}, k || {}); });
 targetsLeft = m.tl; world.intel = m.it || 0;
 snapCamera(); reveal(REVEAL_RADIUS);
-netSend({ t: 'who', mm: mapCan(), name: myName(), crew: NET.teamCrew, prog: FR.me ? null : progOut(lsGet('strike.v2.' + NET.teamCrew + '.progress')) });
+netSend({ t: 'who', mm: mapCan(), name: myName(), crew: NET.teamCrew, ...(gmHas(NET.teamCrew) && !FR.me ? { pid: meGet().id, own: campaign && gmBring(campaign.id) } : {}), prog: FR.me ? null : progOut(lsGet('strike.v2.' + NET.teamCrew + '.progress')) });
 sayLocal(campaign ? 'LINKED. MAP ' + campaign.id + ': ' + campaign.spec.name : 'LINKED. YOU ARE PLAYER 2', 4);
 if (campaign && !NET.synced) { setupPosts(); unpackPosts(campaign.savedPo); }
 if (campaign && NET.synced) {
@@ -23505,7 +23508,7 @@ case 'gpic': hindAhead(); break;
 case 'enew': { const e = unpackExtra(m.a); if (m.w && typeof warTwinGone === 'function') warTwinGone(e); if (e.side >= 0 && (m.k === undefined || m.fr)) e.fresh = time + 8; if (m.k !== undefined) { while (enemies.length < m.k) enemies.push({ type: e.type, x: 0, y: 0, h: 0, th: 0, hp: 0, alive: false, gone: true }); if (m.g !== undefined) e.g = m.g; if (m.b !== undefined) { e.h = e.th = m.b; e.bornT = time; } enemies[m.k] = e; } else enemies.push(e); break; }
 case 'post': unpackPosts([m.a]); postShow(); break;
 case 'pgs': { const e = enemies[m.k]; if (e) { e.pgs = m.s; e.pgT = time; } break; }
-case 'seats': if (campaign) campaign.seats = m.seats.slice(); break;
+case 'seats': if (campaign) { campaign.seats = m.seats.slice(); if (m.ids) campaign.ids = m.ids.slice(); } break;
 case 'nest': if (!nests.some((n) => n.cx === m.cx && n.cy === m.cy && n.alive)) addNest(m.cx, m.cy, m.from); break;
 case 'acid': acid.push({ x: m.x, y: m.y, until: time + 6, tick: 1e9 }); break;
 case 'nestx': if (nests[m.k] && nests[m.k].alive) destroyNest(nests[m.k], -1); break;
@@ -23813,14 +23816,14 @@ async function frPut(R, o) {
 const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(R.id) }, await frKey(R), new TextEncoder().encode(JSON.stringify(o))));
 const b = b64(iv) + '.' + b64(c); if (b.length > FRB.max) throw new Error('NOTE TOO LONG');
 const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10000);
-try { const r = await fetch(FRB.url + '/' + R.id, { method: 'POST', body: b, signal: ac.signal, credentials: 'omit', referrerPolicy: 'no-referrer' }); if (!r.ok) throw new Error('http ' + r.status); } catch (err) { throw new Error('NOTICE BOARD DOWN'); } finally { clearTimeout(t); }
+try { const r = await fetch(BOXS.url ? BOXS.url + '/n/' + R.id + '?keep=1800' : FRB.url + '/' + R.id, { method: 'POST', body: b, signal: ac.signal, credentials: 'omit', referrerPolicy: 'no-referrer' }); if (!r.ok) throw new Error('http ' + r.status); } catch (err) { throw new Error('NOTICE BOARD DOWN'); } finally { clearTimeout(t); }
 }
 async function frOpen(R, s) {
 try { const [iv, c] = String(s).split('.').map(unb64), t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(R.id) }, await frKey(R), c); return JSON.parse(new TextDecoder().decode(t)); } catch (err) { return null; }
 }
 
 function frListen(R, got) {
-frDeaf(); const gen = FR.gen, live = () => gen === FR.gen;
+frDeaf(); const gen = FR.gen, live = () => gen === FR.gen; if (BOXS.url) { frAsk(R, got, live); return; }
 const line = async (l) => { let m = null; try { m = JSON.parse(l); } catch (err) { return; } if (!live() || !m || !m.id || !m.message || R.seen.has(m.id)) return; R.seen.add(m.id); const o = await frOpen(R, m.message); if (o && live()) got(o); };
 (async () => {
 while (live()) {
@@ -23832,6 +23835,14 @@ const rd = r.body.getReader(), dec = new TextDecoder(); for (;;) { const { done,
 clearTimeout(t); if (live()) await frWait(4000);
 }
 })();
+}
+
+async function frAsk(R, got, live) {
+while (live()) {
+const ac = FR.es = new AbortController(), t = setTimeout(() => ac.abort(), 10000);
+try { const r = await fetch(BOXS.url + '/n/' + R.id + '?after=' + (R.after || 0), { signal: ac.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' }); if (r.ok) for (const m of await r.json()) { if (!live()) break; R.after = Math.max(R.after || 0, m.id); const o = await frOpen(R, m.data); if (o && live()) got(o); } } catch (err) { /* again */ } finally { clearTimeout(t); }
+if (live()) await frWait(NET.connected ? 10000 : 2000);
+}
 }
 function frDeaf() { FR.gen++; if (FR.es) { FR.es.abort(); FR.es = null; } }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && FR.es && FR.relisten) FR.relisten(); });
@@ -23871,7 +23882,7 @@ const friendTag = (hand) => (!FR.on ? '' : FR.room ? FR.room.id : hand);
 function friendOpened(as) {
 if (as === 'host') {
 if (FR.on && !FR.snap) FR.sk = JSON.stringify([players[1].score || 0, players[1].kills || {}]);
-if (NET.p2save && NET.p2save.fr !== friendTag('+')) NET.p2save = null;
+if (NET.p2save && (NET.p2save.fr !== friendTag('+') || gmLive())) NET.p2save = null;
 if (!FR.on) { friendSeatOut(); return; } FR.busy = false; if (FR.room) { FR.room.pass = FR.room.pass || frRnd(16); } }
 else if (FR.room) frDeaf();
 }
@@ -23952,6 +23963,562 @@ function friendEnd() { try { localStorage.removeItem(FR_KEY); LS_MEM.delete(FR_K
 
 const FR_PIC = '<svg class="fr-pic" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="12" r="6.5"/><path d="M7 35c0-9 5-14 13-14s13 5 13 14"/><circle cx="46" cy="13" r="5.5"/><path d="M40 22c8-3 17 2 17 13M58 4v8M54 8h8"/></g></svg>';
 const FR_BTN = '<button id="mp-friend" class="fr-btn">' + FR_PIC + 'INVITE FRIEND</button>';
+
+
+
+
+
+
+
+
+
+const BOXS = { live: '', move: false, back: false, url: '', tries: 5, wait: 12000 };
+const bxOut = (b) => { let s = ''; b = new Uint8Array(b); for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const bxIn = (s) => { s = atob(String(s).replace(/-/g, '+').replace(/_/g, '/')); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
+
+
+const BXR = { on: 0, q: [], t: 0 };
+function bxRest(hurry) {
+if (hurry || !BXR.on || document.hidden) return Promise.resolve();
+return new Promise((r) => { BXR.q.push(r); if (BXR.q.length === 1) bxTurn(); });
+}
+function bxTurn() {
+let done = false; const go = () => { if (done) return; done = true; clearTimeout(BXR.t); const free = !(typeof LSW !== 'undefined' && (LSW.k || LSW.rest)) || document.hidden; if (free) BXR.q.shift()(); if (BXR.q.length) bxTurn(); }; BXR.t = setTimeout(go, 250); requestAnimationFrame(go);
+}
+const bxRnd = (n) => bxOut(crypto.getRandomValues(new Uint8Array(n))), bxText = (s) => new TextEncoder().encode(s);
+const boxNew = () => bxRnd(16), boxCode = (s) => /^[\w-]{21}[AQgw]$/.test(s);
+async function boxKeys(code) {
+if (!boxCode(code)) throw new Error('code'); const k = await crypto.subtle.importKey('raw', bxIn(code), 'HKDF', false, ['deriveBits']), out = (what, n) => crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info: bxText('strike box ' + what) }, k, n * 8);
+return { id: bxOut(await out('id', 16)), proof: bxOut(await out('proof', 32)), lock: await crypto.subtle.importKey('raw', await out('lock', 32), 'AES-GCM', false, ['encrypt', 'decrypt']), ver: {} };
+}
+
+async function boxFrom(secret, name) {
+const k = await crypto.subtle.importKey('raw', bxText(secret), 'HKDF', false, ['deriveBits']); return bxOut(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: bxText('strike old save'), info: bxText(name) }, k, 128));
+}
+const bxPipe = async (b, s) => { const w = s.writable.getWriter(), out = new Response(s.readable).arrayBuffer(); w.write(b).catch(() => 0); w.close().catch(() => 0); return new Uint8Array(await out); };
+const bxCan = () => typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+async function bxSeal(key, about, text) {
+const raw = bxText(text), can = bxCan(), z = can ? await bxPipe(raw, new CompressionStream('gzip')) : raw, iv = crypto.getRandomValues(new Uint8Array(12)), b = new Uint8Array(z.length + 1); b[0] = can ? 1 : 0; b.set(z, 1);
+return bxOut(iv) + '.' + bxOut(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: bxText(about) }, key, b));
+}
+async function bxShow(key, about, s) {
+const [iv, c] = String(s).split('.').map(bxIn), b = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: bxText(about) }, key, c));
+if (b[0] && typeof DecompressionStream !== 'function') throw new Error('too old'); return new TextDecoder().decode(b[0] ? await bxPipe(b.subarray(1), new DecompressionStream('gzip')) : b.subarray(1));
+}
+const bxLock = (key, about, o) => bxSeal(key, about, JSON.stringify(o)), bxOpen = async (key, about, s) => JSON.parse(await bxShow(key, about, s));
+
+
+async function bxDo(m) {
+const body = m.lock ? await bxSeal(m.lock.key, m.lock.about, m.lock.text) : m.body, ac = new AbortController(), t = setTimeout(() => ac.abort(), m.wait); let s, j;
+try { const r = await fetch(m.url, { method: m.method, signal: ac.signal, credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: !!m.last, headers: m.headers, ...(body !== undefined ? { body } : {}) }); s = r.status; j = await r.json().catch(() => null); } finally { clearTimeout(t); }
+if (m.open && s === 200) return { s, j: { ver: j.ver }, text: await bxShow(m.open.key, m.open.about, j.data) }; return { s, j };
+}
+
+const BXW = { w: null, n: 0, off: false, wait: new Map() };
+function bxWorker() {
+const parts = { bxOut, bxIn, bxText, bxPipe, bxCan, bxSeal, bxShow, bxDo }, src = Object.keys(parts).map((n) => 'const ' + n + ' = ' + parts[n] + ';').join('\n') + '\nonmessage = (e) => bxDo(e.data.m).then((r) => postMessage({ id: e.data.id, r }), (err) => postMessage({ id: e.data.id, no: String((err && err.message) || err) }));';
+const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), w = new Worker(url); URL.revokeObjectURL(url);
+w.onmessage = (e) => { const q = BXW.wait.get(e.data.id); if (!q) return; BXW.wait.delete(e.data.id); clearTimeout(q.t); if (e.data.no !== undefined) q.no(new Error(e.data.no)); else q.ok(e.data.r); };
+w.onerror = () => { BXW.off = true; BXW.w = null; for (const q of BXW.wait.values()) { clearTimeout(q.t); q.no(new Error('worker')); } BXW.wait.clear(); }; return w;
+}
+function bxSend(m) {
+if (!BXR.on || m.last || BXW.off || typeof Worker !== 'function' || typeof document === 'undefined') return bxDo(m);
+try { if (!BXW.w) BXW.w = bxWorker(); } catch (e) { BXW.off = true; return bxDo(m); }
+return new Promise((ok, no) => { const id = ++BXW.n; BXW.wait.set(id, { ok, no, t: setTimeout(() => { BXW.wait.delete(id); no(new Error('no answer')); }, m.wait + 5000) }); BXW.w.postMessage({ id, m }); });
+}
+async function bxAsk(method, path, o = {}) { return bxSend({ url: BOXS.url + path, method, wait: BOXS.wait, last: o.last, body: o.body, lock: o.lock, open: o.open, headers: { ...(o.K ? { Authorization: 'Proof ' + o.K.proof } : {}), ...(o.from !== undefined ? { 'If-Match': String(o.from) } : {}) } }); }
+const bxNo = (r) => { const e = new Error('cloud ' + r.s + ' ' + ((r.j || {}).no || '')); e.status = r.s; return e; };
+async function boxGet(K, name, ver) {
+const r = await bxAsk('GET', '/b/' + K.id + '/' + name + (ver ? '?ver=' + ver : ''), { K, open: { key: K.lock, about: K.id + '/' + name } }); if (r.s === 404) { if (!ver) K.ver[name] = (r.j || {}).ver || 0; return null; } if (r.s !== 200) throw bxNo(r);
+if (r.text.length > 8000) await bxRest(); const o = JSON.parse(r.text); if (!ver) K.ver[name] = r.j.ver; return o;
+}
+async function boxPut(K, name, o, last) {
+await bxRest(last); const text = JSON.stringify(o), r = await bxAsk('PUT', '/b/' + K.id + '/' + name, { K, from: K.ver[name] || 0, lock: { key: K.lock, about: K.id + '/' + name, text }, last }); if (r.s === 409) return false; if (r.s !== 200) throw bxNo(r); K.ver[name] = r.j.ver; return true;
+}
+async function boxSync(K, name, mix) {
+for (let n = 0; n < BOXS.tries; n++) { const was = await boxGet(K, name), o = await mix(was); if (o === null || o === undefined) return was; if (await boxPut(K, name, o)) return o; await new Promise((r) => setTimeout(r, 100 + Math.random() * 300 * (n + 1))); }
+throw new Error('cloud busy');
+}
+async function boxList(K) { const r = await bxAsk('GET', '/b/' + K.id, { K }); if (r.s === 404) return []; if (r.s !== 200) throw bxNo(r); return r.j; }
+async function boxDrop(K, name) { await boxGet(K, name).catch(() => null); if (!K.ver[name]) return; const r = await bxAsk('DELETE', '/b/' + K.id + '/' + name, { K, from: K.ver[name] }); if (r.s !== 200 && r.s !== 409) throw bxNo(r); }
+
+async function leaveNote(o, keep) { const room = bxRnd(18), code = boxNew(), K = await boxKeys(code), r = await bxAsk('POST', '/n/' + room + '?keep=' + keep, { body: await bxLock(K.lock, room, o) }); if (r.s !== 200) throw bxNo(r); return room + '.' + code; }
+async function takeNote(link) { const [room, code] = String(link).split('.'); if (!/^[\w-]{24}$/.test(room) || !boxCode(code)) throw new Error('code'); const K = await boxKeys(code), r = await bxAsk('POST', '/n/' + room + '/take'); if (r.s === 404) return null; if (r.s !== 200) throw bxNo(r); return bxOpen(K.lock, room, r.j.data); }
+
+const PAIR = { name: 'ECDH', namedCurve: 'P-256' };
+async function pairNew() { const p = await crypto.subtle.generateKey(PAIR, true, ['deriveBits']); return { pub: bxOut(await crypto.subtle.exportKey('raw', p.publicKey)), own: bxOut(await crypto.subtle.exportKey('pkcs8', p.privateKey)) }; }
+async function pairLock(own, pub) { const k = await crypto.subtle.importKey('raw', await crypto.subtle.deriveBits({ name: 'ECDH', public: await crypto.subtle.importKey('raw', bxIn(pub), PAIR, false, []) }, own, 256), 'HKDF', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info: bxText('strike seal') }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function sealTo(pub, o) { const e = await crypto.subtle.generateKey(PAIR, true, ['deriveBits']), my = bxOut(await crypto.subtle.exportKey('raw', e.publicKey)); return my + '.' + (await bxLock(await pairLock(e.privateKey, pub), my + pub, o)); }
+async function unseal(pair, s) { const i = s.indexOf('.'), my = s.slice(0, i); return bxOpen(await pairLock(await crypto.subtle.importKey('pkcs8', bxIn(pair.own), PAIR, false, ['deriveBits']), my), my + pair.pub, s.slice(i + 1)); }
+
+
+
+
+
+
+
+
+
+
+
+
+const OWN_KEYS = { cr: 0, dc: null, sg: null, rq: null, rj: null, cb: 0, kp: null };
+const OWN_START = 1000;
+const pairOf = (a, none) => (Array.isArray(a) && a.length === 2 ? a : [none, none]);
+
+function gameSplit(st, ids, hs = 0, played = [0, 0]) {
+const world = { ...st }, own = {},
+mine = (list, k, s) => (list || []).filter((a) => a[k] === s);
+for (const s of [0, 1]) {
+if (!ids[s]) continue; const O = own[ids[s]] = { v: st.v, run: st.run || 0, t: st.t, n: Math.round(played[s] || 0) };
+for (const k in OWN_KEYS) O[k] = pairOf(world[k], OWN_KEYS[k])[s]; O.sk = pairOf(world.sk, [0, {}])[s === hs ? 0 : 1] || [0, {}];
+O.extra = mine(world.extra, 7, s).map((a) => { a = a.slice(); a[7] = 0; return a; }); O.fv = mine(world.fv, 6, s).map((a) => { a = a.slice(); a[6] = 0; return a; }); O.pl = (world.pl || [])[s] || [];
+}
+for (const k in OWN_KEYS) if (k in world) delete world[k]; delete world.sk; delete world.pl; world.seats = ['', '']; world.extra = (world.extra || []).filter((a) => a[7] !== 0 && a[7] !== 1); world.fv = (world.fv || []).filter((a) => a[6] !== 0 && a[6] !== 1);
+return { world, own };
+}
+
+function gameJoin(world, ids, own, names = ['', ''], hs = 0) {
+const st = JSON.parse(JSON.stringify(world)), O = [0, 1].map((s) => { const o = ids[s] && own[ids[s]]; return o && (o.run || 0) === (world.run || 0) ? JSON.parse(JSON.stringify(o)) : null; }), fresh = O.map((o, s) => !!ids[s] && !o);
+for (const k in OWN_KEYS) { const a = O.map((o, s) => (o && o[k] !== undefined ? o[k] : k === 'cr' ? OWN_START : OWN_KEYS[k])); st[k] = OWN_KEYS[k] === null && a[0] === null && a[1] === null ? null : a; }
+const sk = O.map((o) => (o && o.sk) || [0, {}]); st.sk = hs ? [sk[1], sk[0]] : sk; st.pl = O.map((o) => (o && o.pl) || []); st.seats = [0, 1].map((s) => (ids[s] ? names[s] || '' : ''));
+O.forEach((o, s) => { if (!o) return; st.extra = st.extra.concat((o.extra || []).map((a) => { a = a.slice(); a[7] = s; return a; })); st.fv = st.fv.concat((o.fv || []).map((a) => { a = a.slice(); a[6] = s; return a; })); st.t = Math.max(st.t || 0, o.t || 0); });
+return { st, fresh };
+}
+function ownMix(a, b) { if (!a) return b; if (!b) return a; if ((a.run || 0) !== (b.run || 0)) return (a.run || 0) > (b.run || 0) ? a : b; if ((a.n || 0) !== (b.n || 0)) return (a.n || 0) > (b.n || 0) ? a : b; return (a.t || 0) >= (b.t || 0) ? a : b; }
+function worldMix(a, b, mix) { if (!a) return b; if (!b) return a; if ((a.run || 0) !== (b.run || 0)) return (a.run || 0) > (b.run || 0) ? a : b; const w = mix(a, b); return gameSplit(w, ['', '']).world; }
+
+
+const LIST_MOST = 8;
+function listMix(a, b) {
+const L = {}; for (const id of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) { const p = (a || {})[id], q = (b || {})[id]; L[id] = !p ? q : !q ? p : { ...((p.t || 0) >= (q.t || 0) ? { ...q, ...p } : { ...p, ...q }), out: Math.max(p.out || 0, q.out || 0) || undefined, in: Math.max(p.in || 0, q.in || 0), first: p.first || q.first || undefined }; } return L;
+}
+const listIn = (L) => Object.keys(L || {}).filter((id) => !(L[id].out >= L[id].in)).sort((x, y) => (L[x].in || 0) - (L[y].in || 0) || (x < y ? -1 : 1));
+
+function listOut(L, id, t) { const p = L[id] || {}; return { ...L, [id]: { ...p, out: Math.max(t, p.in || 0), t: Math.max(t, (p.t || 0) + 1) } }; }
+function listAdd(L, id, p, by, t) { const was = (L || {})[id] || {}; t = Math.max(t, (was.out || 0) + 1, (was.t || 0) + 1); if (listIn(L).length >= LIST_MOST && !listIn(L).includes(id)) return null; return { ...L, [id]: { ...(L || {})[id], ...p, in: t, by: by || '', first: !by || ((L || {})[id] || {}).first || undefined, out: undefined, t } }; }
+const listMayOut = (L, me, id) => me === id || !!(L[me] && L[me].first);
+
+
+
+
+
+
+
+
+
+
+
+
+
+const ME_KEY = 'strike.v4.me', INVITE_KEEP = 86400, BOXK = new Map();
+const keysOf = async (code) => { if (!BOXK.has(code)) BOXK.set(code, await boxKeys(code)); return BOXK.get(code); };
+const meGet = () => lsGet(ME_KEY), gamesGet = () => (meGet() || {}).games || {};
+function mePut(M) { if (!storageWorks()) throw new Error('not kept'); if (!lsTry(ME_KEY, M)) throw new Error('no room'); return M; }
+const gamesPut = (games) => mePut({ ...meGet(), games });
+const gameName = (L) => listIn(L).map((id) => L[id].name).join(' + ');
+async function meNew(name, later) { const pair = await pairNew(); const M = meGet() || mePut({ code: boxNew(), id: bxRnd(9), name, pair, games: {} }); if (!later) await meSync(); return M; }
+
+
+function gamesMix(a, b) { const o = {}; for (const g of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) { const p = (a || {})[g], q = (b || {})[g]; o[g] = !p ? q : !q ? p : (p.n || 0) !== (q.n || 0) ? ((p.n || 0) > (q.n || 0) ? p : q) : p.out ? p : q.out ? q : (p.code || '') >= (q.code || '') ? p : q; } return o; }
+async function meSync() {
+const M = meGet(); if (!M) return null; const K = await keysOf(M.code), mine = gamesGet();
+const o = await boxSync(K, 'me', (was) => { const n = { id: M.id, name: M.name, pair: M.pair, games: gamesMix(was && was.games, mine) }; return was && JSON.stringify(n) === JSON.stringify(was) ? null : n; }); gamesPut(gamesMix(o.games, gamesGet())); return o;
+}
+async function meJoin(code) { const K = await keysOf(code), o = await boxGet(K, 'me'); if (!o) return null; return mePut({ code, id: o.id, name: o.name, pair: o.pair, games: gamesMix(o.games, {}) }); }
+function gameKeep(g, code) { const G = gamesGet(), was = G[g] || {}; if (was.code === code && !was.out) return; gamesPut({ ...G, [g]: { code, n: (was.n || 0) + 1 } }); }
+function gameGone(g) { const G = gamesGet(); gamesPut({ ...G, [g]: { code: '', out: 1, n: ((G[g] || {}).n || 0) + 1 } }); }
+const mineNow = () => { const M = meGet(); return { name: M.name, pub: M.pair.pub }; };
+
+class GameOver extends Error { constructor() { super('out of this game'); this.out = true; } }
+
+
+async function withGame(g, f, how) {
+const M = meGet(); for (let n = 0; n < 4; n++) {
+const G = gamesGet()[g]; if (!G || G.out) throw new GameOver(); const K = await keysOf(G.code), t0 = performance.now(), asked = how === true && t0 - (K.mvT || -1e9) < 30000 ? null : boxGet(K, 'moved'), did = how === 'first' ? null : Promise.resolve().then(() => f(K, M)).then((v) => [v], (e) => [null, e]), mv = asked && (await asked.catch(async (e) => { await did; throw e; })); if (asked && !mv) K.mvT = t0;
+if (mv) { await did; const s = mv.to[M.id]; if (!s) { gameGone(g); throw new GameOver(); } gameKeep(g, (await unseal(M.pair, s)).code); meSync().catch(() => 0); continue; }
+if (!did) return f(K, M); const [v, e] = await did; if (e) throw e; return v;
+}
+throw new Error('moving');
+}
+async function gameNew(g = bxRnd(9), code = boxNew()) {
+const M = meGet(), K = await keysOf(code); await boxSync(K, 'players', (was) => listAdd(was || {}, M.id, mineNow(), '', Date.now())); gameKeep(g, code); await meSync(); return g;
+}
+const gameInvite = (g) => withGame(g, async (K) => leaveNote({ g, code: gamesGet()[g].code, by: meGet().id }, INVITE_KEEP), 'first');
+async function gameAccept(link, later) {
+const M = mePut(meGet()), o = await takeNote(link); if (!o) return null; gameKeep(o.g, o.code); let full = false;
+await withGame(o.g, (K) => boxSync(K, 'players', (was) => { const L = was || {}; full = false; if (listIn(L).includes(M.id)) return null; const n = listAdd(L, M.id, mineNow(), o.by, Date.now()); full = !n; return n; }));
+if (full) { gameGone(o.g); throw new Error('full'); } if (!later) await meSync(); return o.g;
+}
+const gamePlayers = (g) => withGame(g, (K) => boxGet(K, 'players'));
+async function gameLeave(g) { const M = meGet(); await withGame(g, (K) => boxSync(K, 'players', (L) => listOut(L, M.id, Date.now()))); gameGone(g); await meSync(); }
+
+async function gameMove(g, out) {
+return withGame(g, async (K, M) => {
+let L = await boxGet(K, 'players'); if (out && !listMayOut(L, M.id, out)) throw new Error('not yours to do'); if (out) L = listOut(L, out, Date.now()); if (listIn(L).some((id) => !L[id].pub)) throw new Error('not all here yet');
+
+const code = boxNew(), N = await keysOf(code), to = {}, took = {}; for (const id of listIn(L)) to[id] = await sealTo(L[id].pub, { code });
+const copy = async () => { for (const f of await boxList(K)) if (f.name !== 'moved' && f.name !== 'players' && took[f.name] !== f.ver) { const o = await boxGet(K, f.name); if (o) { await boxGet(N, f.name); await boxPut(N, f.name, o); took[f.name] = f.ver; } } };
+await boxPut(N, 'players', L); await copy(); K.ver.moved = 0; if (!(await boxPut(K, 'moved', { to }))) throw new Error('moving'); await copy();
+gameKeep(g, code); await meSync(); return code;
+}, 'first');
+}
+const gameOut = (g, id) => gameMove(g, id), gameFresh = (g) => gameMove(g, '');
+
+const seatIds = (st) => (Array.isArray(st.ids) && st.ids.length === 2 ? st.ids : ['', '']);
+const battleMix = (was, now, mix) => dnMix(was, now) || ({ world: worldMix((was || {}).world, now.world, mix), own: ownsMix(now.own, (was || {}).own) });
+
+
+
+function dnMix(a, b) { const x = a && a.world, y = b && b.world; if (!x || !y || !x.dn === !y.dn) return null; const [d, o] = x.dn ? [x, b] : [y, a]; return (o.world.bv || 0) > (d.bv || 0) ? { world: o.world, own: { ...o.own } } : null; }
+const SWAPS = 'x-s';
+function ownsMix(now, was) {
+const N = now || {}, W = was || {}, hi = ownMix(N[SWAPS], W[SWAPS]), turn = (O) => {
+const m = O[SWAPS], k = hi && m && (m.run || 0) === (hi.run || 0) ? m.n : 0; if (!hi || !((hi.n - k) & 1)) return O;
+const x = O[hi.a], y = O[hi.b], of = (o) => (o && (o.run || 0) === (hi.run || 0) ? o : null), not = (o) => (of(o) ? null : o), r = { ...O }; for (const [p, o] of [[hi.a, ownMix(of(y), not(x))], [hi.b, ownMix(of(x), not(y))]]) if (o) r[p] = o; else delete r[p]; return r; };
+const A = turn(N), own = { ...turn(W) }; for (const id in A) own[id] = ownMix(A[id], own[id]); return own;
+}
+async function battleSend(g, map, st, hs, played, mix) { const r = gameSplit(st, seatIds(st), hs, played); delete r.world.ids; await withGame(g, (K) => boxSync(K, 'battle/' + map, (was) => battleMix(was, r, mix))); }
+async function battleTake(g, map, ids, names, hs) { return withGame(g, async (K) => { const B = await boxGet(K, 'battle/' + map); if (!B) return null; const r = gameJoin(B.world, ids, B.own, names, hs); r.st.ids = ids.slice(); return r; }); }
+
+
+
+
+const oldId = async (secret, what) => (await boxFrom(secret, 'id ' + what)).slice(0, 12);
+const LOST = 'x-';
+
+const KEPT = {};
+async function sendOrKeep(g, map, st, p, mix) { try { await battleSend(g, map, st, 0, [p, p], mix); } catch (e) { if (e.status !== 413) throw e; (KEPT[g] || (KEPT[g] = {}))[map] = st; } }
+class Taken extends Error { constructor() { super('taken'); } }
+async function familyMove(secret, crew, name, saves, mix, claim) {
+const all = crew.split('+'), ids = {}; for (const n of all) ids[n] = await oldId(secret, 'player ' + n); if (!all.includes(name)) throw new Error('not of this game');
+let M = meGet(); if (!M) { M = { code: boxNew(), id: ids[name], name, pair: await pairNew(), games: {} }; mePut(M); } const g = await oldId(secret, 'game ' + crew), code = await boxFrom(secret, crew), old = ids[name]; ids[name] = M.id;
+const had = !!gamesGet()[g]; if (!had) gameKeep(g, code);
+await withGame(g, (K) => boxSync(K, 'players', (was) => { let L = was || {}; const now = Date.now(); if (claim && !had && L[old] && (L[old].pub || (L[old].as && L[old].as !== M.id))) throw new Taken(); for (const n of all) if (n !== name && !L[ids[n]]) L = listAdd(L, ids[n], { name: n, pub: '' }, '', now + all.indexOf(n)); if (old !== M.id && (L[old] || claim)) L = { ...L, [old]: { name, pub: '', in: now, first: true, ...L[old], as: M.id, out: Math.max(now, (L[old] || {}).in || 0) } }; return (L[M.id] || {}).pub ? L : listAdd(L, M.id, mineNow(), '', now + all.indexOf(name)); }), claim ? 'first' : undefined).catch((e) => { if (claim && !had && (e instanceof Taken || e.out)) { const G = { ...gamesGet() }; delete G[g]; gamesPut(G); throw new Taken(); } throw e; });
+const L = await withGame(g, (K) => boxGet(K, 'players')), who = (n) => { const id = ids[n]; return !id ? '' : (L[id] || {}).as || id; };
+for (const map in saves) { const st = JSON.parse(JSON.stringify(saves[map])); { const n = pairOf(st.seats, '').slice(), free = all.filter((q) => !n.includes(q)); for (const s of [0, 1]) if (!n[s] && free.length === 1 && (all.length > 1 || !s)) n[s] = free.shift(); st.ids = n.map((q, s) => (q ? who(q) : all.length > 1 && !n[0] && !n[1] ? LOST + s : '')); }
+if (st.ids[0] && st.ids[0] === st.ids[1]) st.ids[1] = ''; const p = Math.round(st.elapsed || 0); await sendOrKeep(g, map, st, p, mix); }
+if (old !== M.id) await withGame(g, async (K) => { for (const f of await boxList(K)) if (f.name.startsWith('battle/')) await boxSync(K, f.name, (B) => { if (!B || !B.own[old]) return null; const own = { ...B.own, [M.id]: ownMix(B.own[M.id], B.own[old]) }; delete own[old]; return { ...B, own }; }); });
+await meSync(); return g;
+}
+const progressSync = (g, p, mix) => withGame(g, (K) => boxSync(K, 'progress', (was) => (was ? mix(was, p) : p)));
+
+
+
+
+
+
+
+
+
+
+const GM = { on: false, back: false, stay: 60, played: {}, lt: 0, names: {}, pull: 0 };
+
+{ const q = /[?&]box=(http:\/\/127\.0\.0\.1:\d+)(?:&|$)/.exec(location.search), w = /[?&]games=([01]|back)(&|$)/.exec(location.search); if (q) BOXS.url = q[1]; else if (location.origin === 'https://squatchfighter.github.io' && !navigator.webdriver && !(w && w[1] === '0')) BOXS.url = BOXS.live; let went = null; try { went = localStorage.getItem('strike.v4.went'); } catch (e) { /* a private window */ } GM.back = BOXS.back || !!(w && w[1] === 'back'); GM.on = !!BOXS.url && (!q || !!(w && w[1] !== '0')) && !(GM.back && went); GM.move = BOXS.move || !!(q && !/[?&]move=0(&|$)/.test(location.search)); }
+
+
+function gmHold() { let k = null; try { k = JSON.parse(localStorage.getItem('strike.v1.cloud')); } catch (e) { /* none, or a private window */ } if (GM.on && !GM.move && !GM.back && k && k.token && !localStorage.getItem('strike.v4.moved')) { GM.on = false; BOXS.url = ''; } return !GM.on; }
+gmHold();
+const gmCrew = (c) => typeof c === 'string' && c.startsWith('G~'), gmId = () => currentCrew().slice(2), gmLive = () => GM.on && gmCrew(currentCrew()) && !!meGet();
+const gmHas = (c) => GM.on && gmCrew(c) && !!(gamesGet()[c.slice(2)] || {}).code;
+const gmLabel = (c) => GM.names[c.slice(2)] || lsGet('strike.v4.list.' + c.slice(2)) || 'GAME';
+async function gmList(g) { const L = await gamePlayers(g), n = gameName(L); GM.names[g] = n; lsSet('strike.v4.list.' + g, n); return L; }
+
+const gmFile = (id) => mapCloud(id).split('/')[1], gmStashKey = (f, g) => 'strike.v4.own.' + (g || gmId()) + '.' + f, gmStash = (id, f, g) => lsGet(gmStashKey(f || gmFile(id), g)) || {};
+function gmPut1(id, own, f, g) { lsSet(gmStashKey(f || gmFile(id), g), ownsMix(own, gmStash(id, f, g))); }
+const gmIds = () => campaign.ids || (campaign.ids = ['', '']), gmHost = () => seatOf(0), gmPlayed = () => gmIds().map((p) => (GM.played[p] || {}).n || 0);
+const gmSplit = (st) => { const r = gameSplit(st, seatIds(st), st.hs || 0, st.pn || [0, 0]); if (st.sw) r.own[SWAPS] = st.sw; for (const k of ['ids', 'hs', 'pn', 'nb', 'sw']) delete r.world[k]; return r; };
+function gmMark(st) { if (st && gmLive()) { if (campaign.byself && !st.won && !((st.elapsed || 0) > 20)) st.nb = 1; st.ids = gmIds().slice(); st.hs = gmHost(); st.pn = gmPlayed(); if (campaign.sw) st.sw = campaign.sw; } return st; }
+
+function gmOpen(st) {
+if (!st || !gmLive()) return st; const me1 = meGet().id, r = gmSplit(st); gmPut1(st.id, r.own); return gmMine(st.id, r.world, seatIds(st)[1] === me1 ? 1 : 0);
+}
+function gmMine(id, world, s) { const me1 = meGet().id, ids = s ? ['', me1] : [me1, ''], j = gameJoin(world, ids, gmStash(id), s ? ['', cleanName(myName())] : [cleanName(myName()), ''], s); j.st.ids = ids; j.st.hs = s; j.st.pn = ids.map((p) => (gmStash(id)[p] || {}).n || 0); if (j.fresh[s]) j.st.nf = 1; { const w = gmStash(id)[SWAPS]; if (w && (w.run || 0) === (world.run || 0)) j.st.sw = w; } return j.st; }
+function gmStart(st) {
+campaign.byself = !!(st ? st.nb : campaign.fresh); campaign.sw = gmLive() && st && st.sw ? st.sw : undefined;
+GM.played = {}; if (!gmLive() || role === 'guest') return; const me1 = meGet().id, s = seatOf(0); campaign.ids = s ? ['', me1] : [me1, '']; GM.played[me1] = { n: st && st.pn ? st.pn[s] || 0 : 0 }; if (campaign.seats) campaign.seats[1 - s] = '';
+if (st && st.nf && campaign.mode !== 'survival') { const h = (s && world.home2) || world.home; freeSquad(s, h.x, h.y); }
+}
+function gmTick(dt) { if (!campaign || !campaign.ids || !gmLive()) return; for (const pi of [0, 1]) if (players[pi].active) { const p = campaign.ids[seatOf(pi)]; if (p) (GM.played[p] || (GM.played[p] = { n: 0 })).n += dt; } }
+
+function gmSeatEmpty(s) {
+const p = gmIds()[s]; if (!p) return; const r = gmSplit(captureState()); gmPut1(campaign.id, r.own[p] ? { [p]: r.own[p] } : {}); campaign.ids[s] = ''; if (campaign.seats) campaign.seats[s] = '';
+friendUnitsOff(s); for (const k of FR_SEAT) if (k !== 'cr' && frTwo(campaign[FR_LIVE[k]])) campaign[FR_LIVE[k]][s] = typeof campaign[FR_LIVE[k]][s] === 'number' ? 0 : null; if (PLT.o && PLT.o[s]) PLT.o[s] = {};
+}
+function gmSeatFill(s, p, name, pi) {
+const o = gmStash(campaign.id)[p], O = o && (o.run || 0) === (campaign.run || 0) ? o : null; campaign.ids[s] = p; if (!campaign.seats) campaign.seats = ['', '']; campaign.seats[s] = cleanName(name); GM.played[p] = { n: O ? O.n || 0 : 0 };
+if (!campaign.credits) campaign.credits = [START_CREDITS, START_CREDITS]; campaign.credits[s] = O ? O.cr : START_CREDITS; const P = players[pi]; P.score = P.lastScore = O ? (O.sk || [0])[0] || 0 : 0; P.kills = O ? Object.assign({}, (O.sk || [0, {}])[1]) : {};
+if (!O) { if (campaign.mode !== 'survival') { const h = (s && world.home2) || world.home; freeSquad(s, h.x, h.y); } return; }
+for (const k of FR_SEAT) if (k !== 'cr' && O[k] !== null && O[k] !== undefined && O[k] !== 0) { const f = FR_LIVE[k]; if (!frTwo(campaign[f])) campaign[f] = k === 'cb' ? [0, 0] : [null, null]; campaign[f][s] = O[k]; }
+for (const a of O.extra || []) { const b = a.slice(); b[7] = s; putUnit(unpackExtra(b)); } unpackFleet((O.fv || []).map((a) => { const b = a.slice(); b[6] = s; return b; }));
+if (PLT.o) { PLT.o[s] = {}; for (const a of O.pl || []) if (a[0] >= 0 && a[0] <= PLT.n) Object.assign(pltO(s, a[0]), { kind: a[1], x: a[2], y: a[3], peak: a[4], done: !!a[5], had: !!a[6], t: time }); }
+}
+const gmBring = (id) => { if (!gmLive()) return undefined; const st = mapGet(id), own = st && st.ids ? gmSplit(st).own : {}; const M = ownsMix(own, gmStash(id)), o = M[meGet().id]; return o && M[SWAPS] ? { ...o, sw: M[SWAPS] } : o || undefined; };
+function gmJoin(p, name, own) {
+clearTimeout(GM.lt); if (!gmLive() || !campaign || !p) return; const s = 1 - seatOf(0); if (own) { const w = own.sw; delete own.sw; if (gmSwaps(w) > gmSwaps(campaign.sw)) { gmPut1(campaign.id, { [p]: own, [SWAPS]: w }); autosave(true); startMap(campaign.id, { noBrief: true }); return; } gmPut1(campaign.id, { [p]: own, ...(w ? { [SWAPS]: w } : {}) }); }
+if (gmIds()[s] === p) return; gmSeatEmpty(s); gmSeatFill(s, p, name, 1); players[1].seat = s; autosave(true);
+}
+function gmGone() {
+if (!gmLive() || !campaign) return; clearTimeout(GM.lt); const c = campaign, go = () => { if (campaign !== c || NET.connected || !gmLive()) return; const mine = gmIds().indexOf(meGet().id); if (mine < 0) return; gmSeatEmpty(1 - mine); autosave(true); }; if (NET.leaving) go(); else GM.lt = setTimeout(go, GM.stay * 1000);
+}
+
+const gmName = (name) => { const m = /^(G~[\w-]+)\/(.+)$/.exec(name); return GM.on && m ? { g: m[1].slice(2), f: m[2] } : null; };
+const gmBoth = (id, st, f, g) => { const r = gmSplit(st); return { world: r.world, own: ownsMix(r.own, gmStash(id, f, g)) }; };
+const GM_ALL = { progress: (a, b) => mergeProgress(a, b), world: (a, b) => mergeWorlds(a, b) };
+const gmLinkName = (n) => GM.on && gmLive() && n.startsWith('link/');
+const gmLinkGet = (n) => withGame(gmId(), (K) => boxGet(K, n), true), gmLinkPut = async (n, o, last) => ((await withGame(gmId(), (K) => boxPut(K, n, o, last), true)) ? 'ok' : 'conflict');
+async function gmGet(q) { return GM_ALL[q.f] ? withGame(q.g, (K) => boxGet(K, q.f)) : null; }
+
+async function gmFetch(id) {
+const g = gmId(), B = await withGame(g, (K) => boxGet(K, 'battle/' + gmFile(id))); if (!B || g !== gmId() || gmFar(id, B)) return false; return gmTake(id, B); }
+
+function gmFar(id, B) { const n = mapCloud(id), far = !!B && isFar(B.world), o = far && B.own[meGet().id]; if (!far) { CLOUD_FAR.delete(n); return false; } CLOUD_FAR.add(n); farBeside(id, { ...B.world, cr: [0, 1].map(() => (o && o.cr) || 0) }); return true; }
+function gmTake(id, B) {
+
+let st = mapGet(id); const me1 = meGet().id; if (st && st.nb && !st.won && !((st.elapsed || 0) > 20) && B.world && (st.run || 0) > (B.world.run || 0) && (B.world.won || (B.world.elapsed || 0) > 20)) { st = null; const S = gmStash(id), o = S[me1]; if (o && (o.run || 0) > (B.world.run || 0)) { delete S[me1]; lsSet(gmStashKey(gmFile(id)), S); } }
+const L = st ? gmBoth(id, st) : { world: null, own: gmStash(id) }, M = battleMix(B, L, mergeStates), mine = L.own[me1], cur = M.own[me1]; if (st && st.dn && !M.world.dn) lsSet(gmStashKey(gmFile(id)), M.own); else gmPut1(id, M.own); gmLook(id, M);
+
+const later = !L.world || (B.world.t || 0) > (L.world.t || 0) || (!!cur && (!mine || (cur.run || 0) !== (mine.run || 0) || (cur.n || 0) > (mine.n || 0))) || (!!st && gmSwaps(M.own[SWAPS], M.world.run) !== gmSwaps(st.sw, M.world.run)) || (!!st && !!st.dn && !M.world.dn); if (!later) return false;
+lsSet(mapBase(id) + (M.world.dn || FAR.has(mapBase(id)) ? HERE : ''), Object.assign({ sv: SAVE_PAGE + '-' + ++saveNo }, gmMine(id, M.world, st && seatIds(st)[1] === me1 ? 1 : 0))); return true;
+}
+
+
+
+const lostOf = (own) => [0, 1].map((s) => own[LOST + s]).filter((o) => o && !o.to);
+function gmLook(id, M) { if (role === 'solo' && lostOf(M.own).length === 2) GM.seat = { g: gmId(), id, own: [M.own[LOST + 0], M.own[LOST + 1]] }; else if (GM.seat && GM.seat.id === id && GM.seat.g === gmId()) GM.seat = null; }
+const ownAdd = (o, had, run) => { const r = JSON.parse(JSON.stringify(o)); delete r.to; r.run = run; r.n = Math.max(o.n || 0, (had || {}).n || 0) + 1; r.t = Math.max(o.t || 0, (had || {}).t || 0); if (had && (had.run || 0) === run) { r.cr = (r.cr || 0) + Math.max(0, (had.cr || 0) - OWN_START); r.sk = [((r.sk || [0])[0] || 0) + ((had.sk || [0])[0] || 0), (r.sk || [0, {}])[1]]; } return r; };
+async function gmPick(q, s) {
+const me1 = meGet().id, L = await gmList(q.g), rest = Object.keys(L).filter((i) => i !== me1 && L[i].first && !L[i].as), other = rest.length === 1 ? rest[0] : ''; if (!L[me1] || !L[me1].first) return false;
+await withGame(q.g, (K) => boxSync(K, 'battle/' + gmFile(q.id), (B) => { if (!B || lostOf(B.own).length < 2) return null; const run = B.world.run || 0, own = { ...B.own }, mine = own[LOST + s], his = own[LOST + (1 - s)], sign = (o, to) => ({ ...o, to, n: (o.n || 0) + 1e9, extra: [], fv: [], pl: [], cr: 0 });
+own[me1] = ownAdd(mine, own[me1], run); own[LOST + s] = sign(mine, me1); if (other) { own[other] = ownAdd(his, own[other], run); own[LOST + (1 - s)] = sign(his, other); } return { ...B, own }; }));
+GM.seat = null; if (gmId() !== q.g || role !== 'solo') return true; const c = campaign, on = c && c.id === q.id; if (on) c.old = true; const t = titleOpen; if ((await gmFetch(q.id)) && on && campaign === c) { startMap(q.id, { noBrief: true }); if (t) openTitle(); } else if (on && campaign === c) c.old = false; return true;
+}
+
+
+const gmSwaps = (w, run) => (w && (run === undefined || (w.run || 0) === (run || 0)) ? w.n : 0);
+function gmTurnOf(id) { const S = gmLive() ? gmStash(id) : {}, a = (S[LOST + 0] || {}).to, b = (S[LOST + 1] || {}).to; return a && b && a !== b && [a, b].includes(meGet().id) ? [a, b] : null; }
+async function gmTurn(id) {
+const g = gmId(), T = gmTurnOf(id), c = campaign; if (!T || role !== 'solo' || !c || c.id !== id) return false; autosave(true); const st = mapGet(id), L = st ? gmBoth(id, st) : { world: null, own: gmStash(id) };
+await withGame(g, (K) => boxSync(K, 'battle/' + gmFile(id), (B) => { if (!B) return null; const M = battleMix(B, L, mergeStates), run = M.world.run || 0; return { ...M, own: ownsMix({ [SWAPS]: { n: gmSwaps(M.own[SWAPS], run) + 1, run, a: T[0], b: T[1], t: Date.now(), to: 1 } }, M.own) }; }), 'first');
+if (gmId() !== g || role !== 'solo' || campaign !== c) return true; c.old = true; const t = titleOpen; if (await gmFetch(id)) { startMap(id, { noBrief: true }); if (t) openTitle(); } else c.old = false; return true;
+}
+async function gmAskSeat() {
+const q = GM.seat; if (!q || role !== 'solo' || GM.ask.length) return; const L = await gmList(q.g).catch(() => null); if (L && L[meGet().id] && L[meGet().id].first && GM.seat === q && gmId() === q.g && $('camp').hidden) gsSeat(q);
+}
+
+
+async function gmEnter(g, on) {
+let p = null, B = null, said = 'CLOUD OK'; gmList(g).catch(() => 0);
+try { [p, B] = await withGame(g, async (K) => { const p = await boxGet(K, 'progress'), L = lsGet('strike.v2.G~' + g + '.progress'), last = ((p && L ? mergeProgress(L, progOut(p)) : p || L) || {}).last || 1, B = await boxGet(K, 'battle/' + gmFile(last)); return [p, B && [last, B]]; }); } catch (e) { if (e.out) return false; said = 'OFFLINE'; }
+if (on && !on()) return null; if (campaign) autosave(true);
+setCrew('G~' + g); if (typeof progCache !== 'undefined') progCache = null; if (p) takeProgress(p); const far = B && gmFar(...B); if (B && !far) gmTake(...B); cloudState.status = said; startMap(loadProgress().last || 1, { noBrief: true }); if (far && campaign.id === B[0]) { if (campaign.dn && campaign.elapsed < 1 && campaign.fresh) farAnew({ ...B[1].world, cr: [0, 1].map(() => (B[1].own[meGet().id] || {}).cr || 0) }); else gmFar(...B); } setTimeout(gmAskSeat, 300); return true;
+}
+
+async function gmPull(id) {
+if (role === 'guest') return; const c = campaign, young = () => campaign === c && c && !players[1].active && Date.now() - c.t0 < 45000;
+try {
+const p = await cloudGet(cloudName('progress')); if (p) takeProgress(p); const last = loadProgress().last; if (young() && c.fresh && last && last !== id) { await gmFetch(last); if (young()) { c.old = true; startMap(last, { noBrief: true }); if (titleOpen) openTitle(); } return; }
+autosave(false); if (await gmFetch(id)) { if (young()) { c.old = true; startMap(id, { noBrief: true }); if (titleOpen) openTitle(); } else if (campaign === c && c) applyDelta(mapGet(id)); }
+cloudState.status = 'CLOUD OK'; setTimeout(gmAskSeat, 300);
+} catch (e) { cloudState.status = 'OFFLINE'; }
+}
+
+
+const gmNone = (v) => v === undefined || v === null || v === 0 || v === '' || v === false || (typeof v === 'object' && Object.keys(v).length === 0);
+function gmCovers(M, L) {
+if ((M.run || 0) !== (L.run || 0) || (M.t || 0) !== (L.t || 0)) return false; for (const k of new Set([...Object.keys(M), ...Object.keys(L)])) { const a = M[k], b = L[k]; if (['sv', 'seats', 'v'].includes(k) || (gmNone(a) && gmNone(b))) continue; if (Array.isArray(a) && Array.isArray(b) ? a.length !== b.length || (k !== 'cells' && JSON.stringify(a.map((x) => JSON.stringify(x)).sort()) !== JSON.stringify(b.map((x) => JSON.stringify(x)).sort())) : JSON.stringify(a) !== JSON.stringify(b)) return false; }
+return true;
+}
+async function gmSync(q, data) {
+if (GM_ALL[q.f]) return withGame(q.g, (K) => boxSync(K, q.f, (was) => (was ? GM_ALL[q.f](was, data) : data))); await bxRest(); const L = gmBoth(data.id, data, q.f, q.g), f = 'battle/' + q.f;
+const M = await withGame(q.g, async (K) => {
+if (!K.all) K.all = {}; await bxRest(); if (K.ver[f] && K.all[f] === K.ver[f] && (await boxPut(K, f, L))) { K.all[f] = K.ver[f]; return L; }
+let all = false, far = false; const M = await boxSync(K, f, async (was) => { await bxRest(); far = !!was && isFar(was.world); if (far) { CLOUD_FAR.add('G~' + q.g + '/' + q.f); return null; } const M = battleMix(was, L, mergeStates); all = !was || gmCovers(M.world, L.world); return M; }); K.all[f] = all ? K.ver[f] : 0; return far ? null : M;
+});
+if (!M) return data; await bxRest(); gmPut1(data.id, M.own, q.f, q.g); return data;
+}
+async function gmPut(q, data) { if (CLOUD_FAR.has('G~' + q.g + '/' + q.f)) return; const G = gamesGet()[q.g]; if (!G || !G.code || !BOXK.has(G.code)) return; const K = BOXK.get(G.code), f = GM_ALL[q.f] ? q.f : 'battle/' + q.f; if (K.ver[f] === undefined) return; return boxPut(K, f, GM_ALL[q.f] ? data : gmBoth(data.id, data, q.f, q.g), true); }
+
+
+
+
+const MOVED_KEY = 'strike.v4.moved';
+async function gmOldCrew(c, C, what = 'both') {
+const old = async (n) => { if (what === 'here') return null; try { return await cloudGet(c.replace(/ /g, '_') + '/' + n); } catch (e) { if (/404/.test(e.message)) return null; throw e; } }; let prog, sl, here = {};
+const read = () => { const p = lsGet('strike.v2.' + c + '.progress'); sl = (p || {}).sl || ''; for (const m of MAPS) { const st = mapSave(lsGet('strike.v2.' + c + '.' + sl + MAPKN + m.id)) || mapSave(lsGet('strike.v2.' + c + '.' + (sl ? '' : 'old.') + MAPKN + m.id)); if (st && (!p || campHas(p, st))) here[m.id] = st; } return p; };
+const p0 = what === 'there' ? null : read(), p1 = await old('progress'), begun = p0 && (p0.won.length || p0.unlocked > 1 || Object.values(here).some((st) => st.won || (st.elapsed || 0) > 20)); prog = p1 && !begun ? p1 : p0 && p1 ? mergeProgress(p1, p0) : p0;
+if (p1 && !begun) here = {};
+if (!prog) return null; const ids = new Set([...Object.keys(here).map(Number), ...(prog.won || []), ...Object.keys(prog.pct || {}).map(Number), prog.last || 1]), saves = {};
+for (const id of ids) { let st = here[id] || null; const b = saveV(await old(MAPCL + id)); if (b && campHas(prog, b)) st = st ? mergeStates(b, st) : b; if (st && (st.won || (st.elapsed || 0) > 0)) saves[MAPCL + id] = st; } return { prog: progOut(prog), saves, begun: !!begun };
+}
+
+
+
+
+
+
+const NONAME = 'PLAYER', GM_LOST = LOST;
+GM.ask = [];
+function gmKeep(g) {
+for (const f in KEPT[g] || {}) { const st = KEPT[g][f], k = 'strike.v2.G~' + g + '.' + MAPKN + st.id; if (!lsGet(k)) lsTry(k, Object.assign(st, { hs: 0, pn: [Math.round(st.elapsed || 0), Math.round(st.elapsed || 0)] })); cloudState.status = 'CLOUD SAVE FAILED: cloud 413'; } delete KEPT[g];
+}
+const gmMoved = (c, o) => { if (o.g) gmKeep(o.g); lsSet(MOVED_KEY, { ...(lsGet(MOVED_KEY) || {}), [c]: o }); };
+function gmSort() {
+const me1 = cleanName(myName()), done = lsGet(MOVED_KEY) || {}, named = lsGet('strike.v1.named') || {}; return [...new Set([crewOf([me1]), ...(lsGet(CREWS_KEY) || [])])].filter((c) => typeof c === 'string' && c && !gmCrew(c) && c !== FR_CREW && !named[c] && !(done[c] && (done[c].all || done[c].no))).map((c) => { const n = c.split('+'); return [c, !n.includes(me1) ? 'ask' : me1 !== NONAME ? 'sure' : n.length === 1 ? 'own' : 'ask']; });
+}
+const gmBegun = (o) => !!o && (o.prog.won.length > 0 || Object.keys(o.saves).length > 0);
+
+const gmMore = (far, own) => gmBegun(far) && (!gmBegun(own) || far.prog.won.some((n) => !own.prog.won.includes(n)) || Object.keys(far.saves).some((k) => { const a = far.saves[k], b = own.saves[k]; return !b || (a.run || 0) !== (b.run || 0) || (a.elapsed || 0) > (b.elapsed || 0) + 60; }));
+async function gmOwn(key, o, was) {
+if (!meGet()) await meNew(cleanName(myName()), true); const M = meGet(); let g = ((lsGet(MOVED_KEY) || {})[key] || {}).g; if (!g || !gmHas('G~' + g)) { g = await gameNew(); gmMoved(key, { g, me: was }); }
+for (const map in o ? o.saves : {}) { const st = JSON.parse(JSON.stringify(o.saves[map])), n = pairOf(st.seats, ''), at = n[0] === was || (n[1] !== was && !n[0]) ? 0 : n[1] === was ? 1 : 0; st.ids = [0, 1].map((s) => (s === at ? M.id : n[s] || (st.cr && st.cr[s] > 0 && key.includes('+')) ? GM_LOST + s : '')); if (key.includes('+') && !n[0] && !n[1]) st.ids = [GM_LOST + 0, GM_LOST + 1]; await sendOrKeep(g, map, st, Math.round(st.elapsed || 0), mergeStates); }
+if (o) await withGame(g, (K) => boxSync(K, 'progress', (w) => (w ? mergeProgress(w, o.prog) : o.prog))); gmMoved(key, { g, me: was, all: true }); return g;
+}
+
+async function gmClaim(c, C, o, was) { if (!meGet()) await meNew(cleanName(myName()), true); try { return await familyMove(C.token, c, was, o.saves, mergeStates, true); } catch (e) { if (e instanceof Taken) return null; throw e; } }
+async function gmFamily() {
+const C = cloudCfg(); if (!GM.on || !GM.move || !C || role !== 'solo') return false; const me1 = cleanName(myName()); let any = false; GM.ask = [];
+for (const [c, how] of gmSort()) {
+if (how === 'sure') { const o = await gmOldCrew(c, C); if (!o) continue; const g = await familyMove(C.token, c, me1, o.saves, mergeStates); await withGame(g, (K) => boxSync(K, 'progress', (was) => (was ? mergeProgress(was, o.prog) : o.prog))); const L = await gmList(g); gmMoved(c, { g, me: me1, all: listIn(L).every((id) => L[id].pub) }); any = true; continue; }
+const here = await gmOldCrew(c, C, 'here'), own = here && here.begun ? here : null;
+if (how === 'own') { if (own) { await gmOwn(c, own, me1); any = true; } const far = await gmOldCrew(c, C, 'there'), k = own ? c + '*' : c, d = (lsGet(MOVED_KEY) || {})[k]; if (gmMore(far, own) && !(d && (d.no || d.all))) GM.ask.push({ key: k, c, o: far, me: me1 }); }
+else { const o = own || (c.split('+').includes(NONAME) ? await gmOldCrew(c, C, 'there') : null); if (gmBegun(o)) GM.ask.push({ key: c, c, o, me: c.split('+').includes(NONAME) ? NONAME : c.split('+').find((n) => n !== me1) }); }
+}
+
+{ const m = lsGet(MOVED_KEY) || {}; if (me1 === NONAME && m[NONAME] && m[NONAME].all && !m[NONAME + '*']) { const [far, own] = [await gmOldCrew(NONAME, C, 'there'), await gmOldCrew(NONAME, C, 'here')]; if (!GM.ask.some((q) => q.key === NONAME + '*')) { if (gmMore(far, own)) GM.ask.push({ key: NONAME + '*', c: NONAME, o: far, me: NONAME }); } } }
+
+if (!any && !GM.ask.length && !Object.values(gamesGet()).some((q) => q.code)) { const c = currentCrew(), o = await gmOldCrew(c, C, 'here'); await gmOwn(c, o, me1); any = true; }
+if (any) await meSync(); return any;
+}
+async function gmAnswer(q, mine) {
+if (!mine) { gmMoved(q.key, { no: 1 }); GM.ask = GM.ask.filter((a) => a !== q); if (!GM.ask.length && !Object.values(gamesGet()).some((a) => a.code)) { const g = await gmOwn(crewOf([cleanName(myName())]), null, cleanName(myName())); await meSync(); return g; } return null; }
+const C = cloudCfg(), pair = q.c.includes('+') && q.me === NONAME; let g = pair ? await gmClaim(q.c, C, q.o, q.me) : null;
+if (g) { await withGame(g, (K) => boxSync(K, 'progress', (was) => (was ? mergeProgress(was, q.o.prog) : q.o.prog))); await gmList(g); gmMoved(q.key, { g, me: q.me, all: true }); } else g = await gmOwn(q.key, q.o, q.me);
+GM.ask = GM.ask.filter((a) => a !== q); await meSync(); return g;
+}
+
+
+
+const GM_WENT = 'strike.v4.went';
+async function gmBack() {
+gmMend(); const moved = lsGet(MOVED_KEY) || {}, cur = currentCrew(), put = []; let over = ''; autosave(false);
+for (const c in moved) {
+const g = moved[c].g; if (!g || c.endsWith('*') || !gmHas('G~' + g)) continue; const names = c.split('+'), L = await gmList(g), own = !L[meGet().id] || !Object.values(L).some((p) => names.includes(p.name) && p.as) && Object.keys(L).length < names.length, id = (n, s) => { if (moved[c].me ? n === moved[c].me : n === cleanName(myName())) return meGet().id; const i = Object.keys(L).find((i) => L[i].first && L[i].name === n); return i ? L[i].as || i : own ? GM_LOST + s : ''; }, mine = lsGet('strike.v2.G~' + g + '.progress'), p1 = await withGame(g, (K) => boxGet(K, 'progress'));
+const was = lsGet('strike.v2.' + c + '.progress'), sl = (was || {}).sl || '', p = mergeProgress(was, progOut(p1 && mine ? mergeProgress(p1, mine) : p1 || mine)), nos = new Set(); for (const f of await withGame(g, (K) => boxList(K))) { const m = f.name.startsWith('battle/' + MAPCL) && /^\d+$/.exec(f.name.slice(7 + MAPCL.length)); if (m) nos.add(+m[0]); }
+for (const m of MAPS) if (lsGet('strike.v2.G~' + g + '.' + ((mine || {}).sl || '') + MAPKN + m.id)) nos.add(m.id);
+for (const no of nos) {
+const B = await withGame(g, (K) => boxGet(K, 'battle/' + MAPCL + no)), here = mapSave(lsGet('strike.v2.G~' + g + '.' + ((mine || {}).sl || '') + MAPKN + no)), M = here ? battleMix(B, gmBoth(no, here, MAPCL + no, g), mergeStates) : B; if (!M || !M.world) continue;
+const key = 'strike.v2.' + c + '.' + sl + MAPKN + no, old = mapSave(lsGet(key)), seats = old && old.seats && old.seats.some(Boolean) ? old.seats : names, lost = lostOf(M.own).length === 2, who = [0, 1].map((s) => (lost ? LOST + s : seats[s] ? id(seats[s], s) : '')); if (!who[0] && !who[1]) continue;
+const st = gameJoin(M.world, who, M.own, lost ? ['', ''] : [seats[0] || '', seats[1] || ''], 0).st; for (const k of ['ids', 'hs', 'pn', 'nf']) delete st[k]; if (old && (old.won || (old.elapsed || 0) > 20) && ((old.run || 0) > (st.run || 0) || ((old.run || 0) === (st.run || 0) && (old.elapsed || 0) > (st.elapsed || 0)))) continue; put.push([key, st]);
+}
+if (p) put.push(['strike.v2.' + c + '.progress', p]); if (cur === 'G~' + g || cur === c) over = c;
+}
+over = over || (gmCrew(cur) ? crewOf([myName()]) : cur); put.push([CREW_LAST, over]); gmSwap(put); GM.on = false; cloudState.pending.clear(); setCrew(over); if (typeof progCache !== 'undefined') progCache = null; return true;
+}
+
+
+
+
+
+
+const GM_SWAP = 'strike.v4.swap', GM_NEW = 'strike.v4.new.', GM_OLD = 'strike.v4.old.';
+const rawGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, rawPut = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { return false; } LS_MEM.delete(k); LS_DIRTY.delete(k); return rawGet(k) === v; };
+function gmSwapTidy(keys) { for (const k of keys) { lsDrop(GM_NEW + k); lsDrop(GM_OLD + k); } }
+function gmUndo(L) {
+let ok = true; for (const [k, was] of L) { if (!was) { if (rawGet(k) !== null) lsDrop(k); if (rawGet(k) !== null) ok = false; continue; } const v = rawGet(GM_OLD + k); if (v === null || rawGet(k) === v) { if (v === null) ok = false; continue; } if (!rawPut(k, v)) ok = false; }
+if (typeof progCache !== 'undefined') progCache = null; if (ok) { lsDrop(GM_SWAP); gmSwapTidy(L.map((q) => q[0])); } return ok;
+}
+function gmMend() {
+let L = null; try { L = JSON.parse(rawGet(GM_SWAP)); } catch (e) { /* none */ } if (!L) { try { for (const k of Object.keys(localStorage)) if (k.startsWith(GM_NEW) || k.startsWith(GM_OLD)) lsDrop(k); } catch (e) { /* a private window */ } return true; }
+if (rawGet(GM_WENT) !== null) { lsDrop(GM_SWAP); gmSwapTidy(L.map((q) => q[0])); lsDrop(MOVED_KEY); return true; } return gmUndo(L);
+}
+function gmSwap(put) {
+const P = put.map(([k, v]) => [k, JSON.stringify(v)]), keys = P.map((q) => q[0]), L = P.map(([k]) => [k, rawGet(k) !== null ? 1 : 0]), no = () => new Error('no room'); if (rawGet(GM_SWAP) !== null) throw no();
+for (const [k, v] of P) { const o = rawGet(k); if (!rawPut(GM_NEW + k, v) || (o !== null && !rawPut(GM_OLD + k, o))) { gmSwapTidy(keys); throw no(); } }
+if (!rawPut(GM_SWAP, JSON.stringify(L))) { lsDrop(GM_SWAP); gmSwapTidy(keys); throw no(); }
+for (const [k, v] of P) if (!rawPut(k, v)) { gmUndo(L); throw no(); }
+if (!rawPut(GM_WENT, String(Date.now()))) { gmUndo(L); throw no(); } lsDrop(MOVED_KEY); lsDrop(GM_SWAP); gmSwapTidy(keys);
+}
+async function gmBoot() {
+gmMend(); if (gmHold()) return;
+if (GM.back) {
+if (!GM.on || !Object.keys(lsGet(MOVED_KEY) || {}).length) return; const t = titleOpen; GM.moving = true; try { await gmBack(); } catch (e) { GM.moving = false; cloudState.status = 'OFFLINE'; if (typeof diagNote === 'function') diagNote('cloud', 'way back: ' + String(e.message).slice(0, 60)); return; }
+GM.moving = false; startMap(loadProgress().last || 1, { noBrief: true }); if (t) openTitle(); return;
+}
+if (lsGet(GM_WENT)) { lsDrop(MOVED_KEY); lsDrop(GM_WENT); }
+if (!GM.on) return; const from = currentCrew(); let t = false; const note = (t) => { if (typeof diagNote === 'function') diagNote('cloud', t); }; GM.moving = true; try { if (await gmFamily()) note('campaigns moved: ' + Object.keys(lsGet(MOVED_KEY) || {}).length); } catch (e) { cloudState.status = 'OFFLINE'; note('move: ' + String(e.message).slice(0, 60)); if (/no room|not kept/.test(e.message)) { GM.moving = false; return; } }
+GM.moving = false; if (GM.ask.length && titleOpen && role === 'solo') gsAsk();
+const to = (lsGet(MOVED_KEY) || {})[from], on = () => currentCrew() === from && role === 'solo' && !players[1].active && (titleOpen || !campaign || Date.now() - campaign.t0 < 45000); if (!to || !gmHas('G~' + to.g) || !on()) return;
+if ((await gmEnter(to.g, () => on() && (t = titleOpen, true))) && t) openTitle();
+}
+
+
+
+
+
+
+
+
+
+const GS = { say: '' };
+const gsShare = async (text, url, on) => { const tell = (t) => { if (on()) gsTell(t); }; if (!on()) return; try { if (navigator.share) { await navigator.share({ title: 'Joint Fires', text, url }); return; } } catch (err) { if (err && err.name === 'AbortError') return; } try { await navigator.clipboard.writeText(url); tell('LINK COPIED'); } catch (err) { tell(url); } };
+const gsLink = (h) => location.origin + location.pathname + '#' + h, gsTell = (t) => { const e = $('gs-say'); if (e) e.textContent = t; };
+const gsState = () => (!storageWorks() || lsBroken ? 'NOTHING IS KEPT' : / 413\b/.test(cloudState.status) ? 'SAVE TOO LARGE' : cloudState.pending.size || cloudState.status === 'OFFLINE' || /FAILED|UNREACH|WAITING/.test(cloudState.status) ? 'OFFLINE' : 'SAVED');
+
+function gsBody(title, html, back, more) { const x = $('camp').hidden ? null : campBack; $('camp').hidden = false; campTitle(title, x); $('camp-body').innerHTML = html + '<p id="gs-say" class="err" data-v>' + GS.say + '</p><div class="row"><button id="gs-back">BACK</button>' + (more || '') + '</div>'; GS.say = ''; $('gs-back').onclick = back; }
+
+
+const gsOn = (b) => () => b.isConnected && !$('camp').hidden;
+const gsBusy = async (b, f) => { const on = gsOn(b); b.disabled = true; try { await f(on); } catch (err) { b.disabled = false; if (on()) gsTell(err && err.out ? 'NOT YOUR GAME' : err && err.message === 'no room' ? 'STORAGE FULL' : err && err.message === 'not kept' ? 'NOTHING IS KEPT' : err && err.message === 'full' ? 'GAME IS FULL' : 'OFFLINE'); } };
+const gsPlay = async (g, on) => { const r = await gmEnter(g, () => on() && !NET.connected); if (r) { closeMaps(); if (titleOpen) closeTitle(); } else if (r === false && on()) { GS.say = 'NOT YOUR GAME'; gsGames(); } return r; };
+const gsNamed = () => { const e = $('gs-name'); if (!e) return true; const v = e.value.trim(); if (!v) { gsTell('NAME FIRST'); e.focus(); return false; } if (!nameSet(v)) { gsTell('STORAGE FULL'); return false; } return true; };
+const gsNameBox = () => (myName() ? '' : '<label class="fr-name">YOUR NAME<br><input id="gs-name" type="text" maxlength="12" autocomplete="off"></label>');
+function gsCloud() {
+if (GM.ask.length && !NET.connected) { gsAsk(); return; }
+const M = meGet(); if (!M) { gsBody('CLOUD SAVE', '<p data-v>OFF</p>' + gsNameBox() + '<button id="gs-on" class="gs-big">CLOUD SAVE ON</button>', () => mapsScreen()); $('gs-on').onclick = (e) => { if (gsNamed()) gsBusy(e.target, async (on) => { await meNew(cleanName(myName())); repAuto(); if (on()) gsCloud(); }); }; return; }
+gsBody('CLOUD SAVE', '<p data-v>' + gsState() + '</p><button id="gs-games" class="gs-big">MY GAMES</button><div class="row"><button id="gs-dev">ADD A DEVICE</button><button id="gs-keep">KEEP THIS CODE</button></div>', () => mapsScreen());
+$('gs-games').onclick = () => gsGames(); $('gs-dev').onclick = (e) => gsShare('Joint Fires on my other device', gsLink('me=' + M.code), gsOn(e.target)); $('gs-keep').onclick = (e) => gsShare('My Joint Fires save. Keep this, and send it to nobody.', gsLink('me=' + M.code), gsOn(e.target));
+}
+
+const gsAt = (g) => { const p = lsGet('strike.v2.G~' + g + '.progress') || lsGet('strike.v4.at.' + g), m = p && MAPS[(p.last || 1) - 1]; return m ? m.name : ''; };
+async function gsLook(g) { await gmList(g); if (!lsGet('strike.v2.G~' + g + '.progress')) { const p = await withGame(g, (K) => boxGet(K, 'progress')); lsSet('strike.v4.at.' + g, { last: (p || {}).last || 1 }); } }
+const gsFew = (t) => { const n = t.split(' + '); return n.length > 3 ? n.slice(0, 2).join(' + ') + ' + ' + (n.length - 2) : t; };
+function gsGames() {
+const G = gamesGet(), cur = currentCrew(), L = Object.keys(G).filter((g) => G[g].code), back = () => (titleOpen ? closeMaps() : gsCloud()); for (const g of L) if (!GM.names[g] || !gsAt(g)) gsLook(g).then(() => { const e = document.querySelector('[data-game="' + g + '"]'); if (e) { e.querySelector('b').textContent = gsAt(g); e.querySelector('.tag').textContent = gsFew(GM.names[g]); } }, () => 0);
+gsBody('MY GAMES', '<div class="maps whos">' + L.map((g) => '<button class="map who' + ('G~' + g === cur ? ' cur' : '') + '" data-game="' + g + '"><b data-v>' + (gsAt(g) || 'GAME') + '</b><span class="tag" data-v>' + gsFew(gmLabel('G~' + g)) + '</span></button>').join('') + '</div>' +
+'<div class="row">' + (gmHas(cur) ? '<button id="gs-add">ADD PLAYER</button><button id="gs-who">PLAYERS</button>' : '') + '<button id="gs-new">NEW GAME</button></div>', back);
+for (const b of document.querySelectorAll('[data-game]')) b.onclick = () => { if (NET.connected) { gsTell('DISCONNECT FIRST'); return; } gsBusy(b, (on) => gsPlay(b.dataset.game, on)); };
+$('gs-new').onclick = (e) => { if (NET.connected) { gsTell('DISCONNECT FIRST'); return; } gsBusy(e.target, async (on) => { const g = await gameNew(); if (!on() || (await gsPlay(g, on)) === null) await gameLeave(g); }); };
+if ($('gs-add')) { $('gs-add').onclick = (e) => gsBusy(e.target, async (on) => { const l = await gameInvite(gmId()); e.target.disabled = false; await gsShare('Play Joint Fires with me', gsLink('game=' + l), on); }); $('gs-who').onclick = (e) => gsBusy(e.target, (on) => gsPlayers(null, on)); }
+}
+async function gsPlayers(list, on) {
+const g = gmId(), L = list || (await gmList(g)), me1 = meGet().id, turn = list ? on === 1 : campaign && role === 'solo' && gmTurnOf(campaign.id); if (typeof on === 'function' && !on()) return;
+gsBody('PLAYERS', '<div class="gs-l">' + listIn(L).map((id) => '<div class="row gs-p"><b data-v>' + L[id].name + '</b>' + (id !== me1 && listMayOut(L, me1, id) ? '<button data-out="' + id + '">TAKE OUT</button>' : '') + '</div>').join('') + '</div>', () => gsGames(), (turn ? '<button id="gs-turn">SWAP SIDES</button>' : '') + (listIn(L).length > 1 ? '<button id="gs-leave">LEAVE GAME</button>' : ''));
+if ($('gs-turn')) armButton($('gs-turn'), () => gsBusy($('gs-turn'), async (on) => { await gmTurn(campaign.id); if (on()) closeMaps(); }));
+if ($('gs-leave')) armButton($('gs-leave'), () => gsBusy($('gs-leave'), async (on) => { if (NET.connected) mpDisconnect(true); autosave(true); await cloudFlush(false); await gameLeave(g); if (gmId() === g) { const t = titleOpen; setCrew(crewOf([myName()])); startMap(loadProgress().last || 1, { noBrief: true }); if (t && !on()) openTitle(); } if (on()) gsGames(); }));
+for (const b of document.querySelectorAll('[data-out]')) armButton(b, () => gsBusy(b, async (on) => { await gameOut(g, b.dataset.out); await gsPlayers(null, on); }));
+}
+
+const GS_ONE = '<svg class="fr-pic" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="12" r="6.5"/><path d="M19 35c0-9 5-14 13-14s13 5 13 14"/></g></svg>';
+function gsAsk() {
+const q = GM.ask[0]; if (!q) return; const n = q.o.prog.last || 1, m = MAPS[n - 1], st = q.o.saves[MAPCL + n], names = q.c.split('+'), s = st ? Math.max(0, pairOf(st.seats, '').indexOf(q.me)) : 0, next = (g) => { if (GM.ask.length) gsAsk(); else gsGames(); return g; };
+gsBody('IS THIS YOURS?', (names.length > 1 ? FR_PIC : GS_ONE) + '<p data-v>' + (m ? m.name : 'MAP ' + n) + '</p><p data-v>' + names.join(' + ') + (st && st.cr ? ' · ' + Math.floor(st.cr[s] || 0) : '') + '</p><div class="row"><button id="gs-mine">MINE</button><button id="gs-not">NOT MINE</button></div>', () => closeMaps());
+for (const [i, yes] of [['gs-mine', true], ['gs-not', false]]) $(i).onclick = (e) => gsBusy(e.target, async (on) => { const g = await gmAnswer(q, yes); if (on()) next(g); });
+}
+
+function gsSeat(q) {
+const m = MAPS[q.id - 1]; gsBody('WHICH IS YOURS?', '<p data-v>' + (m ? m.name : 'MAP ' + q.id) + '</p><div class="row seats">' + q.own.map((o, s) => '<button class="gs-seat" data-seat="' + s + '">' + GS_ONE + '<b data-v>' + Math.floor(o.cr || 0) + ' CREDITS</b><span class="tag" data-v>SCORE ' + ((o.sk || [0])[0] || 0) + '</span><span>MINE</span></button>').join('') + '</div>', () => closeMaps());
+for (const b of document.querySelectorAll('[data-seat]')) b.onclick = () => gsBusy(b, async (on) => { await gmPick(q, +b.dataset.seat); if (on()) closeMaps(); });
+}
+
+function gsFromLink() {
+const m = /^#(me|game)=([\w.-]+)$/.exec(location.hash); if (!m || !GM.on) return false; history.replaceState(null, '', location.pathname + location.search); const ok = m[1] === 'me' ? boxCode(m[2]) : /^[\w-]{24}\.[\w-]{22}$/.test(m[2]);
+if (!ok) { gsBody('CLOUD SAVE', '<p data-v>LINK NOT COMPLETE</p>', () => closeMaps()); return true; }
+const go = m[1] === 'me' ? async (on) => { const M = await meJoin(m[2]); if (!M) { if (on()) { gsTell('NOTHING SAVED THERE'); $('gs-go').disabled = false; } return; } lsSet(WHO_KEY, M.name); if (on()) gsGames(); }
+: async (on) => { if (!meGet()) await meNew(cleanName(myName()), true); const g = await gameAccept(m[2], true); if (!g) { meSync().catch(() => 0); if (on()) gsTell('LINK ALREADY USED'); return; } const kept = meSync().then(() => null, (e) => e); if (on()) await gsPlay(g, on); const e = await kept; if (e && on()) throw e; };
+if (m[1] === 'me' && meGet() && meGet().code !== m[2]) { gsBody('MY GAMES', '<p data-v>THIS DEVICE HAS A PLAYER</p>', () => gsGames()); return true; }
+gsBody(m[1] === 'me' ? 'MY GAMES' : 'JOIN A GAME', FR_PIC + (m[1] === 'me' ? '' : gsNameBox()) + '<button id="gs-go" class="gs-big">' + (m[1] === 'me' ? 'USE THIS DEVICE' : 'JOIN') + '</button>', () => closeMaps()); $('gs-go').onclick = (e) => { if (m[1] === 'me' || gsNamed()) gsBusy(e.target, go); }; return true;
+}
 
 
 
@@ -24466,10 +25033,10 @@ const campHas = (p, st) => (st.cg || 0) >= (p.cg || 0) || (p.fr || []).includes(
 const CREWS_KEY = 'strike.v2.crews', CREW_LAST = 'strike.v2.crew';
 const cleanName = (n) => String(n || '').toUpperCase().replace(/[^A-Z0-9 _-]/g, '').trim().slice(0, 12) || 'PLAYER';
 const crewOf = (names) => [...new Set(names.map(cleanName))].sort().join('+');
-const crewLabel = (c) => (c.includes('+') ? c.split('+').join(' + ') : c + ' (SOLO)');
+const crewLabel = (c) => (gmCrew(c) ? gmLabel(c) : c.includes('+') ? c.split('+').join(' + ') : c + ' (SOLO)');
 let crew = null;
 function currentCrew() {
-if (!crew) { const last = lsGet(CREW_LAST), me = cleanName(typeof myName === 'function' ? myName() : ''); crew = last && last.split('+').includes(me) ? last : crewOf([me]); }
+if (!crew) { const last = lsGet(CREW_LAST), me = cleanName(typeof myName === 'function' ? myName() : ''); crew = last && (gmCrew(last) ? gmHas(last) : last.split('+').includes(me)) ? last : crewOf([me]); }
 return crew;
 }
 function setCrew(c) { lsNow(); crew = c; lsSet(CREW_LAST, c); const list = lsGet(CREWS_KEY) || []; if (!list.includes(c)) { list.push(c); lsSet(CREWS_KEY, list); } }
@@ -24690,7 +25257,7 @@ p.t = Date.now(); lsSet(progKey(), p); if (typeof progCache !== 'undefined') { p
 function captureState() {
 if (!campaign) return null;
 const n = campaign.nSpawn;
-return friendSave({
+return friendSave(gmMark({
 th: thruPack(),
 cp: parkPack(),
 cg: campaign.cg || 0,
@@ -24711,7 +25278,7 @@ ds: defSpotPack(),
 dl: launchPack(),
 fv: packFleet(),
 mode: campaign.mode, run: campaign.run, rl: campaign.rl || 0, bv: campaign.bv || 0, ...(campaign.dn ? { dn: 1 } : {}), mx: typeof packMines === 'function' ? packMines()[0] : [], ms: typeof packMines === 'function' ? packMines()[1] : [], hv: 1, mi: campaign.mis || null, ev: campaign.evt || null, nests: nests.map(packNest), cr: (campaign.credits || []).map((c, s) => Math.floor(c + homeRunOwed(s))), own: campaign.owners || {}, seats: campaign.seats || ['', ''], fo: packForts(), pt: packPits(), ct: packCraters(), sc: typeof packScars === 'function' ? packScars() : null, fg: typeof fogPack === 'function' ? fogPack() : null, po: packPosts(), rs: packRescued(), rb: CIV_NO.base, si: packSites(), ix: packInteriors(), pr: campaign.prio || '', cb: campaign.cbon || [0, 0], dc: campaign.doc || null, sg: campaign.sig || null, kp: campaign.perks || null, rq: campaign.req || null, rj: campaign.reqj || null, cs: campaign.cstart || null, ch: campaign.chance || null, sq: campaign.sq ? 1 : 0, md: campaign.misDone ? 1 : 0,
-});
+}));
 }
 
 
@@ -25043,6 +25610,11 @@ function farAnew(st) {
 if (campaign.mode !== 'survival' && Array.isArray(st.cr) && st.cr.length === 2 && st.cr.every(Number.isFinite) && (campaign.theatre || campHas(lsGet(progKey()) || {}, st))) campaign.credits = st.cr.map((c) => Math.max(START_CREDITS, c));
 campaign.tell = 1;
 }
+
+function farBeside(id, raw) {
+if (!campaign || campaign.id !== id || !campaign.fresh || campaign.dn || campaign.elapsed >= 60 || role !== 'solo') return;
+const k = mapKey(id), own = lsGet(k); if (own && own.run === campaign.run) lsDrop(k); campaign.dn = 1; campaign.svAt = saveStamp(mapKey(id)); farAnew(raw);
+}
 function startMap(id, opts) {
 opts = opts || {}; lsNow();
 if (typeof satchels !== 'undefined') satchels = [];
@@ -25060,7 +25632,7 @@ const pref = th ? 'army' : modePref();
 
 
 
-let local = mapGet(id), had = local, mode, run, rl, bv = newGen(th ? 0 : id);
+let local = gmOpen(mapGet(id)), had = local, mode, run, rl, bv = newGen(th ? 0 : id);
 const prevRl = (local && local.rl) || (th ? th.rl : 0);
 if (opts.state) opts.state = mapSave(opts.state);
 if (opts.replace) { local = null; mode = opts.replace.mode || 'army'; run = opts.replace.run || 0; rl = opts.replace.rl || 0; bv = opts.replace.bv || 0; }
@@ -25068,7 +25640,8 @@ else if (opts.restart || opts.newRun) {
 
 
 if (!opts.newRun && local && opts.same) bv = local.bv || 0;
-local = null; opts.state = null; mode = opts.mode || pref; run = Date.now();
+run = Math.max(Date.now(), ((local || {}).run || 0) + 1);
+local = null; opts.state = null; mode = opts.mode || pref;
 const draw = () => ((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
 rl = opts.newRun ? opts.rl || draw() : prevRl;
 if (opts.newRun && !opts.rl) for (let k = 0; k < 40 && sameDeal(id, rl, prevRl); k++) rl = draw();
@@ -25111,7 +25684,7 @@ if (role !== 'guest') {
 players[0].seat = players[1].seat = undefined;
 
 { const S = campaign.seats, c = currentCrew().split('+'); if ((local || opts.state || opts.replace) && S && !S[0] && !S[1] && c.length > 1 && c.includes('PLAYER')) S[0] = 'PLAYER'; }
-const s0 = takeSeat(0, myName());
+const s0 = takeSeat(0, myName()); gmStart(local);
 if (players[1].active) takeSeat(1, players[1].who || '');
 if (s0 === 1 && world.home2) sendHome(0);
 if (players[1].active && seatOf(1) === 1 && world.home2) sendHome(1);
@@ -25121,7 +25694,7 @@ if (role === 'host') netSend({ t: 'seats', seats: campaign.seats });
 
 if (role !== 'guest' && mode !== 'survival' && !campaign.sq && typeof freeSquad === 'function') {
 freeSquad(0, world.home.x, world.home.y);
-if (world.home2) freeSquad(1, world.home2.x, world.home2.y);
+if (world.home2 && !gmLive()) freeSquad(1, world.home2.x, world.home2.y);
 campaign.sq = 1;
 }
 if (th) theatreLast(id);
@@ -26360,7 +26933,7 @@ const homeUnderAttack = () => padUnderAttack({ cx: world.home.x, cy: world.home.
 
 function updateCampaign(dt) {
 if (!campaign) return;
-campaign.elapsed += dt;
+campaign.elapsed += dt; gmTick(dt);
 campaign.saveClock += dt;
 if (role !== 'guest' && !campaign.won && (campaign.payClock = (campaign.payClock || 0) + dt) >= PAY_EVERY) {
 campaign.payClock -= PAY_EVERY;
@@ -26408,6 +26981,7 @@ function dnPlace() { const c = campaign, k = mapBase(c.id); if (!c.dn || c.dnAt 
 function autosave(important) {
 saveSoonAt = 0;
 if (!campaign || campaign.mode === 'survival') return;
+if (campaign.old) return;
 if (crew === FR_CREW) return;
 if (role === 'guest' && !NET.synced) return;
 campaign.saveClock = 0;
@@ -26479,6 +27053,8 @@ const cloudState = { pending: new Map(), sha: new Map(), last: 0, busy: false, s
 const b64enc = (s) => btoa(unescape(encodeURIComponent(s)));
 const b64dec = (s) => decodeURIComponent(escape(atob(s.replace(/\s/g, ''))));
 async function cloudGet(name) {
+if (gmLinkName(name)) return gmLinkGet(name);
+{ const q = gmName(name); if (q) return gmGet(q); }
 const c = cloudCfg(); if (!c) return null;
 const r = await fetch('https://api.github.com/repos/' + c.repo + '/contents/' + name.split('/').map(encodeURIComponent).join('/') + '.json?t=' + Date.now(), { headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' }, cache: 'no-store' });
 if (r.status === 404) { cloudState.sha.delete(name); CLOUD_FAR.delete(name); return null; }
@@ -26488,6 +27064,8 @@ cloudState.sha.set(name, j.sha);
 const o = JSON.parse(b64dec(j.content)); if (o && o.cells && isFar(o)) CLOUD_FAR.add(name); else CLOUD_FAR.delete(name); return o;
 }
 async function cloudPut(name, data, keepalive) {
+if (gmLinkName(name)) return gmLinkPut(name, data, keepalive);
+{ const q = gmName(name); if (q) return gmPut(q, data); }
 if (CLOUD_FAR.has(name)) return 'ok';
 const c = cloudCfg(); if (!c) return;
 const body = { message: 'save ' + name, content: b64enc(JSON.stringify(data)) };
@@ -26505,6 +27083,7 @@ return 'ok';
 
 const cloudKind = (name) => (name.endsWith('/progress') ? 'progress' : name.endsWith('/world') ? 'world' : 'battle');
 async function cloudSync(name, data) {
+{ const q = gmName(name); if (q) return gmSync(q, data); }
 const kind = cloudKind(name);
 for (let tries = 0; tries < 2; tries++) {
 const remote = await cloudGet(name);
@@ -26514,28 +27093,28 @@ if ((await cloudPut(name, out)) === 'ok') return out;
 return null;
 }
 function cloudQueue(name, data, now) {
-if (!cloudCfg() || !data || crew === FR_CREW) return;
+if ((!cloudCfg() && !gmLive()) || !data || crew === FR_CREW || (GM.on && !gmLive())) return;
 cloudState.pending.set(name, data);
 if (now || Date.now() - cloudState.last > 45000) cloudFlush(false);
 }
 async function cloudFlush(leaving) {
-if (!cloudCfg() || cloudState.busy || !cloudState.pending.size) return;
+if ((!cloudCfg() && !gmLive()) || cloudState.busy || !cloudState.pending.size) return;
 if (leaving) {
 for (const [name, data] of cloudState.pending) cloudPut(name, data, true).catch(() => {});
 cloudState.pending.clear();
 return;
 }
-cloudState.busy = true; cloudState.last = Date.now();
+cloudState.busy = true; cloudState.last = Date.now(); BXR.on++;
 
 
 
 let left = 0, why = '';
 for (const [name, data] of [...cloudState.pending]) {
 let out = null;
-try { out = await cloudSync(name, data); } catch (err) { why = String(err.message || err); }
+try { out = await cloudSync(name, data); } catch (err) { if (!/ 413 /.test(why)) why = String(err.message || err); if (err.status === 413 && !cloudState.told) { cloudState.told = true; sayLocal('SAVE TOO LARGE', 6); } }
 if (out) { if (cloudState.pending.get(name) === data) cloudState.pending.delete(name); } else left++;
 }
-cloudState.busy = false;
+cloudState.busy = false; BXR.on--;
 if (!left && !cloudState.pending.size) { CLOUD_RETRY.n = 0; cloudState.status = 'SAVED ' + new Date().toLocaleTimeString().slice(0, 5); if (document.hidden) repTick(); return; }
 if (left) { cloudState.status = cloudBad ? 'CLOUD KEY EXPIRED OR REVOKED' : why ? 'CLOUD SAVE FAILED: ' + why : 'CLOUD SAVE WAITING'; CLOUD_RETRY.n++; }
 clearTimeout(CLOUD_RETRY.t); if (left && cloudBad) return;
@@ -26544,7 +27123,8 @@ CLOUD_RETRY.t = setTimeout(() => cloudFlush(false), left ? Math.min(CLOUD_RETRY.
 const CLOUD_RETRY = { base: 5, max: 60, n: 0, t: 0 };
 
 async function cloudPull(id) {
-if (!cloudCfg()) return;
+if (GM.on) return gmLive() ? gmPull(id) : undefined;
+if (!cloudCfg() && !gmLive()) return;
 try {
 const prog = await cloudGet(cloudName('progress'));
 if (prog && takeProgress(prog) && campaign && !campaign.theatre && role !== 'guest') {
@@ -26558,7 +27138,7 @@ if (titleOpen) openTitle();
 return;
 }
 const raw = await cloudGet(mapCloud(id)), st = mapSave(raw);
-if (isFar(raw) && campaign && campaign.id === id && campaign.fresh && !campaign.dn && campaign.elapsed < 60 && role === 'solo') { const k = mapKey(id), own = lsGet(k); if (own && own.run === campaign.run) lsDrop(k); campaign.dn = 1; campaign.svAt = saveStamp(mapKey(id)); farAnew(raw); }
+if (isFar(raw)) farBeside(id, raw);
 if (st && campaign && campaign.id === id) {
 const n = applyDelta(st);
 if (n) say('LOADED THE LATEST BATTLE FROM THE CLOUD', 4);
@@ -26661,6 +27241,7 @@ $('rp-back').onclick = () => mapsScreen();
 }
 const confirmOff = () => { try { return window.confirm('Turn cloud save off on this device? Your saves stay in the cloud.'); } catch (err) { return true; } };
 function cloudScreen() {
+if (GM.on) { gsCloud(); return; }
 campTitle('CLOUD SAVE');
 const body = $('camp-body'), c = lsGet(CLOUD_KEY) || {};
 const guess = /\.github\.io$/.test(location.hostname) ? location.hostname.split('.')[0] + '/strike-saves' : '';
@@ -34978,6 +35559,7 @@ return ourBldL;
 }
 
 function whoScreen(done) {
+if (GM.on && meGet()) { gsGames(); return; }
 campTitle("WHO'S PLAYING");
 const body = $('camp-body'), cur = currentCrew();
 const tag = (c) => { const p = lsGet('strike.v2.' + c + '.progress'), n = cleanName(myName()); if (!p || typeof rankIdx !== 'function') return ''; const nb = badgesOf(n, p).length; return RANKS[rankIdx(meritOf(n, p))].abbr + (nb ? ' · ' + nb + ' BADGE' + (nb > 1 ? 'S' : '') : ''); };
@@ -39381,19 +39963,20 @@ const FAQ = [
 ['How does my squad clear rooms?', { k: 'Inside with your squad, press X (CLEAR ROOM). With more than one room to go to, the rooms light up: click one, or press X again for the nearest. They stack on its doorway, go in two by two, call CLEAR and hold there. A grenade goes in first only if an enemy is known to be in it; a locked door gets a charge. Press X again for the next room; during a clear it reads REGROUP and calls them back to follow you.', t: 'Inside with your squad, tap CLEAR ROOM. With more than one room to go to, the rooms light up: tap one, or tap CLEAR ROOM again for the nearest. They stack on its doorway, go in two by two, call CLEAR and hold there. A grenade goes in first only if an enemy is known to be in it; a locked door gets a charge. Tap it again for the next room; during a clear it reads REGROUP and calls them back to follow you.' }],
 ['What happens when it is done?', 'Get out: an HQ comes down once its job is done and you have left. Anyone still inside goes with it.'],
 ] },
-{ id: 'two', name: 'TWO PLAYERS', qa: [
-['How do we link up?', 'PLAY TOGETHER, on the title screen. One device taps HOST, the other JOIN. Both need CLOUD SAVE on.'],
-['Can a friend join?', 'INVITE FRIEND sends a link for one friend, good for 30 minutes. Keep the game open meanwhile. The friend needs no key, and their own game stays as it was.'],
-['Whose campaign do we play?', 'Each name, or pair of names, has its own campaign. OPTIONS, WHO\'S PLAYING, shows yours: pick one to carry on with it when you play alone.'],
+{ id: 'two', name: 'TWO PLAYERS', get qa() { const on = GM.on; return [
+...(on ? [['How do I share my game?', 'CAMPAIGN, then CLOUD SAVE, MY GAMES, ADD PLAYER: it sends a link for one person. Whoever opens it is in the game for good, on all their devices. Up to eight may be in it, two play at once. Each has their own credits and soldiers, and the others can play on without you.']] : []),
+['How do we link up?', 'PLAY TOGETHER, on the title screen. One device taps HOST, the other JOIN. ' + (on ? 'Both must be in the same game (MY GAMES).' : 'Both need CLOUD SAVE on.')],
+['Can a friend join?', 'INVITE FRIEND sends a link for one friend, good for 30 minutes. Keep the game open meanwhile. The friend needs ' + (on ? 'no CLOUD SAVE' : 'no key') + ', and their own game stays as it was.'],
+['Whose campaign do we play?', on ? 'The one of the game you are both in. MY GAMES shows yours: pick one to carry on with it.' : 'Each name, or pair of names, has its own campaign. OPTIONS, WHO\'S PLAYING, shows yours: pick one to carry on with it when you play alone.'],
 ['What works best?', 'One of you in a tank and one in the air: the tank kills the SAMs and heavy tanks, the helicopter everything else.'],
 ['What if the link drops?', 'The game links up again by itself. Until it does, the HUD says NO LINK and each of you plays on.'],
-] },
-{ id: 'save', name: 'SAVING', qa: [
+]; } },
+{ id: 'save', name: 'SAVING', get qa() { return [
 ['Is my game saved?', 'The battle saves as you play, in this browser. Free play and real places are not saved.'],
-['What is CLOUD SAVE?', 'It keeps your progress across devices. It also sends a short report of each game (device, speed, errors; no names) to the same place, where anyone can read it. ADD A DEVICE sends a link that switches it on there: send it only to your own devices, it carries the key. The first device is set up with DIAGNOSTICS on: five quick touches on the OPTIONS heading.'],
+['What is CLOUD SAVE?', GM.on ? 'It keeps your games across devices, locked so that only your devices and the other players of a game can read them. With no network the game is kept on the device and sent later. ADD A DEVICE sends a link for your own other device: send it to nobody else. KEEP THIS CODE is the way back if you lose every device. It also sends a short report of each game (device, speed, errors; no names) to the makers of the game.' : 'It keeps your progress across devices. It also sends a short report of each game (device, speed, errors; no names) to the same place, where anyone can read it. ADD A DEVICE sends a link that switches it on there: send it only to your own devices, it carries the key. The first device is set up with DIAGNOSTICS on: five quick touches on the OPTIONS heading.'],
 ['How do I start a new campaign?', 'Once yours has begun, NEW CAMPAIGN stands beside CONTINUE on the title: tapped twice, it starts over at map 1. Pick EASY, NORMAL or HARD between the taps. Your career and settings stay.'],
 ['How do I start a map again?', 'RESTART in the MENU, tapped twice, plays it again with the same bases. NEW BASES on the CAMPAIGN screen, tapped twice, lays the enemy\'s bases out again.'],
-] },
+]; } },
 
 { id: 'music', name: 'MUSIC CREDITS', get qa() { return faqMusic(); } },
 { id: 'opt', name: 'OPTIONS', qa: [
@@ -60618,7 +61201,8 @@ document.addEventListener('pointerdown', (e) => { if (DIAG.on && DIAG.log) { let
 
 
 const REP = { EVERY: 240, MIN: 20, FIRST: 10, KEEP: 20, SLICE: 1, GAP: 40, ROWS: 240, EVENTS: 250, DEV: 'strike.v1.repdev', old: [], job: null, ctl: null, sha: {}, sentQ: false, tries: 0, was: false, last: 0, t0: performance.now(), pruned: false, n: 0, worst: 0 };
-const repOn = () => DIAG.on && !!cloudCfg() && !cloudBad;
+const repBox = () => GM.on && !!meGet();
+const repOn = () => DIAG.on && (repBox() || (!!cloudCfg() && !cloudBad));
 
 function repDev() {
 let d = lsGet(REP.DEV); if (typeof d === 'string' && /^[a-z]+-[a-z0-9]{4}$/.test(d)) return d;
@@ -60626,11 +61210,11 @@ const k = /^[A-Za-z]+/.exec(diagDevice(navigator.userAgent)); d = (k ? k[0] : 'd
 }
 
 function repAuto() {
-const want = !!cloudCfg(), own = diagLs(DIAG_ON_KEY) === '1';
+const want = !!cloudCfg() || repBox(), own = diagLs(DIAG_ON_KEY) === '1';
 if (want && !own && !DIAG.on) { DIAG.auto = true; diagStart(false); } else if (DIAG.auto && (!want || own)) { DIAG.auto = false; if (!own) { diagStop(); repStop(); REP.old = []; } }
 }
 
-function repGame() { if (cloudCfg()) { DIAG.log.rep = { n: cloudName('reports/') + repDev() + '-' + new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-'), end: DIAG.log.t0, at: 0, put: 0 }; REP.sentQ = false; REP.last = performance.now(); } }
+function repGame() { if (cloudCfg() || repBox()) { DIAG.log.rep = { n: cloudName('reports/') + repDev() + '-' + new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-'), end: DIAG.log.t0, at: 0, put: 0 }; REP.sentQ = false; REP.last = performance.now(); } }
 function repLeft(L) { if (L && repDue(L)) { REP.old.push(L); if (REP.old.length > 3) REP.old.shift(); } }
 
 const repDue = (L) => !!(L && L.rep && L.rows.length && (L.rep.died || L.rep.end - L.rep.at > 6000) && L.rep.end - L.t0 > REP.MIN * 1000);
@@ -60693,6 +61277,10 @@ catch (e) { return null; } finally { if (REP.ctl === ctl) REP.ctl = null; }
 }
 async function repSend(J) {
 const L = J.L, name = L.rep.n + '.txt';
+if (repBox()) {
+if (repBusy()) return false; const ctl = REP.ctl = new AbortController(); let ok = false; try { ok = (await fetch(BOXS.url + '/r/' + L.rep.n.replace(/^.*\//, ''), { method: 'PUT', signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer', body: J.out.join('').replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '') })).ok; } catch (e) { /* the next one carries it */ } finally { if (REP.ctl === ctl) REP.ctl = null; }
+if (ok) { L.rep.at = J.end; L.rep.died = false; REP.n++; REP.pruned = true; if (L === DIAG.log) diagSave(); } return ok;
+}
 if (L.rep.put && !REP.sha[name]) { const g = await repAsk(name, 'GET'); if (g && g.ok) REP.sha[name] = (await g.json()).sha; else if (!g || g.status !== 404) return false; }
 L.rep.put = 1; if (L === DIAG.log) diagSave();
 const sha = REP.sha[name], r = await repAsk(name, 'PUT', '{"message":"play report",' + (sha ? '"sha":' + JSON.stringify(sha) + ',' : '') + '"content":"' + J.out.join('') + '"}');
@@ -69431,7 +70019,7 @@ body.innerHTML =
 
 '<button id="o-detail">DETAIL: ' + (detailAuto() ? 'AUTO' : detailHD() ? 'HD' : 'NORMAL') + optNote(detailAuto() ? (QUAL ? 'LEVEL ' + QUAL : '') : !detailHD() || RES > 1 ? '' : hdState === 'loading' ? 'LOADING' : hdState === 'ready' ? 'SCREEN TOO SMALL' : 'NOT AVAILABLE HERE') + '</button>' +
 '<button id="o-full">FULL SCREEN: ' + (fullscreenOn() ? 'ON' : 'OFF') + '</button>' +
-'<button id="o-cloud">CLOUD SAVE: ' + (cloudCfg() ? 'ON' : 'OFF') + '</button>' +
+'<button id="o-cloud">CLOUD SAVE: ' + ((GM.on ? meGet() : cloudCfg()) ? 'ON' : 'OFF') + '</button>' +
 (MOBILE ? '' : '<button id="o-mouse">MOUSE AIM: ' + (mouseOn() ? 'ON' : 'OFF') + '</button>') +
 (titleOpen ? '<button id="o-who">' + (myName() ? 'PLAYER: ' + crewLabel(currentCrew()) : 'YOUR NAME') + '</button>' : '') +
 (eng ? '<button id="o-gl">GRAPHICS: ' + ({ auto: 'AUTO', gl: 'WEBGL', '2d': '2D' })[lsGet(GL_KEY) || 'auto'] + optNote(GLR.on ? 'WEBGL ON' : '2D ON' + (glBadWhy() ? ': WEBGL FAILED, ' + glBadWhy() : '')) + '</button>' +
@@ -69569,6 +70157,7 @@ IMG.chinook_e = IMG.mi17;
 IMG.heli_e = IMG.z10;
 BOOT.t('makeClouds', () => { clouds = makeClouds(); });
 BOOT.t('resize', () => { resize(); });
+gmMend();
 { const q = new URLSearchParams(location.search); if (!q.get('spot') && !q.has('free')) { const a = mapWorldArgs(+q.get('map') || loadProgress().last || 1); if (a) trueFirst(a.bv); } }
 BOOT.t('loadHD', () => { loadHD(); });
 const qs = new URLSearchParams(location.search);
@@ -69582,10 +70171,10 @@ else if (tw) startMap(theatreContinue().last, { theatre: true, noBrief: true });
 else startMap(bootId, { noBrief: true, noWarm: BOOT.spread });
 });
 bootMark('world');
-BOOT.t('openTitle', () => { if (!qs.get('spot') && !qs.has('free') && !qs.get('map') && !/^#(join|play)=/.test(location.hash)) openTitle(); });
-BOOT.t('mpFromLink', () => { mpFromLink(); friendFromLink(); });
+BOOT.t('openTitle', () => { if (!qs.get('spot') && !qs.has('free') && !qs.get('map') && !/^#(join|play|me|game)=/.test(location.hash)) openTitle(); });
+BOOT.t('mpFromLink', () => { mpFromLink(); friendFromLink(); gsFromLink(); });
 cloudFromLink();
-cloudRestore().then((st) => { if (st === 'lost') setTimeout(() => sayLocal('CLOUD SAVE KEY GONE: OPEN YOUR SETUP LINK', 8), 2500); });
+cloudRestore().then((st) => { gmBoot(); if (st === 'lost' && !GM.on) setTimeout(() => sayLocal('CLOUD SAVE KEY GONE: OPEN YOUR SETUP LINK', 8), 2500); });
 
 const spot = new URLSearchParams(location.search).get('spot');
 if (spot) {
