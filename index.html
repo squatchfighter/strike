@@ -121,6 +121,14 @@
   @media (max-width: 620px) and (orientation: portrait) { #camp .row.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; } #camp .row.more > button { margin: 0; } }
   #camp button.map.cur { border-color: var(--yellow); }
   #camp button.map.next { background: #4a4210; border-color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); } #camp button.map.next .n, #camp button.map.next .tag { color: var(--yellow); }      /* (the one to play next: the only filled tile) */
+  #camp button.map.newland { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; border-color: var(--cyan); background: #123a44; } #camp button.map.newland b { margin: 0; font-size: 13px; } #camp button.map.newland b u { text-decoration: none; } #camp button.map.newland .n { font-size: 14px; color: var(--yellow); } #camp button.map.newland .tag { float: none; margin-left: auto; color: var(--cyan); font-size: 11px; white-space: nowrap; }      /* (the new land, #3510: a row of its own over the thirty) */
+  /* (a view of the port town on it: assets_hd/newland.jpg, a piece of docs/shots/port_quay.jpg, fetched when the list is first opened; not on an upright phone's low row nor the two smallest's slim column) */
+  html:not(.phone) #camp button.map.newland { min-height: 74px; background: linear-gradient(90deg, #123a44 39%, #123a4400 56%, #123a4400 74%, #0a2229dd 88%), #123a44 url(hd/newland.jpg) right 45% / 62% auto no-repeat; } html:not(.phone) #camp button.map.newland b { font-size: 17px; } html:not(.phone) #camp button.map.newland .n { font-size: 20px; }
+  @media (orientation: landscape) and (min-width: 701px) { html.phone #camp button.map.newland { background: linear-gradient(180deg, #0a222900 0%, #0a222900 45%, #0a2229e6 66%), url(hd/newland.jpg) 42% 50% / cover no-repeat; justify-content: flex-end !important; padding-bottom: 12px !important; } }
+  /* (a phone on its side has no height for a sixth row, on the shortest it drew the list at half its size: there the new land is the first column, as tall as the five rows) */
+  @media (orientation: landscape) { html.phone #camp .maps:has(> .newland) { grid-template-columns: 1.1fr repeat(6, minmax(0, 1fr)); } html.phone #camp button.map.newland { grid-column: 1; grid-row: 1 / 6; flex-direction: column; justify-content: center; text-align: center; padding: 5px 2px; font-size: 12px; } html.phone #camp button.map.newland b { font-size: 1em; white-space: nowrap; } html.phone #camp button.map.newland .tag { margin: 0; font-size: 0.9em; } html.phone #camp button.map.newland .n { font-size: 24px; line-height: 1; } }
+  @media (orientation: landscape) and (max-width: 700px) { html.phone #camp .maps:has(> .newland) { grid-template-columns: 58px repeat(6, minmax(0, 1fr)); margin-left: -7px; margin-right: -7px; } html.phone #camp .maps:has(> .newland) button.map:not(.newland) { padding-left: 3px; padding-right: 2px; } html.phone #camp button.map.newland .n, html.phone #camp button.map.newland .tag { font-size: 20px; } html.phone #camp button.map.newland .tag span { display: none; } html.phone #camp button.map.newland b u { display: block; line-height: 1.35; } }      /* (the two smallest: the name on three lines, upright, or the thirty names were under 8 px; the arrow alone says it begins anew) */
+  @media (orientation: landscape) and (max-width: 600px) { html.phone #camp .maps:has(> .newland) { grid-template-columns: 52px repeat(6, minmax(0, 1fr)); gap: 2px; } html.phone #camp .maps:has(> .newland) button.map:not(.newland) { font-size: 9.5px; letter-spacing: -0.3px !important; padding-left: 2px; padding-right: 0; } }      /* (all thirty at one size, a hair closer set, so that none needs a step of fitLabel) */
   button.armed { background: #7a1c14 !important; border-color: #ff8a70 !important; color: #fff !important; }
   #camp button.map.locked { opacity: 0.4; }
   #camp .modes { align-items: center; margin-top: 4px; } #camp .modes .lbl { color: var(--dim); font-size: 11px; letter-spacing: 2px; }
@@ -466,8 +474,8 @@ const ICON_JPG=[];
 const CAMO_DEF={"ramp":{"w":{"friendly":[[0.0,"0d140d"],[0.2,"2d3922"],[0.36,"5d5d34"],[0.52,"879253"],[0.72,"afba75"],[1.0,"f5fbc9"]],"enemy":[[0.0,"130f0a"],[0.12,"3c3121"],[0.22,"625338"],[0.38,"b49567"],[0.6,"d6b988"],[1.0,"fbf3d0"]]},"d":{"friendly":[[0.0,"1b150e"],[0.2,"5c4e39"],[0.36,"9a865e"],[0.52,"d6c090"],[0.72,"f6e3b2"],[1.0,"ffffee"]],"enemy":[[0.0,"130e0a"],[0.12,"4e3b29"],[0.22,"7c5b3f"],[0.38,"d49f6d"],[0.6,"ffd094"],[1.0,"ebc9a4"]]},"u":{"friendly":[[0.0,"111415"],[0.2,"394045"],[0.36,"606a6e"],[0.52,"909ca6"],[0.72,"b9c5cc"],[1.0,"fcffff"]],"enemy":[[0.0,"130f0b"],[0.12,"3f3023"],[0.22,"664f38"],[0.38,"b38d65"],[0.6,"d6af83"],[1.0,"fff1d0"]]}},"helmet":{"w":"4e4a32","d":"6c503a","u":"584532"}};
 const SND_FILES={"ak":{"d":0.7,"f":"ak.m4a","lf":0.092,"lv":0.118},"ak_2":{"d":0.7,"f":"ak_2.m4a","lf":0.092,"lv":0.118},"ak_3":{"d":0.75,"f":"ak_3.m4a","lf":0.09,"lv":0.115},"akr":{"d":0.532,"f":"akr.m4a","lf":0.153,"lv":0.201,"new":1},"akr_2":{"d":0.55,"f":"akr_2.m4a","lf":0.158,"lv":0.208,"new":1},"akr_3":{"d":0.5,"f":"akr_3.m4a","lf":0.162,"lv":0.214,"new":1},"alarm":{"d":0.7,"f":"alarm.m4a","lf":0.023,"lv":0.023},"alarmhorn":{"d":2.601,"f":"alarmhorn.m4a","half":1,"loop":[0.15,2.4513],"lv":1},"arrive":{"d":0.68,"f":"arrive.m4a","half":1,"lf":0.096,"lv":0.097},"bike":{"d":3.625,"f":"bike.m4a","loop":[0.15,3.4748],"lv":0.834},"birds":{"d":10.24,"f":"birds.m4a","half":1,"loop":[0.15,10.0898],"lv":1},"bld_crumble":{"d":1.298,"f":"bld_crumble.m4a","half":1,"lf":0.589,"lv":0.598},"bld_crumble_2":{"d":1.279,"f":"bld_crumble_2.m4a","half":1,"lf":0.786,"lv":0.815},"bld_crumble_3":{"d":1.261,"f":"bld_crumble_3.m4a","half":1,"lf":0.671,"lv":0.691},"body_creak":{"d":0.742,"f":"body_creak.m4a","half":1,"lf":0.029,"lv":0.029},"body_creak_2":{"d":0.62,"f":"body_creak_2.m4a","half":1,"lf":0.031,"lv":0.031},"body_creak_3":{"d":0.62,"f":"body_creak_3.m4a","half":1,"lf":0.023,"lv":0.023},"bodyfall":{"d":0.512,"f":"bodyfall.m4a","lf":0.127,"lv":0.111},"bodyfall_2":{"d":0.5,"f":"bodyfall_2.m4a","lf":0.11,"lv":0.096},"bodyfall_3":{"d":0.35,"f":"bodyfall_3.m4a","lf":0.127,"lv":0.111},"bodyfall_in":{"d":0.565,"f":"bodyfall_in.m4a","lf":0.097,"lv":0.084},"boom_far":{"d":2.6,"f":"boom_far.m4a","half":1,"lf":2.303,"lv":2.303},"boom_far_2":{"d":2.6,"f":"boom_far_2.m4a","half":1,"lf":1.974,"lv":1.974},"boom_l":{"d":3.2,"f":"boom_l.m4a","lf":2.364,"lv":2.418},"boom_l_2":{"d":2.199,"f":"boom_l_2.m4a","lf":1.592,"lv":1.61},"boom_m":{"d":1.6,"f":"boom_m.m4a","lf":1.816,"lv":1.847},"boom_m_2":{"d":1.8,"f":"boom_m_2.m4a","lf":1.903,"lv":1.909},"boom_s":{"d":0.712,"f":"boom_s.m4a","lf":2.195,"lv":2.249},"boom_s_2":{"d":0.603,"f":"boom_s_2.m4a","lf":3.304,"lv":3.264},"boom_xl":{"d":4.43,"f":"boom_xl.m4a","lf":2.899,"lv":2.97},"brass":{"d":0.45,"f":"brass.m4a","lf":0.236,"lv":0.111,"new":1},"brass_2":{"d":0.441,"f":"brass_2.m4a","lf":0.191,"lv":0.165,"new":1},"breach":{"d":0.95,"f":"breach.m4a","lf":1.052,"lv":1.09},"buy":{"d":0.8,"f":"buy.m4a","lf":0.083,"lv":0.084},"buzz":{"d":0.16,"f":"buzz.m4a","lf":0.165,"lv":0.167},"cannon":{"d":1.786,"f":"cannon.m4a","lf":0.642,"lv":0.656},"cannon_2":{"d":1.8,"f":"cannon_2.m4a","lf":1.186,"lv":1.225},"cannon_3":{"d":1.795,"f":"cannon_3.m4a","lf":1.036,"lv":1.101},"cannon_far":{"d":1.8,"f":"cannon_far.m4a","half":1,"lf":1.084,"lv":1.084},"capture":{"d":3.193,"f":"capture.m4a","half":1,"lf":0.344,"lv":0.354},"cardoor":{"d":0.36,"f":"cardoor.m4a","lf":0.083,"lv":0.072},"carpass":{"d":4.0,"f":"carpass.m4a","half":1,"lf":0.097,"lv":0.085},"carpass_2":{"d":4.0,"f":"carpass_2.m4a","half":1,"lf":0.052,"lv":0.046},"cash":{"d":0.7,"f":"cash.m4a","lf":0.166,"lv":0.175},"cg":{"d":0.27,"f":"cg.m4a","lf":0.511,"lv":0.516,"new":1},"cg_2":{"d":0.27,"f":"cg_2.m4a","lf":0.524,"lv":0.531,"new":1},"cg_3":{"d":0.27,"f":"cg_3.m4a","lf":0.489,"lv":0.494,"new":1},"cg_pop":{"d":0.319,"f":"cg_pop.m4a","lf":0.171,"lv":0.152,"new":1},"cg_tail":{"d":1.3,"f":"cg_tail.m4a","lf":0.307,"lv":0.313,"new":1},"city":{"d":10.312,"f":"city.m4a","half":1,"loop":[0.15,10.1619],"lv":1.314},"click":{"d":0.117,"f":"click.m4a","lf":0.027,"lv":0.028},"climb":{"d":0.268,"f":"climb.m4a","half":1,"lf":0.087,"lv":0.077},"climb_2":{"d":0.35,"f":"climb_2.m4a","half":1,"lf":0.065,"lv":0.057},"climb_3":{"d":0.29,"f":"climb_3.m4a","half":1,"lf":0.057,"lv":0.05},"clink":{"d":0.232,"f":"clink.m4a","lf":0.367,"lv":0.341},"clink_2":{"d":0.387,"f":"clink_2.m4a","lf":0.322,"lv":0.337},"clunk":{"d":0.354,"f":"clunk.m4a","lf":0.131,"lv":0.113},"collapse":{"d":2.991,"f":"collapse.m4a","half":1,"lf":1.202,"lv":1.235},"collapse_2":{"d":2.976,"f":"collapse_2.m4a","half":1,"lf":0.821,"lv":0.827},"cookoff":{"d":1.447,"f":"cookoff.m4a","half":1,"lf":0.333,"lv":0.294},"cookoff_2":{"d":1.532,"f":"cookoff_2.m4a","half":1,"lf":0.312,"lv":0.276},"crack":{"d":0.39,"f":"crack.m4a","lf":0.137,"lv":0.123},"creak":{"d":0.929,"f":"creak.m4a","half":1,"lf":0.182,"lv":0.163},"creak_2":{"d":1.032,"f":"creak_2.m4a","half":1,"lf":0.129,"lv":0.115},"crickets":{"d":8.153,"f":"crickets.m4a","half":1,"loop":[0.15,8.0029],"lv":1},"crush_fence":{"d":0.518,"f":"crush_fence.m4a","half":1,"lf":1.452,"lv":1.46},"crush_fence_2":{"d":0.578,"f":"crush_fence_2.m4a","half":1,"lf":0.75,"lv":0.847},"crush_fence_3":{"d":0.714,"f":"crush_fence_3.m4a","half":1,"lf":0.911,"lv":1.015},"crush_wire":{"d":0.583,"f":"crush_wire.m4a","half":1,"lf":0.425,"lv":0.44},"crush_wire_2":{"d":0.587,"f":"crush_wire_2.m4a","half":1,"lf":0.439,"lv":0.452},"crush_wire_3":{"d":0.45,"f":"crush_wire_3.m4a","half":1,"lf":0.418,"lv":0.436},"debris_dirt":{"d":2.49,"f":"debris_dirt.m4a","half":1,"lf":3.555,"lv":3.384},"debris_dirt_2":{"d":2.0,"f":"debris_dirt_2.m4a","half":1,"lf":4.369,"lv":2.112},"debris_stone":{"d":2.191,"f":"debris_stone.m4a","half":1,"lf":0.905,"lv":0.918},"debris_stone_2":{"d":2.0,"f":"debris_stone_2.m4a","half":1,"lf":0.732,"lv":0.742},"deck":{"d":0.473,"f":"deck.m4a","lf":0.121,"lv":0.106},"diesel":{"d":3.309,"f":"diesel.m4a","loop":[0.15,3.1586],"lv":0.86},"ding":{"d":1.0,"f":"ding.m4a","lf":0.253,"lv":0.257},"door":{"d":0.8,"f":"door.m4a","lf":0.215,"lv":0.217},"dooropen":{"d":1.002,"f":"dooropen.m4a","lf":0.297,"lv":0.301},"dry":{"d":0.284,"f":"dry.m4a","lf":0.049,"lv":0.044},"dry_2":{"d":0.137,"f":"dry_2.m4a","lf":0.142,"lv":0.096},"engine":{"d":3.499,"f":"engine.m4a","loop":[0.15,3.3488],"lv":0.876},"f35_fan":{"d":3.3,"f":"f35_fan.m4a","half":1,"jet":1,"loop":[0.15,3.15],"lv":1},"f35_idle":{"d":4.3,"f":"f35_idle.m4a","half":1,"jet":1,"loop":[0.15,4.15],"lv":1},"f35_roar":{"d":5.3,"f":"f35_roar.m4a","half":1,"jet":1,"loop":[0.15,5.15],"lv":1},"farburst":{"d":1.478,"f":"farburst.m4a","half":1,"lf":0.163,"lv":0.166},"farburst_2":{"d":1.351,"f":"farburst_2.m4a","half":1,"lf":0.18,"lv":0.18},"farpop":{"d":0.95,"f":"farpop.m4a","half":1,"lf":0.225,"lv":0.237},"farpop_2":{"d":0.95,"f":"farpop_2.m4a","half":1,"lf":0.247,"lv":0.25},"farpop_3":{"d":0.95,"f":"farpop_3.m4a","half":1,"lf":0.302,"lv":0.314},"fire":{"d":6.152,"f":"fire.m4a","half":1,"loop":[0.15,6.0019],"lv":1},"fix_tap":{"d":0.429,"f":"fix_tap.m4a","half":1,"lf":0.54,"lv":0.526},"fix_tap_2":{"d":0.199,"f":"fix_tap_2.m4a","half":1,"lf":1.207,"lv":0.955},"fix_tap_3":{"d":0.146,"f":"fix_tap_3.m4a","half":1,"lf":0.628,"lv":0.602},"flak":{"d":0.591,"f":"flak.m4a","lf":0.227,"lv":0.241},"flame":{"d":0.4,"f":"flame.m4a","lf":0.101,"lv":0.101},"flesh":{"d":0.152,"f":"flesh.m4a","lf":0.261,"lv":0.235},"flesh_2":{"d":0.16,"f":"flesh_2.m4a","lf":0.121,"lv":0.102},"flesh_3":{"d":0.16,"f":"flesh_3.m4a","lf":0.141,"lv":0.118},"flesh_4":{"d":0.17,"f":"flesh_4.m4a","lf":0.141,"lv":0.111},"gate_hit":{"d":0.685,"f":"gate_hit.m4a","half":1,"lf":0.492,"lv":0.491},"gate_hit_2":{"d":0.42,"f":"gate_hit_2.m4a","half":1,"lf":0.535,"lv":0.55},"glass":{"d":0.964,"f":"glass.m4a","lf":0.478,"lv":0.362},"groan":{"d":2.5,"f":"groan.m4a","half":1,"lf":0.097,"lv":0.1},"groan_2":{"d":1.597,"f":"groan_2.m4a","half":1,"lf":0.184,"lv":0.187},"groan_3":{"d":3.226,"f":"groan_3.m4a","half":1,"lf":0.136,"lv":0.135},"groan_4":{"d":1.367,"f":"groan_4.m4a","half":1,"lf":0.223,"lv":0.223},"growl":{"d":2.242,"f":"growl.m4a","half":1,"lf":0.171,"lv":0.171},"growl_2":{"d":2.17,"f":"growl_2.m4a","half":1,"lf":0.133,"lv":0.136},"growl_3":{"d":2.4,"f":"growl_3.m4a","half":1,"lf":0.08,"lv":0.079},"gsh":{"d":0.22,"f":"gsh.m4a","lf":0.587,"lv":0.59,"new":1},"gsh_2":{"d":0.22,"f":"gsh_2.m4a","lf":0.582,"lv":0.585,"new":1},"gun":{"d":0.448,"f":"gun.m4a","lf":0.442,"lv":0.449},"gun_2":{"d":0.27,"f":"gun_2.m4a","lf":0.446,"lv":0.454},"gun_3":{"d":0.265,"f":"gun_3.m4a","lf":0.464,"lv":0.473},"gundrop":{"d":0.484,"f":"gundrop.m4a","lf":0.34,"lv":0.215},"gundrop_2":{"d":0.368,"f":"gundrop_2.m4a","lf":0.022,"lv":0.019},"hatch":{"d":0.338,"f":"hatch.m4a","lf":0.299,"lv":0.273},"hit":{"d":0.372,"f":"hit.m4a","lf":0.277,"lv":0.284},"hmg":{"d":0.6,"f":"hmg.m4a","lf":0.267,"lv":0.275},"hmg_2":{"d":0.6,"f":"hmg_2.m4a","lf":0.223,"lv":0.229},"hmg_3":{"d":0.45,"f":"hmg_3.m4a","lf":0.223,"lv":0.23},"horde_rec":{"d":6.393,"f":"horde_rec.m4a","half":1,"loop":[0.15,6.2429],"lv":1.022,"new":1},"horn":{"d":0.548,"f":"horn.m4a","lf":0.067,"lv":0.076},"howitzer":{"d":1.795,"f":"howitzer.m4a","lf":0.826,"lv":0.846},"howitzer_2":{"d":1.75,"f":"howitzer_2.m4a","lf":0.755,"lv":0.77},"hull":{"d":0.286,"f":"hull.m4a","lf":0.103,"lv":0.103},"hull_2":{"d":0.28,"f":"hull_2.m4a","lf":0.118,"lv":0.118},"hull_3":{"d":0.271,"f":"hull_3.m4a","lf":0.101,"lv":0.101},"hull_4":{"d":0.281,"f":"hull_4.m4a","lf":0.109,"lv":0.11},"hx_l":{"d":1.9,"f":"hx_l.m4a","lf":1.095,"lv":1.106,"new":1},"hx_l_2":{"d":1.9,"f":"hx_l_2.m4a","lf":1.055,"lv":1.068,"new":1},"hx_m":{"d":1.0,"f":"hx_m.m4a","lf":2.028,"lv":2.06,"new":1},"hx_m_2":{"d":1.778,"f":"hx_m_2.m4a","lf":1.232,"lv":1.243,"new":1},"hx_s":{"d":0.541,"f":"hx_s.m4a","lf":2.052,"lv":2.084,"new":1},"hx_s_2":{"d":0.79,"f":"hx_s_2.m4a","lf":2.099,"lv":2.121,"new":1},"imp_dirt":{"d":0.268,"f":"imp_dirt.m4a","lf":0.193,"lv":0.167},"imp_dirt_2":{"d":0.28,"f":"imp_dirt_2.m4a","lf":0.096,"lv":0.091},"imp_metal":{"d":0.33,"f":"imp_metal.m4a","lf":0.261,"lv":0.205},"imp_stone":{"d":0.4,"f":"imp_stone.m4a","lf":0.245,"lv":0.216},"imp_stone_2":{"d":0.349,"f":"imp_stone_2.m4a","lf":0.344,"lv":0.329},"imp_stone_3":{"d":0.347,"f":"imp_stone_3.m4a","lf":0.321,"lv":0.309},"imp_stone_4":{"d":0.227,"f":"imp_stone_4.m4a","lf":0.272,"lv":0.241},"imp_stone_5":{"d":0.344,"f":"imp_stone_5.m4a","lf":0.228,"lv":0.205},"imp_water":{"d":0.3,"f":"imp_water.m4a","lf":0.329,"lv":0.299},"insects":{"d":8.228,"f":"insects.m4a","half":1,"loop":[0.15,8.0779],"lv":1},"jet":{"d":3.8,"f":"jet.m4a","lf":0.331,"lv":0.338},"klaxon":{"d":1.578,"f":"klaxon.m4a","lf":0.767,"lv":0.816},"lmg":{"d":0.095,"f":"lmg.m4a","lf":0.623,"lv":0.612},"lmg_2":{"d":0.095,"f":"lmg_2.m4a","lf":0.604,"lv":0.589},"lmg_3":{"d":0.086,"f":"lmg_3.m4a","lf":0.648,"lv":0.608},"lob":{"d":0.35,"f":"lob.m4a","lf":0.302,"lv":0.308},"lock":{"d":0.148,"f":"lock.m4a","lf":0.037,"lv":0.037},"lowammo":{"d":0.098,"f":"lowammo.m4a","lf":0.071,"lv":0.075},"lunge":{"d":0.607,"f":"lunge.m4a","half":1,"lf":0.346,"lv":0.358},"lunge_2":{"d":0.476,"f":"lunge_2.m4a","half":1,"lf":0.258,"lv":0.264},"lunge_3":{"d":0.62,"f":"lunge_3.m4a","half":1,"lf":0.114,"lv":0.116},"m2":{"d":0.085,"f":"m2.m4a","lf":0.416,"lv":0.433,"new":1},"m2_2":{"d":0.085,"f":"m2_2.m4a","lf":0.434,"lv":0.45,"new":1},"m2_3":{"d":0.085,"f":"m2_3.m4a","lf":0.434,"lv":0.45,"new":1},"maverick":{"d":2.392,"f":"maverick.m4a","lf":0.666,"lv":0.691},"mg":{"d":0.298,"f":"mg.m4a","lf":0.219,"lv":0.22},"mg_2":{"d":0.35,"f":"mg_2.m4a","lf":0.244,"lv":0.248},"mg_3":{"d":0.1,"f":"mg_3.m4a","lf":0.24,"lv":0.242},"mg_far":{"d":0.5,"f":"mg_far.m4a","half":1,"lf":0.554,"lv":0.554},"mg_far_2":{"d":0.491,"f":"mg_far_2.m4a","half":1,"lf":0.531,"lv":0.531},"minigun":{"d":0.26,"f":"minigun.m4a","lf":0.496,"lv":0.505},"minigun_2":{"d":0.26,"f":"minigun_2.m4a","lf":0.519,"lv":0.529},"missile":{"d":1.6,"f":"missile.m4a","lf":0.527,"lv":0.568},"missile_2":{"d":1.6,"f":"missile_2.m4a","lf":0.682,"lv":0.676},"objective":{"d":1.1,"f":"objective.m4a","half":1,"lf":0.119,"lv":0.119},"pickup":{"d":0.149,"f":"pickup.m4a","lf":0.118,"lv":0.119},"pin":{"d":0.34,"f":"pin.m4a","lf":0.338,"lv":0.313},"pin_2":{"d":0.324,"f":"pin_2.m4a","lf":0.638,"lv":0.55},"pistol":{"d":0.42,"f":"pistol.m4a","lf":0.077,"lv":0.101},"pistol_2":{"d":0.62,"f":"pistol_2.m4a","lf":0.094,"lv":0.12},"plaster":{"d":0.55,"f":"plaster.m4a","half":1,"lf":0.278,"lv":0.472},"plaster_2":{"d":0.5,"f":"plaster_2.m4a","half":1,"lf":0.335,"lv":0.49},"plaster_3":{"d":0.548,"f":"plaster_3.m4a","half":1,"lf":0.397,"lv":0.716},"plaster_4":{"d":0.5,"f":"plaster_4.m4a","half":1,"lf":0.27,"lv":0.467},"plop":{"d":0.3,"f":"plop.m4a","lf":0.156,"lv":0.131},"plop_2":{"d":0.481,"f":"plop_2.m4a","lf":0.234,"lv":0.203},"plunge":{"d":1.273,"f":"plunge.m4a","lf":0.207,"lv":0.151},"radio":{"d":0.189,"f":"radio.m4a","lf":0.056,"lv":0.059},"rain":{"d":8.241,"f":"rain.m4a","half":1,"loop":[0.15,8.0911],"lv":1},"rain_lt":{"d":6.235,"f":"rain_lt.m4a","half":1,"loop":[0.15,6.0847],"lv":1},"rain_tin":{"d":3.983,"f":"rain_tin.m4a","half":1,"loop":[0.15,3.8328],"lv":1},"rearm":{"d":0.85,"f":"rearm.m4a","lf":0.176,"lv":0.157},"reload":{"d":0.586,"f":"reload.m4a","lf":0.155,"lv":0.119},"reload_2":{"d":0.82,"f":"reload_2.m4a","lf":0.18,"lv":0.158},"ric":{"d":0.42,"f":"ric.m4a","lf":0.329,"lv":0.254},"ric_2":{"d":0.403,"f":"ric_2.m4a","lf":0.366,"lv":0.303},"ric_3":{"d":0.497,"f":"ric_3.m4a","lf":0.402,"lv":0.316},"ric_4":{"d":0.533,"f":"ric_4.m4a","half":1,"lf":0.18,"lv":0.165,"new":1},"ric_5":{"d":0.5,"f":"ric_5.m4a","half":1,"lf":0.347,"lv":0.305,"new":1},"ric_6":{"d":0.45,"f":"ric_6.m4a","half":1,"lf":0.497,"lv":0.4,"new":1},"ric_7":{"d":0.45,"f":"ric_7.m4a","half":1,"lf":0.449,"lv":0.39,"new":1},"rifle":{"d":0.699,"f":"rifle.m4a","lf":0.129,"lv":0.171},"rifle_2":{"d":0.689,"f":"rifle_2.m4a","lf":0.152,"lv":0.202},"rifle_3":{"d":0.694,"f":"rifle_3.m4a","lf":0.137,"lv":0.18},"rifle_far":{"d":1.6,"f":"rifle_far.m4a","half":1,"lf":0.125,"lv":0.125},"rifle_far_2":{"d":1.594,"f":"rifle_far_2.m4a","half":1,"lf":0.23,"lv":0.23},"rk":{"d":0.868,"f":"rk.m4a","lf":0.319,"lv":0.322,"new":1},"rk_2":{"d":0.877,"f":"rk_2.m4a","lf":0.304,"lv":0.308,"new":1},"rk_3":{"d":0.87,"f":"rk_3.m4a","lf":0.285,"lv":0.288,"new":1},"rk_hiss":{"d":2.4,"f":"rk_hiss.m4a","lf":0.259,"lv":0.267,"new":1},"rocket":{"d":0.5,"f":"rocket.m4a","lf":0.354,"lv":0.325},"rocket_2":{"d":0.55,"f":"rocket_2.m4a","lf":0.322,"lv":0.318},"ropedrop":{"d":0.95,"f":"ropedrop.m4a","half":1,"lf":0.099,"lv":0.087},"rotor":{"d":2.411,"f":"rotor.m4a","loop":[0.15,2.261],"lv":0.6},"rotor_heavy":{"d":2.985,"f":"rotor_heavy.m4a","loop":[0.15,2.8346],"lv":0.598},"rotor_light":{"d":2.891,"f":"rotor_light.m4a","loop":[0.15,2.7407],"lv":0.603},"rpg":{"d":1.6,"f":"rpg.m4a","lf":0.472,"lv":0.48},"rt_ch47":{"d":3.088,"f":"rt_ch47.m4a","loop":[0.15,2.9378],"lv":0.602,"new":1},"rumble":{"d":2.495,"f":"rumble.m4a","half":1,"lf":0.563,"lv":0.563},"salvo":{"d":1.599,"f":"salvo.m4a","lf":0.419,"lv":0.429},"scream":{"d":1.8,"f":"scream.m4a","half":1,"lf":0.076,"lv":0.071},"scream_2":{"d":1.8,"f":"scream_2.m4a","half":1,"lf":0.084,"lv":0.077},"sh_ru":{"d":1.534,"f":"sh_ru.m4a","half":1,"lf":0.142,"lv":0.128},"sh_ru_2":{"d":1.34,"f":"sh_ru_2.m4a","half":1,"lf":0.117,"lv":0.105},"sh_ru_3":{"d":1.527,"f":"sh_ru_3.m4a","half":1,"lf":0.135,"lv":0.121},"sh_ru_4":{"d":0.995,"f":"sh_ru_4.m4a","half":1,"lf":0.123,"lv":0.109},"sh_ru_5":{"d":0.947,"f":"sh_ru_5.m4a","half":1,"lf":0.152,"lv":0.135},"sh_ru_6":{"d":1.113,"f":"sh_ru_6.m4a","half":1,"lf":0.12,"lv":0.107},"sh_zh":{"d":1.458,"f":"sh_zh.m4a","half":1,"lf":0.106,"lv":0.094},"sh_zh_2":{"d":1.036,"f":"sh_zh_2.m4a","half":1,"lf":0.106,"lv":0.094},"sh_zh_3":{"d":1.768,"f":"sh_zh_3.m4a","half":1,"lf":0.101,"lv":0.089},"sh_zh_4":{"d":1.255,"f":"sh_zh_4.m4a","half":1,"lf":0.107,"lv":0.095},"sh_zh_5":{"d":0.839,"f":"sh_zh_5.m4a","half":1,"lf":0.094,"lv":0.084},"sh_zh_6":{"d":1.285,"f":"sh_zh_6.m4a","half":1,"lf":0.095,"lv":0.085},"shahed":{"d":2.762,"f":"shahed.m4a","half":1,"loop":[0.15,2.6116],"lv":1.0},"shotgun":{"d":0.9,"f":"shotgun.m4a","lf":0.224,"lv":0.229},"sink":{"d":3.163,"f":"sink.m4a","half":1,"lf":0.923,"lv":0.939},"siren":{"d":5.634,"f":"siren.m4a","half":1,"loop":[0.15,5.4843],"lv":1},"sitelost":{"d":1.462,"f":"sitelost.m4a","lf":0.151,"lv":0.15},"sn_boom":{"d":2.0,"f":"sn_boom.m4a","lf":0.389,"lv":0.415,"new":1},"sniper":{"d":0.897,"f":"sniper.m4a","lf":0.481,"lv":0.481},"splash":{"d":1.6,"f":"splash.m4a","lf":1.151,"lv":1.131},"spray":{"d":6.294,"f":"spray.m4a","loop":[0.15,6.1442],"lv":1},"step_carpet":{"d":0.32,"f":"step_carpet.m4a","half":1,"lf":0.046,"lv":0.046},"step_carpet_2":{"d":0.315,"f":"step_carpet_2.m4a","half":1,"lf":0.053,"lv":0.053},"step_carpet_3":{"d":0.315,"f":"step_carpet_3.m4a","half":1,"lf":0.051,"lv":0.051},"step_carpet_4":{"d":0.312,"f":"step_carpet_4.m4a","half":1,"lf":0.081,"lv":0.081},"step_dirt":{"d":0.285,"f":"step_dirt.m4a","half":1,"lf":0.135,"lv":0.126},"step_dirt_2":{"d":0.293,"f":"step_dirt_2.m4a","half":1,"lf":0.139,"lv":0.127},"step_glass":{"d":0.378,"f":"step_glass.m4a","half":1,"lf":0.198,"lv":0.177},"step_glass_2":{"d":0.374,"f":"step_glass_2.m4a","half":1,"lf":0.287,"lv":0.206},"step_sand":{"d":0.297,"f":"step_sand.m4a","half":1,"lf":0.06,"lv":0.062},"step_sand_2":{"d":0.298,"f":"step_sand_2.m4a","half":1,"lf":0.053,"lv":0.054},"step_sand_3":{"d":0.294,"f":"step_sand_3.m4a","half":1,"lf":0.053,"lv":0.055},"step_sand_4":{"d":0.3,"f":"step_sand_4.m4a","half":1,"lf":0.119,"lv":0.121},"step_sand_5":{"d":0.24,"f":"step_sand_5.m4a","half":1,"lf":0.182,"lv":0.194},"step_slab":{"d":0.334,"f":"step_slab.m4a","half":1,"lf":0.185,"lv":0.193},"step_slab_2":{"d":0.328,"f":"step_slab_2.m4a","half":1,"lf":0.175,"lv":0.186},"step_slab_3":{"d":0.325,"f":"step_slab_3.m4a","half":1,"lf":0.133,"lv":0.137},"step_slab_4":{"d":0.326,"f":"step_slab_4.m4a","half":1,"lf":0.185,"lv":0.198},"step_snow":{"d":0.34,"f":"step_snow.m4a","half":1,"lf":0.103,"lv":0.09},"step_snow_2":{"d":0.291,"f":"step_snow_2.m4a","half":1,"lf":0.065,"lv":0.058},"step_steel":{"d":0.447,"f":"step_steel.m4a","half":1,"lf":0.061,"lv":0.062},"step_steel_2":{"d":0.444,"f":"step_steel_2.m4a","half":1,"lf":0.069,"lv":0.07},"step_steel_3":{"d":0.443,"f":"step_steel_3.m4a","half":1,"lf":0.072,"lv":0.073},"step_steel_4":{"d":0.449,"f":"step_steel_4.m4a","half":1,"lf":0.068,"lv":0.069},"step_stone":{"d":0.202,"f":"step_stone.m4a","half":1,"lf":0.087,"lv":0.076},"step_stone_2":{"d":0.294,"f":"step_stone_2.m4a","half":1,"lf":0.095,"lv":0.083},"step_tile":{"d":0.332,"f":"step_tile.m4a","half":1,"lf":0.1,"lv":0.1},"step_tile_2":{"d":0.335,"f":"step_tile_2.m4a","half":1,"lf":0.058,"lv":0.058},"step_tile_3":{"d":0.323,"f":"step_tile_3.m4a","half":1,"lf":0.082,"lv":0.083},"step_tile_4":{"d":0.33,"f":"step_tile_4.m4a","half":1,"lf":0.09,"lv":0.09},"step_water":{"d":0.419,"f":"step_water.m4a","half":1,"lf":0.154,"lv":0.141},"step_water_2":{"d":0.399,"f":"step_water_2.m4a","half":1,"lf":0.221,"lv":0.19},"step_wood":{"d":0.324,"f":"step_wood.m4a","half":1,"lf":0.12,"lv":0.12},"step_wood_2":{"d":0.327,"f":"step_wood_2.m4a","half":1,"lf":0.119,"lv":0.119},"step_wood_3":{"d":0.327,"f":"step_wood_3.m4a","half":1,"lf":0.12,"lv":0.12},"step_wood_4":{"d":0.327,"f":"step_wood_4.m4a","half":1,"lf":0.113,"lv":0.113},"sting":{"d":4.0,"f":"sting.m4a","lf":0.31,"lv":0.31},"surf":{"d":10.153,"f":"surf.m4a","half":1,"loop":[0.15,10.0025],"lv":1},"susp":{"d":0.42,"f":"susp.m4a","half":1,"lf":0.288,"lv":0.288},"susp_2":{"d":0.36,"f":"susp_2.m4a","half":1,"lf":0.314,"lv":0.314},"susp_3":{"d":0.36,"f":"susp_3.m4a","half":1,"lf":0.285,"lv":0.285},"tank":{"d":4.08,"f":"tank.m4a","loop":[0.15,3.9305],"lv":0.807},"tap":{"d":0.043,"f":"tap.m4a","lf":0.242,"lv":0.23},"tg_breech":{"d":0.7,"f":"tg_breech.m4a","half":1,"lf":0.161,"lv":0.14,"new":1},"tg_clank":{"d":0.74,"f":"tg_clank.m4a","half":1,"lf":0.128,"lv":0.099,"new":1},"tg_load":{"d":0.891,"f":"tg_load.m4a","half":1,"lf":0.121,"lv":0.11,"new":1},"tgun":{"d":3.586,"f":"tgun.m4a","lf":0.613,"lv":0.625,"new":1},"tgun_2":{"d":3.56,"f":"tgun_2.m4a","lf":1.052,"lv":1.111,"new":1},"tgun_3":{"d":3.552,"f":"tgun_3.m4a","lf":1.119,"lv":1.181,"new":1},"thud":{"d":0.35,"f":"thud.m4a","lf":0.162,"lv":0.162},"thunder":{"d":5.6,"f":"thunder.m4a","half":1,"lf":0.884,"lv":0.894,"new":1},"thunder_2":{"d":5.523,"f":"thunder_2.m4a","half":1,"lf":1.414,"lv":1.426,"new":1},"thunder_roll":{"d":6.8,"f":"thunder_roll.m4a","half":1,"lf":0.881,"lv":0.889,"new":1},"tk_m1":{"d":3.629,"f":"tk_m1.m4a","loop":[0.15,3.479],"lv":0.838,"new":1},"tk_ru":{"d":3.754,"f":"tk_ru.m4a","loop":[0.15,3.6041],"lv":0.776,"new":1},"toggle":{"d":0.067,"f":"toggle.m4a","lf":0.278,"lv":0.208},"toggle_2":{"d":0.101,"f":"toggle_2.m4a","lf":0.231,"lv":0.204},"tree":{"d":4.0,"f":"tree.m4a","half":1,"lf":0.523,"lv":0.556},"tree_2":{"d":3.6,"f":"tree_2.m4a","half":1,"lf":0.789,"lv":0.796},"treehit":{"d":0.863,"f":"treehit.m4a","half":1,"lf":0.648,"lv":0.652},"trk":{"d":3.241,"f":"trk.m4a","loop":[0.15,3.091],"lv":0.804,"new":1},"trk_clank":{"d":0.5,"f":"trk_clank.m4a","half":1,"lf":0.244,"lv":0.28},"trk_clank_2":{"d":0.5,"f":"trk_clank_2.m4a","half":1,"lf":0.312,"lv":0.357},"trk_clank_3":{"d":0.55,"f":"trk_clank_3.m4a","half":1,"lf":0.158,"lv":0.178},"ui_close":{"d":0.317,"f":"ui_close.m4a","lf":0.033,"lv":0.033},"ui_open":{"d":0.328,"f":"ui_open.m4a","lf":0.248,"lv":0.248},"vo_ack_attack":{"d":1.665,"f":"vo_ack_attack.m4a","half":1,"lv":1,"voice":1},"vo_ack_follow":{"d":1.956,"f":"vo_ack_follow.m4a","half":1,"lv":1,"voice":1},"vo_ack_hold":{"d":2.015,"f":"vo_ack_hold.m4a","half":1,"lv":1,"voice":1},"vo_airraid":{"d":1.18,"f":"vo_airraid.m4a","half":1,"lv":1,"voice":1},"vo_arty":{"d":1.256,"f":"vo_arty.m4a","half":1,"lv":1,"voice":1},"vo_base":{"d":1.191,"f":"vo_base.m4a","half":1,"lv":1,"voice":1},"vo_basedown":{"d":1.392,"f":"vo_basedown.m4a","half":1,"lv":1,"voice":1},"vo_baselost":{"d":1.372,"f":"vo_baselost.m4a","half":1,"lv":1,"voice":1},"vo_captured":{"d":1.16,"f":"vo_captured.m4a","half":1,"lv":1,"voice":1},"vo_charges":{"d":1.899,"f":"vo_charges.m4a","half":1,"lv":1,"voice":1},"vo_cleared":{"d":2.103,"f":"vo_cleared.m4a","half":1,"lv":1,"voice":1},"vo_counter":{"d":1.479,"f":"vo_counter.m4a","half":1,"lv":1,"voice":1},"vo_general":{"d":1.253,"f":"vo_general.m4a","half":1,"lv":1,"voice":1},"vo_hostages":{"d":1.372,"f":"vo_hostages.m4a","half":1,"lv":1,"voice":1},"vo_hq":{"d":1.741,"f":"vo_hq.m4a","half":1,"lv":1,"voice":1},"vo_retake":{"d":2.161,"f":"vo_retake.m4a","half":1,"lv":1,"voice":1},"vo_sitelost":{"d":0.924,"f":"vo_sitelost.m4a","half":1,"lv":1,"voice":1},"vo_sq_contact":{"d":0.752,"f":"vo_sq_contact.m4a","half":1,"lv":1,"voice":1},"vo_sq_contact_2":{"d":1.132,"f":"vo_sq_contact_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_cover":{"d":0.834,"f":"vo_sq_cover.m4a","half":1,"lv":1,"voice":1},"vo_sq_cover_2":{"d":0.733,"f":"vo_sq_cover_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_covering":{"d":0.637,"f":"vo_sq_covering.m4a","half":1,"lv":1,"voice":1},"vo_sq_covering_2":{"d":1.036,"f":"vo_sq_covering_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_flank":{"d":0.759,"f":"vo_sq_flank.m4a","half":1,"lv":1,"voice":1},"vo_sq_flank_2":{"d":1.131,"f":"vo_sq_flank_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_mandown":{"d":0.818,"f":"vo_sq_mandown.m4a","half":1,"lv":1,"voice":1},"vo_sq_mandown_2":{"d":1.71,"f":"vo_sq_mandown_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_moving":{"d":0.619,"f":"vo_sq_moving.m4a","half":1,"lv":1,"voice":1},"vo_sq_moving_2":{"d":0.767,"f":"vo_sq_moving_2.m4a","half":1,"lv":1,"voice":1},"vo_sq_reload":{"d":0.676,"f":"vo_sq_reload.m4a","half":1,"lv":1,"voice":1},"vo_sq_reload_2":{"d":1.015,"f":"vo_sq_reload_2.m4a","half":1,"lv":1,"voice":1},"vo_sqr_contact":{"d":0.617,"f":"vo_sqr_contact.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_contact_2":{"d":0.785,"f":"vo_sqr_contact_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_cover":{"d":0.909,"f":"vo_sqr_cover.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_cover_2":{"d":1.419,"f":"vo_sqr_cover_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_covering":{"d":1.128,"f":"vo_sqr_covering.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_incoming":{"d":1.154,"f":"vo_sqr_incoming.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_mandown":{"d":1.177,"f":"vo_sqr_mandown.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_mandown_2":{"d":0.815,"f":"vo_sqr_mandown_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_pinned":{"d":1.133,"f":"vo_sqr_pinned.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_pinned_2":{"d":1.347,"f":"vo_sqr_pinned_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_reload":{"d":0.649,"f":"vo_sqr_reload.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_sqr_reload_2":{"d":0.888,"f":"vo_sqr_reload_2.m4a","half":1,"lf":1,"lv":1,"new":1,"voice":1},"vo_taken":{"d":2.319,"f":"vo_taken.m4a","half":1,"lv":1,"voice":1},"vo_twomin":{"d":1.246,"f":"vo_twomin.m4a","half":1,"lv":1,"voice":1},"vo_won":{"d":1.179,"f":"vo_won.m4a","half":1,"lv":1,"voice":1},"vo_zombies":{"d":1.397,"f":"vo_zombies.m4a","half":1,"lv":1,"voice":1},"warn":{"d":0.5,"f":"warn.m4a","lf":0.033,"lv":0.034},"whizz":{"d":0.47,"f":"whizz.m4a","lf":0.203,"lv":0.193},"win":{"d":3.0,"f":"win.m4a","half":1,"lf":0.193,"lv":0.199},"wind":{"d":10.406,"f":"wind.m4a","half":1,"loop":[0.15,10.2565],"lv":1},"wreck":{"d":0.85,"f":"wreck.m4a","lf":0.984,"lv":0.961}};
 const MUS_FILES={"city_calm":{"by":"Tsorthan Grove","d":77.07,"dpeak":0.433,"f":"city_calm.m4a","fam":"city","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,76.9195],"lufs":-23.3,"lv":2.917,"name":"ELECTRIC CITY I","peak":0.423,"src":"https://opengameart.org/content/electric-city","title":"Electric City"},"city_fight":{"by":"Tsorthan Grove","d":76.1,"dpeak":0.925,"f":"city_fight.m4a","fam":"city","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,75.95],"lufs":-11.8,"lv":0.777,"name":"ELECTRIC CITY II","peak":0.89,"src":"https://opengameart.org/content/electric-city","title":"Electric City"},"desert_calm":{"by":"Alexandr Zhelanov","d":72.27,"dpeak":0.784,"f":"desert_calm.m4a","fam":"desert","layer":"calm","lic":"CC BY 4.0","lic_url":"https://creativecommons.org/licenses/by/4.0/","loop":[0.15,72.1197],"lufs":-17.3,"lv":1.462,"name":"IRON WASTELAND","peak":0.78,"src":"https://opengameart.org/content/iron-wasteland","title":"Iron wasteland"},"desert_fight":{"by":"vitalezzz","d":93.3,"dpeak":0.934,"f":"desert_fight.m4a","fam":"desert","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,93.15],"lufs":-11.3,"lv":0.729,"name":"CURSE OF THE MOON","peak":0.866,"src":"https://opengameart.org/content/curse-of-the-moon","title":"Curse of the Moon"},"farm_calm":{"by":"yd","d":68.3,"dpeak":0.362,"f":"farm_calm.m4a","fam":"farm","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,68.15],"lufs":-23.6,"lv":3.02,"name":"FACTORY","peak":0.365,"src":"https://opengameart.org/content/factory-ambiance","title":"Factory ambiance"},"farm_fight":{"by":"tricksntraps","d":87.6,"dpeak":0.567,"f":"farm_fight.m4a","fam":"farm","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,87.45],"lufs":-16.3,"lv":1.298,"name":"NEW FACTORY","peak":0.411,"src":"https://opengameart.org/content/t-t-free-cyberpunk-pack-2","title":"T & T Free Cyberpunk Pack 2"},"island_calm":{"by":"vitalezzz","d":72.72,"dpeak":0.515,"f":"island_calm.m4a","fam":"island","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,72.57],"lufs":-17.3,"lv":1.462,"name":"GRAVITY TURN (CALM)","peak":0.519,"src":"https://opengameart.org/content/gravity-turn","title":"Gravity Turn"},"island_fight":{"by":"vitalezzz","d":87.6,"dpeak":0.899,"f":"island_fight.m4a","fam":"island","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,87.45],"lufs":-13.5,"lv":0.946,"name":"GRAVITY TURN (ACTION)","peak":0.819,"src":"https://opengameart.org/content/gravity-turn","title":"Gravity Turn"},"jungle_calm":{"by":"symphony","d":68.3,"dpeak":0.878,"f":"jungle_calm.m4a","fam":"jungle","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,68.15],"lufs":-15.2,"lv":1.145,"name":"INVADERLOOP","peak":0.89,"src":"https://opengameart.org/content/invaderloop","title":"Invaderloop"},"jungle_fight":{"by":"marcelofg55","d":93.3,"dpeak":0.791,"f":"jungle_fight.m4a","fam":"jungle","layer":"fight","lic":"CC BY 4.0","lic_url":"https://creativecommons.org/licenses/by/4.0/","loop":[0.15,93.15],"lufs":-12.7,"lv":0.862,"name":"BLACK ROCK","peak":0.747,"src":"https://opengameart.org/content/black-rock","title":"Black Rock"},"rock_calm":{"by":"Ruskerdax","d":68.3,"dpeak":0.889,"f":"rock_calm.m4a","fam":"rock","layer":"calm","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,68.15],"lufs":-13.8,"lv":0.818,"name":"MENACING OTHERWORLD","peak":0.89,"src":"https://opengameart.org/content/menacing-otherworld","title":"Menacing Otherworld"},"rock_fight":{"by":"marcelofg55","d":93.3,"dpeak":0.911,"f":"rock_fight.m4a","fam":"rock","layer":"fight","lic":"CC BY 3.0","lic_url":"https://creativecommons.org/licenses/by/3.0/","loop":[0.15,93.15],"lufs":-10.9,"lv":0.701,"name":"METAL AGES","peak":0.82,"src":"https://opengameart.org/content/metal-ages","title":"Metal Ages"},"snow_calm":{"by":"bluszcz","d":68.3,"dpeak":0.367,"f":"snow_calm.m4a","fam":"snow","layer":"calm","lic":"CC BY 3.0","lic_url":"https://creativecommons.org/licenses/by/3.0/","loop":[0.15,68.15],"lufs":-21.3,"lv":2.317,"name":"DIGITAL EVENING","peak":0.371,"src":"https://opengameart.org/content/digital-evening","title":"digital evening"},"snow_fight":{"by":"tricksntraps","d":94.3,"dpeak":0.767,"f":"snow_fight.m4a","fam":"snow","layer":"fight","lic":"CC0","lic_url":"https://creativecommons.org/publicdomain/zero/1.0/","loop":[0.15,94.15],"lufs":-12.6,"lv":0.849,"name":"AI FIGHT","peak":0.681,"src":"https://opengameart.org/content/t-t-free-cyberpunk-pack-2","title":"T & T Free Cyberpunk Pack 2"},"title":{"by":"congusbongus","d":92.3,"dpeak":0.873,"f":"title.m4a","fam":"title","layer":"calm","lic":"CC BY 4.0","lic_url":"https://creativecommons.org/licenses/by/4.0/","loop":[0.15,92.15],"lufs":-12.7,"lv":0.859,"name":"MAMMOTH","peak":0.89,"src":"https://opengameart.org/content/mammoth","title":"Mammoth"}};
-const BUILD = '99a7b796b8';
-const VNUM = 'v1.54.00';
+const BUILD = '1025fea087';
+const VNUM = 'v1.54.01';
 
 
 
@@ -4567,7 +4575,7 @@ const PAD_GEN=9;
 
 
 
-const TRUE_MAPS = new Set([1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29]);
+const TRUE_MAPS = new Set([1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 31]);
 
 
 
@@ -4627,6 +4635,7 @@ return w?worldAttach(w):w;
 }finally{if(outer)FBM_MEMO=null;}
 }
 function generateWorldAll(seed,real,spec,rl,bv){
+if(spec&&spec.as)spec=Object.assign({},spec,{id:spec.as});
 if(!spec||real||(bv|0)<2)return generateWorldTry(seed,real,spec,rl,bv,0,0);
 const ladder=[];
 for(let t=0;t<4;t++)ladder.push(BASE_GAP.opp);
@@ -23701,7 +23710,7 @@ if(campaign){campaign.won=true;surrender();}
 if(campaign&&campaign.theatre){autosave(false);break;}
 const prog=loadProgress();
 if(!prog.won.includes(m.id))prog.won.push(m.id);
-prog.unlocked=Math.max(prog.unlocked,Math.min(MAPS.length,m.id+1));prog.pct[m.id]=100;
+prog.unlocked=Math.max(prog.unlocked,Math.min(CAMP_N,m.id+1));prog.pct[m.id]=100;
 lsSet(progKey(),Object.assign(prog,{t:Date.now()}));
 autosave(false);
 break;
@@ -25166,6 +25175,13 @@ const MAP_EVENTS={
 };
 MAPS.forEach((m)=>{m.events=MAP_EVENTS[m.id]||[];});
 
+
+
+const CAMP_N=MAPS.length,NEWLAND={on:!(typeof location!=='undefined'&&/[?&]newland=0\b/.test(location.search||'')),id:31,noPhone:false};
+if(NEWLAND.on)MAPS.push(Object.assign({},MAPS[5],{id:NEWLAND.id,as:6}));
+const mapNo=(id,sep)=>(NEWLAND.on&&id===NEWLAND.id?'':'MAP '+id+sep);
+const newlandShut=()=>!NEWLAND.on||(NEWLAND.noPhone&&typeof PHONE!=='undefined'&&!!PHONE)||(typeof role!=='undefined'&&role!=='solo');
+
 /*@wgen:end*/
 
 
@@ -25341,7 +25357,7 @@ if(lsMark(k)!==at)return;lsSet(k,v,text);/* refused or not: it goes up to the cl
 
 
 const lsRetry=()=>{for(const d of[...LS_DIRTY])if(lsMoved(d))lsYield(d);else if(lsWrite(d,LS_MEM.get(d))!==false)LS_DIRTY.delete(d);lsBroken=LS_DIRTY.size>0;};
-function loadProgress(){return Object.assign({unlocked:1,won:[],pct:{},last:1,t:0},lsGet(progKey())||{});}
+function loadProgress(){const p=lsGet(progKey())||{};return Object.assign({unlocked:1,won:[],pct:{},last:1,t:0},onNewland()?JSON.parse(JSON.stringify(p)):p);}
 
 
 
@@ -25429,6 +25445,7 @@ return{unlocked:Math.max(a.unlocked,b.unlocked),won:[...new Set([...a.won,...b.w
 
 
 function saveProgress(p){if(FR.on&&players[1].who)for(const k of['chest','car'])if(p[k])delete p[k][players[1].who];
+if(onNewland()){if(typeof progCache!=='undefined')progCache=null;return;}
 p.t=Date.now();lsSet(progKey(),p);if(typeof progCache!=='undefined'){progCache=Object.assign({unlocked:1,won:[],pct:{},last:1,t:0},p);progCacheK=progKey();}cloudQueue(cloudName('progress'),progOut(p));}
 
 
@@ -25793,9 +25810,12 @@ function farBeside(id,raw){
 if(!campaign||campaign.id!==id||!campaign.fresh||campaign.dn||campaign.elapsed>=60||role!=='solo')return;
 const k=mapKey(id),own=lsGet(k);if(own&&own.run===campaign.run)lsDrop(k);campaign.dn=1;campaign.svAt=saveStamp(mapKey(id));farAnew(raw);
 }
+
+const onNewland=()=>!!campaign&&!campaign.theatre&&campaign.id===NEWLAND.id,lvlNo=()=>campaign.spec.as||campaign.id;
 function startMap(id,opts){
-opts=opts||{};lsNow();
+opts=opts||{};lsNow();if(NEWLAND.on&&id===NEWLAND.id){if(campaign&&!onNewland()){autosave(true);lsNow();}opts={noBrief:opts.noBrief,noWarm:opts.noWarm,mode:opts.mode,fresh:true};}
 if(typeof satchels!=='undefined')satchels=[];
+if(campaign&&onNewland()&&typeof progCache!=='undefined')progCache=null;
 const th=theatreEnter(id,opts);
 const spec=th?th.spec:MAPS[id-1];
 if(!spec)return;
@@ -25812,6 +25832,7 @@ const pref=th?'army':modePref();
 
 let local=gmOpen(mapGet(id)),had=local,mode,run,rl,bv=newGen(th?0:id);
 const prevRl=(local&&local.rl)||(th?th.rl:0);
+if(opts.fresh)local=had=null;
 if(opts.state)opts.state=mapSave(opts.state);
 if(opts.replace){local=null;mode=opts.replace.mode||'army';run=opts.replace.run||0;rl=opts.replace.rl||0;bv=opts.replace.bv||0;}
 else if(opts.restart||opts.newRun){
@@ -25839,7 +25860,7 @@ campaign={id,spec,cg:th?0:Math.max(campGen(),((opts.replace||opts.state||{}).cg)
 {const cr=mode==='survival'||local||opts.state||opts.replace?null:oldCredits(id);if(cr)campaign.credits=cr;}
 const base=mapBase(id),far=FAR.has(base);if(far||CLOUD_FAR.has(mapCloud(id))&&!local&&!opts.state&&!opts.replace||(local||opts.state||opts.replace||{}).dn)campaign.dn=1;
 if(far&&!had&&!opts.state&&!opts.replace)farAnew(lsGet(base));
-campaign.svAt=saveStamp(mapKey(id));
+campaign.svAt=opts.fresh?undefined:saveStamp(mapKey(id));
 newWorld(spec.seed,null,spec,rl,bv);
 if(typeof initMines==='function')initMines();
 setupZombies(mode);
@@ -25876,6 +25897,7 @@ if(world.home2&&!gmLive())freeSquad(1,world.home2.x,world.home2.y);
 campaign.sq=1;
 }
 if(th)theatreLast(id);
+else if(opts.fresh)campaign.fresh=false;
 else if(mode!=='survival'){const prog=loadProgress();prog.last=id;saveProgress(prog);lsSet(lastModeKey(),'classic');}
 else campaign.fresh=false;
 if(role!=='guest'){
@@ -25883,7 +25905,7 @@ if(th)say(spec.name+(campaign.won?': TAKEN':': RING '+spec.ring+(spec.threat?' �
 else say(campaign.won?'MAP '+id+' '+spec.name+': CLEARED':'MAP '+id+': '+spec.name+(mode==='army'?'':' · '+MODES[mode]),5);
 if(role==='host')netHello();
 if(th)theatreCloudPull(id);
-else if(mode!=='survival')cloudPull(id);
+else if(mode!=='survival'&&!opts.fresh)cloudPull(id);
 if(!opts.noBrief&&!campaign.won&&typeof openBriefing==='function')setTimeout(()=>{if(campaign&&campaign.id===id&&$('menu').hidden&&!titleOpen)openBriefing();},300);
 }
 if(typeof warmMap==='function'&&!opts.noWarm)warmMap();
@@ -25964,7 +25986,7 @@ if(campaign.theatre)theatreWon(campaign.id);
 else{
 const prog=loadProgress();
 if(!prog.won.includes(campaign.id))prog.won.push(campaign.id);
-prog.unlocked=Math.max(prog.unlocked,Math.min(MAPS.length,campaign.id+1));
+prog.unlocked=Math.max(prog.unlocked,Math.min(CAMP_N,campaign.id+1));
 prog.pct[campaign.id]=100;
 saveProgress(prog);
 }
@@ -26367,7 +26389,7 @@ return n;
 const AIR_WAVE={from:2,every:3,guns:2,more:8};
 
 
-const airWaveNow=(make)=>!!make.fuel&&!sitePerk('airfield')&&!(campaign.mis&&campaign.mis.type==='hold')&&campaign.id>=AIR_WAVE.from&&campaign.waves%AIR_WAVE.every===AIR_WAVE.every-1;
+const airWaveNow=(make)=>!!make.fuel&&!sitePerk('airfield')&&!(campaign.mis&&campaign.mis.type==='hold')&&lvlNo()>=AIR_WAVE.from&&campaign.waves%AIR_WAVE.every===AIR_WAVE.every-1;
 
 
 
@@ -26429,7 +26451,7 @@ addShot(s);s.arc=160;
 }
 function raidTick(dt){
 if(campaign.strikeQ&&campaign.strikeQ.length){const now=campaign.strikeQ.filter((q)=>q.at<=time);if(now.length){campaign.strikeQ=campaign.strikeQ.filter((q)=>q.at>time);for(const q of now)strikeFire(q);}}
-if(campaign.id<RAID.from||(campaign.mis&&campaign.mis.type==='hold'))return;
+if(lvlNo()<RAID.from||(campaign.mis&&campaign.mis.type==='hold'))return;
 campaign.raidClock=(campaign.raidClock||0)+dt;
 const n=campaign.raids|0;
 if(campaign.raidClock<(n?Math.max(RAID.min,RAID.gap-RAID.step*n):RAID.first)*lvPause('salvo'))return;
@@ -26533,7 +26555,7 @@ if(ok){goal=g;byLand=true;gf=f;break;}
 if(!goal)goal=goals[0];
 
 const mobWave=!!world.bases[from].mob;
-const n=mobWave&&!linkUp(from,'supply')?Math.max(2,Math.round((opt?w.size:lvMany('wave',w.size))*0.75)):opt?w.size:lvMany('wave',w.size),airWave=airWaveNow(make),air0=!make.fuel||sitePerk('airfield')?0:byLand?Math.round(n*(campaign.id>=10?0.2:0)):Math.ceil(n/3),air=airWave?Math.max(air0,AIR_WAVE.guns+(campaign.id>=AIR_WAVE.more?1:0)):air0;
+const n=mobWave&&!linkUp(from,'supply')?Math.max(2,Math.round((opt?w.size:lvMany('wave',w.size))*0.75)):opt?w.size:lvMany('wave',w.size),airWave=airWaveNow(make),air0=!make.fuel||sitePerk('airfield')?0:byLand?Math.round(n*(lvlNo()>=10?0.2:0)):Math.ceil(n/3),air=airWave?Math.max(air0,AIR_WAVE.guns+(lvlNo()>=AIR_WAVE.more?1:0)):air0;
 const tanks=byLand&&make.hangar?Math.min(Math.max(0,n-air),Math.round((n-air)*(make.barracks?w.tanks:1))+(mobWave&&linkUp(from,'gateway')?1:0)):0,inf=byLand&&make.barracks?Math.max(0,n-air-tanks):0;
 if(!tanks&&!inf&&!air)return;
 const spots=[];
@@ -26548,7 +26570,7 @@ for(let k=0;k<tanks&&k<spots.length;k++){const j=spots.findIndex((s,q)=>q>=k&&sp
 const side=byLand?weakSide(goal.zone,o):null,flank=side?flankPoint(o,side):null;
 const rally=byLand&&tanks>1?waveRally(stageBi,side?{cx:side.cx,cy:side.cy,x:cellX(side.cx,side.cy),y:cellY(side.cx,side.cy)}:(()=>{const c=goal.zone>=0?zoneCentre(goal.zone):{cx:homeOf(goal.zone).x,cy:homeOf(goal.zone).y};return{cx:c.cx,cy:c.cy,x:cellX(c.cx,c.cy),y:cellY(c.cx,c.cy)};})(),tanks+((make.hangar&&w.arty)||0)):null;
 const band={U:[],rally,t0:time,go:0,tk:-9,rear:1e9,hot:false,at:rally?{x:rally.S.reduce((a,q)=>a+cellX(q[0],q[1]),0)/rally.S.length,y:rally.S.reduce((a,q)=>a+cellY(q[0],q[1]),0)/rally.S.length}:null};
-const lift=(airWave||(campaign.id>=5&&campaign.waves%3===1))&&make.fuel&&!sitePerk('airfield'),raidR=opt?0:lvlRoom(),lh=lift&&!opt&&lvK('help')?LVP.lift:0,hold=opt||!lvK('help')?0:air*unitWeight('gunship')+lh,first=hold||raidR?Math.max(1,w.size-air):0;
+const lift=(airWave||(lvlNo()>=5&&campaign.waves%3===1))&&make.fuel&&!sitePerk('airfield'),raidR=opt?0:lvlRoom(),lh=lift&&!opt&&lvK('help')?LVP.lift:0,hold=opt||!lvK('help')?0:air*unitWeight('gunship')+lh,first=hold||raidR?Math.max(1,w.size-air):0;
 let nGround=0,scouted=false,room=UNIT_CAP-attackForce(),sent=0,gN=0;
 if(room<=0)return;
 const hasScout=byLand&&inf>1&&make.hangar;
@@ -26573,9 +26595,9 @@ putUnit(e);
 return e;
 };
 let k=0;
-for(let j=0;j<tanks&&k<spots.length;j++,k++){const apc=j===0&&campaign.id>=3&&inf>0&&campaign.waves%2===0,heavy=opt?j>=tanks-(w.heavy||0)&&!apc:campaign.id>=12&&tanks>=2&&j===tanks-1;const put=add(apc?'apc':heavy?'htank':armorType(j+campaign.waves,campaign.spec.garrison),spots[k][0],spots[k][1]);if(apc&&put){const c=Math.max(0,Math.min(8,3+campaign.spec.garrison,room-(gN<=first?lh:hold+raidR)));put.cargo=c;room-=c;}}
+for(let j=0;j<tanks&&k<spots.length;j++,k++){const apc=j===0&&lvlNo()>=3&&inf>0&&campaign.waves%2===0,heavy=opt?j>=tanks-(w.heavy||0)&&!apc:lvlNo()>=12&&tanks>=2&&j===tanks-1;const put=add(apc?'apc':heavy?'htank':armorType(j+campaign.waves,campaign.spec.garrison),spots[k][0],spots[k][1]);if(apc&&put){const c=Math.max(0,Math.min(8,3+campaign.spec.garrison,room-(gN<=first?lh:hold+raidR)));put.cargo=c;room-=c;}}
 for(let j=0;j<((byLand&&make.hangar&&w.arty)||0)&&k<spots.length;j++,k++)add('arty',spots[k][0],spots[k][1]);
-for(let j=0;j<inf&&k<spots.length;j++,k++)add(j===0&&inf>1&&make.hangar?raiderType(campaign.waves):j===1&&inf>3&&campaign.id>=4?'medic':j===2&&inf>4&&campaign.id>=8?'eng':infType(j+campaign.waves*3,campaign.spec.garrison),spots[k][0],spots[k][1]);
+for(let j=0;j<inf&&k<spots.length;j++,k++)add(j===0&&inf>1&&make.hangar?raiderType(campaign.waves):j===1&&inf>3&&lvlNo()>=4?'medic':j===2&&inf>4&&lvlNo()>=8?'eng':infType(j+campaign.waves*3,campaign.spec.garrison),spots[k][0],spots[k][1]);
 const hvs=air?hvCards(air):[];
 for(let j=0;j<air;j++)add('gunship',o.cx+rand(-3,3),o.cy+rand(-3,3),hvs[j]);
 let lifted=false;
@@ -27158,7 +27180,7 @@ addEventListener('storage',(e)=>{if(campaign&&e.key===mapKey(campaign.id)&&docum
 function dnPlace(){const c=campaign,k=mapBase(c.id);if(!c.dn||c.dnAt||LS_DIRTY.has(mapKey(c.id)))return;c.dnAt=true;const st=lsGet(k);if(st&&!isFar(st)&&!((st.bv||0)>(c.bv||0)))lsDrop(k);}
 function autosave(important){
 saveSoonAt=0;
-if(!campaign||campaign.mode==='survival')return;
+if(!campaign||campaign.mode==='survival'||onNewland())return;
 if(campaign.old)return;
 if(crew===FR_CREW)return;
 if(role==='guest'&&!NET.synced)return;
@@ -27335,22 +27357,24 @@ function campX(){const f=campBack;campBack=null;if(f)f();else closeMaps();}
 function closeMaps(){$('camp').hidden=true;grabFocus();if(typeof WGEN!=='undefined'&&WGEN.t){WGEN.thumbs=[];wgenThumbPump();}}
 function mapsScreen(why){
 
-campTitle(why!=='won'?'CAMPAIGN':campaign&&campaign.id<MAPS.length?'MAP CLEARED':'CAMPAIGN WON');
+campTitle(why!=='won'?'CAMPAIGN':campaign&&campaign.id!==CAMP_N?'MAP CLEARED':'CAMPAIGN WON');
 const body=$('camp-body'),prog=loadProgress(),next=nextMap();
 if(role==='guest'){
-body.innerHTML='<p>Player 1 picks the map. '+(campaign?'You are playing map '+campaign.id+': '+campaign.spec.name+'.':'')+'</p>';
+body.innerHTML='<p>Player 1 picks the map. '+(campaign?'You are playing '+mapNo(campaign.id,': ').toLowerCase()+campaign.spec.name+'.':'')+'</p>';
 return;
 }
-const rows=MAPS.map((m)=>{
+const rows=MAPS.slice(0,CAMP_N).map((m)=>{
 const open=m.id<=prog.unlocked,won=prog.won.includes(m.id),pct=mapPct(prog,m.id),cur=campaign&&campaign.id===m.id;
 
 const tag=m.id===next?(pct?pct+'%':'NEXT'):won?'✓':!open?'':pct?pct+'%':'NEW';
 return'<button class="map'+(open?'':' locked')+(cur?' cur':'')+(won?' won':'')+(m.id===next?' next':'')+'" data-id="'+m.id+'"'+(open?'':' disabled')+'><span class="n" data-v>'+m.id+'</span><span class="tag" data-v>'+tag+'</span><b>'+m.name+'</b></button>';
 }).join('');
-const c=cloudCfg(),canNew=campaign&&!campaign.theatre&&campaign.mode!=='survival';
+
+const newland=newlandShut()?'':'<button class="map newland'+(onNewland()?' cur':'')+'" data-id="'+NEWLAND.id+'"><span class="n" data-v>★</span><b>'+MAPS[NEWLAND.id-1].name.split(' ').map((w)=>'<u>'+w+'</u>').join(' ')+'</b><span class="tag" data-v>↻<span> STARTS FRESH</span></span></button>';
+const c=cloudCfg(),canNew=campaign&&!campaign.theatre&&!onNewland()&&campaign.mode!=='survival';
 const pref=modePref();
 const modes='<div class="row modes"><span class="lbl">ENEMY</span>'+Object.keys(MODES).map((k)=>'<button class="mode'+(k===pref?' on':'')+'" data-mode="'+k+'">'+MODES[k]+'</button>').join('')+'</div>';
-body.innerHTML=modes+'<div class="maps">'+rows+'</div>'+
+body.innerHTML=modes+'<div class="maps">'+newland+rows+'</div>'+
 '<div class="row more"><button id="camp-upg">CAREER<small data-v>'+rankLabel(nameOf(me))+'</small></button><button id="camp-surv">SURVIVAL</button>'+
 (canNew?'<button id="camp-newrun">NEW BASES</button>':'')+'<button id="camp-free">FREE PLAY</button><button id="camp-place">REAL PLACE</button><button id="camp-cloud">CLOUD: '+(c?'ON':'OFF')+(c&&cloudState.status?'<small data-v>'+cloudState.status+'</small>':'')+'</button></div>';
 for(const b of body.querySelectorAll('button.mode'))b.onclick=()=>{setModePref(b.dataset.mode);mapsScreen(why);};
@@ -27369,7 +27393,7 @@ if(cur)cur.scrollIntoView({block:'center'});
 function nextMap(){
 const p=loadProgress(),id=p.last||1,st=mapGet(id);
 if(id<=p.unlocked&&!(st?st.won:p.won.includes(id)))return id;
-const m=MAPS.find((q)=>q.id<=p.unlocked&&!p.won.includes(q.id));return m?m.id:0;
+const m=MAPS.find((q)=>q.id<=CAMP_N&&q.id<=p.unlocked&&!p.won.includes(q.id));return m?m.id:0;
 }
 
 
@@ -27396,6 +27420,7 @@ b.again=()=>{clearTimeout(t);if(at)t=setTimeout(()=>{at=0;if(!b.isConnected)retu
 
 function pickMap(id,body){
 theatreLeave();
+if(NEWLAND.on&&id===NEWLAND.id){closeMaps();startMap(id,{mode:modePref()});return;}
 const st=mapGet(id),saved=st?st.mode||'army':null,cur=campaign&&campaign.id===id&&!campaign.theatre;
 const going=st&&!st.won&&(st.elapsed||0)>20;
 if(going&&saved!==modePref()){
@@ -27509,7 +27534,7 @@ return null;
 function deploy(e,n,from,k0){
 const back=e.h+Math.PI;
 for(let k=k0||0;k<n;k++){
-const type=k===1&&campaign&&campaign.id>=4?'medic':infType(k+(campaign?campaign.waves:0)*2,campaign?campaign.spec.garrison:2);
+const type=k===1&&campaign&&lvlNo()>=4?'medic':infType(k+(campaign?campaign.waves:0)*2,campaign?campaign.spec.garrison:2);
 let x=e.x+Math.cos(back)*(30+(k>>2)*16)+Math.cos(back+Math.PI/2)*((k%4)-1.5)*14,y=e.y+(Math.sin(back)*(30+(k>>2)*16)+Math.sin(back+Math.PI/2)*((k%4)-1.5)*14)*0.5;
 if(posBlocks('foot',x,y,'a')){x=e.x+rand(-20,20);y=e.y+rand(-10,10);}
 const dr=k0!==undefined?boardStand('mi17',e.x,e.y,e.h):null,step=!!dr&&!posBlocks('foot',dr.x,dr.y,'a');if(step){x=dr.x;y=dr.y;}
@@ -27656,7 +27681,7 @@ let cap=0;for(let i=1;i<n;i++){const g=(k)=>Math.abs(cells[k][0]-sx)+Math.abs(ce
 
 
 
-const pool=MAPS.map((m,i)=>i+1);
+const pool=MAPS.slice(0,CAMP_N).map((m,i)=>i+1);
 const pick=(ids)=>ids[Math.floor(R()*ids.length)];
 const startMapId=pick([1,2,3]),capMapId=pick([27,28,29,30]);
 let rest=pool.filter((id)=>id!==startMapId&&id!==capMapId);
@@ -37961,7 +37986,7 @@ add('pilot',x,y,1,3,'A DOWNED PILOT');
 break;
 }
 
-if(world.bases.length&&(!campaign||campaign.id>=3)){
+if(world.bases.length&&(!campaign||lvlNo()>=3)){
 const b=world.bases[Math.floor(g()*world.bases.length)];
 for(let t=0;t<80;t++){
 const a=g()*Math.PI*2,x=Math.round(baseMid(b).x+Math.cos(a)*(b.s-1)),y=Math.round(baseMid(b).y+Math.sin(a)*(b.s-1));
@@ -38235,7 +38260,7 @@ const c=sar.cur;
 if(c.hunted||!armyOn())return;
 c.hunted=true;
 const room=UNIT_CAP-attackForce(),held=world.bases.map((b,bi)=>bi).filter((bi)=>baseSends(bi));
-const air=held.find((bi)=>campaign.id>=4&&factoryUp(world.bases[bi],'fuel','e')&&!sitePerk('airfield'));
+const air=held.find((bi)=>lvlNo()>=4&&factoryUp(world.bases[bi],'fuel','e')&&!sitePerk('airfield'));
 const pi=sarCarrier(),h=helis[pi>=0?pi:0],gx=Math.round(mapX(h.x,h.y)),gy=Math.round(mapY(h.x,h.y));
 if(air!==undefined&&room>=unitWeight('gunship')){const o=zoneCentre(air);{const e=sarUnit('gunship',o.cx+2,o.cy+2,gx,gy);e.hunter=true;lzSit(e,world.bases[air]);}say('ENEMY GUNSHIP SCRAMBLED: GET THEM HOME',3);return;}
 const wheel=held.find((bi)=>factoryUp(world.bases[bi],'hangar','e'));
@@ -38462,7 +38487,7 @@ function openBriefing(){
 if(!campaign)return;
 keys.clear();
 const body=$('menu-body');
-$('menu').querySelector('h2').textContent='MAP '+campaign.id+' · '+campaign.spec.name;$('menu').classList.remove('base');
+$('menu').querySelector('h2').textContent=mapNo(campaign.id,' · ')+campaign.spec.name;$('menu').classList.remove('base');
 const rows=briefRows(),hasQ=!!questPlace();
 body.innerHTML='<div class="obj two">'+rows.map((r)=>'<div><i>'+r.k+'</i><span>'+r.label+'</span><b>'+r.right+'</b></div>').join('')+'</div>'+
 '<canvas id="b-map" class="bmap" width="512" height="256"></canvas>'+
@@ -38481,7 +38506,7 @@ function survivalScreen(){
 const prog=loadProgress(),body=$('camp-body');
 $('camp').hidden=false;keys.clear();campTitle('ZOMBIE SURVIVAL',()=>{closeMaps();if(titleOpen)openTitle();});
 body.innerHTML='<div class="maps">'+
-MAPS.map((m)=>{
+MAPS.slice(0,CAMP_N).map((m)=>{
 const open=m.id<=prog.unlocked,best=(prog.surv||{})[m.id];
 return'<button class="map'+(open?'':' locked')+'" data-id="'+m.id+'"'+(open?'':' disabled')+'><span class="n" data-v>'+m.id+'</span><span class="tag" data-v>'+(open?(best?'WAVE '+best:'NEW'):'')+'</span><b>'+m.name+'</b></button>';
 }).join('')+'</div>';
@@ -41419,7 +41444,7 @@ const runwayCraters=(b)=>runwayCells(b).filter((i)=>craters.has(i));
 const stripPads=(b)=>(b.mob&&b.tl?b.tl.pads.slice(0,2):[]);
 const padHoles=([px,py])=>{const out=[];for(let v=0;v<3;v++)for(let u=0;u<3;u++){const i=(py+v)*SIZE+px+u;if(craters.has(i))out.push(i);}return out;};
 
-const STRIP_FROM=4,stripRun=(b)=>towerUp(b)||!!(b.tl&&campaign.id>=STRIP_FROM&&!b.kit.more.some((q)=>q.role==='tower'));
+const STRIP_FROM=4,stripRun=(b)=>towerUp(b)||!!(b.tl&&lvlNo()>=STRIP_FROM&&!b.kit.more.some((q)=>q.role==='tower'));
 
 function padsUp(b){
 const down=b.padDown||(b.padDown=[]);
@@ -46670,7 +46695,7 @@ load(c){const n=c.n-c.killed-c.through;if(n>0&&!this.start(c,n)){c.killed+=n;}},
 airraid:{
 
 start(c,n){
-if(campaign.id<4||(typeof sitePerk==='function'&&sitePerk('airfield')))return false;
+if(lvlNo()<4||(typeof sitePerk==='function'&&sitePerk('airfield')))return false;
 const hm=world.home,src=evSenders().filter((bi)=>factoryUp(world.bases[bi],'fuel','e')).sort((a,b)=>Math.hypot(zoneCentre(b).cx-hm.x,zoneCentre(b).cy-hm.y)-Math.hypot(zoneCentre(a).cx-hm.x,zoneCentre(a).cy-hm.y))[0];
 if(src===undefined)return false;
 let room=UNIT_CAP-attackForce(),k=0;
@@ -46699,7 +46724,7 @@ load(c){const n=c.n-c.killed;if(n>0&&!this.start(c,n))c.killed+=n;},
 barrage:{
 
 start(c,n){
-if(campaign.id<4)return false;
+if(lvlNo()<4)return false;
 const hb=world.homeBase,hm=hb?baseMid(hb):world.home,hg=evWall(hb),d=(bi)=>Math.hypot(zoneCentre(bi).cx-hm.x,zoneCentre(bi).cy-hm.y);
 for(const src of evSenders().filter((bi)=>factoryUp(world.bases[bi],'hangar','e')).sort((a,b)=>d(a)-d(b))){
 const sc=zoneCentre(src),L=d(src);
@@ -58966,7 +58991,7 @@ const MUSX={CALM:0.2,FULL:0.5,HEAT0:0.25,HEAT1:0.15,RISE:0.025,FALL:0.006,LIFT:1
 const musicLift=()=>1+(MUSX.LIFT-1)*Math.max(0,Math.min(1,((MUS.heat||0)-MUSX.LIFT0)/(MUSX.FULL-MUSX.LIFT0)));
 const MUS_FAMS=['farm','island','desert','snow','city','jungle','rock'];
 
-function musicFamily(){const f=typeof campaign!=='undefined'&&campaign&&MAP_THEME[campaign.id-1];return MUS_FAMS.includes(f)?f:'rock';}
+function musicFamily(){const f=typeof campaign!=='undefined'&&campaign&&MAP_THEME[(campaign.spec.as||campaign.id)-1];return MUS_FAMS.includes(f)?f:'rock';}
 
 
 
@@ -60315,7 +60340,7 @@ const p=targetPos(t);return best||{x:p.x,y:p.y,h:gangle(p.x,p.y,cellX(m.x,m.y),c
 }
 function droneSites(){
 if(DSITE.w===world)return DSITE.list;
-DSITE.w=world;const L=DSITE.list=[];if(!campaign||campaign.id<DRAID.from||!world.bases||!world.bases.length)return L;
+DSITE.w=world;const L=DSITE.list=[];if(!campaign||lvlNo()<DRAID.from||!world.bases||!world.bases.length)return L;
 const T=world.targets,C=[];
 
 world.bases.forEach((b,bi)=>{const t=b.drone&&T.find((q)=>q.i===b.drone.t);if(t&&b.drone.rails){L.push({bi,t,x:b.drone.rails[0].x,y:b.drone.rails[0].y,h:b.drone.h,rails:b.drone.rails,q:[],fired:-9});return;}if(t){const m=baseMid(b);L.push({bi,t,x:b.drone.x,y:b.drone.y,h:gangle(b.drone.x,b.drone.y,cellX(m.x,m.y),cellY(m.x,m.y)),fired:-9});}});
@@ -60434,7 +60459,7 @@ if(campaign.hraidClock<DRAID.over)for(const e of enemies)if(e.alive&&!e.gone&&e.
 return false;
 }
 function droneRaidTick(dt){
-if(!DRONES.on||!campaign||campaign.id<DRAID.from||campaign.won||!armyOn()||missionNoWaves()||(campaign.mis&&campaign.mis.type==='hold'))return;
+if(!DRONES.on||!campaign||lvlNo()<DRAID.from||campaign.won||!armyOn()||missionNoWaves()||(campaign.mis&&campaign.mis.type==='hold'))return;
 campaign.draidClock=(campaign.draidClock||0)+dt*(nightK()>0.5?1:DRAID.day);
 const n=campaign.draids|0,need=(n?DRAID.every:DRAID.first)*lvPause('drone');if(campaign.draidClock<need)return;
 if(!dronesUp()&&!otherRaid()&&droneRaid(n)){campaign.draidClock=0;campaign.draids=n+1;}else campaign.draidClock=need-DRAID.retry;
@@ -61260,7 +61285,7 @@ if(last)DIAG.log.last=last;
 DIAG.log.game=true;DIAG.probe=null;IRQ.cur=null;
 if(typeof GLR!=='undefined'&&GLR.upTimes)GLR.upTimes.clear();
 if(id!==undefined){DIAG.skip=true;DIAG.load=performance.now();}
-diagNote('page','game started'+(id!==undefined?', map '+id:typeof campaign!=='undefined'&&campaign?', map '+campaign.id+' carried on':''));diagSave();
+diagNote('page','game started'+(id!==undefined?', map '+id+(NEWLAND.on&&id===NEWLAND.id?' '+MAPS[id-1].name:''):typeof campaign!=='undefined'&&campaign?', map '+campaign.id+' carried on':''));diagSave();
 }
 function diagArm(){
 const L=DIAG.log;if(!L)return;
@@ -62680,7 +62705,7 @@ if(r.kind!==undefined&&VEH[r.kind])wreckRetire(r);if(r.type!==undefined||role===
 }
 
 
-const JHOME={maps:new Set(typeof location!=='undefined'&&/[?&]jethome=0(&|$)/.test(location.search)?[]:[6]),w:null,t:0};
+const JHOME={maps:new Set(typeof location!=='undefined'&&/[?&]jethome=0(&|$)/.test(location.search)?[]:[6,31]),w:null,t:0};
 const jetHomeOn=()=>JET.on&&typeof campaign!=='undefined'&&!!campaign&&JHOME.maps.has(campaign.id)&&!!world&&!!world.homeBase&&!world.field;
 function jetHomeSpot(){
 const r=world.homeBase,P=r.tl&&r.tl.parade,X=Math.atan2((cellY(1,0)-cellY(0,0))*2,cellX(1,0)-cellX(0,0)),L=P?[7,2,4.5].map((x)=>({x:cellX(P.x+x,P.y+2),y:cellY(P.x+x,P.y+2),h:X+Math.PI/2*P.out})):[];
@@ -70318,7 +70343,7 @@ if(LOADH.on&&LOADH.base){loadEnd('menu');LOADH.left=true;}
 keys.clear();weaponDown.fill(false);
 const body=$('menu-body');
 $('menu').querySelector('h2').textContent='PAUSED';$('menu').classList.remove('base');
-const where=campaign?(campaign.theatre?'REGION ':'MAP '+campaign.id+': ')+''+campaign.spec.name+(campaign.won?' (CLEARED)':(armyOn()?' · '+world.bases.filter((_,bi)=>baseAlive(bi)).length+' ENEMY BASES LEFT':'')+(zombiesOn()?' · '+nests.filter((n)=>n.alive).length+' NESTS':'')):currentPlace?currentPlace.name:'FREE PLAY';
+const where=campaign?(campaign.theatre?'REGION ':mapNo(campaign.id,': '))+''+campaign.spec.name+(campaign.won?' (CLEARED)':(armyOn()?' · '+world.bases.filter((_,bi)=>baseAlive(bi)).length+' ENEMY BASES LEFT':'')+(zombiesOn()?' · '+nests.filter((n)=>n.alive).length+' NESTS':'')):currentPlace?currentPlace.name:'FREE PLAY';
 
 
 const canRestart=campaign&&role!=='guest'&&campaign.mode!=='survival';
@@ -70335,7 +70360,8 @@ if($('m-brief'))$('m-brief').onclick=()=>openBriefing();
 $('m-maps').onclick=go(()=>openMaps());
 $('m-opts').onclick=()=>openOptions(openMenu);
 $('m-quit').onclick=go(quitToTitle);
-if($('m-restart'))armButton($('m-restart'),go(()=>startMap(campaign.id,{mode:campaign.mode,restart:true,noBrief:true})));
+if($('m-restart')&&onNewland())$('m-restart').onclick=go(()=>startMap(campaign.id,{mode:campaign.mode,noBrief:true}));
+else if($('m-restart'))armButton($('m-restart'),go(()=>startMap(campaign.id,{mode:campaign.mode,restart:true,noBrief:true})));
 }
 
 
