@@ -3,6 +3,8 @@
 //  - hd/ sheets: kept per build (?v=<build>), served from here first; sheets of older builds are cleared out
 //  - a sound or music file the network drops: an earlier build's copy kept here, if there is one, else the network once more
 //    (the game tries again, its last try with ?direct, which this leaves alone)
+//  - a buy picture (hd/icons/, hd/icons2/) the network drops or refuses: an earlier build's copy kept here (#3414). Only these: each is a picture by itself. Every other folder's sheets go with tables in the
+//    page (cells, outlines, hubs, muzzles) that change with the build, so another build's sheet is never given there
 //  - version.txt and anything else: straight to the network (the game copes when it fails)
 const PAGE = 'strike-page', HD = 'strike-hd', STAGE = 'strike-stage';
 // An update fetched in the background before the game offers it (2026-12-20, Jake's iPhone, Astra round 16: on slow 3G the
@@ -74,14 +76,15 @@ self.addEventListener('fetch', (ev) => {
     return;
   }
   if (url.pathname.includes('/hd/')) {
+    const pic = /\/hd\/icons2?\//.test(url.pathname), older = (c) => c.match(req, { ignoreSearch: true });
     ev.respondWith(caches.open(HD).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res.status === 200) {
         c.put(req, res.clone());
         const v = url.searchParams.get('v');
         if (v) c.keys().then((ks) => ks.forEach((k) => { const u = new URL(k.url); if (u.pathname === url.pathname && u.searchParams.get('v') !== v) c.delete(k); }));
       }
-      return res;
-    }).catch((e) => (/\/hd\/(snd|mus)\//.test(url.pathname)
+      return pic && !res.ok ? older(c).then((old) => old || res) : res;
+    }).catch((e) => pic ? older(c).then((old) => old || Promise.reject(e)) : (/\/hd\/(snd|mus)\//.test(url.pathname)
       ? c.match(req, { ignoreSearch: true }).then((old) => old || new Promise((ok) => setTimeout(ok, 800)).then(() => fetch(req)))     // (no copy kept: once more from the network, 2026-12-15: jungle_calm.m4a "Load failed" here on an iPad)
       : Promise.reject(e)))).then((res) => part(req, res))));
   }
