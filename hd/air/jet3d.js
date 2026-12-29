@@ -107,8 +107,8 @@ const jliveSky=(n,bank,alt=99)=>{const up=Math.max(0,1-Math.abs(bank)/0.7),k=Mat
 
 function jliveState(v){
 const J=v.by>=0&&players[v.by].jet&&players[v.by].jet.vid===v.id?players[v.by].jet:null,air=(v.alt||0)>0.5;if(J){if(v.jIn===undefined)v.jIn=air?-99:time-jetShut(v)*JART.out;}else v.jIn=undefined;
-const n=!J?jetShut(v):Math.min(J.noz,Math.max(0,time-v.jIn)/JART.out),burn=J?jetBurn(v,J.sp,n):0,S=v.j3||(v.j3={t:time,spin:0,lid:J?0:1}),dt=Math.max(0,Math.min(0.1,time-S.t));S.t=time;if(J)v.jEnd={t:time,n};
-const fan=jetFan(n);if(fan>0.02)S.spin=(S.spin+dt*34*fan)%(Math.PI*2);const lid=!J&&!air?1:0;S.lid+=Math.max(-dt/1.5,Math.min(dt/1.5,lid-S.lid));
+const n=!J?jetShut(v):Math.min(J.noz,Math.max(0,time-v.jIn)/JART.out),burn=J?jetBurn(v,J.sp,n):0,S=v.j3||(v.j3={t:time,spin:0,lid:0}),dt=Math.max(0,Math.min(0.1,time-S.t));S.t=time;if(J)v.jEnd={t:time,n};
+const fan=jetFan(n);if(fan>0.02)S.spin=(S.spin+dt*34*fan)%(Math.PI*2);const lid=!J&&!air&&jetLidUp(v)?1:0;S.lid+=Math.max(-dt/1.5,Math.min(dt/1.5,lid-S.lid));
 const cs=J&&J.cs&&air?J.cs:{roll:0,pull:0,yaw:0};S.J=J;S.n=n;S.burn=burn;
 return Object.assign(S,{head:v.h,bank:J?J.bank||0:0,pitch:J?-(J.pit||0):0,noz:n,gear:J?J.gear:air?0:1,bay:J?J.bay:0,wide:burn,pilot:J?1:0,surf:JMESH.surfaces(cs),sky:jliveSky(n,J?J.bank||0:0,v.alt||0)});
 }
@@ -133,7 +133,7 @@ const jlivePic=(v)=>JLIVE.on&&v.j3&&v.j3.pic&&JLIVE.gen===GLR.gen&&JLIVE.J&&jliv
 
 function jliveAt(S,[f,r,u]){const c=Math.cos(S.pitch),s=Math.sin(S.pitch);return jetGround3(S.head,S.bank,[f*c+(u-2)*s,r,2-f*s+(u-2)*c]);}
 function jliveLights(v,S,hx,gy){
-const J=S.J,a=!J||!JLIT.on||!SKY.defer||SKY.dark<=JLIT.from?0:Math.min(1,J.gear*2)*Math.min(1,(SKY.dark-JLIT.from)/0.3);if(a<=0.02)return;const[k,b]=jetHeld(v,S.bank),L=[];
+const J=S.J,a=!J||!JLIT.on||!SKY.defer||SKY.dark<=JLIT.from?0:Math.min(1,J.gear*2)*Math.min(1,(SKY.dark-JLIT.from)/0.3)*airLitK(v.x,v.y,false);if(a<=0.02)return;const[k,b]=jetHeld(v,S.bank),L=[];
 for(const n in JLAMP){const q=JLAMP[n];if(!((q[5][b]>>>k)&1))continue;const blink=n.startsWith('beacon')?Math.max(0,Math.sin((time*1.1+v.id*0.37)*2*Math.PI)):1;if(blink<0.05)continue;const o=jliveAt(S,q);L.push([q[3],hx+o[0],gy+o[1],q[4]*(0.6+0.4*blink),a*blink,n]);}
 const h=v.alt||0,C=Math.cos(S.head),s=Math.sin(S.head);if(J.gear>0.8)for(let i=0;i<6;i++){const w=11+i*4+h*0.35,u=36+i*(11+h*0.12)+h*1.6;SKY.beams.push(1,hx+C*u,gy+h+s*u/2,w,w/2,(0.2-i*0.02)*a);}
 JLIT.at=L;skyLight(jetLampsDraw,L);
