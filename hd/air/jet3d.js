@@ -106,7 +106,7 @@ Promise.all([fetch(url('f35_mesh')).then((r)=>{if(!r.ok)throw new Error('http '+
 const jliveSky=(n,bank,alt=99)=>{const up=Math.max(0,1-Math.abs(bank)/0.7),k=Math.max(n*n*(3-2*n),1-Math.min(1,alt/25))*up*up*(3-2*up);return JLIVE.sky[0]+(JLIVE.sky[1]-JLIVE.sky[0])*k;};
 
 function jliveState(v){
-const J=v.by>=0&&players[v.by].jet&&players[v.by].jet.vid===v.id?players[v.by].jet:null,air=(v.alt||0)>0.5;if(J){if(v.jIn===undefined)v.jIn=air?-99:time-jetShut(v)*JART.out;}else v.jIn=undefined;
+const J=jetJ(v),air=(v.alt||0)>0.5;if(J){if(v.jIn===undefined)v.jIn=air?-99:time-jetShut(v)*JART.out;}else v.jIn=undefined;
 const n=!J?jetShut(v):Math.min(J.noz,Math.max(0,time-v.jIn)/JART.out),burn=J?jetBurn(v,J.sp,n):0,S=v.j3||(v.j3={t:time,spin:0,lid:0}),dt=Math.max(0,Math.min(0.1,time-S.t));S.t=time;if(J)v.jEnd={t:time,n};
 const fan=jetFan(n);if(fan>0.02)S.spin=(S.spin+dt*34*fan)%(Math.PI*2);const lid=!J&&!air&&jetLidUp(v)?1:0;S.lid+=Math.max(-dt/1.5,Math.min(dt/1.5,lid-S.lid));
 const cs=J&&J.cs&&air?J.cs:{roll:0,pull:0,yaw:0};S.J=J;S.n=n;S.burn=burn;
