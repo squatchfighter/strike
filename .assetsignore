@@ -7,3 +7,4 @@ wrangler.toml
 node_modules
 README.md
 first
+DESIGN.md
