@@ -35,8 +35,11 @@ self.addEventListener('message', (ev) => {
   if (m.t !== 'stage' || !/^[0-9a-f]{6,}$/.test(m.v || '')) return;
   ev.waitUntil(stage(m.v).then((r) => self.clients.matchAll({ includeUncontrolled: true }).then((cs) => cs.forEach((cl) => cl.postMessage({ t: 'staged', v: m.v, r })))));
 });
-self.addEventListener('install', (ev) => { self.skipWaiting(); ev.waitUntil(caches.open(PAGE).then((c) => c.add('./').catch(() => {}))); });
+self.addEventListener('install', (ev) => { self.skipWaiting(); ev.waitUntil(fetch('./').then((res) => (res.ok ? keepPage(res) : 0)).catch(() => {})); });
 self.addEventListener('activate', (ev) => { ev.waitUntil(self.clients.claim()); });
+// Is it the game's page? By its first piece alone (its title), so 8 MB are not read a second time: a sign-in page given in the page's place is shown, never kept (#3715, signedout)
+const isGame = async (res) => { try { const r = res.body.getReader(), q = await r.read(); r.cancel().catch(() => {}); return /<title>Joint Fires<\/title>/.test(new TextDecoder().decode((q.value || new Uint8Array(0)).subarray(0, 4096))); } catch (e) { return false; } };
+const keepPage = (res) => { const copy = res.clone(); return isGame(res.clone()).then((y) => (y ? caches.open(PAGE).then((c) => c.put('./', copy)) : (copy.body && copy.body.cancel().catch(() => {})))); };
 const timeout = (ms) => new Promise((_, no) => setTimeout(() => no(new Error('slow')), ms));
 // The page from the network when it comes within the grace, else the kept copy.
 // (2026-12-19, Jake's iPhone: the page is 8.6 MB, over 3 s on his signal, so the update the game asked for came back as
@@ -44,7 +47,7 @@ const timeout = (ms) => new Promise((_, no) => setTimeout(() => no(new Error('sl
 // copy is kept whenever it arrives, and an update the game asks for (?v=) that was not staged waits for it: swupdate)
 const keep = (ev, p) => { try { ev.waitUntil(p); } catch (e) { /* (past the event: the write goes on unheld) */ } };
 function navPage(ev, req, url) {
-  const net = fetch(req).then((res) => { if (res && res.ok) { const copy = res.clone(); caches.open(PAGE).then((c) => c.put('./', copy)); } return res; });
+  const net = fetch(req).then((res) => { if (res && res.ok) keep(ev, keepPage(res).catch(() => {})); return res; });
   keep(ev, net.catch(() => {}));
   return Promise.race([net, timeout(url.searchParams.has('v') ? 30000 : 3000)]).catch(() => caches.open(PAGE).then((c) => c.match('./')).then((hit) => hit || net));
 }
@@ -78,6 +81,7 @@ self.addEventListener('fetch', (ev) => {
   if (url.pathname.includes('/hd/')) {
     const pic = /\/hd\/icons2?\//.test(url.pathname), older = (c) => c.match(req, { ignoreSearch: true });
     ev.respondWith(caches.open(HD).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (/text\/html/.test(res.headers.get('content-type') || '')) throw new Error('a page');      // (no sheet is a page: a sign-in page given in a file's place counts as a file that did not come, for whoever asked: never kept, nor lets an older copy go. #3715)
       if (res.status === 200) {
         c.put(req, res.clone());
         const v = url.searchParams.get('v');
