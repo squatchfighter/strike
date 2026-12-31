@@ -38,6 +38,18 @@
   "lv": 0.214,
   "new": 1
  },
+ "al_drone": {
+  "d": 2.0,
+  "f": "al_drone.m4a",
+  "half": 1,
+  "lv": 0.5
+ },
+ "al_shell": {
+  "d": 2.0,
+  "f": "al_shell.m4a",
+  "half": 1,
+  "lv": 0.24
+ },
  "alarm": {
   "d": 0.7,
   "f": "alarm.m4a",
@@ -1583,6 +1595,12 @@
   ],
   "lv": 1.0
  },
+ "shell_in": {
+  "d": 1.0,
+  "f": "shell_in.m4a",
+  "half": 1,
+  "lv": 0.5
+ },
  "shotgun": {
   "d": 0.9,
   "f": "shotgun.m4a",
@@ -2136,13 +2154,6 @@
   "lv": 1,
   "voice": 1
  },
- "vo_arty": {
-  "d": 1.256,
-  "f": "vo_arty.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
  "vo_base": {
   "d": 1.191,
   "f": "vo_base.m4a",
@@ -2192,6 +2203,13 @@
   "lv": 1,
   "voice": 1
  },
+ "vo_drones": {
+  "d": 1.31,
+  "f": "vo_drones.m4a",
+  "half": 1,
+  "lv": 1.3,
+  "voice": 1
+ },
  "vo_general": {
   "d": 1.253,
   "f": "vo_general.m4a",
@@ -2211,6 +2229,13 @@
   "f": "vo_hq.m4a",
   "half": 1,
   "lv": 1,
+  "voice": 1
+ },
+ "vo_incoming": {
+  "d": 1.483,
+  "f": "vo_incoming.m4a",
+  "half": 1,
+  "lv": 0.75,
   "voice": 1
  },
  "vo_retake": {
