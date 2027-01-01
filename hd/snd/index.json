@@ -1502,88 +1502,60 @@
   "lv": 0.077
  },
  "sh_ru": {
-  "d": 1.534,
+  "d": 0.578,
   "f": "sh_ru.m4a",
   "half": 1,
-  "lf": 0.142,
-  "lv": 0.128
+  "lf": 0.158,
+  "lv": 0.141
  },
  "sh_ru_2": {
-  "d": 1.34,
+  "d": 1.136,
   "f": "sh_ru_2.m4a",
   "half": 1,
-  "lf": 0.117,
-  "lv": 0.105
- },
- "sh_ru_3": {
-  "d": 1.527,
-  "f": "sh_ru_3.m4a",
-  "half": 1,
-  "lf": 0.135,
-  "lv": 0.121
- },
- "sh_ru_4": {
-  "d": 0.995,
-  "f": "sh_ru_4.m4a",
-  "half": 1,
-  "lf": 0.123,
-  "lv": 0.109
- },
- "sh_ru_5": {
-  "d": 0.947,
-  "f": "sh_ru_5.m4a",
-  "half": 1,
-  "lf": 0.152,
-  "lv": 0.135
- },
- "sh_ru_6": {
-  "d": 1.113,
-  "f": "sh_ru_6.m4a",
-  "half": 1,
-  "lf": 0.12,
-  "lv": 0.107
+  "lf": 0.15,
+  "lv": 0.134
  },
  "sh_zh": {
-  "d": 1.458,
+  "d": 1.04,
   "f": "sh_zh.m4a",
   "half": 1,
-  "lf": 0.106,
-  "lv": 0.094
- },
- "sh_zh_2": {
-  "d": 1.036,
-  "f": "sh_zh_2.m4a",
-  "half": 1,
-  "lf": 0.106,
-  "lv": 0.094
- },
- "sh_zh_3": {
-  "d": 1.768,
-  "f": "sh_zh_3.m4a",
-  "half": 1,
-  "lf": 0.101,
+  "lf": 0.099,
   "lv": 0.089
  },
+ "sh_zh_2": {
+  "d": 0.366,
+  "f": "sh_zh_2.m4a",
+  "half": 1,
+  "lf": 0.096,
+  "lv": 0.085
+ },
+ "sh_zh_3": {
+  "d": 1.671,
+  "f": "sh_zh_3.m4a",
+  "half": 1,
+  "lf": 0.081,
+  "lv": 0.072
+ },
  "sh_zh_4": {
-  "d": 1.255,
+  "d": 1.52,
   "f": "sh_zh_4.m4a",
   "half": 1,
-  "lf": 0.107,
-  "lv": 0.095
+  "lf": 0.076,
+  "lv": 0.067
  },
  "sh_zh_5": {
-  "d": 0.839,
+  "d": 1.799,
   "f": "sh_zh_5.m4a",
   "half": 1,
-  "lf": 0.094,
-  "lv": 0.084
+  "lf": 0.08,
+  "lv": 0.071
  },
  "sh_zh_6": {
-  "d": 1.285,
+  "d": 1.389,
   "f": "sh_zh_6.m4a",
   "half": 1,
-  "lf": 0.095,
-  "lv": 0.085
+  "lf": 0.114,
+  "lv": 0.102
  },
  "shahed": {
   "d": 2.762,
@@ -2127,77 +2099,77 @@
   "lv": 0.248
  },
  "vo_ack_attack": {
-  "d": 1.665,
+  "d": 1.588,
   "f": "vo_ack_attack.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_ack_follow": {
-  "d": 1.956,
+  "d": 1.028,
   "f": "vo_ack_follow.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_ack_hold": {
-  "d": 2.015,
+  "d": 1.346,
   "f": "vo_ack_hold.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_airraid": {
-  "d": 1.18,
+  "d": 2.23,
   "f": "vo_airraid.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_base": {
-  "d": 1.191,
+  "d": 1.416,
   "f": "vo_base.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_basedown": {
-  "d": 1.392,
+  "d": 1.794,
   "f": "vo_basedown.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_baselost": {
-  "d": 1.372,
+  "d": 1.79,
   "f": "vo_baselost.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_captured": {
-  "d": 1.16,
+  "d": 1.256,
   "f": "vo_captured.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_charges": {
-  "d": 1.899,
+  "d": 1.409,
   "f": "vo_charges.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_cleared": {
-  "d": 2.103,
+  "d": 1.932,
   "f": "vo_cleared.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_counter": {
-  "d": 1.479,
+  "d": 1.529,
   "f": "vo_counter.m4a",
   "half": 1,
   "lv": 1,
@@ -2211,21 +2183,21 @@
   "voice": 1
  },
  "vo_general": {
-  "d": 1.253,
+  "d": 1.733,
   "f": "vo_general.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_hostages": {
-  "d": 1.372,
+  "d": 1.718,
   "f": "vo_hostages.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_hq": {
-  "d": 1.741,
+  "d": 1.994,
   "f": "vo_hq.m4a",
   "half": 1,
   "lv": 1,
@@ -2239,113 +2211,15 @@
   "voice": 1
  },
  "vo_retake": {
-  "d": 2.161,
+  "d": 1.677,
   "f": "vo_retake.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_sitelost": {
-  "d": 0.924,
+  "d": 1.123,
   "f": "vo_sitelost.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_contact": {
-  "d": 0.752,
-  "f": "vo_sq_contact.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_contact_2": {
-  "d": 1.132,
-  "f": "vo_sq_contact_2.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_cover": {
-  "d": 0.834,
-  "f": "vo_sq_cover.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_cover_2": {
-  "d": 0.733,
-  "f": "vo_sq_cover_2.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_covering": {
-  "d": 0.637,
-  "f": "vo_sq_covering.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_covering_2": {
-  "d": 1.036,
-  "f": "vo_sq_covering_2.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_flank": {
-  "d": 0.759,
-  "f": "vo_sq_flank.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_flank_2": {
-  "d": 1.131,
-  "f": "vo_sq_flank_2.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_mandown": {
-  "d": 0.818,
-  "f": "vo_sq_mandown.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_mandown_2": {
-  "d": 1.71,
-  "f": "vo_sq_mandown_2.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_moving": {
-  "d": 0.619,
-  "f": "vo_sq_moving.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_moving_2": {
-  "d": 0.767,
-  "f": "vo_sq_moving_2.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_reload": {
-  "d": 0.676,
-  "f": "vo_sq_reload.m4a",
-  "half": 1,
-  "lv": 1,
-  "voice": 1
- },
- "vo_sq_reload_2": {
-  "d": 1.015,
-  "f": "vo_sq_reload_2.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
@@ -2356,7 +2230,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_contact_2": {
@@ -2365,7 +2238,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_cover": {
@@ -2374,7 +2246,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_cover_2": {
@@ -2383,7 +2254,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_covering": {
@@ -2392,7 +2262,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_incoming": {
@@ -2401,7 +2270,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_mandown": {
@@ -2410,7 +2278,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_mandown_2": {
@@ -2419,7 +2286,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_pinned": {
@@ -2428,7 +2294,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_pinned_2": {
@@ -2437,7 +2302,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_reload": {
@@ -2446,7 +2310,6 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_sqr_reload_2": {
@@ -2455,32 +2318,31 @@
   "half": 1,
   "lf": 1,
   "lv": 1,
-  "new": 1,
   "voice": 1
  },
  "vo_taken": {
-  "d": 2.319,
+  "d": 1.917,
   "f": "vo_taken.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_twomin": {
-  "d": 1.246,
+  "d": 1.249,
   "f": "vo_twomin.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_won": {
-  "d": 1.179,
+  "d": 1.35,
   "f": "vo_won.m4a",
   "half": 1,
   "lv": 1,
   "voice": 1
  },
  "vo_zombies": {
-  "d": 1.397,
+  "d": 1.5,
   "f": "vo_zombies.m4a",
   "half": 1,
   "lv": 1,
