@@ -152,7 +152,7 @@ g.putImageData(d,0,0);S.silK=S.key;S.silT=time;JLIVE.shapes=(JLIVE.shapes||0)+1;
 }
 function jliveDraw(v,S,hx,gy){
 if(ctx===hideRec){const c=jliveShape(S);if(c)ctx.drawImage(c,0,0,c.width,c.height,hx-c.width/2,gy-1.732*PX_M-c.height/2,c.width,c.height);return;}
-const J=S.J,w=S.w/S.z,h=S.h/S.z;if(J&&time-(J.flT||-9)<0.045){const o=jliveAt(S,JMUZ.flash),r=9+3*Math.sin(time*190),a=ctx.globalAlpha;ctx.globalAlpha=0.95;ctx.drawImage(jetGlow(),0,0,32,32,hx+o[0]-r,gy+o[1]-r*0.8,2*r,1.6*r);ctx.globalAlpha=a;const f=jliveAt(S,[JMUZ.flash[0]+2,JMUZ.flash[1],JMUZ.flash[2]]);g30Flash(hx+o[0],gy+o[1],Math.atan2(f[1]-o[1],f[0]-o[0]),0.8);}
+const J=S.J,w=S.w/S.z,h=S.h/S.z;if(J&&time-(J.flT||-9)<0.045){const o=jliveAt(S,JMUZ.flash);const f=jliveAt(S,[JMUZ.flash[0]+2,JMUZ.flash[1],JMUZ.flash[2]]);g30Flash(hx+o[0],gy+o[1],Math.atan2(f[1]-o[1],f[0]-o[0]));}
 const flame=S.burn>0.03?jliveFlame(S,hx,gy):null;if(flame&&flame.far)flame.draw();if(J)jliveLights(v,S,hx,gy);
 ctx.drawImage(GLR.foreign(S.pic),0,0,S.w,S.h,hx-w/2,gy-1.732*PX_M-h/2,w,h);if(flame&&!flame.far)flame.draw();
 }
